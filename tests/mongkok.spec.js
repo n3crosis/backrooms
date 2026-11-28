@@ -89,7 +89,7 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
     // accessible passages centered at x = -3.8, +0.4, and +4.6.
     const fareGateRows = [
         { cz: -3, z: -6 },
-        { cz: 1, z: 2 },
+        { cz: 1, z: 9.6 },
         { cz: 3, z: -6.5 },
         { cz: 3, z: 6.5 },
     ];
@@ -105,24 +105,35 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
         }
     }
 
-    // Customer Service Centre sits cleanly inline at (-7.8, +2.0) on cz = +1,
+    // Customer Service Centre sits cleanly inline at (-7.8, +9.6) on cz = +1 (clear of Zone 3B Exit C2 stair/escalator),
     // and Argyle Hall's station kiosk sits at (4.4, 7.6) on cz = +2 leaving the ticket hall clear.
     const southGateBlocks = getCollisionBlocks(0, 1);
-    expect(overlapsAnyBlock3D(southGateBlocks, -7.8, Y_L1, 2)).toBe(true);
+    expect(overlapsAnyBlock3D(southGateBlocks, -7.8, Y_L1, 9.6)).toBe(true);
     const argyleBlocks = getCollisionBlocks(0, 2);
     expect(overlapsAnyBlock3D(argyleBlocks, 4.4, Y_L1, 7.6)).toBe(true);
     expect(overlapsAnyBlock3D(argyleBlocks, 7.4, Y_L1, 6.4)).toBe(false);
 
-    // Widened 0.78 m cz = +1 open-stair entrance pier blocks L3 (x ∈ [-2.79, -2.01], z = 9.65) while keeping L2 & West aisle walkable.
-    expect(overlapsAnyBlock3D(southGateBlocks, -2.75, Y_L3, 9.65)).toBe(true);
-    expect(overlapsAnyBlock3D(southGateBlocks, -2.75, Y_L2, 9.65)).toBe(false);
-    for (const westX of [-5.8, -5, -4, -3.3]) {
-        expect(overlapsAnyBlock3D(southGateBlocks, westX, Y_L3, 9.65)).toBe(false);
-        expect(overlapsAnyBlock3D(southGateBlocks, westX, Y_L2, 9.65)).toBe(false);
+    // Widened 0.78 m Zone 1 (cz = -4) Car 1 North open-stair entrance pier blocks L3 East (x ∈ [2.01, 2.79], z = -0.65)
+    // while keeping L2 at the same spot clear of the pier and East Platform 4/3 aisle (x = +4.4..+5.8) unobstructed (matching f_08_06 / u_098).
+    const northBlocks = getCollisionBlocks(0, STATION_MIN_CZ);
+    expect(overlapsAnyBlock3D(northBlocks, 2.55, Y_L3, -0.65, 0.1)).toBe(true);
+    expect(overlapsAnyBlock3D(northBlocks, 2.55, Y_L2, -0.65, 0.1)).toBe(false);
+    for (const eastX of [4.4, 5, 5.8]) {
+        expect(overlapsAnyBlock3D(northBlocks, eastX, Y_L3, -0.65)).toBe(false);
+        expect(overlapsAnyBlock3D(northBlocks, eastX, Y_L2, -0.65)).toBe(false);
     }
 
+    // Direct L3 -> L1 Express Escalator pass-through U-shaped parapets block L2 players from falling into the L2 floor cutouts.
+    const heroBlocks = getCollisionBlocks(0, 0);
+    expect(overlapsAnyBlock3D(heroBlocks, 1, Y_L2, 8.1)).toBe(true); // Zone 3 Express Esc #5 South nose parapet on L2
+    const northGateBlocks = getCollisionBlocks(0, -3);
+    expect(overlapsAnyBlock3D(northGateBlocks, 0, Y_L2, 9.4)).toBe(true); // Zone 2 Express Esc #3 North nose parapet on L2 (world z = -62.6)
+
+    // Zone 4 (cz = +2) South stacked ∧ L2 central cross-landing (z = 0, x = ±1.1) stays open East/West for L3 -> L2 exits.
+    expect(overlapsAnyBlock3D(argyleBlocks, -1.1, Y_L2, 0)).toBe(false);
+    expect(overlapsAnyBlock3D(argyleBlocks, 1.1, Y_L2, 0)).toBe(false);
+
     // North and South headwalls seal all three levels at the station ends.
-    const northBlocks = getCollisionBlocks(0, STATION_MIN_CZ);
     const southBlocks = getCollisionBlocks(0, STATION_MAX_CZ);
     for (const floorY of [Y_L3, Y_L2, Y_L1]) {
         expect(overlapsAnyBlock3D(northBlocks, 0, floorY, -10.8)).toBe(true);
@@ -130,27 +141,36 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
     }
 });
 
-test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 5 L1 Exit Subways (A-E)', () => {
-    expect(VERTICAL_LINKS).toHaveLength(12);
+test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 (and direct L3 -> L1 express!) and opens all 5 L1 Exit Subways (A-E)', () => {
+    expect(VERTICAL_LINKS).toHaveLength(14);
     expect(EXIT_CHUNKS).toHaveLength(5);
     const enclosedStairs = VERTICAL_LINKS.filter((link) => link.kind === 'stairwell');
     const openStairs = VERTICAL_LINKS.filter((link) => link.kind === 'open_stair');
     const escalators = VERTICAL_LINKS.filter((link) => link.kind === 'escalator');
+    const expressEscalators = escalators.filter((link) => link.express);
     const totalEscalatorLanes = escalators.reduce((sum, link) => sum + (link.xMax - link.xMin < 2.2 ? 1 : 2), 0);
-    // Matches official HK Rail Wiki / MTR Mong Kok Station paid-area counts: 3 staircases, 11 escalator lanes, 1 3-level lift
+    // Matches official Oct 2025 MTR Mong Kok layout & HK Rail Wiki paid-area counts: 3 staircases, 11 escalator lanes (2 direct L3->L1 express), 1 3-level lift
     expect(enclosedStairs.length + openStairs.length).toBe(3);
     expect(enclosedStairs).toHaveLength(2);
     expect(openStairs).toHaveLength(1);
     expect(totalEscalatorLanes).toBe(11);
+    expect(expressEscalators).toHaveLength(2);
 
-    // Side-by-side cz = +1 Central Open Granite Staircase + Escalator pair meets seamlessly at x = 0 with zero slab sliver.
-    const centralOpenings = getFloorOpenings(0, 1, Y_L2);
-    const westOpen = centralOpenings.find((opening) => opening.id === 'stair_central_l3_l2');
-    const eastEsc = centralOpenings.find((opening) => opening.id === 'esc_central_l3_l2');
-    expect(westOpen?.xMax).toBe(0);
-    expect(eastEsc?.xMin).toBe(0);
+    // Side-by-side Zone 1 (cz = -4) Car 1 North Escalator + Open Stair pair meets seamlessly at x = 0 with zero slab sliver.
+    const northL2Openings = getFloorOpenings(0, -4, Y_L2);
+    const northWestEsc = northL2Openings.find((opening) => opening.id === 'esc_north_2016_l3_l2');
+    const northEastStair = northL2Openings.find((opening) => opening.id === 'stair_north_l3_l2');
+    expect(northWestEsc?.xMax).toBe(0);
+    expect(northEastStair?.xMin).toBe(0);
 
-    // Enclosed grey-mosaic stairwells (cz = -4 stacked L3->L2 & L2->L1) use two 3.3 m flights split by a flat 1.4 m mid-landing at +2.3 m,
+    // Both direct L3 -> L1 Express Escalators punch BOTH L2 pass-through floor cutouts AND L1 arrival cutouts.
+    expect(getFloorOpenings(0, -3, Y_L2).some((o) => o.id === 'esc_nmid_express_l3_l1')).toBe(true);
+    expect(getFloorOpenings(0, -2, Y_L2).some((o) => o.id === 'esc_nmid_express_l3_l1')).toBe(true);
+    expect(getFloorOpenings(0, -2, Y_L1).some((o) => o.id === 'esc_nmid_express_l3_l1')).toBe(true);
+    expect(getFloorOpenings(0, 0, Y_L2).some((o) => o.id === 'esc_central_express_l3_l1')).toBe(true);
+    expect(getFloorOpenings(0, 0, Y_L1).some((o) => o.id === 'esc_central_express_l3_l1')).toBe(true);
+
+    // Enclosed grey-mosaic stairwells use two 3.3 m flights split by a flat 1.4 m mid-landing at +2.3 m,
     // while open_stair and escalator links stay continuous linear slopes.
     for (const stair of enclosedStairs) {
         const dir = Math.sign(stair.zEnd - stair.zStart);
@@ -167,10 +187,10 @@ test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 
     expect(groundHeightAt((openStair.xMin + openStair.xMax) / 2, openStair.cz * 24 + openStair.zStart + openDir * 3.3, Y_L3 + 1.9))
         .toBeCloseTo((3.3 / 8) * FLOOR_PITCH, 5);
 
-    // Every stairwell, open granite staircase, and escalator climbs smoothly by FLOOR_PITCH (4.6 m) with a matching floor slab opening.
-    const steps = 16;
+    // Every 1-storey link climbs smoothly by FLOOR_PITCH (4.6 m) and every direct express link climbs smoothly by 2 * FLOOR_PITCH (9.2 m)
+    // across its full world-Z span with zero 3D collider overlap.
+    const steps = 32;
     for (const link of VERTICAL_LINKS) {
-        const blocks = getCollisionBlocks(0, link.cz);
         const openings = getFloorOpenings(0, link.cz, link.toY);
         expect(openings.some((opening) => opening.id === link.id)).toBe(true);
 
@@ -179,8 +199,10 @@ test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 
         const sampled = [];
         for (let i = 0; i <= steps; i++) {
             const t = i / steps;
-            const localZ = link.zStart + t * (link.zEnd - link.zStart);
-            const worldZ = link.cz * 24 + localZ;
+            const worldZ = link.cz * 24 + link.zStart + t * (link.zEnd - link.zStart);
+            const sampleCz = Math.floor((worldZ + HALF_CHUNK) / 24);
+            const localZ = worldZ - sampleCz * 24;
+            const blocks = getCollisionBlocks(0, sampleCz);
             currentY = groundHeightAt(linkMidX, worldZ, currentY);
             sampled.push(currentY);
             expect(overlapsAnyBlock3D(blocks, linkMidX, currentY, localZ)).toBe(false);
@@ -190,7 +212,8 @@ test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 
             expect(sampled[i]).toBeGreaterThanOrEqual(sampled[i - 1] - 1e-6);
         }
         expect(sampled.at(-1)).toBeCloseTo(link.toY, 5);
-        expect(link.toY - link.fromY).toBeCloseTo(FLOOR_PITCH, 5);
+        const expectedRise = link.express ? FLOOR_PITCH * 2 : FLOOR_PITCH;
+        expect(link.toY - link.fromY).toBeCloseTo(expectedRise, 5);
     }
 
     // All 5 Exit Subways (A, B, C, D, E) open cleanly on L1 (y = 9.2 m) and climb the street exit ramp.
@@ -297,7 +320,7 @@ globalThis.mongkokBrowserTest = {
     move: (x, z) => { camera.position.set(x, camera.position.y, z); velocity.set(0, 0, 0); refreshChunks(true); },
 };`;
 
-test('Level 79 launches cleanly in Chromium, climbs L3 -> L2 enclosed stairwell, and renders without console errors', async ({ page }) => {
+test('Level 79 launches cleanly in Chromium, rides direct L3 -> L1 express escalator straight past L2, and renders without console errors', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
@@ -323,19 +346,28 @@ test('Level 79 launches cleanly in Chromium, climbs L3 -> L2 enclosed stairwell,
         return snapshot.chunks;
     }).toBeGreaterThan(0);
 
-    // Climb the L3 -> L2 Central Open Granite Staircase in chunk (0, 1) (x = -1.05, local z = 9.5 -> 1.5, y = 0.0 -> 4.6 m)
-    // and verify the player's eye height smoothly rises above 5.5 m onto L2.
-    for (const localZ of [7.5, 4.5, 1.7]) {
-        await page.evaluate((z) => globalThis.mongkokBrowserTest.move(-1.05, 24 + z), localZ);
-        await page.waitForTimeout(250);
+    // Ride Zone 3 Direct L3 -> L1 Express Escalator #5 in chunk (0, 0) (x = +1.0, z = +9.5 -> -6.5, y = 0.0 -> 4.6 -> 9.2 m)
+    // and verify the player's eye height smoothly rises straight past L2 all the way onto L1 Concourse (> 10.2 m).
+    const expressSteps = [
+        [7.5, 2.5],
+        [5.5, 3.6],
+        [3.5, 4.7],
+        [1.5, 5.8],
+        [-0.5, 6.9],
+        [-2.5, 8],
+        [-4.5, 9.1],
+        [-6.3, 10.2],
+    ];
+    for (const [wz, minEyeY] of expressSteps) {
+        await page.evaluate((z) => globalThis.mongkokBrowserTest.move(1, z), wz);
+        await expect.poll(
+            async () => {
+                const snapshot = await page.evaluate(() => globalThis.mongkokBrowserTest.state());
+                return snapshot.height;
+            },
+            { timeout: 15_000 },
+        ).toBeGreaterThan(minEyeY);
     }
-    await expect.poll(
-        async () => {
-            const snapshot = await page.evaluate(() => globalThis.mongkokBrowserTest.state());
-            return snapshot.height;
-        },
-        { timeout: 25_000 },
-    ).toBeGreaterThan(5.5);
 
     expect(errors).toEqual([]);
 });

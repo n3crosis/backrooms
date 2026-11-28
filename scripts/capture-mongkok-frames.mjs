@@ -45,15 +45,15 @@ export const KEYFRAMES = [
         timestamp: '02:00 (f024)',
         refFile: 'frames/frame_024_t120s.png',
         title: 'L1 Main South-Central Concourse — Continuous Octopus Gates, Glass CSC & Linear Ceiling',
-        x: 0.4, y: Y_L1 + 1.44, z: 24 + 3.75, yaw: 0.24, pitch: -0.07, fov: 72,
+        x: 0.2, y: Y_L1 + 1.48, z: 24 + 13.6, yaw: 0.34, pitch: -0.06, fov: 72,
     },
     {
         id: '04',
         slug: 'escalator_starburst_artwork',
         timestamp: '03:10 (f038)',
         refFile: 'frames/frame_038_t190s.png',
-        title: 'L1 -> L2 Central Escalator Well (cz=+1) — Twin Escalators, Stepped Posters & Grey-Mosaic Shaft',
-        x: -0.78, y: Y_L1 + 1.48, z: 14.2, yaw: Math.PI, pitch: -0.26, fov: 66,
+        title: 'L1 -> L2/L3 Central Twin Escalator Well (cz=0) — Like Water Starburst, West L2 & East Express L3 Lanes',
+        x: -0.82, y: Y_L1 + 1.56, z: -7.8, yaw: Math.PI - 0.08, pitch: -0.2, fov: 68,
     },
     {
         id: '05',
@@ -76,16 +76,16 @@ export const KEYFRAMES = [
         slug: 'grey_mosaic_stairwell_yellow_nosings',
         timestamp: '07:35 (f091)',
         refFile: 'frames/frame_091_t455s.png',
-        title: 'L2 -> L3 North Enclosed Grey-Mosaic Stairwell (cz=-4) — Mid-Landing, Yellow Tactile Pads & Divider',
-        x: 0, y: 4.78, z: -96 + 0.05, yaw: 0, pitch: -0.23, fov: 56,
+        title: 'L1 -> L2 North Stacked Enclosed Grey-Mosaic Stairwell (cz=-4) — Mid-Landing, Yellow Tactile Pads & Divider',
+        x: 1.05, y: Y_L1 + 1.15, z: -96 + 6.9, yaw: 0, pitch: -0.32, fov: 60,
     },
     {
         id: '08',
         slug: 'lift_lobby_core_red_pillars',
         timestamp: '08:10 (f098)',
         refFile: 'frames/frame_098_t490s.png',
-        title: 'L3 -> L2 Side-by-Side Open Granite Staircase & Single Escalator (cz=+1) — Grey Pier & Exit Sign',
-        x: -0.25, y: 1.62, z: 39.2, yaw: 0.04, pitch: 0.02, fov: 64,
+        title: 'L3 -> L2 Car 1 North Side-by-Side Open Granite Staircase & 2016 Escalator (cz=-4) — Grey Pier & Exit Sign',
+        x: 0, y: 1.62, z: -101.8, yaw: Math.PI, pitch: 0.02, fov: 66,
     },
     {
         id: '09',
@@ -93,7 +93,7 @@ export const KEYFRAMES = [
         timestamp: '09:00 (f108)',
         refFile: 'frames/frame_108_t540s.png',
         title: 'L3 Wide Platform Hall — Bullnose Crimson Pillar, White Bench, Charcoal Band & Air Cooler',
-        x: 1.35, y: 1.58, z: 4.4, yaw: -0.24, pitch: -0.02, fov: 66,
+        x: 1.35, y: 1.58, z: -3.6, yaw: -0.24, pitch: -0.02, fov: 66,
     },
     {
         id: '10',
@@ -230,4 +230,6 @@ async function main() {
     }
 }
 
-await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    await main();
+}

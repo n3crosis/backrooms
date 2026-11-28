@@ -40,12 +40,12 @@ ZONE_META = {
         ],
     },
     "04": {
-        "short": "L1 → L2 Escalators",
-        "zone": "Central-South Escalator Well (cz=+1, L1 → L2)",
+        "short": "L1 → L2/L3 Central Well",
+        "zone": "Central Twin Escalator Well (cz=0, L1 → L2 & Direct Express L3)",
         "checks": [
-            "Walkable twin 29.9° escalators descending through a seamless 22 mm grey-mosaic shaft opening at Car 5",
-            "1.05 m solid grey-mosaic & brushed-stainless escalator-well parapets with raised chrome top rails",
-            "Stepped silver-bezel backlit Hong Kong ad lightboxes climbing both shaft walls cleanly",
+            "West L1 → L2 lane beside East Direct L1 → L3 Express Escalator (OTIS #6, 9.20 m rise / 16.0 m run) descending through L2",
+            "Liao Yibai's 《上善若水》 (Like Water) 3D chrome starburst sculpture mounted on the header beam above the twin descent",
+            "1.05 m grey-mosaic parapets & stepped silver-bezel backlit Hong Kong ad lightboxes climbing the shaft walls cleanly",
         ],
     },
     "05": {
@@ -68,7 +68,7 @@ ZONE_META = {
     },
     "07": {
         "short": "Mid-Landing Stairwell",
-        "zone": "Car 1 North Enclosed L2 → L3 Stairwell (cz=-4)",
+        "zone": "Car 1 North Stacked Enclosed L1 → L2 Stairwell (cz=-4)",
         "checks": [
             "Authentic 2-flight (12 + 12 steps) split with 1.4 m flat bright-granite mid-landing, bold yellow tactile bands & center yellow traffic line",
             "Full-length 8.0 m enclosed matte-charcoal sloped concrete ceiling tunnel with 5 recessed fluorescent cages",
@@ -76,12 +76,12 @@ ZONE_META = {
         ],
     },
     "08": {
-        "short": "Open Stair & Escalator",
-        "zone": "Side-by-Side L3 → L2 Bank (cz=+1, Car 5–6)",
+        "short": "Open Stair & 2016 Esc",
+        "zone": "Car 1 North Side-by-Side L3 → L2 Bank (cz=-4, Car 1)",
         "checks": [
-            "Iconic side-by-side 26-step open granite staircase & open-balustrade single escalator with zero slab sliver",
-            "Widened 0.78 m 22 mm grey-mosaic entrance pier (West column omitted on L3) with centered white MTR notice board",
-            "Single backlit green 往大堂 / 出 EXIT sign, dark tactile floor lead-in strip & open sightline to Platform 4 red column",
+            "Iconic side-by-side 26-step open granite staircase (East) & 2016 retrofitted open-balustrade single escalator (West) with zero slab sliver",
+            "Widened 0.78 m 22 mm grey-mosaic entrance pier (East column omitted on L3) with centered white MTR notice board",
+            "Single backlit green 往大堂 / 出 EXIT sign, dark tactile floor lead-in strip & open sightline to Platform 2 red column",
         ],
     },
     "09": {

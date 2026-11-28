@@ -93,34 +93,247 @@ const EXIT_OPENINGS_BY_CZ = new Map([
 ]);
 
 // All walkable inter-level escalators, open granite staircase & enclosed stairwells across the 216 m station spine,
-// mapped 1:1 to the official MTR Mong Kok Station 3-level blueprint (mok_layout_official.png) and HK Rail Wiki:
-// - Paid-area 3-level Passenger Lift: 1 (station_core cz = -1, Car 3-4 boundary, South-facing lobby)
-// - Paid-area Staircases: 3 (Car 1 North stacked L3->L2 & L2->L1 enclosed stairwells + Car 5-6 paired open granite stair)
-// - Paid-area Escalator lanes: 11 across 9 escalator banks (Car 2 2016 single L3->L2, Car 2-3 North-Mid inverted-V 1+2 lanes,
-//   Car 5 Central twin L2->L1 + paired single L3->L2, Car 6-7 South-Mid stacked inverted-V 1+1 L2->L1 & 1+1 L3->L2)
-// - Wide-open Hero Cross-Platform Interchange Hall at cz = 0 (Car 4-5) & open Car 8 South platform at cz = +4.
-// Every link has an exact 8.0 m horizontal run for a 4.60 m rise (atan(4.6 / 8.0) = 29.9° HKRS slope)
-// and zero vertical overlap on any chunk.
+// mapped 1:1 to the official October 2025 MTR Mong Kok Station layout (`mok.pdf`), HK Rail Wiki, and 13:18 walkthrough video:
+// - Paid-area 3-level Passenger Lift: 1 (station_core cz = -1, Car 4 Door 2 NB / Car 5 Door 4 SB, South-facing lobby)
+// - Paid-area Staircases: 3 (Car 1 North vertically stacked L3<->L2 open_stair #1 & L2<->L1 stairwell #2 + Car 5-6 Exit C2 L2<->L1 stairwell #3)
+// - Paid-area Escalator lanes: 11 across 11 single-lane flights — including BOTH iconic direct 2-storey L3 -> L1 express escalators
+//   (Zone 2 North-Mid Express #3 & Zone 3 Center East Express #5 / OTIS #6 passing straight through L2 inside 1.05 m grey-mosaic parapets!),
+//   Car 1 North stacked 2016 escalators #1 & #2, Zone 2 right leg #4, Zone 3 West #6, Zone 3B Exit C2 2017 #7, and Zone 4 South stacked ∧ #8-#11.
+// Every 1-storey link has an exact 8.0 m run for 4.60 m rise (29.9° HKRS slope); direct L3->L1 express links have 16.0 m run for 9.20 m rise.
 export const VERTICAL_LINKS = [
-    // Car 1 North End (cz = -4): Stacked enclosed 26-step mid-landing staircases (Stairs #1 & #2 of 3)
-    { id: 'stair_north_l3_l2', cz: -4, fromY: Y_L3, toY: Y_L2, xMin: -1.24, xMax: 1.24, zStart: -8.5, zEnd: -0.5, kind: 'stairwell' },
-    { id: 'stair_north_l2_l1', cz: -4, fromY: Y_L2, toY: Y_L1, xMin: -1.24, xMax: 1.24, zStart: 1.5, zEnd: 9.5, kind: 'stairwell' },
-    // Car 2 North (cz = -3): 2016 single-lane North L3 -> L2 escalator (Esc lane #1 of 11)
-    { id: 'esc_north_2016_l3_l2', cz: -3, fromY: Y_L3, toY: Y_L2, xMin: -0.95, xMax: 0.95, zStart: -4, zEnd: 4, kind: 'escalator' },
-    // Car 2-3 North-Mid (cz = -2): Iconic Inverted-V (∧) L2 -> L1 escalator bank (Esc lanes #2 + #3-4 of 11)
-    { id: 'esc_nmid_north_l2_l1', cz: -2, fromY: Y_L2, toY: Y_L1, xMin: -0.95, xMax: 0.95, zStart: -9.5, zEnd: -1.5, kind: 'escalator' },
-    { id: 'esc_nmid_south_l2_l1', cz: -2, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: 9.5, zEnd: 1.5, kind: 'escalator' },
-    // Car 5-6 Central-South (cz = +1): Central twin L2 -> L1 bank (Esc lanes #5-6) + paired Open Stair (#3) & single Escalator (#7) L3 -> L2
-    { id: 'esc_central_l2_l1', cz: 1, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: -1.5, zEnd: -9.5, kind: 'escalator' },
-    { id: 'stair_central_l3_l2', cz: 1, fromY: Y_L3, toY: Y_L2, xMin: -1.95, xMax: -0.15, zStart: 9.5, zEnd: 1.5, kind: 'open_stair', pairedSide: 'west' },
-    { id: 'esc_central_l3_l2', cz: 1, fromY: Y_L3, toY: Y_L2, xMin: 0.15, xMax: 1.95, zStart: 9.5, zEnd: 1.5, kind: 'escalator', pairedSide: 'east' },
-    // Car 6-7 South-Mid Upper (cz = +2): South Inverted-V (∧) L2 -> L1 bank under Exit C (Esc lanes #8 & #9 of 11)
-    { id: 'esc_south_n_l2_l1', cz: 2, fromY: Y_L2, toY: Y_L1, xMin: -0.95, xMax: 0.95, zStart: -9.5, zEnd: -1.5, kind: 'escalator' },
-    { id: 'esc_south_s_l2_l1', cz: 2, fromY: Y_L2, toY: Y_L1, xMin: -0.95, xMax: 0.95, zStart: 9.5, zEnd: 1.5, kind: 'escalator' },
-    // Car 7 South-Mid Lower (cz = +3): South Inverted-V (∧) L3 -> L2 bank (Esc lanes #10 & #11 of 11)
-    { id: 'esc_south_n_l3_l2', cz: 3, fromY: Y_L3, toY: Y_L2, xMin: -0.95, xMax: 0.95, zStart: -10.5, zEnd: -2.5, kind: 'escalator' },
-    { id: 'esc_south_s_l3_l2', cz: 3, fromY: Y_L3, toY: Y_L2, xMin: -0.95, xMax: 0.95, zStart: 7.5, zEnd: -0.5, kind: 'escalator' },
+    // Zone 1 — Car 1 North End (cz = -4): Vertically stacked paired 2016 Escalator (West) + Staircase (East), UP-South (/)
+    // Lower L3 <-> L2 pair (2016 Esc #1 + Stair #1, matching f_08_06 / u_098 & f_07_28): world z = -96.5 -> -88.5
+    {
+        id: 'esc_north_2016_l3_l2',
+        cz: -4,
+        fromY: Y_L3,
+        toY: Y_L2,
+        xMin: -1.95,
+        xMax: -0.15,
+        zStart: -0.5,
+        zEnd: 7.5,
+        kind: 'escalator',
+        pairedSide: 'west',
+        openOuterBalustrade: true,
+        stackedBelow: true,
+    },
+    {
+        id: 'stair_north_l3_l2',
+        cz: -4,
+        fromY: Y_L3,
+        toY: Y_L2,
+        xMin: 0.15,
+        xMax: 1.95,
+        zStart: -0.5,
+        zEnd: 7.5,
+        kind: 'open_stair',
+        pairedSide: 'east',
+        stackedBelow: true,
+    },
+    // Upper L2 <-> L1 pair vertically stacked directly above (2016 Esc #2 + Stair #2): world z = -96.5 -> -88.5
+    {
+        id: 'esc_north_2016_l2_l1',
+        cz: -4,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: -1.95,
+        xMax: -0.15,
+        zStart: -0.5,
+        zEnd: 7.5,
+        kind: 'escalator',
+        pairedSide: 'west',
+        stackedAbove: true,
+    },
+    {
+        id: 'stair_north_l2_l1',
+        cz: -4,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: 0.15,
+        xMax: 1.95,
+        zStart: -0.5,
+        zEnd: 7.5,
+        kind: 'stairwell',
+        pairedSide: 'east',
+        stackedAbove: true,
+    },
+
+    // Zone 2 — Car 1-3 North-Mid Inverted-V (∧) (cz = -3..-2, North of Lift)
+    // Left leg: DIRECT L3 -> L1 EXPRESS ESCALATOR (Esc #3, 9.20 m rise / 16.0 m run, UP-South /, passing straight through L2 w/ parapet — f_07_22)
+    {
+        id: 'esc_nmid_express_l3_l1',
+        cz: -2,
+        fromY: Y_L3,
+        toY: Y_L1,
+        xMin: -0.95,
+        xMax: 0.95,
+        zStart: -16,
+        zEnd: 0,
+        kind: 'escalator',
+        express: true,
+    },
+    // Right leg: L2 -> L1 Escalator (Esc #4, UP-North \), world z = -38.0 -> -46.0
+    {
+        id: 'esc_nmid_south_l2_l1',
+        cz: -2,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: -0.95,
+        xMax: 0.95,
+        zStart: 10,
+        zEnd: 2,
+        kind: 'escalator',
+    },
+
+    // Zone 3 — Car 4-5 Central Twin Parallel \ Bank (cz = 0, immediately South of Lift, under Like Water sculpture)
+    // West lane: L2 -> L1 Escalator (Esc #6, UP-North \), world z = +1.5 -> -6.5 (lands on L2 beside Express well — f_03_18)
+    {
+        id: 'esc_central_west_l2_l1',
+        cz: 0,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: -1.85,
+        xMax: -0.15,
+        zStart: 1.5,
+        zEnd: -6.5,
+        kind: 'escalator',
+        pairedSide: 'west',
+    },
+    // East lane: DIRECT L3 -> L1 EXPRESS ESCALATOR (Esc #5 / OTIS #6, 9.20 m rise / 16.0 m run, UP-North \, passing straight past L2!)
+    {
+        id: 'esc_central_express_l3_l1',
+        cz: 0,
+        fromY: Y_L3,
+        toY: Y_L1,
+        xMin: 0.15,
+        xMax: 1.85,
+        zStart: 9.5,
+        zEnd: -6.5,
+        kind: 'escalator',
+        pairedSide: 'east',
+        express: true,
+    },
+
+    // Zone 3B — Car 5-6 Under Exit C2 / L2 AED (cz = +1): Lateral scissor L2 -> L1 pair (L3 directly below is wide open!)
+    // West: Stair #3 (UP-South /, world +17.5 -> +25.5); East: 2017 Esc #7 (UP-North \, world +31.5 -> +23.5)
+    {
+        id: 'stair_c2_l2_l1',
+        cz: 1,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: -1.95,
+        xMax: -0.25,
+        zStart: -6.5,
+        zEnd: 1.5,
+        kind: 'stairwell',
+    },
+    {
+        id: 'esc_c2_2017_l2_l1',
+        cz: 1,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: 0.25,
+        xMax: 1.95,
+        zStart: 7.5,
+        zEnd: -0.5,
+        kind: 'escalator',
+    },
+
+    // Zone 4 — Car 6-7 South Stacked Inverted-V (∧) under Exit C / C4 (cz = +2)
+    // Upper ∧ (L2 -> L1): Esc #8 (/, world +39 -> +47) & Esc #9 (\, world +57 -> +49)
+    {
+        id: 'esc_south_n_l2_l1',
+        cz: 2,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: -0.95,
+        xMax: 0.95,
+        zStart: -9,
+        zEnd: -1,
+        kind: 'escalator',
+        stackedAbove: true,
+    },
+    {
+        id: 'esc_south_s_l2_l1',
+        cz: 2,
+        fromY: Y_L2,
+        toY: Y_L1,
+        xMin: -0.95,
+        xMax: 0.95,
+        zStart: 9,
+        zEnd: 1,
+        kind: 'escalator',
+        stackedAbove: true,
+    },
+    // Lower ∧ (L3 -> L2, VERTICALLY STACKED directly below Upper ∧): Esc #10 (/, world +39 -> +47) & Esc #11 (\, world +57 -> +49)
+    {
+        id: 'esc_south_n_l3_l2',
+        cz: 2,
+        fromY: Y_L3,
+        toY: Y_L2,
+        xMin: -0.95,
+        xMax: 0.95,
+        zStart: -9,
+        zEnd: -1,
+        kind: 'escalator',
+        stackedBelow: true,
+    },
+    {
+        id: 'esc_south_s_l3_l2',
+        cz: 2,
+        fromY: Y_L3,
+        toY: Y_L2,
+        xMin: -0.95,
+        xMax: 0.95,
+        zStart: 9,
+        zEnd: 1,
+        kind: 'escalator',
+        stackedBelow: true,
+    },
 ];
+
+export function isExpressLink(link) {
+    return Boolean(link.express) || Math.abs((link.toY - link.fromY) - FLOOR_PITCH * 2) < 0.05;
+}
+
+export function getLinkWorldZ(link) {
+    const base = link.cz * CHUNK_SIZE;
+    const wzStart = base + link.zStart;
+    const wzEnd = base + link.zEnd;
+    return {
+        wzStart,
+        wzEnd,
+        wzMin: Math.min(wzStart, wzEnd),
+        wzMax: Math.max(wzStart, wzEnd),
+        dir: Math.sign(wzEnd - wzStart) || 1,
+        run: Math.abs(wzEnd - wzStart),
+    };
+}
+
+function getLinkOpeningWorldSpan(link, floorY) {
+    const { wzStart, wzEnd, dir, run } = getLinkWorldZ(link);
+    if (isExpressLink(link)) {
+        if (Math.abs(floorY - Y_L2) < 0.05) {
+            // Pass-through floor well cutout in L2 slab (s ∈ [1.4 m .. 9.0 m] from L3 foot)
+            const a = wzStart + dir * 1.4;
+            const b = wzStart + dir * 9;
+            return [Math.min(a, b) - 0.15, Math.max(a, b) + 0.15];
+        }
+        if (Math.abs(floorY - Y_L1) < 0.05) {
+            // Upper arrival well in L1 slab (upper half s ∈ [8.0 m .. run] from L2 plane to L1)
+            const a = wzStart + dir * (run / 2);
+            return [Math.min(a, wzEnd) - 0.15, Math.max(a, wzEnd) + 0.15];
+        }
+        return null;
+    }
+    if (Math.abs(link.toY - floorY) > 0.05) return null;
+    if (link.stackedBelow) {
+        // Vertically stacked beneath a co-aligned upper flight: preserve 1.2 m solid landing at zStart on L2
+        const a = wzStart + dir * 1.2;
+        return [Math.min(a, wzEnd) - 0.12, Math.max(a, wzEnd) + 0.15];
+    }
+    return [Math.min(wzStart, wzEnd) - 0.15, Math.max(wzStart, wzEnd) + 0.15];
+}
 
 // Pure integer hash: identical across JS engines (passes sonarjs/pseudo-random).
 export function mongKokNoise(x, z, salt = 0) {
@@ -152,17 +365,23 @@ export function getChunkVerticalLinks(cx, cz) {
 
 export function getFloorOpenings(cx, cz, floorY) {
     if (cx !== 0) return [];
+    const chunkBaseZ = cz * CHUNK_SIZE;
     const openings = [];
     for (const link of VERTICAL_LINKS) {
-        if (link.cz !== cz || Math.abs(link.toY - floorY) > 0.01) continue;
+        const span = getLinkOpeningWorldSpan(link, floorY);
+        if (!span) continue;
+        const lzMin = Math.max(-HALF_CHUNK, span[0] - chunkBaseZ);
+        const lzMax = Math.min(HALF_CHUNK, span[1] - chunkBaseZ);
+        if (lzMax - lzMin <= 0.05) continue;
         openings.push({
             id: link.id,
             kind: link.kind,
+            express: isExpressLink(link),
             pairedSide: link.pairedSide ?? null,
             xMin: link.pairedSide === 'east' ? 0 : link.xMin - 0.12,
             xMax: link.pairedSide === 'west' ? 0 : link.xMax + 0.12,
-            zMin: Math.min(link.zStart, link.zEnd) - 0.15,
-            zMax: Math.max(link.zStart, link.zEnd) + 0.15,
+            zMin: lzMin,
+            zMax: lzMax,
         });
     }
     return openings;
@@ -210,16 +429,25 @@ function makeBlock(x, floorY, z, sx, sy, sz, kind, floor = floorLabelForY(floorY
 
 function addPlatformColumnBlocks(blocks, cz, floorY, floor, h) {
     // Twin rows of rectangular crimson mosaic structural columns at 8.0 m pitch
-    // (Skip West column at (-3.3, +8) on L3 cz = +1 where the widened 0.78 m open-stair grey pier fronts Platform 2, matching u_098)
+    // (Skip East column at (+3.3, 0) on L3 cz = -4 where the widened 0.78 m open-stair grey pier fronts Platform 4, matching f_08_06 / u_098)
     for (const pz of PILLAR_Z_POSITIONS) {
-        if (!(cz === 1 && floorY === Y_L3 && pz === 8)) {
-            blocks.push(makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
+        blocks.push(makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
+        if (!(cz === -4 && floorY === Y_L3 && pz === 0)) {
+            blocks.push(makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
         }
-        blocks.push(makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
     }
 }
 
-function addPlatformDeckBlocks(blocks, cz, floorY, links) {
+export function isPointNearAnyLinkOnFloor(cz, localZ, floorY, margin = 1.5) {
+    const worldZ = cz * CHUNK_SIZE + localZ;
+    return VERTICAL_LINKS.some((link) => {
+        if (floorY < link.fromY - 0.1 || floorY > link.toY + 0.1) return false;
+        const { wzMin, wzMax } = getLinkWorldZ(link);
+        return worldZ >= wzMin - margin && worldZ <= wzMax + margin;
+    });
+}
+
+function addPlatformDeckBlocks(blocks, cz, floorY) {
     const floor = floorLabelForY(floorY);
     const h = CEILING_HEIGHT;
     const psdThickness = 0.28;
@@ -260,7 +488,7 @@ function addPlatformDeckBlocks(blocks, cz, floorY, links) {
 
     addPlatformColumnBlocks(blocks, cz, floorY, floor, h);
 
-    // Hero L3 platform furniture (inward column faces, keeping spawn (0, 0, 0) & x = ±5 aisles clear)
+    // Hero L3 platform furniture (inward column faces, keeping spawn (0, 0, 0), Express Esc #5 & x = ±5 aisles clear)
     if (cz === 0 && floorY === Y_L3) {
         const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
         for (const bz of [-8, 0]) {
@@ -271,7 +499,7 @@ function addPlatformDeckBlocks(blocks, cz, floorY, links) {
         }
         blocks.push(
             makeBlock(-2.65, floorY, -1.25, 0.84, 1.12, 0.52, 'air_cooler', floor),
-            makeBlock(PILLAR_X - PILLAR_SIZE_X / 2 - 0.14, floorY, 1.5, 0.14, 1, 1.85, 'railing', floor),
+            makeBlock(PILLAR_X - PILLAR_SIZE_X / 2 - 0.14, floorY, -1.5, 0.14, 1, 1.85, 'railing', floor),
         );
         return;
     }
@@ -286,12 +514,7 @@ function addPlatformDeckBlocks(blocks, cz, floorY, links) {
     // Standard platform benches on inward column faces clear of any vertical link Z span
     const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
     for (const bz of [-8, 0, 8]) {
-        const nearLink = links.some((link) => {
-            const zMin = Math.min(link.zStart, link.zEnd) - 1.5;
-            const zMax = Math.max(link.zStart, link.zEnd) + 1.5;
-            return bz >= zMin && bz <= zMax && (Math.abs(link.fromY - floorY) < 0.1 || Math.abs(link.toY - floorY) < 0.1);
-        });
-        if (!nearLink && (bz === 0 || Math.abs(cz) <= 2)) {
+        if (!isPointNearAnyLinkOnFloor(cz, bz, floorY, 1.5) && (bz === 0 || Math.abs(cz) <= 2)) {
             blocks.push(
                 makeBlock(-benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
                 makeBlock(benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
@@ -300,56 +523,108 @@ function addPlatformDeckBlocks(blocks, cz, floorY, links) {
     }
 }
 
-function addVerticalLinkSideBlocks(blocks, links) {
-    const sideThick = 0.24;
-    for (const link of links) {
-        const zMid = (link.zStart + link.zEnd) / 2;
-        const zLen = Math.abs(link.zEnd - link.zStart);
-        const leftX = link.xMin - 0.16;
-        const rightX = link.xMax + 0.16;
-        const isEnclosedStair = link.kind === 'stairwell';
-        const isStair = isEnclosedStair || link.kind === 'open_stair';
-        const lowerHeight = isEnclosedStair ? CEILING_HEIGHT : 1.85;
-        const upperHeight = isEnclosedStair ? CEILING_HEIGHT : 1.25;
-        const lowerKind = isStair ? 'stair_wall' : 'escalator_balustrade';
-        const upperKind = isStair ? 'stair_parapet' : 'escalator_parapet';
-        const fromFloor = floorLabelForY(link.fromY);
-        const toFloor = floorLabelForY(link.toY);
+function clipWorldZToChunk(wzA, wzB, cz) {
+    const base = cz * CHUNK_SIZE;
+    const zMin = Math.max(-HALF_CHUNK, Math.min(wzA, wzB) - base);
+    const zMax = Math.min(HALF_CHUNK, Math.max(wzA, wzB) - base);
+    if (zMax - zMin <= 0.05) return null;
+    return { mid: (zMin + zMax) / 2, len: zMax - zMin };
+}
 
-        if (link.pairedSide !== 'east') {
-            blocks.push(
-                makeBlock(leftX, link.fromY, zMid, sideThick, lowerHeight, zLen, lowerKind, fromFloor),
-                makeBlock(leftX, link.toY, zMid, sideThick, upperHeight, zLen, upperKind, toFloor),
-            );
+function addClippedBlock(blocks, cz, x, floorY, wzA, wzB, sx, sy, kind) {
+    const seg = clipWorldZToChunk(wzA, wzB, cz);
+    if (!seg) return;
+    blocks.push(makeBlock(x, floorY, seg.mid, sx, sy, seg.len, kind, floorLabelForY(floorY)));
+}
+
+function addExpressLinkBlocks(blocks, link, cz) {
+    const sideThick = 0.24;
+    const { wzStart, wzEnd, dir, run } = getLinkWorldZ(link);
+    const halfRun = run / 2;
+    const wzMid = wzStart + dir * halfRun;
+    const leftX = link.pairedSide === 'east' ? 0 : link.xMin - 0.16;
+    const rightX = link.pairedSide === 'west' ? 0 : link.xMax + 0.16;
+    const capX = (leftX + rightX) / 2;
+    const capW = rightX - leftX + sideThick;
+
+    // L3 lower ascending half (s ∈ [0 .. 8 m]) — both sides enclosed on L3
+    addClippedBlock(blocks, cz, leftX, Y_L3, wzStart, wzMid, sideThick, 1.85, 'escalator_balustrade');
+    addClippedBlock(blocks, cz, rightX, Y_L3, wzStart, wzMid, sideThick, 1.85, 'escalator_balustrade');
+
+    // L2 pass-through U-shaped 1.05 m grey-mosaic floor well parapet (s ∈ [1.4 .. 8.8 m])
+    const wzNose = wzStart + dir * 1.4;
+    const wzPassEnd = wzStart + dir * (halfRun + 0.8);
+    addClippedBlock(blocks, cz, leftX, Y_L2, wzNose, wzPassEnd, sideThick, 1.25, 'escalator_parapet');
+    addClippedBlock(blocks, cz, rightX, Y_L2, wzNose, wzPassEnd, sideThick, 1.25, 'escalator_parapet');
+    addClippedBlock(blocks, cz, capX, Y_L2, wzNose - 0.12, wzNose + 0.12, capW, 1.25, 'escalator_parapet');
+
+    // L2 upper rising half (s ∈ [8.0 .. 16.0 m]) + under-belly rear bulkhead below L1 comb-plate (clear of rider at y = 9.08 m)
+    if (link.pairedSide !== 'east') {
+        addClippedBlock(blocks, cz, leftX, Y_L2, wzMid, wzEnd, sideThick, 1.85, 'escalator_balustrade');
+        addClippedBlock(blocks, cz, leftX, Y_L1, wzMid, wzEnd, sideThick, 1.25, 'escalator_parapet');
+    }
+    if (link.pairedSide !== 'west') {
+        addClippedBlock(blocks, cz, rightX, Y_L2, wzMid, wzEnd, sideThick, 1.85, 'escalator_balustrade');
+        addClippedBlock(blocks, cz, rightX, Y_L1, wzMid, wzEnd, sideThick, 1.25, 'escalator_parapet');
+    }
+    const wzRear = wzEnd - dir * 0.2;
+    addClippedBlock(blocks, cz, capX, Y_L2, wzRear - 0.12, wzRear + 0.12, capW, SOFFIT_BOTTOM, 'escalator_balustrade');
+    // L1 back parapet closing rear edge of L1 opening (s = 8.0 m; rider is 4.6 m below at L2 plane)
+    const wzL1Back = wzMid - dir * 0.16;
+    addClippedBlock(blocks, cz, capX, Y_L1, wzL1Back - 0.12, wzL1Back + 0.12, capW, 1.25, 'escalator_parapet');
+}
+
+function addStandardLinkBlocks(blocks, link, cz) {
+    const sideThick = 0.24;
+    const { wzStart, wzEnd, dir } = getLinkWorldZ(link);
+    const leftX = link.xMin - 0.16;
+    const rightX = link.xMax + 0.16;
+    const isEnclosedStair = link.kind === 'stairwell';
+    const isStair = isEnclosedStair || link.kind === 'open_stair';
+    const lowerHeight = isEnclosedStair ? CEILING_HEIGHT : 1.85;
+    const upperHeight = isEnclosedStair ? CEILING_HEIGHT : 1.25;
+    const lowerKind = isStair ? 'stair_wall' : 'escalator_balustrade';
+    const upperKind = isStair ? 'stair_parapet' : 'escalator_parapet';
+    // Stacked-above flights trim lower side walls 0.2 m short of zEnd so L3->L2 riders exit freely at zEnd
+    const lowerEnd = link.stackedAbove ? wzEnd - dir * 0.2 : wzEnd;
+
+    if (link.pairedSide !== 'east') {
+        addClippedBlock(blocks, cz, leftX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
+        if (!link.stackedBelow) {
+            addClippedBlock(blocks, cz, leftX, link.toY, wzStart, wzEnd, sideThick, upperHeight, upperKind);
         }
-        if (link.pairedSide !== 'west') {
-            blocks.push(
-                makeBlock(rightX, link.fromY, zMid, sideThick, lowerHeight, zLen, lowerKind, fromFloor),
-                makeBlock(rightX, link.toY, zMid, sideThick, upperHeight, zLen, upperKind, toFloor),
-            );
+    }
+    if (link.pairedSide !== 'west') {
+        addClippedBlock(blocks, cz, rightX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
+        if (!link.stackedBelow) {
+            addClippedBlock(blocks, cz, rightX, link.toY, wzStart, wzEnd, sideThick, upperHeight, upperKind);
         }
-        if (isEnclosedStair) {
-            const dir = Math.sign(link.zEnd - link.zStart) || 1;
-            const midX = (link.xMin + link.xMax) / 2;
-            const width = link.xMax - link.xMin;
-            blocks.push(
-                makeBlock(midX, link.toY, link.zStart - dir * 0.16, width + 0.56, CEILING_HEIGHT, 0.24, 'stair_wall', toFloor),
-            );
+    }
+    if (isEnclosedStair && !link.stackedBelow) {
+        const midX = (link.xMin + link.xMax) / 2;
+        const width = link.xMax - link.xMin;
+        const backZ = wzStart - dir * 0.16;
+        addClippedBlock(blocks, cz, midX, link.toY, backZ - 0.12, backZ + 0.12, width + 0.44, CEILING_HEIGHT, 'stair_wall');
+    }
+    if (link.pairedSide === 'west') {
+        addClippedBlock(blocks, cz, 0, link.fromY, wzStart, lowerEnd, sideThick, 1.85, 'stair_parapet');
+        if (!link.stackedBelow) {
+            addClippedBlock(blocks, cz, 0, link.toY, wzStart, wzEnd, sideThick, 1.15, 'stair_parapet');
         }
-        if (link.pairedSide === 'west') {
-            // Single shared brushed-stainless & grey-mosaic center divider between open staircase and adjacent escalator
-            blocks.push(
-                makeBlock(0, link.fromY, zMid, sideThick, 1.85, zLen, 'stair_parapet', fromFloor),
-                makeBlock(0, link.toY, zMid, sideThick, 1.15, zLen, 'stair_parapet', toFloor),
-            );
-        }
-        if (link.kind === 'open_stair') {
-            // Widened 0.78 m iconic grey-mosaic entrance pier (u_098); stays east of x = -2.8 so West aisle stays clear
-            const dir = Math.sign(link.zEnd - link.zStart) || 1;
-            const pierZ = link.zStart - dir * 0.15;
-            blocks.push(
-                makeBlock(link.xMin - 0.45, link.fromY, pierZ, 0.78, SOFFIT_BOTTOM, 0.62, 'stair_pier', fromFloor),
-            );
+    }
+    if (link.kind === 'open_stair') {
+        const pierX = link.pairedSide === 'east' ? link.xMax + 0.45 : link.xMin - 0.45;
+        const pierZ = wzStart - dir * 0.15;
+        addClippedBlock(blocks, cz, pierX, link.fromY, pierZ - 0.31, pierZ + 0.31, 0.78, SOFFIT_BOTTOM, 'stair_pier');
+    }
+}
+
+function addVerticalLinkSideBlocks(blocks, cz) {
+    for (const link of VERTICAL_LINKS) {
+        if (isExpressLink(link)) {
+            addExpressLinkBlocks(blocks, link, cz);
+        } else {
+            addStandardLinkBlocks(blocks, link, cz);
         }
     }
 }
@@ -417,7 +692,7 @@ function addConcourseZoneDetails(blocks, archetype) {
 
     if (archetype === 'station_north_end') {
         blocks.push(
-            makeBlock(-9.6, Y_L1, -6.6, 2.4, 3.0, 4.6, 'public_toilets', 'L1'),
+            makeBlock(-9.6, Y_L1, -6.6, 2.4, 3, 4.6, 'public_toilets', 'L1'),
             makeBlock(-shopX, Y_L1, 6.8, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
             makeBlock(shopX, Y_L1, 6.8, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
         );
@@ -425,7 +700,7 @@ function addConcourseZoneDetails(blocks, archetype) {
     }
 
     if (archetype === 'station_north_gates') {
-        addFareGateBankBlocks(blocks, -6.0);
+        addFareGateBankBlocks(blocks, -6);
         blocks.push(
             makeBlock(ticketX, Y_L1, -9.2, 0.6, 1.85, 3.8, 'ticket_bank', 'L1'),
             makeBlock(-shopX, Y_L1, 4.5, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
@@ -439,7 +714,7 @@ function addConcourseZoneDetails(blocks, archetype) {
     }
 
     if (archetype === 'station_north_mid' || archetype === 'station_core' || archetype === 'station_hero') {
-        for (const sz of [-6.0, 6.0]) {
+        for (const sz of [-6, 6]) {
             blocks.push(
                 makeBlock(-shopX, Y_L1, sz, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
                 makeBlock(shopX, Y_L1, sz, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
@@ -449,13 +724,13 @@ function addConcourseZoneDetails(blocks, archetype) {
     }
 
     if (archetype === 'station_south_gates') {
-        addFareGateBankBlocks(blocks, 2.0, { westCsc: true });
+        addFareGateBankBlocks(blocks, 9.6, { westCsc: true });
         blocks.push(
-            makeBlock(-7.8, Y_L1, 2.0, 3.6, 2.65, 2.1, 'customer_service', 'L1'),
-            makeBlock(7.6, Y_L1, 6.2, 0.76, 1.88, 0.4, 'station_kiosk', 'L1'),
-            makeBlock(-shopX, Y_L1, -6.0, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, -6.0, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, 7.2, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
+            makeBlock(-7.8, Y_L1, 9.6, 3.6, 2.65, 2.1, 'customer_service', 'L1'),
+            makeBlock(7.6, Y_L1, 5.2, 0.76, 1.88, 0.4, 'station_kiosk', 'L1'),
+            makeBlock(-shopX, Y_L1, -6, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
+            makeBlock(shopX, Y_L1, -6, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
+            makeBlock(shopX, Y_L1, 5.6, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
         );
         return;
     }
@@ -527,12 +802,42 @@ export function getCollisionBlocks(cx, cz) {
         return blocks;
     }
 
-    const links = getChunkVerticalLinks(cx, cz);
-    addPlatformDeckBlocks(blocks, cz, Y_L3, links);
-    addPlatformDeckBlocks(blocks, cz, Y_L2, links);
+    addPlatformDeckBlocks(blocks, cz, Y_L3);
+    addPlatformDeckBlocks(blocks, cz, Y_L2);
     addConcourseDeckBlocks(blocks, cz, archetype);
-    addVerticalLinkSideBlocks(blocks, links);
+    addVerticalLinkSideBlocks(blocks, cz);
     return blocks;
+}
+
+function addLinkFixtures(fixtures, link, floorY) {
+    if (Math.abs(link.fromY - floorY) > 0.01) return;
+    const isEnclosedStair = link.kind === 'stairwell';
+    const isStair = isEnclosedStair || link.kind === 'open_stair';
+    const linkMidX = (link.xMin + link.xMax) / 2;
+    let fracs = isExpressLink(link) ? [0.12, 0.32, 0.52, 0.72, 0.9] : [0.22, 0.52, 0.82];
+    let intensity = 1.08;
+    if (isEnclosedStair) {
+        fracs = [0.1, 0.3, 0.5, 0.7, 0.9];
+        intensity = 0.46;
+    } else if (isStair) {
+        fracs = [0.15, 0.4, 0.65, 0.88];
+        intensity = 0.86;
+    }
+    for (const frac of fracs) {
+        let y = link.fromY + frac * (link.toY - link.fromY) + 2.65;
+        if (isEnclosedStair) {
+            y = link.fromY + 2.84 + frac * (link.toY - link.fromY - 0.04);
+        } else if (isStair) {
+            y = link.fromY + 2.75 + frac * (link.toY - link.fromY - 0.6);
+        }
+        fixtures.push({
+            x: linkMidX,
+            y,
+            z: link.zStart + frac * (link.zEnd - link.zStart),
+            intensity,
+            kind: link.kind,
+        });
+    }
 }
 
 function addPlatformFloorFixtures(fixtures, cz, floorY, links) {
@@ -559,34 +864,7 @@ function addPlatformFloorFixtures(fixtures, cz, floorY, links) {
         );
     }
     for (const link of links) {
-        if (Math.abs(link.fromY - floorY) > 0.01) continue;
-        const isEnclosedStair = link.kind === 'stairwell';
-        const isStair = isEnclosedStair || link.kind === 'open_stair';
-        const linkMidX = (link.xMin + link.xMax) / 2;
-        let fracs = [0.22, 0.52, 0.82];
-        let intensity = 1.08;
-        if (isEnclosedStair) {
-            fracs = [0.1, 0.3, 0.5, 0.7, 0.9];
-            intensity = 0.46;
-        } else if (isStair) {
-            fracs = [0.15, 0.4, 0.65, 0.88];
-            intensity = 0.86;
-        }
-        for (const frac of fracs) {
-            let y = link.fromY + frac * (link.toY - link.fromY) + 2.65;
-            if (isEnclosedStair) {
-                y = link.fromY + 2.84 + frac * (link.toY - link.fromY - 0.04);
-            } else if (isStair) {
-                y = link.fromY + 2.75 + frac * (link.toY - link.fromY - 0.6);
-            }
-            fixtures.push({
-                x: linkMidX,
-                y,
-                z: link.zStart + frac * (link.zEnd - link.zStart),
-                intensity,
-                kind: link.kind,
-            });
-        }
+        addLinkFixtures(fixtures, link, floorY);
     }
 }
 
@@ -603,7 +881,7 @@ function addConcourseFixtures(fixtures, cz) {
 
 function addExitSubwayFixtures(fixtures, cx) {
     const dir = cx;
-    for (const outwardX of [-9.5, -5.0, -0.5, 4.0, 7.5]) {
+    for (const outwardX of [-9.5, -5, -0.5, 4, 7.5]) {
         const rampRise = outwardX > EXIT_RAMP_START_X
             ? Math.min(1, (outwardX - EXIT_RAMP_START_X) / EXIT_RAMP_RUN) * EXIT_RAMP_RISE
             : 0;
@@ -678,36 +956,44 @@ function sampleStairwellHeight(link, localZ) {
     return link.fromY + midRise + ((s - STAIRWELL_LANDING_END) / upperRun) * (rise - midRise);
 }
 
-function sampleVerticalLinkHeight(links, localX, localZ, currentY) {
-    for (const link of links) {
-        const zMin = Math.min(link.zStart, link.zEnd);
-        const zMax = Math.max(link.zStart, link.zEnd);
-        const inFootprint = localX >= link.xMin - 0.15 && localX <= link.xMax + 0.15 && localZ >= zMin && localZ <= zMax;
-        if (!inFootprint) continue;
-        if (currentY < link.fromY - 1.1 || currentY > link.toY + 1.1) continue;
-
-        if (link.kind === 'stairwell') {
-            return sampleStairwellHeight(link, localZ);
-        }
-        const span = link.zEnd - link.zStart;
-        const t = Math.max(0, Math.min(1, (localZ - link.zStart) / span));
-        return link.fromY + t * (link.toY - link.fromY);
+function evalLinkSurfaceY(link, worldZ) {
+    const { wzStart, wzEnd } = getLinkWorldZ(link);
+    if (link.kind === 'stairwell') {
+        return sampleStairwellHeight(link, worldZ - link.cz * CHUNK_SIZE);
     }
-    return null;
+    const span = wzEnd - wzStart;
+    const t = Math.max(0, Math.min(1, (worldZ - wzStart) / span));
+    return link.fromY + t * (link.toY - link.fromY);
+}
+
+function sampleVerticalLinkHeight(worldX, worldZ, currentY) {
+    let bestY = null;
+    let bestDist = Infinity;
+    for (const link of VERTICAL_LINKS) {
+        const { wzMin, wzMax } = getLinkWorldZ(link);
+        if (worldX < link.xMin - 0.15 || worldX > link.xMax + 0.15) continue;
+        if (worldZ < wzMin || worldZ > wzMax) continue;
+        const surfaceY = evalLinkSurfaceY(link, worldZ);
+        const dist = Math.abs(surfaceY - currentY);
+        if (dist <= 2.1 && dist < bestDist) {
+            bestDist = dist;
+            bestY = surfaceY;
+        }
+    }
+    return bestY;
 }
 
 // Multi-floor ground height sampler across L3 (0.0 m), L2 (4.6 m), L1 (9.2 m),
-// all 9 walkable escalators/stairwells (30° slope), and L1 street exit subway stairs.
+// all 14 walkable escalators/stairwells (including direct 9.2 m L3 -> L1 express escalators), and L1 street exit subway stairs.
 export function groundHeightAt(worldX, worldZ, currentY = 0) {
     if (!Number.isFinite(worldX) || !Number.isFinite(worldZ)) return 0;
     const safeY = Number.isFinite(currentY) ? currentY : 0;
     const cx = Math.floor((worldX + HALF_CHUNK) / CHUNK_SIZE);
     const cz = Math.floor((worldZ + HALF_CHUNK) / CHUNK_SIZE);
     const localX = worldX - cx * CHUNK_SIZE;
-    const localZ = worldZ - cz * CHUNK_SIZE;
 
     if (isStationSpine(cx, cz)) {
-        const linkHeight = sampleVerticalLinkHeight(getChunkVerticalLinks(0, cz), localX, localZ, safeY);
+        const linkHeight = sampleVerticalLinkHeight(worldX, worldZ, safeY);
         if (linkHeight !== null) return linkHeight;
         return snapToNearestFloor(safeY);
     }
