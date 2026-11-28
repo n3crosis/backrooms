@@ -4,6 +4,15 @@ import { sampleFixtureIrradiance } from '../src/lighting.js';
 import {
     FLOOR_PITCH,
     HALF_CHUNK,
+    L1_CEILING_LIGHT_GRID,
+    L1_CSC_BOOTHS,
+    L1_FARE_GATE_BANKS,
+    L1_LIFT_SHAFT,
+    L1_PAID_BOUNDS,
+    L1_PAID_TOILET_BOX,
+    L1_SHOP_PLACEMENTS,
+    L1_STREET_LIFT_ALCOVE,
+    L1_TICKET_BANKS,
     STATION_MAX_CZ,
     STATION_MIN_CZ,
     VERTICAL_LINKS,
@@ -14,10 +23,12 @@ import {
     getChunkFixtures,
     getCollisionBlocks,
     getExitOpenings,
+    getFareGateSolidSegments,
     getFloorOpenings,
     getPhoneSpot,
     groundHeightAt,
     isChunkLit,
+    isPointInL1PaidArea,
 } from '../src/levels/mongkok/layout.js';
 import { createMongKokLightingContext } from '../src/levels/mongkok/chunk.js';
 
@@ -38,7 +49,8 @@ const EXIT_CHUNKS = [
     { id: 'B', cx: 1, cz: -4, archetype: 'exit_b' },
     { id: 'C', cx: -1, cz: 2, archetype: 'exit_c' },
     { id: 'D', cx: 1, cz: 2, archetype: 'exit_d' },
-    { id: 'E', cx: 1, cz: 4, archetype: 'exit_e' },
+    { id: 'E1', cx: -1, cz: 4, archetype: 'exit_e' },
+    { id: 'E2', cx: 1, cz: 4, archetype: 'exit_e' },
 ];
 
 // 3D elevation-aware overlap matching runtime.js (player collision box spans [floorY + 0.075, floorY + 1.725]).
@@ -57,6 +69,191 @@ function overlapsAnyBlock3D(blocks, x, floorY, z, radius = PLAYER_RADIUS) {
     });
 }
 
+function assertL1CorridorsAndPaidSpines() {
+    // Both East (+8.4) & West (-8.4) Unpaid Corridors are smoothly walkable end-to-end across all 9 chunks (cz = -4..+4).
+    for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
+        const blocks = getCollisionBlocks(0, cz);
+        const zStart = cz === STATION_MIN_CZ ? -9.5 : -11.5;
+        const zEnd = cz === STATION_MAX_CZ ? 9.5 : 11.5;
+        for (let z = zStart; z <= zEnd + 1e-6; z += 0.5) {
+            expect(overlapsAnyBlock3D(blocks, L1_PAID_BOUNDS.westUnpaidCorridor.walkX, Y_L1, z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, L1_PAID_BOUNDS.eastUnpaidCorridor.walkX, Y_L1, z)).toBe(false);
+        }
+    }
+
+    // North Unpaid Hall (cz = -4, z = -6.0 clear of z = -8 columns) links Exit A <-> Exit B;
+    // South Unpaid Hall (cz = +4, z = 0) links Exit E1 <-> Exit E2.
+    const northBlocks = getCollisionBlocks(0, -4);
+    const southBlocks = getCollisionBlocks(0, 4);
+    for (let x = -9; x <= 9; x += 0.5) {
+        expect(overlapsAnyBlock3D(northBlocks, x, Y_L1, -6)).toBe(false);
+        expect(overlapsAnyBlock3D(southBlocks, x, Y_L1, 0)).toBe(false);
+    }
+
+    // Central Paid Area spines (x = ±3.6) run continuously from cz = -4..+3 (and through Bank #1 & Bank #8 wide lanes).
+    for (let cz = -3; cz <= 3; cz++) {
+        const blocks = getCollisionBlocks(0, cz);
+        for (let z = -11.5; z <= 11.5; z += 0.5) {
+            expect(overlapsAnyBlock3D(blocks, L1_PAID_BOUNDS.paidSpines.westX, Y_L1, z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, L1_PAID_BOUNDS.paidSpines.eastX, Y_L1, z)).toBe(false);
+        }
+    }
+    // Paid NW Toilets lobby & Car 1 North Paid concourse (cz = -4) stay cleanly accessible inside Paid Area.
+    for (let z = 0.5; z <= 11.5; z += 0.5) {
+        expect(overlapsAnyBlock3D(northBlocks, L1_PAID_BOUNDS.paidSpines.westX, Y_L1, z)).toBe(false);
+    }
+    expect(overlapsAnyBlock3D(northBlocks, -2.95, Y_L1, -2.3)).toBe(false);
+}
+
+function isInsideWideLane(cz, orientation, axisCoord, pos) {
+    return L1_FARE_GATE_BANKS.some(
+        (b) => b.cz === cz && b.orientation === orientation && Math.abs(b.axisCoord - axisCoord) < 0.2
+            && b.wideLanes.some((lane) => Math.abs(pos - lane) <= b.wideClear / 2 + 0.05),
+    );
+}
+
+function assertSingleFareGateBank(bank) {
+    expect(bank.wideClear).toBeGreaterThanOrEqual(1.25);
+    expect(bank.wideLanes.length).toBeGreaterThanOrEqual(1);
+    const blocks = getCollisionBlocks(0, bank.cz);
+    for (const lane of bank.wideLanes) {
+        for (const lateral of [-0.1, 0, 0.1]) {
+            for (const travel of [-0.8, 0, 0.8]) {
+                const px = bank.orientation === 'ew' ? lane + lateral : bank.axisCoord + travel;
+                const pz = bank.orientation === 'ew' ? bank.axisCoord + travel : lane + lateral;
+                expect(overlapsAnyBlock3D(blocks, px, Y_L1, pz)).toBe(false);
+            }
+        }
+    }
+    for (const seg of getFareGateSolidSegments(bank)) {
+        const gx = bank.orientation === 'ew' ? seg.mid : bank.axisCoord;
+        const gz = bank.orientation === 'ew' ? bank.axisCoord : seg.mid;
+        expect(overlapsAnyBlock3D(blocks, gx, Y_L1, gz, 0.05)).toBe(true);
+    }
+}
+
+function assertL1FareGateBanks() {
+    // 8 perimeter fare-gate banks totaling 49 gates (official Mong Kok spec), each with >= 1.25 m wide accessible lane(s).
+    const totalGates = L1_FARE_GATE_BANKS.reduce((sum, bank) => sum + bank.gateCount, 0);
+    expect(L1_FARE_GATE_BANKS).toHaveLength(8);
+    expect(totalGates).toBe(49);
+    for (const bank of L1_FARE_GATE_BANKS) {
+        assertSingleFareGateBank(bank);
+    }
+}
+
+function assertChunkSideBarriersWatertight(cz) {
+    const blocks = getCollisionBlocks(0, cz);
+    const zMin = cz === -4 ? -4 : -11.8;
+    const zMax = cz === 3 ? -6.4 : 11.8;
+    for (let z = zMin; z <= zMax; z += 0.4) {
+        if (!isInsideWideLane(cz, 'ns', -6, z)) {
+            expect(overlapsAnyBlock3D(blocks, -6, Y_L1, z, 0.05)).toBe(true);
+        }
+        const eastX = (cz === -4 || (cz === -3 && z < -4.8)) ? 2.35 : 6;
+        const inBank1Depth = cz === -3 && z >= -4.8 && z <= -3.2;
+        if (!inBank1Depth && !isInsideWideLane(cz, 'ns', eastX, z)) {
+            expect(overlapsAnyBlock3D(blocks, eastX, Y_L1, z, 0.05)).toBe(true);
+        }
+    }
+}
+
+function assertL1PerimeterWatertight() {
+    // Watertight perimeter check: every point along the Paid/Unpaid boundary is blocked unless inside a declared wide lane.
+    const northBlocks = getCollisionBlocks(0, -4);
+    for (let x = -5.8; x <= 2.2; x += 0.4) {
+        expect(overlapsAnyBlock3D(northBlocks, x, Y_L1, -4.2, 0.05)).toBe(true);
+    }
+    const northGateBlocks = getCollisionBlocks(0, -3);
+    for (let x = 2.4; x <= 5.8; x += 0.4) {
+        if (!isInsideWideLane(-3, 'ew', -4, x)) {
+            expect(overlapsAnyBlock3D(northGateBlocks, x, Y_L1, -4, 0.05)).toBe(true);
+        }
+    }
+    const southMidBlocks = getCollisionBlocks(0, 3);
+    for (let x = -5.8; x <= 5.8; x += 0.4) {
+        if (!isInsideWideLane(3, 'ew', -5.5, x)) {
+            expect(overlapsAnyBlock3D(southMidBlocks, x, Y_L1, -5.5, 0.05)).toBe(true);
+        }
+    }
+    for (let cz = -4; cz <= 3; cz++) {
+        assertChunkSideBarriersWatertight(cz);
+    }
+}
+
+const L1_INTERIOR_KINDS = new Set([
+    'paid_barrier',
+    'fare_gates',
+    'public_toilets',
+    'street_lift',
+    'lift_shaft',
+    'customer_service',
+    'ticket_bank',
+    'shopfront',
+    'atm_boc',
+    'bank_hangseng',
+]);
+
+function assertL1InteriorBlocksDisjoint() {
+    for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
+        const l1Blocks = getCollisionBlocks(0, cz).filter((b) => b.floor === 'L1');
+        for (const item of l1Blocks) {
+            if (!L1_INTERIOR_KINDS.has(item.kind)) continue;
+            const overlapsAny = l1Blocks.some((other) => other !== item && blocksOverlap3D(item, other));
+            expect(overlapsAny).toBe(false);
+        }
+    }
+}
+
+function assertL1LandmarksAndPaidZones() {
+    // EVERY L1 escalator & stair landing (including Zone 1 Car 1 & Zone 4 South cz=+2!) lands strictly inside Paid Area.
+    const l1Links = VERTICAL_LINKS.filter((link) => Math.abs(link.toY - Y_L1) < 0.05);
+    expect(l1Links).toHaveLength(10);
+    for (const link of l1Links) {
+        const midX = (link.xMin + link.xMax) / 2;
+        const landingWorldZ = link.cz * 24 + link.zEnd;
+        expect(isPointInL1PaidArea(midX, landingWorldZ)).toBe(true);
+    }
+
+    // Paid Public Toilets sit inside NW Paid Area (cz = -4), NOT Unpaid Hall, while Exit A Street Lift sits in Unpaid NW.
+    expect(isPointInL1PaidArea(L1_PAID_TOILET_BOX.x, L1_PAID_TOILET_BOX.cz * 24 + L1_PAID_TOILET_BOX.z)).toBe(true);
+    expect(L1_PAID_TOILET_BOX.facing).toBe('+x');
+    expect(isPointInL1PaidArea(L1_STREET_LIFT_ALCOVE.x, L1_STREET_LIFT_ALCOVE.cz * 24 + L1_STREET_LIFT_ALCOVE.z)).toBe(false);
+
+    // ZERO shops or ATMs inside Paid Area — all 4 retail/bank clusters sit strictly in Unpaid zones.
+    expect(L1_SHOP_PLACEMENTS.length).toBeGreaterThanOrEqual(18);
+    for (const shop of L1_SHOP_PLACEMENTS) {
+        expect(isPointInL1PaidArea(shop.x, shop.cz * 24 + shop.z)).toBe(false);
+    }
+
+    // Rotated L1 Lift Shaft (cz = -1): doors face ±Z matching L2/L3 with unobstructed North/South vestibules.
+    expect(L1_LIFT_SHAFT.doorFaces).toEqual(['+z', '-z']);
+    const coreBlocks = getCollisionBlocks(0, -1);
+    expect(overlapsAnyBlock3D(coreBlocks, 0, Y_L1, 0)).toBe(true);
+    expect(overlapsAnyBlock3D(coreBlocks, 0, Y_L1, 2.8)).toBe(false);
+    expect(overlapsAnyBlock3D(coreBlocks, 0, Y_L1, -2.8)).toBe(false);
+
+    // TWO curved East CSCs straddling East Paid/Unpaid boundary (Central-East cz=-1 & Main Argyle cz=+1).
+    expect(L1_CSC_BOOTHS).toHaveLength(2);
+    for (const csc of L1_CSC_BOOTHS) {
+        const blocks = getCollisionBlocks(0, csc.cz);
+        expect(overlapsAnyBlock3D(blocks, csc.x, Y_L1, csc.z, 0.05)).toBe(true);
+    }
+
+    // Freestanding NE Ticket+AVM Island (cz = -3) leaves >= 1.1 m walkable strip behind against East enamel wall (+10.8).
+    const neIsland = L1_TICKET_BANKS.find((b) => b.id === 'ticket_ne_island');
+    expect(neIsland?.freestanding).toBe(true);
+    const northGateBlocks = getCollisionBlocks(0, -3);
+    expect(overlapsAnyBlock3D(northGateBlocks, neIsland.x, Y_L1, neIsland.z, 0.05)).toBe(true);
+    expect(overlapsAnyBlock3D(northGateBlocks, 8.4, Y_L1, neIsland.z)).toBe(false);
+    expect(overlapsAnyBlock3D(northGateBlocks, 10.23, Y_L1, neIsland.z)).toBe(false);
+
+    // No phantom second fare-gate wall in cz = +3 South Unpaid Hall, and ZERO unintended 3D overlaps for all L1 interior fixtures.
+    const southMidBlocks = getCollisionBlocks(0, 3);
+    expect(overlapsAnyBlock3D(southMidBlocks, 0, Y_L1, 6.5)).toBe(false);
+    assertL1InteriorBlocksDisjoint();
+}
+
 test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across cz = -4..+4', () => {
     for (const [cz, archetype] of EXPECTED_SPINE_ARCHETYPES) {
         expect(getChunkArchetype(0, cz)).toBe(archetype);
@@ -72,8 +269,7 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
     expect(overlapsAnyBlock3D(originBlocks, 0, Y_L3, 0)).toBe(false);
     expect(groundHeightAt(0, 0, Y_L3)).toBe(Y_L3);
 
-    // Every spine chunk (cz = -4..+4) is walkable along L3 & L2 platform aisles (x = ±5 m)
-    // and along the continuous L1 Concourse spine (x = -3.8 m through all west accessible fare gates).
+    // Every spine chunk (cz = -4..+4) is walkable along L3 & L2 platform aisles (x = ±5 m).
     for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
         const blocks = getCollisionBlocks(0, cz);
         for (const z of [-9.5, -6, 0, 6, 9.5]) {
@@ -81,37 +277,15 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
             expect(overlapsAnyBlock3D(blocks, 5, Y_L3, z)).toBe(false);
             expect(overlapsAnyBlock3D(blocks, -5, Y_L2, z)).toBe(false);
             expect(overlapsAnyBlock3D(blocks, 5, Y_L2, z)).toBe(false);
-            expect(overlapsAnyBlock3D(blocks, -3.8, Y_L1, z)).toBe(false);
         }
     }
 
-    // All four L1 Octopus fare gate banks (cz = -3, +1, +3) leave three clean 1.25 m-wide
-    // accessible passages centered at x = -3.8, +0.4, and +4.6.
-    const fareGateRows = [
-        { cz: -3, z: -6 },
-        { cz: 1, z: 9.6 },
-        { cz: 3, z: -6.5 },
-        { cz: 3, z: 6.5 },
-    ];
-    for (const row of fareGateRows) {
-        const blocks = getCollisionBlocks(0, row.cz);
-        for (const laneX of [-3.8, 0.4, 4.6]) {
-            expect(overlapsAnyBlock3D(blocks, laneX, Y_L1, row.z)).toBe(false);
-            expect(overlapsAnyBlock3D(blocks, laneX - 0.1, Y_L1, row.z)).toBe(false);
-            expect(overlapsAnyBlock3D(blocks, laneX + 0.1, Y_L1, row.z)).toBe(false);
-        }
-        for (const gateX of [-1.7, 2.5, 8]) {
-            expect(overlapsAnyBlock3D(blocks, gateX, Y_L1, row.z)).toBe(true);
-        }
-    }
-
-    // Customer Service Centre sits cleanly inline at (-7.8, +9.6) on cz = +1 (clear of Zone 3B Exit C2 stair/escalator),
-    // and Argyle Hall's station kiosk sits at (4.4, 7.6) on cz = +2 leaving the ticket hall clear.
-    const southGateBlocks = getCollisionBlocks(0, 1);
-    expect(overlapsAnyBlock3D(southGateBlocks, -7.8, Y_L1, 9.6)).toBe(true);
-    const argyleBlocks = getCollisionBlocks(0, 2);
-    expect(overlapsAnyBlock3D(argyleBlocks, 4.4, Y_L1, 7.6)).toBe(true);
-    expect(overlapsAnyBlock3D(argyleBlocks, 7.4, Y_L1, 6.4)).toBe(false);
+    // Official Oct 2025 L1 Concourse topology: unified longitudinal Paid Area, East/West unpaid corridors,
+    // 8 perimeter fare-gate banks (49 gates), Paid NW Toilets, rotated Lift, 2 East CSCs, freestanding NE Ticket Island.
+    assertL1CorridorsAndPaidSpines();
+    assertL1FareGateBanks();
+    assertL1PerimeterWatertight();
+    assertL1LandmarksAndPaidZones();
 
     // Widened 0.78 m Zone 1 (cz = -4) Car 1 North open-stair entrance pier blocks L3 East (x ∈ [2.01, 2.79], z = -0.65)
     // while keeping L2 at the same spot clear of the pier and East Platform 4/3 aisle (x = +4.4..+5.8) unobstructed (matching f_08_06 / u_098).
@@ -130,6 +304,7 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
     expect(overlapsAnyBlock3D(northGateBlocks, 0, Y_L2, 9.4)).toBe(true); // Zone 2 Express Esc #3 North nose parapet on L2 (world z = -62.6)
 
     // Zone 4 (cz = +2) South stacked ∧ L2 central cross-landing (z = 0, x = ±1.1) stays open East/West for L3 -> L2 exits.
+    const argyleBlocks = getCollisionBlocks(0, 2);
     expect(overlapsAnyBlock3D(argyleBlocks, -1.1, Y_L2, 0)).toBe(false);
     expect(overlapsAnyBlock3D(argyleBlocks, 1.1, Y_L2, 0)).toBe(false);
 
@@ -188,9 +363,9 @@ function assertThroughCarLiftCoreLayout() {
     expect(overlapsAnyBlock3D(coreBlocks, standX, Y_L2, standZ)).toBe(false);
 }
 
-test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 (and direct L3 -> L1 express!) and opens all 5 L1 Exit Subways (A-E)', () => {
+test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 (and direct L3 -> L1 express!) and opens all 6 L1 Exit Subways (A-E1/E2)', () => {
     expect(VERTICAL_LINKS).toHaveLength(14);
-    expect(EXIT_CHUNKS).toHaveLength(5);
+    expect(EXIT_CHUNKS).toHaveLength(6);
     const enclosedStairs = VERTICAL_LINKS.filter((link) => link.kind === 'stairwell');
     const openStairs = VERTICAL_LINKS.filter((link) => link.kind === 'open_stair');
     const escalators = VERTICAL_LINKS.filter((link) => link.kind === 'escalator');
@@ -263,7 +438,7 @@ test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 (and direct L3
         expect(link.toY - link.fromY).toBeCloseTo(expectedRise, 5);
     }
 
-    // All 5 Exit Subways (A, B, C, D, E) open cleanly on L1 (y = 9.2 m) and climb the street exit ramp.
+    // All 6 Exit Subways (A, B, C, D, E1, E2) open cleanly on L1 (y = 9.2 m) and climb the street exit ramp.
     for (const exit of EXIT_CHUNKS) {
         const openings = getExitOpenings(0, exit.cz);
         expect(openings.some((opening) => opening.id === exit.id && opening.side === exit.cx)).toBe(true);
@@ -336,7 +511,12 @@ test('3D baked lighting agrees across chunk borders on L3, L2, and L1 plus L1 ex
 
     for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
         expect(isChunkLit(0, cz)).toBe(true);
-        expect(getChunkFixtures(0, cz).length).toBeGreaterThan(0);
+        const fixtures = getChunkFixtures(0, cz);
+        expect(fixtures.length).toBeGreaterThan(0);
+        const concourseFixtures = fixtures.filter((f) => f.kind === 'concourse');
+        expect(concourseFixtures).toHaveLength(
+            L1_CEILING_LIGHT_GRID.fixtureZRows.length * L1_CEILING_LIGHT_GRID.xBays.length,
+        );
         if (cz < STATION_MAX_CZ) {
             checkSpineBorderLight(cz, lightAt, mismatches, litByFloor);
         }

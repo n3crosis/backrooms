@@ -192,7 +192,7 @@ function createMaterials() {
         ),
     );
 
-    // 3B. Authentic Mong Kok dark-charcoal terrazzo architectural floor border bands
+    // 3B. Authentic Mong Kok dark-charcoal terrazzo architectural floor border bands (platforms)
     const terrazzoBorder = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
@@ -207,6 +207,73 @@ function createMaterials() {
                 polygonOffsetFactor: -1,
             }),
             { glossyFloor: true },
+        ),
+    );
+
+    // 3C. Warm Mong Kok rose-terracotta inlaid terrazzo border bands framing L1 Concourse aisles (c24–c60)
+    const terrazzoRoseBorder = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                color: 0xb3725a,
+                map: loadPbrTex('terrazzo-albedo.webp'),
+                normalMap: loadPbrTex('terrazzo-normal.webp', { srgb: false }),
+                normalScale: new THREE.Vector2(0.18, 0.18),
+                roughness: 0.24,
+                metalness: 0.06,
+                envMapIntensity: 0.64,
+                polygonOffset: true,
+                polygonOffsetFactor: -1,
+            }),
+            { glossyFloor: true },
+        ),
+    );
+
+    // 3D. Satin silver-grey architectural service-core panels (NE unpaid corridor c22–c26) & brushed pewter ceiling beams
+    const silverEnamel = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                color: 0xc2c7cc,
+                roughness: 0.26,
+                metalness: 0.34,
+                envMapIntensity: 0.68,
+            }),
+            { warmBounce: true },
+        ),
+    );
+    const pewterBeam = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                color: 0xa4a9ae,
+                roughness: 0.28,
+                metalness: 0.42,
+                envMapIntensity: 0.68,
+            }),
+            { soffitLift: true },
+        ),
+    );
+    const blackPrivacyGlass = registerPbrMaterial(
+        new THREE.MeshPhysicalMaterial({
+            color: 0x16191e,
+            roughness: 0.05,
+            metalness: 0.12,
+            transparent: true,
+            opacity: 0.68,
+            clearcoat: 1,
+            clearcoatRoughness: 0.04,
+            envMapIntensity: 1.1,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+        }),
+    );
+    const perforatedSteel = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                color: 0x9aa2ac,
+                roughness: 0.34,
+                metalness: 0.72,
+                envMapIntensity: 0.85,
+                side: THREE.DoubleSide,
+            }),
         ),
     );
 
@@ -226,7 +293,7 @@ function createMaterials() {
         ),
     );
 
-    // 4B. Light silver-grey stainless-pewter BFA 2008 tactile guide strip + orange queue line paint
+    // 4B. Light silver-grey stainless-pewter BFA 2008 tactile guide strip (platforms) & dark charcoal BFA 2008 tactile (L1 Concourse)
     const tactileStrip = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
@@ -238,6 +305,23 @@ function createMaterials() {
                 roughness: 1,
                 metalness: 0.24,
                 envMapIntensity: 0.48,
+                polygonOffset: true,
+                polygonOffsetFactor: -1,
+            }),
+            { glossyFloor: true },
+        ),
+    );
+    const tactileCharcoal = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                map: loadPbrTex('tactile-charcoal.webp'),
+                normalMap: loadPbrTex('tactile-charcoal-normal.webp', { srgb: false }),
+                normalScale: new THREE.Vector2(0.95, 0.95),
+                roughnessMap: loadPbrTex('tactile-charcoal-rough.webp', { srgb: false }),
+                color: 0xffffff,
+                roughness: 1,
+                metalness: 0.16,
+                envMapIntensity: 0.36,
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
             }),
@@ -710,9 +794,40 @@ function createMaterials() {
             }),
         ),
     );
+    const concourseSignsL1Tex = loadPbrTex('concourse-signs-l1.webp', { repeat: false });
+    const concourseSignsL1 = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                map: concourseSignsL1Tex,
+                emissive: 0xffffff,
+                emissiveMap: concourseSignsL1Tex,
+                emissiveIntensity: 0.34,
+                roughness: 0.22,
+                metalness: 0.04,
+                envMapIntensity: 0.45,
+            }),
+        ),
+    );
+    const concourseFloorDecalsTex = loadPbrTex('concourse-floor-decals.webp', { repeat: false });
+    const concourseFloorDecals = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                map: concourseFloorDecalsTex,
+                transparent: true,
+                alphaTest: 0.03,
+                roughness: 0.34,
+                metalness: 0.04,
+                envMapIntensity: 0.42,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+            }),
+            { glossyFloor: true },
+        ),
+    );
     const wayfindingTex = loadGltfTex('wayfinding-atlas.webp');
     const wayfindingSouthTex = loadGltfTex('wayfinding-south.webp');
     const exitSignsGltfTex = loadGltfTex('exit-signs-atlas.webp');
+    const concourseSignsL1GltfTex = loadGltfTex('concourse-signs-l1.webp');
     const psdHeaderRedTex = loadGltfTex('psd-header-red.webp');
     const psdHeaderGreenTex = loadGltfTex('psd-header-green.webp');
     const psdHeaderP1Tex = loadGltfTex('psd-header-p1.webp');
@@ -735,8 +850,14 @@ function createMaterials() {
         escalatorWall,
         terrazzo,
         terrazzoBorder,
+        terrazzoRoseBorder,
+        silverEnamel,
+        pewterBeam,
+        blackPrivacyGlass,
+        perforatedSteel,
         platformEdge,
         tactileStrip,
+        tactileCharcoal,
         queueOrange,
         plinth,
         ceilingGroove,
@@ -768,6 +889,8 @@ function createMaterials() {
         stationLayoutMap,
         ticketCanopySign,
         toiletFascia,
+        concourseSignsL1,
+        concourseFloorDecals,
         platformMicrosigns,
         platformExtraSigns,
         platformHdSigns,
@@ -782,8 +905,14 @@ function createMaterials() {
         escalatorWall,
         terrazzo,
         terrazzoBorder,
+        terrazzoRoseBorder,
+        silverEnamel,
+        pewterBeam,
+        blackPrivacyGlass,
+        perforatedSteel,
         platformEdge,
         tactileStrip,
+        tactileCharcoal,
         queueOrange,
         plinth,
         ceilingGroove,
@@ -825,6 +954,8 @@ function createMaterials() {
         stationLayoutMap,
         ticketCanopySign,
         toiletFascia,
+        concourseSignsL1,
+        concourseFloorDecals,
         trackAds,
         adGlow: trackAds,
         concourseFascia,
@@ -837,6 +968,8 @@ function createMaterials() {
             wayfindingSouthTex,
             exitSignsTex,
             exitSignsGltfTex,
+            concourseSignsL1Tex,
+            concourseSignsL1GltfTex,
             psdHeaderRedTex,
             psdHeaderGreenTex,
             psdHeaderP1Tex,
@@ -918,6 +1051,51 @@ const GLB_MATERIAL_TUNING = {
     MTR_Glass: CLEAR_GLASS_SPEC,
     MTR_BoothGlass: CLEAR_GLASS_SPEC,
     MTR_BalustradeGlass: CLEAR_GLASS_SPEC,
+    MTR_CSCGlass: {
+        color: 0xdff0f4,
+        metalness: 0.06,
+        roughness: 0.04,
+        opacity: 0.26,
+        transparent: true,
+        depthWrite: false,
+        envMapIntensity: 1.05,
+    },
+    MTR_WhiteSilver: { color: 0xe6e8ec, metalness: 0.28, roughness: 0.24, envMapIntensity: 0.72 },
+    MTR_ChampagneSilver: { color: 0xd4cfc5, metalness: 0.56, roughness: 0.28, envMapIntensity: 0.82 },
+    MTR_CSCYellow: {
+        color: 0xf4be00,
+        metalness: 0.06,
+        roughness: 0.22,
+        envMapIntensity: 0.52,
+        emissive: 0x5c4400,
+        emissiveIntensity: 0.22,
+    },
+    MTR_DarkWood: { color: 0x3b281c, metalness: 0.05, roughness: 0.42, envMapIntensity: 0.32 },
+    MTR_WarmOak: { color: 0xb68b5c, metalness: 0.04, roughness: 0.44, envMapIntensity: 0.32 },
+    MTR_KioskTerracotta: { color: 0x9b5a44, metalness: 0.14, roughness: 0.34, envMapIntensity: 0.46 },
+    MTR_KioskNavy: { color: 0x16243a, metalness: 0.22, roughness: 0.28, envMapIntensity: 0.42 },
+    MTR_InteriorGlow: {
+        color: 0xfff4df,
+        metalness: 0,
+        roughness: 0.4,
+        envMapIntensity: 0.2,
+        emissive: 0xffe8c2,
+        emissiveIntensity: 0.88,
+    },
+    MTR_EmeraldScreen: {
+        color: 0x0e7c4b,
+        metalness: 0.06,
+        roughness: 0.18,
+        envMapIntensity: 0.45,
+        emissive: 0x10965a,
+        emissiveIntensity: 0.55,
+    },
+    MTR_BakeryGold: { color: 0xd9a14a, metalness: 0.05, roughness: 0.48, envMapIntensity: 0.32 },
+    MTR_AEDGreen: { color: 0x009e49, metalness: 0.06, roughness: 0.26, envMapIntensity: 0.42 },
+    MTR_OctopusYellow: { color: 0xf4be00, metalness: 0.06, roughness: 0.24, envMapIntensity: 0.46 },
+    MTR_OctopusBlue: { color: 0x1464b4, metalness: 0.08, roughness: 0.24, envMapIntensity: 0.48 },
+    MTR_NavyCrown: { color: 0x182538, metalness: 0.24, roughness: 0.28, envMapIntensity: 0.45 },
+    MTR_Granite: { color: 0x26292e, metalness: 0.12, roughness: 0.34, envMapIntensity: 0.42 },
     MTR_CCTVDome: { metalness: 0.18, roughness: 0.06, envMapIntensity: 0.82 },
     MTR_CoolerGrey: { metalness: 0.16, roughness: 0.38, envMapIntensity: 0.45 },
     MTR_StarburstBacking: PATINATED_BRONZE_SPEC,
@@ -1115,11 +1293,22 @@ const EXIT_SIGN_UV_RECTS = {
     platforms: [0, 0.75, 0.5, 1],
 };
 
-function prepareExitSignVariants(source, exitSignsGltfTex) {
+const CONCOURSE_SIGN_L1_UV_RECTS = {
+    gateEntry: [0, 0, 0.5, 0.125],
+    gateWide: [0.5, 0, 1, 0.125],
+    escDownL2: [0, 0.125, 0.5, 0.25],
+    escDownL3: [0.5, 0.125, 1, 0.25],
+    cscDir: [0, 0.25, 0.5, 0.375],
+    liftTrain: [0.5, 0.25, 1, 0.375],
+    closedX: [0, 0.375, 0.5, 0.5],
+    exitLift: [0.5, 0.375, 1, 0.5],
+};
+
+function prepareMappedSignVariants(source, gltfTex, uvRectMap) {
     if (!source) return {};
-    const signMat = createBacklitAtlasMat(exitSignsGltfTex, 0xf6f8fa);
+    const signMat = createBacklitAtlasMat(gltfTex, 0xf6f8fa);
     const variants = {};
-    for (const [key, uvRect] of Object.entries(EXIT_SIGN_UV_RECTS)) {
+    for (const [key, uvRect] of Object.entries(uvRectMap)) {
         const clone = source.clone();
         clone.traverse((child) => {
             if (!child.isMesh) return;
@@ -1132,6 +1321,38 @@ function prepareExitSignVariants(source, exitSignsGltfTex) {
         variants[key] = stampPropLighting(clone, 1.04);
     }
     return variants;
+}
+
+function prepareConcourseInfoLcd(source, concourseSignsL1GltfTex) {
+    if (!source) return null;
+    const clone = source.clone();
+    const screenMat = new THREE.MeshBasicMaterial({ map: concourseSignsL1GltfTex, color: 0xf6f9fc });
+    clone.traverse((child) => {
+        if (child.isMesh && child.material?.name === 'MTR_ScreenSlot') {
+            remapUvRect(child, [0, 0.5, 0.5, 0.75]);
+            child.material = screenMat;
+        }
+    });
+    enhanceGlbMaterials(clone);
+    return stampPropLighting(clone, 1.04);
+}
+
+function prepareAvmMachine(source, ticketKioskTex) {
+    if (!source) return null;
+    const clone = source.clone();
+    const screenMat = new THREE.MeshBasicMaterial({ map: ticketKioskTex, color: 0xf4f8fc, side: THREE.DoubleSide });
+    const ledGreenMat = new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false });
+    clone.traverse((child) => {
+        if (!child.isMesh) return;
+        if (child.material?.name === 'MTR_AVMScreen') {
+            remapUvRect(child, [0.08, 0.45, 0.92, 0.84]);
+            child.material = screenMat;
+        } else if (child.material?.name === 'MTR_LEDGreen') {
+            child.material = ledGreenMat;
+        }
+    });
+    enhanceGlbMaterials(clone);
+    return stampPropLighting(clone, 1.06);
 }
 
 function prepareFareGate(source, exitSignsGltfTex) {
@@ -1171,13 +1392,13 @@ function prepareFareGate(source, exitSignsGltfTex) {
     return stampPropLighting(gate, 1.08);
 }
 
-function createLitPlateMat(map, emissiveIntensity = 0.26) {
+function createLitPlateMat(map, emissiveIntensity = 0.26, metalness = 0.05) {
     return registerPbrMaterial(
         new THREE.MeshStandardMaterial({
             map,
             roughness: 0.26,
-            metalness: 0.05,
-            envMapIntensity: 0.42,
+            metalness,
+            envMapIntensity: metalness > 0.2 ? 0.72 : 0.42,
             emissive: 0xffffff,
             emissiveMap: map,
             emissiveIntensity,
@@ -1185,15 +1406,29 @@ function createLitPlateMat(map, emissiveIntensity = 0.26) {
     );
 }
 
+const DEFAULT_ATLAS_EMISSIVES = {
+    MTR_CoveLight: () => new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 1.12, 1.06), fog: false }),
+    MTR_LEDGreen: () => new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false }),
+    MTR_GreenLED: () => new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false }),
+    MTR_BlueLED: () => new THREE.MeshBasicMaterial({ color: 0x2aa8ff, fog: false }),
+    MTR_WhiteLED: () => new THREE.MeshBasicMaterial({ color: 0xf4f9ff, fog: false }),
+    MTR_GateScreen: () => new THREE.MeshBasicMaterial({ color: 0xdff2ff, fog: false }),
+};
+
 function prepareAtlasProp(source, bindings, irradiance = 1.24) {
     if (!source) return null;
     const clone = source.clone();
     clone.traverse((child) => {
         if (!child.isMesh) return;
-        const binding = bindings[child.material?.name];
-        if (!binding) return;
-        if (binding.uvRect) remapUvRect(child, binding.uvRect);
-        if (binding.material) child.material = binding.material;
+        const name = child.material?.name;
+        const binding = bindings[name];
+        if (binding) {
+            if (binding.uvRect) remapUvRect(child, binding.uvRect);
+            if (binding.material) child.material = binding.material;
+            return;
+        }
+        const emissiveFactory = DEFAULT_ATLAS_EMISSIVES[name];
+        if (emissiveFactory) child.material = emissiveFactory();
     });
     enhanceGlbMaterials(clone);
     return stampPropLighting(clone, irradiance);
@@ -1616,6 +1851,96 @@ function loadOptionalGltf(file) {
     return Promise.resolve(loadGltfScene(`/models/mongkok/${file}`)).catch(() => null);
 }
 
+function prepareConcourseModels(raw, textures) {
+    const { concourseFasciaGltfTex, concourseSignsL1GltfTex, ticketKioskTex } = textures;
+    const fasciaBacklit = createLitPlateMat(concourseFasciaGltfTex, 0.48);
+    const fasciaLit = createLitPlateMat(concourseFasciaGltfTex, 0.28);
+    const hydrantPlateMat = createLitPlateMat(concourseSignsL1GltfTex, 0.14, 0.35);
+    const totemFaceMat = createLitPlateMat(concourseSignsL1GltfTex, 0.36);
+
+    return {
+        avmMachine: prepareAvmMachine(raw.avmRaw, ticketKioskTex),
+        customerService: prepareAtlasProp(
+            raw.customerServiceRaw,
+            { MTR_CSCFascia: { uvRect: [0, 0, 1, 0.125], material: fasciaBacklit } },
+            1.08,
+        ),
+        exitPortal: prepareAtlasProp(
+            raw.exitPortalRaw,
+            { MTR_ExitHeader: { uvRect: [0, 0.125, 1, 0.25], material: fasciaBacklit } },
+            1.06,
+        ),
+        shop711: prepareAtlasProp(
+            raw.shop711Raw,
+            {
+                MTR_ShopFascia: { uvRect: [0, 0.25, 1, 0.375], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.28, 0.25, 0.72, 0.375], material: fasciaBacklit },
+            },
+            1.08,
+        ),
+        shopMaxims: prepareAtlasProp(
+            raw.shopMaximsRaw,
+            {
+                MTR_ShopFascia: { uvRect: [0, 0.375, 1, 0.5], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.2, 0.38, 0.32, 0.49], material: fasciaBacklit },
+            },
+            1.08,
+        ),
+        bankHangSeng: prepareAtlasProp(
+            raw.bankHangSengRaw,
+            { MTR_ShopFascia: { uvRect: [0, 0.5, 1, 0.625], material: fasciaBacklit } },
+            1.08,
+        ),
+        shopHungFookTong: prepareAtlasProp(
+            raw.shopHerbalRaw,
+            {
+                MTR_ShopFascia: { uvRect: [0, 0.625, 1, 0.75], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.11, 0.635, 0.21, 0.74], material: fasciaBacklit },
+            },
+            1.08,
+        ),
+        shopTongRenTang: prepareAtlasProp(
+            raw.shopHerbalRaw,
+            {
+                MTR_ShopFascia: { uvRect: [0, 0.75, 0.5, 0.875], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.015, 0.76, 0.1, 0.865], material: fasciaBacklit },
+            },
+            1.08,
+        ),
+        shopPopPop: prepareAtlasProp(
+            raw.shopHerbalRaw,
+            {
+                MTR_ShopFascia: { uvRect: [0, 0.875, 0.5, 1], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.015, 0.885, 0.1, 0.99], material: fasciaBacklit },
+            },
+            1.08,
+        ),
+        atmBoc: prepareAtlasProp(
+            raw.atmBocRaw,
+            { MTR_BOCGraphic: { uvRect: [0.5, 0.75, 1, 1], material: fasciaLit } },
+            1.08,
+        ),
+        hydrantCurved: prepareAtlasProp(
+            raw.hydrantCurvedRaw,
+            { MTR_HydrantPlate: { uvRect: [0.65625, 0.75, 0.828125, 1], material: hydrantPlateMat } },
+            1.08,
+        ),
+        infoTotem: prepareAtlasProp(
+            raw.infoTotemRaw,
+            { MTR_TotemFace: { uvRect: [0.5, 0.75, 0.65625, 1], material: totemFaceMat } },
+            1.08,
+        ),
+        shopfrontBank: prepareAtlasProp(
+            raw.shopfrontBankRaw,
+            {
+                MTR_ShopFascia: { uvRect: [0, 0.25, 1, 0.375], material: fasciaBacklit },
+                MTR_ATMFascia: { uvRect: [0, 0.5, 1, 0.625], material: fasciaBacklit },
+            },
+            1.06,
+        ),
+    };
+}
+
 async function loadAllAssets() {
     const materials = createMaterials();
     const modelFiles = [
@@ -1645,6 +1970,14 @@ async function loadAllAssets() {
         'mtr-lift-panel.glb',
         'mtr-driver-cctv.glb',
         'mtr-recycling-bin.glb',
+        'mtr-avm-machine.glb',
+        'mtr-shop-711.glb',
+        'mtr-shop-maxims.glb',
+        'mtr-shop-herbal.glb',
+        'mtr-bank-hangseng.glb',
+        'mtr-atm-boc.glb',
+        'mtr-hydrant-curved.glb',
+        'mtr-info-totem.glb',
     ];
     const [
         psdRaw,
@@ -1673,12 +2006,21 @@ async function loadAllAssets() {
         liftPanelRaw,
         driverCctvRaw,
         recyclingBinRaw,
+        avmRaw,
+        shop711Raw,
+        shopMaximsRaw,
+        shopHerbalRaw,
+        bankHangSengRaw,
+        atmBocRaw,
+        hydrantCurvedRaw,
+        infoTotemRaw,
     ] = await Promise.all(modelFiles.map((file) => loadOptionalGltf(file)));
 
     const {
         wayfindingTex,
         wayfindingSouthTex,
         exitSignsGltfTex,
+        concourseSignsL1GltfTex,
         psdHeaderRedTex,
         psdHeaderGreenTex,
         psdHeaderP1Tex,
@@ -1686,14 +2028,12 @@ async function loadAllAssets() {
         pidScreenTex,
         ticketKioskTex,
         phonePlateTex,
-        concourseFasciaGltfTex,
         platformMicrosignsGltfTex,
         platformExtraSignsGltfTex,
         platformHdSignsGltfTex,
         stationLayoutMapGltfTex,
     } = materials.textures;
 
-    const concourseFasciaBacklit = createBacklitAtlasMat(concourseFasciaGltfTex);
     const microsignsBacklit = createBacklitAtlasMat(platformMicrosignsGltfTex);
     const microsignsPlateMat = createLitPlateMat(platformMicrosignsGltfTex, 0.26);
     const guideScreenMat = createLitPlateMat(stationLayoutMapGltfTex, 0.45);
@@ -1705,6 +2045,22 @@ async function loadAllAssets() {
         stampPropLighting(s, 1.04),
     );
     const pidMonitors = preparePidVariants(pidRaw, pidScreenTex);
+    const concourseModels = prepareConcourseModels(
+        {
+            avmRaw,
+            customerServiceRaw,
+            exitPortalRaw,
+            shop711Raw,
+            shopMaximsRaw,
+            shopHerbalRaw,
+            bankHangSengRaw,
+            atmBocRaw,
+            hydrantCurvedRaw,
+            infoTotemRaw,
+            shopfrontBankRaw,
+        },
+        materials.textures,
+    );
 
     const models = {
         psdRed: stampPropLighting(
@@ -1743,7 +2099,9 @@ async function loadAllAssets() {
             exitEscStair: extraHangingVariants[7] || null,
             lowerStairCompact: hdHangingVariants[7] || null,
         },
-        exitSigns: prepareExitSignVariants(hangingSignRaw, exitSignsGltfTex),
+        exitSigns: prepareMappedSignVariants(hangingSignRaw, exitSignsGltfTex, EXIT_SIGN_UV_RECTS),
+        concourseSignsL1: prepareMappedSignVariants(hangingSignRaw, concourseSignsL1GltfTex, CONCOURSE_SIGN_L1_UV_RECTS),
+        concourseInfoLcd: prepareConcourseInfoLcd(pidRaw, concourseSignsL1GltfTex),
         pidMonitor: pidMonitors.p2 || null,
         pidMonitors,
         clock: prepareClock(clockRaw, platformHdSignsGltfTex),
@@ -1758,24 +2116,7 @@ async function loadAllAssets() {
         starburstRelief: prepareSimpleModel(starburstRaw, 1.04),
         ceilingMonitor: prepareSimpleModel(monitorRaw, 0.96),
         trainCar: prepareTrainCar(trainCarRaw),
-        customerService: prepareAtlasProp(
-            customerServiceRaw,
-            { MTR_CSCFascia: { uvRect: [0, 0, 0.5, 0.5], material: concourseFasciaBacklit } },
-            1.06,
-        ),
-        shopfrontBank: prepareAtlasProp(
-            shopfrontBankRaw,
-            {
-                MTR_ShopFascia: { uvRect: [0.5, 0, 1, 0.5], material: concourseFasciaBacklit },
-                MTR_ATMFascia: { uvRect: [0, 0.5, 0.5, 1], material: concourseFasciaBacklit },
-            },
-            1.06,
-        ),
-        exitPortal: prepareAtlasProp(
-            exitPortalRaw,
-            { MTR_ExitHeader: { uvRect: [0.5, 0.5, 1, 1], material: concourseFasciaBacklit } },
-            1.06,
-        ),
+        ...concourseModels,
         octopusEnquiry: prepareAtlasProp(
             octopusEnquiryRaw,
             { MTR_OctopusFace: { uvRect: [0.5, 0, 0.75, 0.5], material: microsignsBacklit } },
@@ -1808,6 +2149,7 @@ async function loadAllAssets() {
         transverseBar: new THREE.PlaneGeometry(2.2, 0.22).rotateX(Math.PI / 2),
         concourseTrough: new THREE.PlaneGeometry(1.45, 0.16).rotateX(Math.PI / 2),
         concourseTube: new THREE.PlaneGeometry(0.075, 2.4).rotateX(Math.PI / 2),
+        concourseLuminaire: new THREE.PlaneGeometry(1.72, 0.32).rotateX(Math.PI / 2),
         downlightDisc: new THREE.CircleGeometry(0.078, 12).rotateX(Math.PI / 2),
         baffleUnit: createVolumetricBaffleGeometry(),
     };

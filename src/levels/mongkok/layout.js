@@ -11,10 +11,12 @@ import { CHUNK_SIZE } from '../../constants.js';
  *   Platform 4 (KTL to Whampoa), 13.50 m clear PSD-to-PSD island platform. Player spawn: (0, 0, 0).
  * - L2 (Y_L2 = 4.6 m): Upper Cross-Platform Interchange — Platform 1 (TWL to Tsuen Wan) &
  *   Platform 3 (KTL to Tiu Keng Leng), 13.50 m clear PSD-to-PSD island platform directly above L3.
- * - L1 (Y_L1 = 9.2 m): Full 21.60 m Concourse spanning North Unpaid (Exits A/B, Public Toilets),
- *   North Paid Concourse, Argyle Street Unpaid Ticket Hall (Exits C/D, Ticket Machines, CSC),
- *   South Paid Concourse, and Exit E Unpaid Concourse.
- * - L1 Street Exit Subways (cx = ±1 at y = Y_L1 = 9.2 m): Exits A, B, C, D, and E.
+ * - L1 (Y_L1 = 9.2 m): Full 21.60 m Concourse with ONE unified central longitudinal Paid Area
+ *   (cz = -4 South through cz = +3 North, enclosing all 10 L1 escalator/stair landings,
+ *   the rotated 3-level Lift, and NW Paid Public Toilets) flanked by continuous East & West
+ *   Unpaid Corridors, 8 perimeter fare-gate banks (49 gates), 2 curved East CSCs, freestanding
+ *   NE Ticket+AVM Island, and 4 unpaid retail/bank clusters.
+ * - L1 Street Exit Subways (cx = ±1 at y = Y_L1 = 9.2 m): Exits A, B, C, D, E1, and E2.
  */
 
 export const HALF_CHUNK = CHUNK_SIZE / 2; // 12 m
@@ -66,6 +68,7 @@ const EXIT_ARCHETYPES = new Map([
     ['1,-4', 'exit_b'],
     ['-1,2', 'exit_c'],
     ['1,2', 'exit_d'],
+    ['-1,4', 'exit_e'],
     ['1,4', 'exit_e'],
 ]);
 
@@ -87,7 +90,15 @@ const EXIT_OPENINGS_BY_CZ = new Map([
     [
         4,
         [
-            { side: 1, zMin: -EXIT_HALF_Z, zMax: EXIT_HALF_Z, id: 'E', label: 'Exit E1–E2 — Bank Centre / Nelson St' },
+            { side: -1, zMin: -EXIT_HALF_Z, zMax: EXIT_HALF_Z, id: 'E1', exitLetter: 'E', label: 'Exit E1 — Grand Plaza / Nathan Rd' },
+            {
+                side: 1,
+                zMin: -EXIT_HALF_Z,
+                zMax: EXIT_HALF_Z,
+                id: 'E2',
+                exitLetter: 'E',
+                label: 'Exit E2 — Bank Centre / Nelson St / Sneakers St',
+            },
         ],
     ],
 ]);
@@ -659,27 +670,428 @@ function addVerticalLinkSideBlocks(blocks, cz) {
     }
 }
 
-// Continuous Octopus fare gate line across the 21.60 m L1 Concourse with three 1.25 m clear
-// wide accessible passages centered at x = -3.8, x = +0.4, and x = +4.6 (smooth for PLAYER_RADIUS = 0.5).
-function addFareGateBankBlocks(blocks, gateZ, { westCsc = false } = {}) {
-    const gateDepth = 1.6;
-    const gateHeight = 1.05;
-    if (westCsc) {
-        // West glass divider [-10.8, -9.6], CSC occupies [-9.6, -6.0], fare gates span [-6.0, +10.8]
-        blocks.push(
-            makeBlock(-10.2, Y_L1, gateZ, 1.2, gateHeight, gateDepth, 'fare_gates', 'L1'),
-            makeBlock(-5.2125, Y_L1, gateZ, 1.575, gateHeight, gateDepth, 'fare_gates', 'L1'),
-        );
-    } else {
-        blocks.push(
-            makeBlock(-7.6125, Y_L1, gateZ, 6.375, gateHeight, gateDepth, 'fare_gates', 'L1'),
-        );
+// ============================================================================
+// L1 Concourse Topology Descriptors — Official Oct 2025 MTR Mong Kok Layout
+// Single source of truth shared by collision geometry (layout.js) & 3D assembly (chunk.js).
+// ============================================================================
+
+export const L1_PAID_BOUNDS = {
+    xMin: -6,
+    xMax: 6,
+    worldZMin: -100.2, // cz = -4, local z = -4.2 (North Paid/Unpaid closing partition)
+    worldZMax: 66.5, // cz = +3, local z = -5.5 (South Paid/Unpaid closing bank #8)
+    northEastIndent: {
+        // Hugs Car 1 Stairwell East flank (x = +2.35) so Exit B flows straight South down
+        // the NE Unpaid Ticket Hall past the freestanding Ticket+AVM Island into Bank #1 (c24-c34).
+        xMax: 2.35,
+        worldZMin: -100.2,
+        worldZMax: -76, // cz = -3, local z = -4.0 (NE Entry Bank #1)
+    },
+    eastUnpaidCorridor: { xMin: 6.2, xMax: CONCOURSE_HALF_WIDTH, walkX: 8.4 },
+    westUnpaidCorridor: { xMin: -CONCOURSE_HALF_WIDTH, xMax: -6.2, walkX: -8.4 },
+    paidSpines: { westX: -3.6, eastX: 3.6 },
+};
+
+export function isPointInL1PaidArea(worldX, worldZ) {
+    if (worldZ < L1_PAID_BOUNDS.worldZMin || worldZ > L1_PAID_BOUNDS.worldZMax) return false;
+    if (worldX < L1_PAID_BOUNDS.xMin) return false;
+    if (worldZ < L1_PAID_BOUNDS.northEastIndent.worldZMax) {
+        return worldX <= L1_PAID_BOUNDS.northEastIndent.xMax;
     }
-    blocks.push(
-        makeBlock(-1.7, Y_L1, gateZ, 2.95, gateHeight, gateDepth, 'fare_gates', 'L1'),
-        makeBlock(2.5, Y_L1, gateZ, 2.95, gateHeight, gateDepth, 'fare_gates', 'L1'),
-        makeBlock(8.0125, Y_L1, gateZ, 5.575, gateHeight, gateDepth, 'fare_gates', 'L1'),
-    );
+    return worldX <= L1_PAID_BOUNDS.xMax;
+}
+
+export const L1_PAID_TOILET_BOX = {
+    cz: -4,
+    x: -4.85,
+    z: -2.3,
+    sx: 2.1, // x ∈ [-5.90, -3.80], flush inside West Paid wall x = -6.0
+    sy: 3,
+    sz: 3.5, // z ∈ [-4.05, -0.55], flush inside North Paid partition z = -4.2
+    facing: '+x', // Opens EAST directly into North Paid Lobby
+    worldZMin: -100.05,
+    worldZMax: -96.55,
+};
+
+export const L1_LIFT_SHAFT = {
+    cz: -1,
+    x: 0,
+    z: 0,
+    sx: 4.1, // x ∈ [-2.05, +2.05] — rotated 90° so translucent mint-glass flanks face ±X
+    sy: CEILING_HEIGHT,
+    sz: 3.5, // z ∈ [-1.75, +1.75] — semi-glazed lift doors face SOUTH (+Z) & NORTH (-Z) matching L2/L3
+    doorFaces: ['+z', '-z'],
+    primaryDoorFace: '+z',
+};
+
+export const L1_STREET_LIFT_ALCOVE = {
+    cz: -4,
+    x: -10.35,
+    z: -6.6,
+    sx: 0.9, // x ∈ [-10.80, -9.90], clear of West Unpaid Corridor (x = -8.4)
+    sy: CEILING_HEIGHT,
+    sz: 3.2, // z ∈ [-8.2, -5.0], North of Exit A portal (z ∈ [-2.2, +2.2])
+    facing: '+x',
+    label: 'Exit A Street Lift — Fife St / Nathan Rd',
+    postBoxPos: { x: -10.4, z: -4.1 },
+};
+
+// Two circular/oval curved yellow-band Customer Service Centres straddling the East Paid/Unpaid boundary (x = +6.0).
+export const L1_CSC_BOOTHS = [
+    {
+        id: 'csc_central_east',
+        cz: -1,
+        x: 6.1,
+        z: -5.5,
+        sx: 2.2, // x ∈ [+5.0, +7.2]
+        sy: 2.65,
+        sz: 2.4, // z ∈ [-6.7, -4.3]
+        shape: 'circular',
+        label: 'Central-East CSC (beside 3-Level Lift)',
+        hasInfoTotem: true,
+        totemPos: { x: 5.55, z: -3.6 },
+    },
+    {
+        id: 'csc_argyle_main',
+        cz: 1,
+        x: 5.6,
+        z: 4.5,
+        sx: 2.2, // x ∈ [+4.5, +6.7]
+        sy: 2.65,
+        sz: 3.2, // z ∈ [+2.9, +6.1]
+        shape: 'oval',
+        label: 'Main South-Central Argyle CSC (beside AED & Exits C/D)',
+        hasAed: true,
+        aedPos: { x: 6.35, z: 2.3 },
+    },
+];
+
+// Freestanding NE Ticket+AVM Island (leaving 1.14 m walk/lean strip behind against red enamel wall)
+// plus 3 compact wall banks matching mok_layout_official.png.
+export const L1_TICKET_BANKS = [
+    {
+        id: 'ticket_ne_island',
+        cz: -3,
+        x: 9.35, // x ∈ [+9.04, +9.66], leaving 1.14 m behind against x = +10.8 wall & clear of x = +8.4
+        z: -8.6,
+        sx: 0.62,
+        sy: 1.85,
+        sz: 4.6, // z ∈ [-10.9, -6.3]
+        freestanding: true,
+        facing: '-x',
+        units: ['ticket', 'avm', 'ticket', 'avm', 'ticket'],
+    },
+    {
+        id: 'ticket_west_central',
+        cz: 0,
+        x: -10.45,
+        z: 4.5,
+        sx: 0.65,
+        sy: 1.85,
+        sz: 3.8, // z ∈ [+2.6, +6.4]
+        freestanding: false,
+        facing: '+x',
+        units: ['ticket', 'avm', 'ticket', 'avm'],
+    },
+    {
+        id: 'ticket_argyle_east',
+        cz: 2,
+        x: 10.45,
+        z: -7.6,
+        sx: 0.65,
+        sy: 1.85,
+        sz: 3.8, // z ∈ [-9.5, -5.7], North of Exit D opening
+        freestanding: false,
+        facing: '-x',
+        units: ['ticket', 'avm', 'ticket', 'avm'],
+    },
+    {
+        id: 'ticket_south_e',
+        cz: 3,
+        x: 10.45,
+        z: 1.5,
+        sx: 0.65,
+        sy: 1.85,
+        sz: 3.8, // z ∈ [-0.4, +3.4], in South Unpaid Hall
+        freestanding: false,
+        facing: '-x',
+        units: ['ticket', 'avm', 'ticket', 'avm'],
+    },
+];
+
+// Four authentic Unpaid-Only shop & banking clusters (ZERO shops inside Paid Area).
+export const L1_SHOP_PLACEMENTS = [
+    // Cluster 1 — NE Unpaid (cz = -3..-2, +X): BOC/Jetco ATM + 2 East shops (鴻福堂)
+    { id: 'atm_boc_ne', cz: -3, side: 1, x: 10.42, z: 1.5, sx: 0.72, sy: 1.85, sz: 3, visualHeight: 2.4, kind: 'atm_boc', tenant: 'boc_jetco', cluster: 'ne_unpaid' },
+    { id: 'shop_ne_hung_fook_tong', cz: -2, side: 1, x: 10.42, z: -6.5, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'hung_fook_tong', cluster: 'ne_unpaid' },
+    { id: 'shop_ne_bakery', cz: -2, side: 1, x: 10.42, z: -1.5, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_bakery', cluster: 'ne_unpaid' },
+
+    // Cluster 2 — West Unpaid (cz = -2..-1, -X): 6 recessed West shops (北京同仁堂, POP POP RANGERS, etc.)
+    { id: 'shop_w_1', cz: -2, side: -1, x: -10.42, z: -7.5, sx: 0.72, sy: 1.85, sz: 4.2, visualHeight: 2.55, kind: 'shopfront', tenant: 'herbal_pharmacy', cluster: 'west_unpaid' },
+    { id: 'shop_w_2', cz: -2, side: -1, x: -10.42, z: -2.5, sx: 0.72, sy: 1.85, sz: 4.2, visualHeight: 2.55, kind: 'shopfront', tenant: 'tong_ren_tang', cluster: 'west_unpaid' },
+    { id: 'shop_w_3', cz: -2, side: -1, x: -10.42, z: 2.5, sx: 0.72, sy: 1.85, sz: 4.2, visualHeight: 2.55, kind: 'shopfront', tenant: 'pop_pop_rangers', cluster: 'west_unpaid' },
+    { id: 'shop_w_4', cz: -2, side: -1, x: -10.42, z: 7.5, sx: 0.72, sy: 1.85, sz: 4.2, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_cosmetics', cluster: 'west_unpaid' },
+    { id: 'shop_w_5', cz: -1, side: -1, x: -10.42, z: -5, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_snacks', cluster: 'west_unpaid' },
+    { id: 'shop_w_6', cz: -1, side: -1, x: -10.42, z: 0.5, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_convenience', cluster: 'west_unpaid' },
+
+    // Cluster 3 — Argyle SE Unpaid (cz = +1..+3, +X): Hang Seng 4-bay ATM + 4 SE shops (7-ELEVEN, 美心西餅)
+    { id: 'bank_hang_seng', cz: 1, side: 1, x: 10.42, z: 0, sx: 0.72, sy: 1.85, sz: 5.4, visualHeight: 2.55, kind: 'bank_hangseng', tenant: 'hang_seng_bank', cluster: 'argyle_se_unpaid' },
+    { id: 'shop_se_711', cz: 1, side: 1, x: 10.42, z: 6.2, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'seven_eleven', cluster: 'argyle_se_unpaid' },
+    { id: 'shop_se_maxims', cz: 2, side: 1, x: 10.42, z: 5.2, sx: 0.72, sy: 1.85, sz: 4, visualHeight: 2.55, kind: 'shopfront', tenant: 'maxims_cakes', cluster: 'argyle_se_unpaid' },
+    { id: 'shop_se_3', cz: 2, side: 1, x: 10.42, z: 9.6, sx: 0.72, sy: 1.85, sz: 4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_herbal', cluster: 'argyle_se_unpaid' },
+    { id: 'shop_se_4', cz: 3, side: 1, x: 10.42, z: -7.5, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_retail', cluster: 'argyle_se_unpaid' },
+
+    // Cluster 4 — South Exit E Unpaid (cz = +3..+4, clear of Exit E1 & E2 portals)
+    { id: 'shop_e_se_1', cz: 3, side: 1, x: 10.42, z: 7.4, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_bakery', cluster: 'south_e_unpaid' },
+    { id: 'shop_e_sw_1', cz: 3, side: -1, x: -10.42, z: 5.5, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'seven_eleven', cluster: 'south_e_unpaid' },
+    { id: 'shop_e_nw', cz: 4, side: -1, x: -10.42, z: -6.8, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'maxims_cakes', cluster: 'south_e_unpaid' },
+    { id: 'shop_e_ne', cz: 4, side: 1, x: 10.42, z: -6.8, sx: 0.72, sy: 1.85, sz: 4.4, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_snacks', cluster: 'south_e_unpaid' },
+    { id: 'shop_e_sw_2', cz: 4, side: -1, x: -10.42, z: 6.4, sx: 0.72, sy: 1.85, sz: 4.2, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_retail', cluster: 'south_e_unpaid' },
+    { id: 'shop_e_se_2', cz: 4, side: 1, x: 10.42, z: 6.4, sx: 0.72, sy: 1.85, sz: 4.2, visualHeight: 2.55, kind: 'shopfront', tenant: 'kiosk_herbal', cluster: 'south_e_unpaid' },
+];
+
+// 8 perimeter C3025 fare-gate banks totaling 49 gates (official Mong Kok spec),
+// each with at least one 1.36 m wide accessible lane (>= 1.25 m, smooth for PLAYER_RADIUS = 0.50 m).
+export const L1_FARE_GATE_BANKS = [
+    {
+        id: 'bank_1_ne',
+        cz: -3,
+        orientation: 'ew',
+        axisCoord: -4,
+        spanMin: 2.25,
+        spanMax: 6.09,
+        depth: 1.6,
+        wideLanes: [3.65],
+        wideClear: 1.36,
+        gateCount: 5,
+        entryDir: '+z',
+        label: 'North-East Entry Bank #1 (c29-c34)',
+    },
+    {
+        id: 'bank_2_mid_east',
+        cz: -2,
+        orientation: 'ns',
+        axisCoord: 6,
+        spanMin: 1.5,
+        spanMax: 6.3,
+        depth: 1.6,
+        wideLanes: [3.75],
+        wideClear: 1.36,
+        gateCount: 4,
+        entryDir: '-x',
+        label: 'Mid-East Bank #2',
+    },
+    {
+        id: 'bank_3_nw',
+        cz: -3,
+        orientation: 'ns',
+        axisCoord: -6,
+        spanMin: -6.6,
+        spanMax: 6.6,
+        depth: 1.6,
+        wideLanes: [0],
+        wideClear: 1.36,
+        gateCount: 10,
+        entryDir: '+x',
+        label: 'North-West Long Bank #3',
+    },
+    {
+        id: 'bank_4_central_east',
+        cz: 0,
+        orientation: 'ns',
+        axisCoord: 6,
+        spanMin: -5.8,
+        spanMax: 1,
+        depth: 1.6,
+        wideLanes: [-2.4],
+        wideClear: 1.36,
+        gateCount: 5,
+        entryDir: '-x',
+        label: 'Central-East Bank #4',
+    },
+    {
+        id: 'bank_5_central_west',
+        cz: 0,
+        orientation: 'ns',
+        axisCoord: -6,
+        spanMin: -6,
+        spanMax: 0.8,
+        depth: 1.6,
+        wideLanes: [-2.6],
+        wideClear: 1.36,
+        gateCount: 6,
+        entryDir: '+x',
+        label: 'Central-West Bank #5 (c54)',
+    },
+    {
+        id: 'bank_6_argyle_east',
+        cz: 2,
+        orientation: 'ns',
+        axisCoord: 6,
+        spanMin: -6,
+        spanMax: 0,
+        depth: 1.6,
+        wideLanes: [-3],
+        wideClear: 1.36,
+        gateCount: 5,
+        entryDir: '-x',
+        label: 'Argyle-East Bank #6 (Exit D)',
+    },
+    {
+        id: 'bank_7_argyle_west',
+        cz: 2,
+        orientation: 'ns',
+        axisCoord: -6,
+        spanMin: -6,
+        spanMax: 0,
+        depth: 1.6,
+        wideLanes: [-3],
+        wideClear: 1.36,
+        gateCount: 5,
+        entryDir: '+x',
+        label: 'Argyle-West Bank #7 (Exit C)',
+    },
+    {
+        id: 'bank_8_south_end',
+        cz: 3,
+        orientation: 'ew',
+        axisCoord: -5.5,
+        spanMin: -6.09,
+        spanMax: 6.09,
+        depth: 1.6,
+        wideLanes: [-3.65, 3.65],
+        wideClear: 1.36,
+        gateCount: 9,
+        entryDir: '-z',
+        label: 'South-End Closing Bank #8 (Exit E)',
+    },
+];
+
+// Watertight perimeter barriers connecting all 8 fare-gate banks & 2 East CSC booths:
+// East boundary uses perforated brushed-stainless panels (c33-c45); West boundary uses 3-bar tubular railings (c35, c48-c54).
+export const L1_BARRIER_SEGMENTS = [
+    // cz = -4: North Paid closing partition + NW Paid Toilets West wall + West 3-bar rail + NE Car 1 service core wall
+    { cz: -4, orientation: 'ew', xMin: -6.09, xMax: 2.45, zMin: -4.3, zMax: -4.1, height: CEILING_HEIGHT, style: 'solid_partition' },
+    { cz: -4, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -4.1, zMax: -0.55, height: CEILING_HEIGHT, style: 'solid_partition' },
+    { cz: -4, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -0.55, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+    { cz: -4, orientation: 'ns', xMin: 2.25, xMax: 2.45, zMin: -4.1, zMax: 7.5, height: CEILING_HEIGHT, style: 'service_wall' },
+    { cz: -4, orientation: 'ns', xMin: 2.25, xMax: 2.45, zMin: 7.5, zMax: 12, height: 1.1, style: 'perforated_steel' },
+
+    // cz = -3: NE indent meeting Bank #1 + East perforated fence + West 3-bar rail flanking Bank #3
+    { cz: -3, orientation: 'ns', xMin: 2.25, xMax: 2.45, zMin: -12, zMax: -4.8, height: 1.1, style: 'perforated_steel' },
+    { cz: -3, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -3.2, zMax: 12, height: 1.1, style: 'perforated_steel' },
+    { cz: -3, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: -6.6, height: 1.1, style: 'three_bar_rail' },
+    { cz: -3, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: 6.6, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+
+    // cz = -2: West 3-bar rail fronting 6 West shops + East perforated fence flanking Bank #2
+    { cz: -2, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+    { cz: -2, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: 1.5, height: 1.1, style: 'perforated_steel' },
+    { cz: -2, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: 6.3, zMax: 12, height: 1.1, style: 'perforated_steel' },
+
+    // cz = -1: West 3-bar rail + East perforated fence meeting Central-East Circular CSC (z ∈ [-6.7, -4.3])
+    { cz: -1, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+    { cz: -1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: -6.7, height: 1.1, style: 'perforated_steel' },
+    { cz: -1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -4.3, zMax: 12, height: 1.1, style: 'perforated_steel' },
+
+    // cz = 0: West 3-bar rail flanking Bank #5 (c54) + East perforated fence flanking Bank #4
+    { cz: 0, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: -6, height: 1.1, style: 'three_bar_rail' },
+    { cz: 0, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: 0.8, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+    { cz: 0, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: -5.8, height: 1.1, style: 'perforated_steel' },
+    { cz: 0, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: 1, zMax: 12, height: 1.1, style: 'perforated_steel' },
+
+    // cz = +1: West 3-bar rail + East perforated fence meeting Main Oval Argyle CSC (z ∈ [+2.9, +6.1])
+    { cz: 1, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+    { cz: 1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: 2.9, height: 1.1, style: 'perforated_steel' },
+    { cz: 1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: 6.1, zMax: 12, height: 1.1, style: 'perforated_steel' },
+
+    // cz = +2: West 3-bar rail flanking Bank #7 (Exit C) + East perforated fence flanking Bank #6 (Exit D)
+    { cz: 2, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: -6, height: 1.1, style: 'three_bar_rail' },
+    { cz: 2, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: 0, zMax: 12, height: 1.1, style: 'three_bar_rail' },
+    { cz: 2, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: -6, height: 1.1, style: 'perforated_steel' },
+    { cz: 2, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: 0, zMax: 12, height: 1.1, style: 'perforated_steel' },
+
+    // cz = +3: Paid Area North stub closing cleanly into South-End Bank #8 (z = -5.5, north edge -6.3)
+    { cz: 3, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: -6.3, height: 1.1, style: 'three_bar_rail' },
+    { cz: 3, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: -6.3, height: 1.1, style: 'perforated_steel' },
+];
+
+// Transverse East-West L1 luminaire grid matching the 90°-corrected aluminum slatted concourse ceiling.
+export const L1_CEILING_LIGHT_GRID = {
+    xBays: [-7.8, -2.6, 2.6, 7.8],
+    luminaireZRows: [-10.5, -7.5, -4.5, -1.5, 1.5, 4.5, 7.5, 10.5],
+    fixtureZRows: [-9, -3, 3, 9],
+    pitchZ: 3,
+};
+
+export function getFareGateSolidSegments(bank) {
+    const halfClear = bank.wideClear / 2;
+    const sortedLanes = [...bank.wideLanes].sort((a, b) => a - b);
+    const segments = [];
+    let cursor = bank.spanMin;
+    for (const laneCenter of sortedLanes) {
+        const segEnd = laneCenter - halfClear;
+        if (segEnd - cursor > 0.05) {
+            segments.push({ min: cursor, max: segEnd, len: segEnd - cursor, mid: (cursor + segEnd) / 2 });
+        }
+        cursor = laneCenter + halfClear;
+    }
+    if (bank.spanMax - cursor > 0.05) {
+        segments.push({ min: cursor, max: bank.spanMax, len: bank.spanMax - cursor, mid: (cursor + bank.spanMax) / 2 });
+    }
+    return segments;
+}
+
+function addL1FareGateBankBlocks(blocks, cz) {
+    const gateHeight = 1.05;
+    for (const bank of L1_FARE_GATE_BANKS) {
+        if (bank.cz !== cz) continue;
+        for (const seg of getFareGateSolidSegments(bank)) {
+            if (bank.orientation === 'ew') {
+                blocks.push(makeBlock(seg.mid, Y_L1, bank.axisCoord, seg.len, gateHeight, bank.depth, 'fare_gates', 'L1'));
+            } else {
+                blocks.push(makeBlock(bank.axisCoord, Y_L1, seg.mid, bank.depth, gateHeight, seg.len, 'fare_gates', 'L1'));
+            }
+        }
+    }
+}
+
+function addL1BarrierBlocks(blocks, cz) {
+    for (const seg of L1_BARRIER_SEGMENTS) {
+        if (seg.cz !== cz) continue;
+        const cx = (seg.xMin + seg.xMax) / 2;
+        const czPos = (seg.zMin + seg.zMax) / 2;
+        blocks.push(makeBlock(cx, Y_L1, czPos, seg.xMax - seg.xMin, seg.height, seg.zMax - seg.zMin, 'paid_barrier', 'L1'));
+    }
+}
+
+function addL1LandmarkBlocks(blocks, cz) {
+    if (cz === L1_PAID_TOILET_BOX.cz) {
+        const t = L1_PAID_TOILET_BOX;
+        blocks.push(makeBlock(t.x, Y_L1, t.z, t.sx, t.sy, t.sz, 'public_toilets', 'L1'));
+    }
+    if (cz === L1_STREET_LIFT_ALCOVE.cz) {
+        const s = L1_STREET_LIFT_ALCOVE;
+        blocks.push(makeBlock(s.x, Y_L1, s.z, s.sx, s.sy, s.sz, 'street_lift', 'L1'));
+    }
+    if (cz === L1_LIFT_SHAFT.cz) {
+        const l = L1_LIFT_SHAFT;
+        blocks.push(makeBlock(l.x, Y_L1, l.z, l.sx, l.sy, l.sz, 'lift_shaft', 'L1'));
+    }
+    for (const csc of L1_CSC_BOOTHS) {
+        if (csc.cz === cz) {
+            blocks.push(makeBlock(csc.x, Y_L1, csc.z, csc.sx, csc.sy, csc.sz, 'customer_service', 'L1'));
+        }
+    }
+    for (const bank of L1_TICKET_BANKS) {
+        if (bank.cz === cz) {
+            blocks.push(makeBlock(bank.x, Y_L1, bank.z, bank.sx, bank.sy, bank.sz, 'ticket_bank', 'L1'));
+        }
+    }
+    for (const shop of L1_SHOP_PLACEMENTS) {
+        if (shop.cz === cz) {
+            blocks.push(makeBlock(shop.x, Y_L1, shop.z, shop.sx, shop.sy, shop.sz, shop.kind, 'L1'));
+        }
+    }
 }
 
 function addConcoursePerimeterWalls(blocks, cz) {
@@ -716,101 +1128,23 @@ function addConcoursePerimeterWalls(blocks, cz) {
     }
 }
 
-function addConcourseZoneDetails(blocks, archetype) {
-    const shopX = CONCOURSE_HALF_WIDTH - 0.35;
-    const ticketX = CONCOURSE_HALF_WIDTH - 0.3;
-
-    if (archetype === 'station_north_end') {
-        blocks.push(
-            makeBlock(-9.6, Y_L1, -6.6, 2.4, 3, 4.6, 'public_toilets', 'L1'),
-            makeBlock(-shopX, Y_L1, 6.8, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, 6.8, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-        );
-        return;
-    }
-
-    if (archetype === 'station_north_gates') {
-        addFareGateBankBlocks(blocks, -6);
-        blocks.push(
-            makeBlock(ticketX, Y_L1, -9.2, 0.6, 1.85, 3.8, 'ticket_bank', 'L1'),
-            makeBlock(-shopX, Y_L1, 4.5, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, 4.5, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-        );
-        return;
-    }
-
-    if (archetype === 'station_core') {
-        blocks.push(makeBlock(0, Y_L1, 0, 3.2, CEILING_HEIGHT, 3.6, 'lift_shaft', 'L1'));
-    }
-
-    if (archetype === 'station_north_mid' || archetype === 'station_core' || archetype === 'station_hero') {
-        for (const sz of [-6, 6]) {
-            blocks.push(
-                makeBlock(-shopX, Y_L1, sz, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-                makeBlock(shopX, Y_L1, sz, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            );
-        }
-        return;
-    }
-
-    if (archetype === 'station_south_gates') {
-        addFareGateBankBlocks(blocks, 9.6, { westCsc: true });
-        blocks.push(
-            makeBlock(-7.8, Y_L1, 9.6, 3.6, 2.65, 2.1, 'customer_service', 'L1'),
-            makeBlock(7.6, Y_L1, 5.2, 0.76, 1.88, 0.4, 'station_kiosk', 'L1'),
-            makeBlock(-shopX, Y_L1, -6, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, -6, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, 5.6, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-        );
-        return;
-    }
-
-    if (archetype === 'station_argyle_hall') {
-        blocks.push(
-            makeBlock(ticketX, Y_L1, 6.4, 0.6, 1.85, 4.4, 'ticket_bank', 'L1'),
-            makeBlock(4.4, Y_L1, 7.6, 0.76, 1.88, 0.4, 'station_kiosk', 'L1'),
-            makeBlock(-shopX, Y_L1, -6.4, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(-shopX, Y_L1, 6.4, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, -6.4, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-        );
-        return;
-    }
-
-    if (archetype === 'station_south_mid') {
-        addFareGateBankBlocks(blocks, -6.5);
-        addFareGateBankBlocks(blocks, 6.5);
-        blocks.push(
-            makeBlock(ticketX, Y_L1, -9.8, 0.6, 1.85, 3.2, 'ticket_bank', 'L1'),
-            makeBlock(-shopX, Y_L1, 0, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, 0, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-        );
-        return;
-    }
-
-    if (archetype === 'station_south_end') {
-        blocks.push(
-            makeBlock(-shopX, Y_L1, -5.5, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(-shopX, Y_L1, 4.5, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-            makeBlock(shopX, Y_L1, -6.5, 0.7, 1.85, 4.4, 'shopfront_bank', 'L1'),
-        );
-    }
-}
-
-function addConcourseDeckBlocks(blocks, cz, archetype) {
+function addConcourseDeckBlocks(blocks, cz) {
     addConcoursePerimeterWalls(blocks, cz);
 
-    // Concourse structural crimson column grid at x = ±5.4, z = ±8
+    // Concourse structural crimson/two-tone column grid at x = ±5.4, z = ±8
     for (const px of [-5.4, 5.4]) {
         for (const pz of [-8, 8]) {
             blocks.push(makeBlock(px, Y_L1, pz, PILLAR_SIZE_X, CEILING_HEIGHT, PILLAR_SIZE_Z, 'pillar', 'L1'));
         }
     }
 
-    addConcourseZoneDetails(blocks, archetype);
+    addL1BarrierBlocks(blocks, cz);
+    addL1FareGateBankBlocks(blocks, cz);
+    addL1LandmarkBlocks(blocks, cz);
 }
 
 function addExitSubwayBlocks(blocks, cx) {
-    const dir = cx; // -1 for West exits (A, C); +1 for East exits (B, D, E)
+    const dir = cx; // -1 for West exits (A, C, E1); +1 for East exits (B, D, E2)
     const wallHeight = CEILING_HEIGHT + EXIT_RAMP_RISE + 0.2; // Contains player up the +2.0 m street stairs
     const corridorLen = HALF_CHUNK + EXIT_SHUTTER_OUTWARD_X - 0.2; // From station boundary (-dir * 12) to shutter
     const corridorCenterX = -dir * (HALF_CHUNK - corridorLen / 2);
@@ -834,7 +1168,7 @@ export function getCollisionBlocks(cx, cz) {
 
     addPlatformDeckBlocks(blocks, cz, Y_L3);
     addPlatformDeckBlocks(blocks, cz, Y_L2);
-    addConcourseDeckBlocks(blocks, cz, archetype);
+    addConcourseDeckBlocks(blocks, cz);
     addVerticalLinkSideBlocks(blocks, cz);
     return blocks;
 }
@@ -902,9 +1236,10 @@ function addPlatformFloorFixtures(fixtures, cz, floorY, links) {
 }
 
 function addConcourseFixtures(fixtures, cz) {
-    for (const fz of [-8, 0, 8]) {
-        for (const fx of [-8.4, -2.8, 2.8, 8.4]) {
-            fixtures.push({ x: fx, y: Y_L1 + 2.94, z: fz, intensity: 0.84, kind: 'concourse' });
+    // Aligned with transverse East-West aluminum slatted ceiling luminaire rows (3.0 m rhythm, 6.0 m fixture pitch).
+    for (const fz of L1_CEILING_LIGHT_GRID.fixtureZRows) {
+        for (const fx of L1_CEILING_LIGHT_GRID.xBays) {
+            fixtures.push({ x: fx, y: Y_L1 + 2.94, z: fz, intensity: 0.68, kind: 'concourse' });
         }
     }
     for (const opening of getExitOpenings(0, cz)) {

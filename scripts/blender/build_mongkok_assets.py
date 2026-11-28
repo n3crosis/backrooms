@@ -37,6 +37,7 @@ EXPLICIT_UV_MATS = {
     "MTR_GateScreen",
     "MTR_ClockHeader",
     "MTR_CCTVScreen",
+    "MTR_AVMScreen",
 }
 
 
@@ -67,6 +68,7 @@ MAT_SPECS = {
     "MTR_HandrailBlack": ((0.03, 0.03, 0.035), 0.0, 0.14, 1.0, None, 0.0),
     "MTR_AnodizedBlack": ((0.055, 0.060, 0.068), 0.50, 0.34, 1.0, None, 0.0),
     "MTR_KioskNavy": ((0.016, 0.024, 0.042), 0.36, 0.24, 1.0, None, 0.0),
+    "MTR_KioskTerracotta": ((0.44, 0.17, 0.12), 0.10, 0.36, 1.0, None, 0.0),
     "MTR_TicketSurround": ((0.77, 0.79, 0.82), 0.28, 0.24, 1.0, None, 0.0),
     "MTR_RubberBlack": ((0.024, 0.025, 0.028), 0.0, 0.78, 1.0, None, 0.0),
     "MTR_FasciaWhite": ((0.92, 0.92, 0.90), 0.06, 0.22, 1.0, None, 0.0),
@@ -88,6 +90,7 @@ MAT_SPECS = {
     "MTR_GatePurple": ((0.52, 0.18, 0.78), 0.10, 0.20, 1.0, (0.36, 0.12, 0.62), 0.55),
     "MTR_GateFlapRed": ((0.72, 0.045, 0.060), 0.06, 0.12, 0.78, None, 0.0),
     "MTR_GateScreen": ((0.76, 0.90, 0.98), 0.0, 0.16, 1.0, (0.84, 0.94, 1.0), 2.2),
+    "MTR_AVMScreen": ((0.72, 0.88, 0.98), 0.0, 0.16, 1.0, (0.80, 0.92, 1.0), 1.8),
     "MTR_LEDGreen": ((0.04, 0.88, 0.30), 0.0, 0.22, 1.0, (0.08, 1.0, 0.38), 3.6),
     "MTR_LEDRed": ((0.96, 0.08, 0.06), 0.0, 0.22, 1.0, (1.0, 0.12, 0.08), 3.6),
     "MTR_WhiteLED": ((0.96, 0.98, 1.0), 0.0, 0.18, 1.0, (1.0, 1.0, 1.0), 2.8),
@@ -97,7 +100,7 @@ MAT_SPECS = {
     "MTR_CoolerHoneycomb": ((0.08, 0.075, 0.070), 0.06, 0.82, 1.0, None, 0.0),
     "MTR_CoolerCyanLED": ((0.12, 0.82, 0.98), 0.0, 0.16, 1.0, (0.18, 0.88, 1.0), 3.2),
     "MTR_ScreenSlot": ((0.12, 0.36, 0.74), 0.0, 0.20, 1.0, (0.28, 0.60, 0.98), 1.8),
-    "MTR_TicketFace": ((0.12, 0.24, 0.34), 0.05, 0.24, 1.0, (0.65, 0.78, 0.86), 0.85),
+    "MTR_TicketFace": ((0.88, 0.90, 0.92), 0.04, 0.24, 1.0, (0.86, 0.90, 0.94), 0.45),
     "MTR_SignFace": ((0.16, 0.20, 0.22), 0.0, 0.28, 1.0, (0.88, 0.91, 0.90), 0.95),
     "MTR_HeaderStrip": ((0.92, 0.92, 0.90), 0.04, 0.26, 1.0, (0.35, 0.35, 0.34), 0.35),
     "MTR_ClockFace": ((0.032, 0.036, 0.042), 0.0, 0.28, 1.0, None, 0.0),
@@ -986,202 +989,170 @@ def build_escalator():
     return ab
 
 
-# --------------------------------------------------------------------- 4. 2024-2026 Mong Kok C3025 Contactless / QR / Octopus Fare Gate
-# Grounded 1:1 in ref_c3025_visa.jpg, ref_c3025_promo.jpg, and user video u_024:
-# - Brushed-stainless cabinet (0.28 m W x 1.54 m L x 0.99 m H) with TWO true see-through clear-glass side cutout windows
-# - 180-deg transparent clear-glass swing barrier wings (MTR_BalustradeGlass) replacing old solid red plastic flaps
-# - Authentic C3025 front/rear contactless color stack:
-#     * Top direction hood with glowing green UP arrow (entry) / red X (rear)
-#     * Vibrant PURPLE sloped QR scanner fascia with recessed dark optical QR pocket
-#     * Bright YELLOW horizontal divider bar
-#     * Sloped SKY-CYAN contactless EMV/Octopus NFC reader with circular dark tap pad
-#     * Lower SKY-CYAN vertical front panel with dark square lane box + glowing green diagonal arrow / red X
-# - Preserved recessed angled top LCD screens (MTR_GateScreen, tilt 36 deg, normal.z = 0.809 >= 0.6) for resources.js!
+# --------------------------------------------------------------------- 4. 2025 Mong Kok C3025 Contactless / QR / Octopus Fare Gate
+# Grounded 1:1 in 1080p walkthrough frames (hd_30, extra_02m28.0s_csc.png, c31-c33, c54):
+# - Brushed-stainless trapezoidal cabinet (~0.28m W x 1.82m L x 1.00m body H, 1.24m prism peak)
+# - True recessed clear-glass side body window inset cleanly along both long sides (extra_02m28.0s_csc.png)
+# - Iconic tall angled triangular-prism top LCD hood (Z = 1.24m peak, 42 deg slope -> normal.z = 0.746 >= 0.6)
+#   framed by a glowing white LED contour bar tracing the prism ridge (c32-c33) + 0..1 UV MTR_GateScreen quad
+# - Top horizontal entry deck with crisp yellow-orange Octopus card tap reader pad (MTR_OctopusYellow)
+# - Entry face (-Y): purple angled QR scanner bezel w/ lit optical recess -> thin yellow accent bar ->
+#   sky-cyan EMV tap face w/ circular dark tap icon -> lower black indicator panel w/ glowing green ↙ arrow
+# - Rear/exit face (+Y): matte dark-navy housing w/ yellow accent stripe + lower glowing red X (c54)
+# - Bold yellow-framed clear polycarbonate swing wing flap on +X (matching chunk.js FARE_GATE_* convention!)
 def build_fare_gate():
-    ab = AssetBuilder("MTR_Fare_Gate", smooth_angle_deg=44.0)
+    ab = AssetBuilder("MTR_Fare_Gate", smooth_angle_deg=42.0)
     steel = ab.bm("MTR_GateSteel")
-    dark_steel = ab.bm("MTR_SteelDark")
     dark = ab.bm("MTR_AnodizedBlack")
     navy = ab.bm("MTR_KioskNavy")
     qr_glass = ab.bm("MTR_HandrailBlack")
     rubber = ab.bm("MTR_RubberBlack")
     glass = ab.bm("MTR_BalustradeGlass")
-    white = ab.bm("MTR_FasciaWhite")
     white_led = ab.bm("MTR_WhiteLED")
     screen = ab.bm("MTR_GateScreen")
     octo_yellow = ab.bm("MTR_OctopusYellow")
     orange = ab.bm("MTR_OctopusOrange")
-    blue = ab.bm("MTR_OctopusBlue")
     sky_cyan = ab.bm("MTR_GateSkyCyan")
     purple = ab.bm("MTR_GatePurple")
     green = ab.bm("MTR_LEDGreen")
     red_led = ab.bm("MTR_LEDRed")
 
-    # 1. Clean dark recessed floor toe-kick plinth (Z = 0.000..0.088 m)
-    add_beveled_box(rubber, (0.0, 0.0, 0.012), (0.244, 1.48, 0.024), bevel=0.004, segments=1)
-    add_beveled_box(dark, (0.0, 0.0, 0.056), (0.232, 1.44, 0.064), bevel=0.005, segments=2)
+    def add_contour_bar(bm, x_pos, y0, z0, y1, z1, width_x=0.011, thick=0.011):
+        dy = y1 - y0
+        dz = z1 - z0
+        length = math.hypot(dy, dz)
+        ang = math.atan2(dz, dy)
+        rot = Matrix.Rotation(ang, 3, "X")
+        add_box(bm, (x_pos, 0.5 * (y0 + y1), 0.5 * (z0 + z1)), (width_x, length + thick * 0.5, thick), rot=rot)
 
-    # 2. Segmented Brushed-Stainless C3025 Cabinet with TWO True See-Through Clear-Glass Side Cutout Windows!
-    # Lower solid stainless base beam (Z = 0.088..0.356 m, Y = -0.76..+0.76)
-    add_beveled_box(steel, (0.0, 0.0, 0.222), (0.280, 1.52, 0.268), bevel=0.012, segments=2)
-    # Upper solid stainless deck beam (Z = 0.764..0.976 m, Y = -0.72..+0.72)
-    add_beveled_box(steel, (0.0, 0.0, 0.870), (0.280, 1.44, 0.212), bevel=0.014, segments=2)
-    # Front pillar (Y = -0.76..-0.43), Center wing-hinge pillar (Y = -0.09..+0.09), Rear pillar (Y = +0.43..+0.76)
-    add_beveled_box(steel, (0.0, -0.595, 0.560), (0.280, 0.330, 0.436), bevel=0.010, segments=2)
-    add_beveled_box(steel, (0.0, 0.000, 0.560), (0.280, 0.180, 0.436), bevel=0.010, segments=2)
-    add_beveled_box(steel, (0.0, 0.595, 0.560), (0.280, 0.330, 0.436), bevel=0.010, segments=2)
+    # 1. Recessed dark rubber floor kickplate plinth (Z = 0.000..0.082 m)
+    add_box(rubber, (0.0, 0.0, 0.012), (0.246, 1.76, 0.024))
+    add_box(dark, (0.0, 0.0, 0.053), (0.236, 1.72, 0.058))
 
-    # Twin recessed clear-glass side cutout windows (Y = -0.43..-0.09 and +0.09..+0.43, Z = 0.356..0.764)
-    for wy in (-0.260, 0.260):
-        # Dark anodized perimeter glazing channel framing each see-through cutout
-        add_box(dark, (0.0, wy, 0.364), (0.268, 0.332, 0.018))
-        add_box(dark, (0.0, wy, 0.756), (0.268, 0.332, 0.018))
-        add_box(dark, (0.0, wy - 0.160, 0.560), (0.268, 0.016, 0.396))
-        add_box(dark, (0.0, wy + 0.160, 0.560), (0.268, 0.016, 0.396))
-        # Twin flush clear-glass side panes creating an authentic transparent hollow cabinet bay
-        for sx in (-1, 1):
-            add_box(glass, (sx * 0.124, wy, 0.560), (0.012, 0.308, 0.376))
+    # 2. Brushed-Stainless Trapezoidal Cabinet Frame (0.28m W x 1.82m L) with Recessed Clear-Glass Side Windows
+    # Lower solid stainless sill beam (Z = 0.082..0.278, Y = -0.89..+0.89)
+    add_beveled_box(steel, (0.0, 0.0, 0.180), (0.280, 1.78, 0.196), bevel=0.008, segments=1)
+    # Front & rear stainless vertical end piers framing the full-length clear-glass side body window
+    add_beveled_box(steel, (0.0, -0.705, 0.540), (0.280, 0.370, 0.524), bevel=0.007, segments=1)
+    add_beveled_box(steel, (0.0, 0.705, 0.540), (0.280, 0.370, 0.524), bevel=0.007, segments=1)
+    # Slim recessed internal vertical hinge column centered inside the hollow glass window bay
+    add_box(steel, (0.0, 0.0, 0.540), (0.200, 0.076, 0.520))
 
-    # Recessed optical passenger IR sensors along brushed stainless pillars
+    # Recessed clear-glass side body windows along both long sides (Y = -0.52..+0.52, Z = 0.278..0.802, extra_02m28.0s!)
+    add_box(dark, (0.0, 0.0, 0.287), (0.264, 1.04, 0.018))
+    add_box(dark, (0.0, 0.0, 0.793), (0.264, 1.04, 0.018))
+    add_box(dark, (0.0, -0.511, 0.540), (0.264, 0.018, 0.488))
+    add_box(dark, (0.0, 0.511, 0.540), (0.264, 0.018, 0.488))
     for sx in (-1, 1):
-        for oy in (-0.56, 0.0, 0.56):
-            add_cylinder(dark_steel, (sx * 0.138, oy, 0.52), (sx * 0.145, oy, 0.52), 0.013, segs=10)
-            add_cylinder(rubber, (sx * 0.143, oy, 0.52), (sx * 0.148, oy, 0.52), 0.0085, segs=10)
+        add_box(glass, (sx * 0.124, 0.0, 0.540), (0.010, 1.004, 0.488))
 
-    # 3. Brushed-stainless top console shoulder rails, dark deck inlay & centered top Octopus tap pad
+    # Upper stainless trapezoidal deck beam (strictly convex YZ contour extruded along X, Z = 0.802..0.990)
+    # Front bevel slopes cleanly behind the proud purple QR scanner hood so zero steel clips the QR face!
+    upper_deck_yz = [
+        (-0.88, 0.802),
+        (0.89, 0.802),
+        (0.89, 0.990),
+        (-0.36, 0.990),
+        (-0.80, 0.956),
+        (-0.84, 0.930),
+    ]
+    add_extruded_profile(steel, upper_deck_yz, depth=0.280, axis="X", center=(0.0, 0.0, 0.0), bevel=0.005, bevel_segs=1)
+
+    # Iconic tall angled triangular-prism top LCD hood rising to Z = 1.240 m peak (strictly convex YZ trapezoid!)
+    prism_yz = [
+        (-0.36, 0.990),
+        (0.16, 0.990),
+        (0.02, 1.240),
+        (-0.08, 1.240),
+    ]
+    add_extruded_profile(steel, prism_yz, depth=0.278, axis="X", center=(0.0, 0.0, 0.0), bevel=0.005, bevel_segs=1)
+
+    # 3. Top Horizontal Deck Inlays, Yellow-Orange Octopus Tap Pad & Angled Prism LCD Screen (MTR_GateScreen)
+    deck_tilt = math.atan2(0.034, 0.44)  # gentle 4.4 deg ergonomic forward deck slope
+    rot_deck = Matrix.Rotation(deck_tilt, 3, "X")
+    add_box(dark, (0.0, -0.580, 0.976), (0.214, 0.436, 0.012), rot=rot_deck)
+    add_box(dark, (0.0, 0.510, 0.994), (0.214, 0.700, 0.010))
+    # Crisp rectangular yellow-orange Octopus card tap reader pad on entry horizontal deck (c32-c33)
+    add_box(octo_yellow, (0.0, -0.590, 0.985), (0.158, 0.148, 0.009), rot=rot_deck)
+    add_box(orange, (0.0, -0.590, 0.991), (0.114, 0.056, 0.004), rot=rot_deck)
+
+    # Angled triangular-prism LCD bezel & UV-mapped status screen (slope 41.76 deg -> normal.z = 0.746 >= 0.6!)
+    prism_slope_ang = math.atan2(1.240 - 0.990, -0.08 - (-0.36))
+    rot_prism = Matrix.Rotation(prism_slope_ang, 3, "X")
+    prism_mid = Vector((0.0, -0.220, 1.115))
+    prism_n = (rot_prism @ Vector((0.0, 0.0, 1.0))).normalized()
+    add_box(dark, prism_mid + prism_n * 0.008, (0.244, 0.368, 0.016), rot=rot_prism)
+    add_box(dark, (0.0, -0.030, 1.244), (0.244, 0.108, 0.010))
+    # Clean 0..1 UV-mapped angled front/top status LCD quad (3mm proud of dark bezel, zero z-fighting)
+    scr_hw, scr_hh = 0.088, 0.118
+    p0 = prism_mid + rot_prism @ Vector((-scr_hw, -scr_hh, 0.019))
+    p1 = prism_mid + rot_prism @ Vector((scr_hw, -scr_hh, 0.019))
+    p2 = prism_mid + rot_prism @ Vector((scr_hw, scr_hh, 0.019))
+    p3 = prism_mid + rot_prism @ Vector((-scr_hw, scr_hh, 0.019))
+    add_uv_quad(screen, p0, p1, p2, p3)
+
+    # 4. Bright Glowing White LED Contour Bar tracing top deck & triangular prism ridge on both sides (c32-c33!)
     for sx in (-1, 1):
-        add_beveled_box(steel, (sx * 0.114, 0.0, 0.982), (0.042, 1.38, 0.018), bevel=0.005, segments=2)
-    add_beveled_box(dark, (0.0, 0.0, 0.980), (0.178, 1.32, 0.012), bevel=0.003, segments=1)
-    # Top-deck circular Octopus card reader pad at cabinet center (Y = 0.0, cleanly between the two angled screens)
-    add_beveled_cylinder(dark, (0.0, 0.0, 0.984), (0.0, 0.0, 0.996), 0.078, segs=18, bevel=0.003, bevel_segs=1)
-    add_beveled_cylinder(octo_yellow, (0.0, 0.0, 0.995), (0.0, 0.0, 1.004), 0.068, segs=18, bevel=0.002, bevel_segs=1)
-    add_beveled_cylinder(orange, (0.0, 0.0, 1.003), (0.0, 0.0, 1.010), 0.044, segs=16, bevel=0.002, bevel_segs=1)
-    add_cylinder(blue, (0.0, 0.0, 1.009), (0.0, 0.0, 1.014), 0.018, segs=12)
+        lx = sx * 0.137
+        add_contour_bar(white_led, lx, -0.80, 0.961, -0.36, 0.995)
+        add_contour_bar(white_led, lx, -0.36, 0.995, -0.08, 1.246)
+        add_contour_bar(white_led, lx, -0.08, 1.246, 0.02, 1.246)
+        add_contour_bar(white_led, lx, 0.02, 1.246, 0.16, 0.995)
+        # Crisp vertical glowing white LED front edge strips flanking lower entry cyan panel (c31-c32)
+        add_box(white_led, (sx * 0.127, -0.907, 0.312), (0.009, 0.009, 0.386))
 
-    # 4. Preserved RECESSED ANGLED TOP LCD SCREEN HOUSINGS (tilt 36 deg, normal.z = 0.809 >= 0.6 -> resources.js!)
-    for sy, dir_sign in ((-0.315, -1), (0.315, 1)):
-        r_m = Matrix.Rotation(math.radians(-36 * dir_sign), 3, "X")
-        cowl_center = Vector((0.0, sy, 0.992))
-        normal_n = (r_m @ Vector((0.0, 0.0, 1.0))).normalized()
-        add_beveled_box(dark, (0.0, sy - dir_sign * 0.016, 0.990), (0.228, 0.146, 0.044), bevel=0.008, segments=2)
-        add_beveled_box(dark, cowl_center, (0.228, 0.174, 0.038), bevel=0.009, segments=2, rot=r_m)
-        add_beveled_box(dark_steel, cowl_center + normal_n * 0.018, (0.194, 0.140, 0.012), bevel=0.002, segments=1, rot=r_m)
-        scr_hw, scr_hh = 0.090, 0.062
-        frame_z = 0.028
-        add_box(dark, cowl_center + r_m @ Vector((0.0, scr_hh + 0.004, frame_z)), (0.194, 0.008, 0.009), rot=r_m)
-        add_box(dark, cowl_center + r_m @ Vector((0.0, -(scr_hh + 0.004), frame_z)), (0.194, 0.008, 0.009), rot=r_m)
-        add_box(dark, cowl_center + r_m @ Vector((scr_hw + 0.004, 0.0, frame_z)), (0.008, scr_hh * 2.0, 0.009), rot=r_m)
-        add_box(dark, cowl_center + r_m @ Vector((-(scr_hw + 0.004), 0.0, frame_z)), (0.008, scr_hh * 2.0, 0.009), rot=r_m)
-        scr_z = 0.031
-        if dir_sign < 0:
-            p0 = cowl_center + r_m @ Vector((-scr_hw, -scr_hh, scr_z))
-            p1 = cowl_center + r_m @ Vector((scr_hw, -scr_hh, scr_z))
-            p2 = cowl_center + r_m @ Vector((scr_hw, scr_hh, scr_z))
-            p3 = cowl_center + r_m @ Vector((-scr_hw, scr_hh, scr_z))
-        else:
-            p0 = cowl_center + r_m @ Vector((scr_hw, scr_hh, scr_z))
-            p1 = cowl_center + r_m @ Vector((-scr_hw, scr_hh, scr_z))
-            p2 = cowl_center + r_m @ Vector((-scr_hw, -scr_hh, scr_z))
-            p3 = cowl_center + r_m @ Vector((scr_hw, -scr_hh, scr_z))
-        add_uv_quad(screen, p0, p1, p2, p3)
+    # 5. Entry Front Face (-Y, Y = -0.90): Exact 2025 C3025 Contactless Color Stack (c31-c33)
+    # 5A. Purple angled QR scanner bezel tilted upward toward passenger's phone + glowing white optical recess
+    rot_qr = Matrix.Rotation(math.radians(-26), 3, "X")
+    qr_ctr = Vector((0.0, -0.880, 0.864))
+    qr_n = (rot_qr @ Vector((0.0, -1.0, 0.0))).normalized()
+    add_beveled_box(purple, qr_ctr, (0.260, 0.048, 0.164), bevel=0.006, segments=1, rot=rot_qr)
+    add_box(white_led, qr_ctr + qr_n * 0.025, (0.096, 0.008, 0.090), rot=rot_qr)
+    add_box(qr_glass, qr_ctr + qr_n * 0.029, (0.068, 0.008, 0.062), rot=rot_qr)
 
-    # 5. Authentic 2024-2026 Mong Kok C3025 Contactless Front & Rear Nose Stack (ref_c3025_visa.jpg & ref_c3025_promo.jpg!)
-    for dir_sign, is_entry in ((-1, True), (1, False)):
-        # 5A. Top vertical entry-status hood (Z = 0.880..1.045, sits proudly at cabinet nose tip)
-        hood_y = dir_sign * 0.676
-        add_beveled_box(steel, (0.0, hood_y, 0.962), (0.244, 0.112, 0.168), bevel=0.008, segments=2)
-        add_box(dark, (0.0, dir_sign * 0.733, 0.964), (0.162, 0.008, 0.124))
-        led_top_y = dir_sign * 0.740
-        if is_entry:
-            # Crisp glowing green UP arrow in top hood (ref_c3025_visa.jpg)
-            add_box(green, (0.0, led_top_y, 0.946), (0.024, 0.008, 0.048))
-            up_head = [(-0.038, 0.964), (0.038, 0.964), (0.0, 1.006)]
-            add_extruded_profile(green, up_head, depth=0.008, axis="Y", center=(0.0, led_top_y, 0.0))
-        else:
-            rot_x1 = Matrix.Rotation(math.radians(45), 3, "Y")
-            rot_x2 = Matrix.Rotation(math.radians(-45), 3, "Y")
-            add_box(red_led, (0.0, led_top_y, 0.964), (0.018, 0.008, 0.088), rot=rot_x1)
-            add_box(red_led, (0.0, led_top_y + dir_sign * 0.001, 0.964), (0.018, 0.007, 0.088), rot=rot_x2)
+    # 5B. Thin bright yellow horizontal accent divider bar (Z = 0.742..0.782)
+    add_box(octo_yellow, (0.0, -0.902, 0.762), (0.262, 0.036, 0.038))
 
-        # 5B. Upper Sloped VIBRANT PURPLE QR Code Scanner Module (Z = 0.728..0.878)
-        rot_qr = Matrix.Rotation(math.radians(-16 * dir_sign), 3, "X")
-        qr_ctr = Vector((0.0, dir_sign * 0.764, 0.804))
-        add_beveled_box(purple, qr_ctr, (0.248, 0.046, 0.156), bevel=0.007, segments=2, rot=rot_qr)
-        # Recessed glossy dark optical QR scanner window in center of purple hood
-        qr_n = (rot_qr @ Vector((0.0, dir_sign, 0.0))).normalized()
-        add_beveled_box(dark, qr_ctr + qr_n * 0.022, (0.118, 0.016, 0.084), bevel=0.003, segments=1, rot=rot_qr)
-        add_box(qr_glass, qr_ctr + qr_n * 0.028, (0.096, 0.008, 0.064), rot=rot_qr)
+    # 5C. Sky-cyan contactless EMV tap face with dark circular contactless tap icon (Z = 0.506..0.742)
+    rot_emv = Matrix.Rotation(math.radians(-9), 3, "X")
+    emv_ctr = Vector((0.0, -0.896, 0.624))
+    emv_n = (rot_emv @ Vector((0.0, -1.0, 0.0))).normalized()
+    add_box(navy, emv_ctr, (0.264, 0.036, 0.236), rot=rot_emv)
+    add_box(sky_cyan, emv_ctr + emv_n * 0.019, (0.228, 0.008, 0.222), rot=rot_emv)
+    tap_o = emv_ctr + emv_n * 0.023
+    add_cylinder(dark, tap_o, tap_o + emv_n * 0.009, 0.046, segs=12)
+    add_cylinder(white_led, tap_o + emv_n * 0.008, tap_o + emv_n * 0.011, 0.028, segs=10)
+    add_cylinder(dark, tap_o + emv_n * 0.010, tap_o + emv_n * 0.013, 0.020, segs=10)
 
-        # 5C. Iconic BRIGHT YELLOW Horizontal Divider Strip (Z = 0.692..0.728, ref_c3025_visa.jpg!)
-        add_beveled_box(octo_yellow, (0.0, dir_sign * 0.778, 0.710), (0.252, 0.032, 0.036), bevel=0.004, segments=1)
+    # 5D. Lower sky-cyan front panel + recessed black indicator square + glowing green diagonal arrow ↙
+    add_box(navy, (0.0, -0.892, 0.312), (0.264, 0.032, 0.390))
+    add_box(sky_cyan, (0.0, -0.909, 0.312), (0.234, 0.008, 0.376))
+    add_box(dark, (0.0, -0.914, 0.318), (0.172, 0.010, 0.172))
+    rot_diag = Matrix.Rotation(math.radians(45), 3, "Y")
+    add_box(green, (0.004, -0.921, 0.322), (0.022, 0.007, 0.114), rot=rot_diag)
+    add_box(green, (-0.014, -0.921, 0.276), (0.068, 0.007, 0.020))
+    add_box(green, (-0.040, -0.921, 0.302), (0.020, 0.007, 0.068))
 
-        # 5D. Sloped Deep-Navy Frame + Bright SKY-CYAN Contactless EMV/Visa/Octopus NFC Reader (Z = 0.514..0.690)
-        rot_nfc = Matrix.Rotation(math.radians(-12 * dir_sign), 3, "X")
-        nfc_ctr = Vector((0.0, dir_sign * 0.774, 0.602))
-        nfc_n = (rot_nfc @ Vector((0.0, dir_sign, 0.0))).normalized()
-        add_beveled_box(navy, nfc_ctr, (0.254, 0.040, 0.178), bevel=0.006, segments=2, rot=rot_nfc)
-        # Prominent bright sky-cyan contactless reader face plate cleanly proud of navy surround
-        add_beveled_box(sky_cyan, nfc_ctr + nfc_n * 0.020, (0.194, 0.014, 0.152), bevel=0.003, segments=1, rot=rot_nfc)
-        # Circular matte-black NFC contactless tap target pad with slim luminous cyan rim!
-        tap_o = nfc_ctr + nfc_n * 0.026
-        add_beveled_cylinder(dark, tap_o, tap_o + nfc_n * 0.012, 0.052, segs=18, bevel=0.003, bevel_segs=1)
-        add_cylinder(white_led, tap_o + nfc_n * 0.011, tap_o + nfc_n * 0.014, 0.034, segs=16)
-        add_cylinder(dark, tap_o + nfc_n * 0.013, tap_o + nfc_n * 0.016, 0.028, segs=16)
+    # 6. Opposite / Exit Rear Face (+Y, Y = +0.90): Matte Navy Panel, Yellow Stripe & Glowing Red X (c54!)
+    add_box(navy, (0.0, 0.896, 0.544), (0.258, 0.028, 0.852))
+    add_box(octo_yellow, (0.0, 0.912, 0.758), (0.244, 0.008, 0.032))
+    add_box(dark, (0.0, 0.912, 0.358), (0.172, 0.008, 0.172))
+    rot_x1 = Matrix.Rotation(math.radians(45), 3, "Y")
+    rot_x2 = Matrix.Rotation(math.radians(-45), 3, "Y")
+    add_box(red_led, (0.0, 0.918, 0.358), (0.022, 0.007, 0.112), rot=rot_x1)
+    add_box(red_led, (0.0, 0.919, 0.358), (0.022, 0.006, 0.112), rot=rot_x2)
 
-        # 5E. Lower SKY-CYAN / Deep-Navy Vertical Front Panel with Dark Square Lane Indicator (Z = 0.140..0.514)
-        add_beveled_box(navy, (0.0, dir_sign * 0.768, 0.327), (0.254, 0.034, 0.374), bevel=0.006, segments=2)
-        add_box(sky_cyan, (0.0, dir_sign * 0.785, 0.327), (0.220, 0.008, 0.348))
-        # Slim glowing white vertical side accent edge strips along nose edges
-        for sx in (-1, 1):
-            add_box(white_led, (sx * 0.119, dir_sign * 0.784, 0.327), (0.008, 0.008, 0.340))
-        # Bold recessed dark square lane indicator panel (Z = 0.32..0.48)
-        add_beveled_box(dark, (0.0, dir_sign * 0.790, 0.396), (0.158, 0.012, 0.158), bevel=0.003, segments=1)
-        lane_y = dir_sign * 0.799
-        if is_entry:
-            # Iconic C3025 diagonal green lane arrow pointing down-left toward gate lane (ref_c3025_promo.jpg!)
-            rot_diag = Matrix.Rotation(math.radians(40), 3, "Y")
-            add_box(green, (0.010, lane_y, 0.406), (0.022, 0.008, 0.096), rot=rot_diag)
-            # Arrowhead cheeks at bottom-left tip
-            add_box(green, (-0.012, lane_y, 0.362), (0.058, 0.008, 0.020))
-            add_box(green, (-0.036, lane_y, 0.386), (0.020, 0.008, 0.058))
-        else:
-            rot_x1 = Matrix.Rotation(math.radians(45), 3, "Y")
-            rot_x2 = Matrix.Rotation(math.radians(-45), 3, "Y")
-            add_box(red_led, (0.0, lane_y, 0.396), (0.022, 0.008, 0.110), rot=rot_x1)
-            add_box(red_led, (0.0, lane_y + dir_sign * 0.001, 0.396), (0.022, 0.007, 0.110), rot=rot_x2)
-
-    # 6. Authentic 180-deg TRANSPARENT CLEAR-GLASS SWING BARRIER WING (replaces solid crimson flaps! X = +0.140..+0.405)
-    add_beveled_box(dark, (0.138, 0.0, 0.560), (0.022, 0.064, 0.560), bevel=0.004, segments=1)
-    add_cylinder(steel, (0.146, 0.0, 0.286), (0.146, 0.0, 0.834), 0.017, segs=14)
-    for bz in (0.318, 0.802):
-        add_beveled_cylinder(steel, (0.146, 0.0, bz - 0.020), (0.146, 0.0, bz + 0.020), 0.024, segs=14, bevel=0.003, bevel_segs=1)
-    # Brushed-stainless clamp mounts gripping clear tempered swing glass blade
-    for kz in (0.395, 0.725):
-        add_beveled_box(steel, (0.178, 0.0, kz), (0.068, 0.030, 0.044), bevel=0.004, segments=1)
-
-    wing_xz = [
-        (0.152, 0.312),
-        (0.356, 0.328),
-        (0.394, 0.376),
-        (0.404, 0.448),
-        (0.404, 0.704),
-        (0.394, 0.768),
-        (0.356, 0.810),
-        (0.152, 0.822),
-    ]
-    add_extruded_profile(glass, wing_xz, depth=0.016, axis="Y", center=(0.0, 0.0, 0.0), bevel=0.004, bevel_segs=2)
-    # Crisp horizontal frosted-white safety visibility stripe across center of clear glass swing wing
-    add_box(white, (0.284, 0.0, 0.566), (0.220, 0.019, 0.026))
-    # Subtle dark rubber front protective bumper edge along outer curved wing contour
-    bumper_pts = [
-        (0.356, 0.0, 0.328),
-        (0.394, 0.0, 0.376),
-        (0.404, 0.0, 0.448),
-        (0.404, 0.0, 0.704),
-        (0.394, 0.0, 0.768),
-        (0.356, 0.0, 0.810),
-    ]
-    add_curved_tube(rubber, bumper_pts, 0.0085, segs=8, cap_start=True, cap_end=True)
+    # 7. Bold Yellow-Framed Clear Polycarbonate Wing Flap on +X (matching chunk.js FARE_GATE_* & c32/c33/c54!)
+    add_cylinder(steel, (0.148, 0.0, 0.286), (0.148, 0.0, 0.818), 0.015, segs=10)
+    for kz in (0.355, 0.745):
+        add_box(steel, (0.164, 0.0, kz), (0.036, 0.028, 0.034))
+    # Vivid yellow molded C-frame perimeter wrapping the clear polycarbonate wing panel
+    add_beveled_box(octo_yellow, (0.292, 0.0, 0.795), (0.272, 0.024, 0.034), bevel=0.004, segments=1)
+    add_beveled_box(octo_yellow, (0.292, 0.0, 0.305), (0.272, 0.024, 0.034), bevel=0.004, segments=1)
+    add_beveled_box(octo_yellow, (0.415, 0.0, 0.550), (0.034, 0.024, 0.486), bevel=0.005, segments=1)
+    add_box(octo_yellow, (0.168, 0.0, 0.550), (0.024, 0.022, 0.456))
+    # Crystal-clear polycarbonate inner wing panel cleanly recessed inside yellow perimeter frame
+    add_box(glass, (0.289, 0.0, 0.550), (0.218, 0.012, 0.456))
 
     return ab
 
@@ -1611,125 +1582,226 @@ def build_emergency_phone():
     return ab
 
 
-# --------------------------------------------------------------------- 10. MTR Ticket & Octopus Kiosk (u_021 @ 01:40!)
-# Authentic HK MTR modular concourse ticket kiosk:
-# - Crisp brushed satin light-silver/off-white outer architectural surround cheeks, pilasters, canopy & lower fascia
-#   (MTR_TicketSurround: (0.77, 0.79, 0.82), metallic 0.28, roughness 0.24) — crisp subtle contrast against bright white recess!
-# - Sculpted dark-navy chamfered touchscreen hood (MTR_KioskNavy) + dark shadow-reveal joints cleanly recessed inside pilasters
-# - Preserved MTR_TicketFace 0..1 UV quad on solid dark bezel backing, brushed stainless fascia bezel, grounded Octopus dock,
-#   brushed coin/bill slots & stainless ticket tray with >= 8 mm clearance on every trim layer (ZERO z-fighting!)
+# --------------------------------------------------------------------- 10. Freestanding Slim Tall Ticket Machine (售票增值機, hd_29 & c24-c27)
+# Grounded 1:1 in 1080p walkthrough frames (hd_29_l1_ticket_hall.png, c24, c25, c27):
+# - Slim tall freestanding proportions: 0.62m W x 0.56m D x 1.98m H (NO overhanging canopy!)
+# - Finished on ALL 4 sides including dark-slate chassis & warm muted terracotta rear panel (c24)
+#   so it stands cleanly as a freestanding island 1.5m off the glossy red vitreous enamel wall
+# - Crisp white beveled outer perimeter surround frame (MTR_FasciaWhite) wrapping dark blue-slate face (MTR_KioskNavy)
+# - Upper white bilingual guide panel (MTR_TicketFace -> upper guide half of ticket-kiosk.webp)
+# - Lower angled recessed touchscreen (MTR_ScreenSlot -> lower MTR map half of ticket-kiosk.webp)
+# - Brushed stainless coin/note slots, Octopus yellow/blue tap cradle & recessed stainless ticket-collection tray
 def build_ticket_machine():
     ab = AssetBuilder("MTR_Ticket_Machine", smooth_angle_deg=38.0)
-    surround = ab.bm("MTR_TicketSurround")
-    white = ab.bm("MTR_BenchWhite")
+    white = ab.bm("MTR_FasciaWhite")
     navy = ab.bm("MTR_KioskNavy")
+    terracotta = ab.bm("MTR_KioskTerracotta")
     dark = ab.bm("MTR_AnodizedBlack")
     steel = ab.bm("MTR_Steel")
     dark_steel = ab.bm("MTR_SteelDark")
-    cove = ab.bm("MTR_CoveLight")
+    rubber = ab.bm("MTR_RubberBlack")
     face = ab.bm("MTR_TicketFace")
+    screen = ab.bm("MTR_ScreenSlot")
     octo_yellow = ab.bm("MTR_OctopusYellow")
     orange = ab.bm("MTR_OctopusOrange")
     blue = ab.bm("MTR_OctopusBlue")
     led_green = ab.bm("MTR_LEDGreen")
 
-    # 1. Clean recessed dark-stainless floor kickplate plinth (Z = 0.000..0.094 -> solidly grounded into Z = 0.092 cabinet!)
-    add_beveled_box(dark_steel, (0.0, 0.036, 0.047), (0.700, 0.400, 0.094), bevel=0.006, segments=2)
+    # 1. Recessed dark charcoal floor kickplate plinth (Z = 0.000..0.095 m)
+    add_box(rubber, (0.0, 0.010, 0.012), (0.566, 0.470, 0.024))
+    add_box(dark, (0.0, 0.010, 0.060), (0.556, 0.456, 0.072))
 
-    # 2. Bright Hong Kong MTR Light-Silver / Off-White Outer Architectural Surround Cheeks & Pilasters!
-    # Rear off-white architectural spine tucked cleanly inside cheeks (X = -0.336..+0.336, Y = +0.008..+0.240, Z = 0.092..1.870)
-    add_beveled_box(white, (0.0, 0.124, 0.981), (0.672, 0.232, 1.778), bevel=0.008, segments=2)
-    # Bold full-depth light-silver/off-white outer architectural surround cheeks & front pilasters
-    # (X = ±[0.340..0.432], Y = -0.264..+0.248 -> 18 mm proud in front of recessed dark-navy screen hood!)
+    # 2. Finished Freestanding Rear Housing (ALL 4 sides finished for island placement 1.5m off red wall, c24!)
+    # Dark slate structural rear cabinet (X = -0.296..+0.296, Y = -0.020..+0.260, Z = 0.095..1.945)
+    add_beveled_box(dark_steel, (0.0, 0.120, 1.020), (0.592, 0.280, 1.850), bevel=0.006, segments=1)
+    # Warm painted terracotta rear service panel & subtle rear lock/seam (c24 freestanding back view!)
+    add_beveled_box(terracotta, (0.0, 0.270, 1.015), (0.520, 0.020, 1.780), bevel=0.005, segments=1)
+    add_box(dark, (0.0, 0.282, 0.560), (0.480, 0.004, 0.008))
+    add_cylinder(steel, (0.200, 0.278, 0.920), (0.200, 0.286, 0.920), 0.010, segs=8)
+
+    # 3. Crisp WHITE Beveled Outer Perimeter Surround Frame (MTR_FasciaWhite, 0.62m W x 1.98m H, hd_29!)
+    # Left & right sleek vertical beveled white outer cheeks (X = +/-0.287, Y = -0.270..+0.010)
     for sx in (-1, 1):
-        add_beveled_box(surround, (sx * 0.386, -0.008, 0.981), (0.092, 0.512, 1.778), bevel=0.010, segments=2)
-        # Recessed dark-steel vertical shadow-reveal spline sealing the 4 mm architectural joint cleanly
-        add_box(dark_steel, (sx * 0.338, 0.028, 0.981), (0.008, 0.400, 1.770))
-    # Bright light-silver lower front architectural fascia body below service shelf (Z = 0.092..0.640, front Y = -0.172)
-    add_beveled_box(surround, (0.0, -0.082, 0.366), (0.672, 0.180, 0.548), bevel=0.006, segments=2)
-    # Lower brushed-stainless floor apron rail strictly between pilasters (Z = 0.092..0.132, Y = -0.236..-0.172)
-    add_beveled_box(steel, (0.0, -0.204, 0.112), (0.672, 0.064, 0.040), bevel=0.005, segments=2)
+        add_beveled_box(white, (sx * 0.287, -0.130, 1.038), (0.046, 0.280, 1.884), bevel=0.007, segments=1)
+        # Recessed dark vertical architectural reveal seam between white front frame and dark rear housing
+        add_box(dark, (sx * 0.298, 0.010, 1.020), (0.010, 0.014, 1.840))
+    # Crisp beveled white top crown rail & lower white sill strictly between side cheeks
+    add_beveled_box(white, (0.0, -0.130, 1.957), (0.528, 0.280, 0.046), bevel=0.006, segments=1)
+    add_box(white, (0.0, -0.120, 0.115), (0.528, 0.260, 0.040))
 
-    # 3. Monolithic overhanging satin light-silver top canopy header (Z = 1.878..1.964) on recessed shadow-reveal neck!
-    add_box(dark_steel, (0.0, 0.024, 1.874), (0.836, 0.424, 0.014))
-    add_beveled_box(surround, (0.0, -0.019, 1.921), (0.864, 0.534, 0.086), bevel=0.010, segments=2)
-    # Crisp brushed-stainless front header fascia bar (14 mm proud of canopy front -0.286, embedded 2 mm -> ZERO gap/z-fighting!)
-    add_beveled_box(steel, (0.0, -0.292, 1.921), (0.824, 0.016, 0.048), bevel=0.003, segments=1)
-    # Recessed downward under-visor light strip tucked cleanly behind canopy front lip (>= 8 mm clearance)
-    add_beveled_box(dark, (0.0, -0.220, 1.871), (0.600, 0.044, 0.012), bevel=0.002, segments=1)
-    add_box(cove, (0.0, -0.220, 1.861), (0.570, 0.024, 0.008))
-
-    # 4. Recessed Dark-Navy Chamfered Touchscreen Hood (strictly framed inside bright pilasters X = ±0.336, Z = 0.692..1.848)
-    # Recessed dark-navy upper bay backplate (Y = -0.168..+0.008)
-    add_beveled_box(navy, (0.0, -0.080, 1.270), (0.672, 0.176, 1.156), bevel=0.006, segments=2)
-    # Left & right chamfered dark-navy touchscreen hood cheeks (recessed 18 mm behind bright pilaster front -0.264!)
-    cheek_yz = [
-        (-0.168, 0.715),
-        (-0.168, 1.840),
-        (-0.226, 1.840),
-        (-0.246, 1.814),
-        (-0.246, 1.768),
-        (-0.228, 1.720),
-        (-0.228, 0.768),
-        (-0.244, 0.715),
+    # 4. Dark Blue-Slate Front Faceplate (MTR_KioskNavy) with Angled Ergonomic Touchscreen Bay (hd_29!)
+    # Upper vertical blue-slate surround panel (Z = 1.280..1.934, recessed cleanly at Y = -0.204)
+    add_box(navy, (0.0, -0.112, 1.607), (0.528, 0.184, 0.654))
+    # Ergonomic angled touchscreen bay sloping smoothly forward from (Y=-0.204, Z=1.280) to (Y=-0.278, Z=0.800)
+    slope_bay_yz = [
+        (-0.020, 0.800),
+        (-0.020, 1.280),
+        (-0.204, 1.280),
+        (-0.278, 0.800),
     ]
-    for sx in (-1, 1):
-        add_extruded_profile(navy, cheek_yz, depth=0.032, axis="X", center=(sx * 0.318, 0.0, 0.0), bevel=0.005, bevel_segs=2)
-    # Chamfered dark-navy top visor hood strictly BETWEEN the side cheeks (X = -0.300..+0.300 -> ZERO overlap!)
-    visor_yz = [
-        (-0.168, 1.792),
-        (-0.168, 1.842),
-        (-0.226, 1.842),
-        (-0.246, 1.816),
-        (-0.242, 1.792),
-    ]
-    add_extruded_profile(navy, visor_yz, depth=0.600, axis="X", center=(0.0, 0.0, 0.0), bevel=0.005, bevel_segs=2)
+    add_extruded_profile(navy, slope_bay_yz, depth=0.528, axis="X", center=(0.0, 0.0, 0.0), bevel=0.0, bevel_segs=1)
+    # Lower vertical blue-slate hardware faceplate (Z = 0.135..0.800, front at Y = -0.244)
+    add_box(navy, (0.0, -0.132, 0.468), (0.528, 0.224, 0.665))
 
-    # 5. Bright Recessed Angled Touchscreen (MTR_TicketFace 0..1 UV contract preserved!) & Brushed Stainless Fascia Bezel
-    # Ergonomic subtle tilt: bottom at (Y = -0.208, Z = 0.742), top at (Y = -0.192, Z = 1.780) — 8 mm proud of dark backing!
-    scr_tilt = math.atan2(0.016, 1.038)
+    # 5. Upper White Bilingual Instruction Panel (MTR_TicketFace) & Lower Angled Touchscreen (MTR_ScreenSlot)
+    # Upper guide panel bezel & clean UV quad mapped to upper header + 3-step guide of ticket-kiosk.webp
+    add_box(dark, (0.0, -0.207, 1.605), (0.456, 0.008, 0.596))
+    add_uv_quad(
+        face,
+        (-0.220, -0.213, 1.315),
+        (0.220, -0.213, 1.315),
+        (0.220, -0.213, 1.895),
+        (-0.220, -0.213, 1.895),
+        uvs=[(0.02, 0.575), (0.98, 0.575), (0.98, 0.995), (0.02, 0.995)],
+    )
+
+    # Lower angled recessed touchscreen (tilt 8.76 deg backward, framed in brushed stainless steel)
+    scr_tilt = math.atan2(0.074, 0.480)
     rot_scr = Matrix.Rotation(-scr_tilt, 3, "X")
-    # Solid dark-anodized display chassis backing sealing rear of brushed-steel bezel flush to navy backplate (ZERO air gap!)
-    add_beveled_box(dark, (0.0, -0.178, 1.261), (0.596, 0.028, 1.050), bevel=0.002, segments=1, rot=rot_scr)
-    # Non-overlapping 4-sided brushed stainless fascia bezel cleanly framing touchscreen (8 mm proud of screen!)
-    add_beveled_box(steel, (0.0, -0.192, 1.789), (0.604, 0.016, 0.014), bevel=0.002, segments=1, rot=rot_scr)
-    add_beveled_box(steel, (0.0, -0.208, 0.733), (0.604, 0.016, 0.014), bevel=0.002, segments=1, rot=rot_scr)
+    scr_n = (rot_scr @ Vector((0.0, -1.0, 0.0))).normalized()
+    scr_ctr = Vector((0.0, -0.241, 1.040))
+    # Brushed stainless 4-sided perimeter frame around angled touchscreen
+    add_box(steel, scr_ctr + rot_scr @ Vector((0.0, -0.005, 0.216)), (0.456, 0.012, 0.014), rot=rot_scr)
+    add_box(steel, scr_ctr + rot_scr @ Vector((0.0, -0.005, -0.216)), (0.456, 0.012, 0.014), rot=rot_scr)
     for sx in (-1, 1):
-        add_beveled_box(steel, (sx * 0.296, -0.200, 1.261), (0.012, 0.016, 1.040), bevel=0.002, segments=1, rot=rot_scr)
-    # UV-mapped kiosk touchscreen UI quad (MTR_TicketFace -> bound to ticket-kiosk.webp in resources.js!)
-    add_uv_quad(face, (-0.288, -0.208, 0.742), (0.288, -0.208, 0.742), (0.288, -0.192, 1.780), (-0.288, -0.192, 1.780))
+        add_box(steel, scr_ctr + rot_scr @ Vector((sx * 0.222, -0.005, 0.0)), (0.012, 0.012, 0.418), rot=rot_scr)
+    # Clean UV quad mapped to lower interactive MTR network map section of ticket-kiosk.webp
+    shw, shh = 0.214, 0.208
+    q0 = scr_ctr + rot_scr @ Vector((-shw, -0.009, -shh))
+    q1 = scr_ctr + rot_scr @ Vector((shw, -0.009, -shh))
+    q2 = scr_ctr + rot_scr @ Vector((shw, -0.009, shh))
+    q3 = scr_ctr + rot_scr @ Vector((-shw, -0.009, shh))
+    add_uv_quad(screen, q0, q1, q2, q3, uvs=[(0.02, 0.090), (0.98, 0.090), (0.98, 0.565), (0.02, 0.565)])
 
-    # 6. Protruding brushed-stainless service console shelf, grounded Octopus card dock & brushed coin/bill slots
-    add_box(dark_steel, (0.0, -0.196, 0.637), (0.664, 0.056, 0.012))  # crisp under-shelf architectural shadow reveal
-    add_beveled_box(steel, (0.0, -0.257, 0.666), (0.672, 0.170, 0.050), bevel=0.008, segments=3)
-    # Illuminated Octopus card dock cleanly grounded inside flat shelf top (Y = -0.320..-0.208 vs shelf nose -0.342!)
-    add_beveled_cylinder(dark, (0.205, -0.264, 0.691), (0.205, -0.264, 0.701), 0.056, segs=22, bevel=0.004, bevel_segs=2)
-    add_beveled_cylinder(octo_yellow, (0.205, -0.264, 0.701), (0.205, -0.264, 0.710), 0.049, segs=22, bevel=0.003, bevel_segs=1)
-    add_beveled_cylinder(orange, (0.205, -0.264, 0.710), (0.205, -0.264, 0.718), 0.034, segs=20, bevel=0.002, bevel_segs=1)
-    add_cylinder(blue, (0.205, -0.264, 0.718), (0.205, -0.264, 0.726), 0.016, segs=16)
+    # 6. Stainless Payment Ledge, Coin/Note Slots & Octopus Yellow/Blue Tap Cradle (Z = 0.62..0.80 m)
+    add_beveled_box(steel, (0.0, -0.264, 0.772), (0.518, 0.072, 0.044), bevel=0.005, segments=1)
+    # Left: brushed-stainless banknote acceptor + dark feeder mouth + glowing green indicator slit
+    add_box(steel, (-0.150, -0.278, 0.714), (0.132, 0.054, 0.036))
+    add_box(rubber, (-0.150, -0.306, 0.714), (0.098, 0.008, 0.012))
+    add_box(led_green, (-0.150, -0.308, 0.727), (0.080, 0.006, 0.006))
+    # Center: brushed-stainless coin slot boss + recessed vertical coin slit
+    add_cylinder(steel, (-0.018, -0.244, 0.716), (-0.018, -0.268, 0.716), 0.026, segs=10)
+    add_box(dark, (-0.018, -0.270, 0.716), (0.006, 0.006, 0.028))
+    # Right: angled Octopus yellow/blue contactless card cradle cleanly spaced below payment shelf
+    rot_cradle = Matrix.Rotation(math.radians(-22), 3, "X")
+    cradle_ctr = Vector((0.145, -0.268, 0.684))
+    cradle_n = (rot_cradle @ Vector((0.0, -1.0, 0.0))).normalized()
+    add_beveled_box(blue, cradle_ctr, (0.142, 0.048, 0.106), bevel=0.005, segments=1, rot=rot_cradle)
+    pad_o = cradle_ctr + cradle_n * 0.025
+    add_cylinder(octo_yellow, pad_o, pad_o + cradle_n * 0.008, 0.040, segs=12)
+    add_cylinder(orange, pad_o + cradle_n * 0.007, pad_o + cradle_n * 0.011, 0.022, segs=10)
 
-    # Brushed-stainless banknote acceptor bezel + recessed dark mouth + glowing green guide slit (>= 8 mm clearances!)
-    add_beveled_box(steel, (-0.175, -0.278, 0.704), (0.156, 0.076, 0.026), bevel=0.005, segments=2)
-    add_beveled_box(dark_steel, (-0.175, -0.318, 0.704), (0.120, 0.016, 0.016), bevel=0.003, segments=1)
-    add_box(led_green, (-0.175, -0.330, 0.704), (0.096, 0.008, 0.007))
-    # Brushed-stainless coin slot boss + recessed dark coin slit (8 mm proud of cylinder top!)
-    add_beveled_cylinder(steel, (0.025, -0.284, 0.691), (0.025, -0.284, 0.711), 0.030, segs=16, bevel=0.003, bevel_segs=1)
-    add_box(dark, (0.025, -0.284, 0.715), (0.007, 0.036, 0.008))
-
-    # 7. Deep recessed brushed-stainless ticket-dispensing tray (Z = 0.340..0.558) & framed brushed-stainless service door
-    # Dark recessed interior tray backing flush inside side walls (16 mm proud of lower fascia -0.172 -> ZERO z-fighting!)
-    add_box(dark_steel, (0.0, -0.179, 0.449), (0.444, 0.018, 0.172))
-    add_beveled_box(steel, (0.0, -0.208, 0.547), (0.488, 0.056, 0.022), bevel=0.004, segments=1)  # top tray lip
-    add_beveled_box(steel, (0.0, -0.218, 0.352), (0.488, 0.076, 0.024), bevel=0.005, segments=2)  # bottom scoop lip
+    # 7. Recessed Brushed-Stainless Ticket-Collection Tray (Z = 0.34..0.52 m) & Lower Service Access Seam
+    add_box(dark_steel, (0.0, -0.248, 0.435), (0.376, 0.014, 0.144))
+    add_box(steel, (0.0, -0.268, 0.514), (0.412, 0.048, 0.018))   # top tray lip
+    add_box(steel, (0.0, -0.274, 0.354), (0.412, 0.060, 0.020))   # bottom collection scoop lip
     for sx in (-1, 1):
-        add_beveled_box(steel, (sx * 0.233, -0.208, 0.449), (0.022, 0.056, 0.170), bevel=0.004, segments=1)
-    rot_flap = Matrix.Rotation(math.radians(18), 3, "X")
-    add_beveled_box(steel, (0.0, -0.212, 0.494), (0.408, 0.008, 0.074), bevel=0.002, segments=1, rot=rot_flap)
+        add_box(steel, (sx * 0.197, -0.268, 0.434), (0.018, 0.048, 0.144))
+    rot_flap = Matrix.Rotation(math.radians(16), 3, "X")
+    add_box(steel, (0.0, -0.268, 0.474), (0.348, 0.006, 0.062), rot=rot_flap)
+    # Lower flush service access seam + cam lock
+    add_box(dark, (0.0, -0.246, 0.240), (0.456, 0.006, 0.132))
+    add_box(dark_steel, (0.0, -0.250, 0.240), (0.440, 0.006, 0.118))
+    add_cylinder(steel, (0.175, -0.250, 0.258), (0.175, -0.258, 0.258), 0.010, segs=8)
 
-    # Brushed-stainless lower service access door on crisp recessed dark-steel reveal frame + tubular lock boss
-    add_box(dark_steel, (0.0, -0.175, 0.234), (0.536, 0.010, 0.168))
-    add_beveled_box(steel, (0.0, -0.184, 0.234), (0.520, 0.012, 0.152), bevel=0.004, segments=1)
-    add_cylinder(dark_steel, (0.215, -0.190, 0.262), (0.215, -0.202, 0.262), 0.012, segs=12)
+    return ab
+
+
+# --------------------------------------------------------------------- 10B. Shorter White-Boxed Octopus Add-Value Machine (八達通增值機, hd_29 & c24-c27)
+# Grounded 1:1 in 1080p walkthrough frames (hd_29, c24, c25, c27):
+# - Distinctly shorter & boxier white outer cabinet (0.65m W x 0.54m D x 1.52m H) alternating beside 1.98m Ticket Machines
+# - Glossy white box outer shell (MTR_FasciaWhite) + dark-slate recessed inner faceplate (MTR_AnodizedBlack)
+# - Thin yellow & blue top header accent strips (MTR_OctopusYellow / MTR_OctopusBlue) + yellow hotline bar
+# - Sleek white top acrylic sign blade (Z = 1.52..1.66m) with small yellow Octopus badge
+# - Recessed blue-framed banknote feeder & status display (MTR_AVMScreen), angled blue Octopus card cradle,
+#   stainless receipt slot, lower white instruction placard & finished terracotta/slate freestanding rear housing (c24)
+def build_avm_machine():
+    ab = AssetBuilder("MTR_AVM_Machine", smooth_angle_deg=38.0)
+    white = ab.bm("MTR_FasciaWhite")
+    navy = ab.bm("MTR_KioskNavy")
+    terracotta = ab.bm("MTR_KioskTerracotta")
+    dark = ab.bm("MTR_AnodizedBlack")
+    steel = ab.bm("MTR_Steel")
+    dark_steel = ab.bm("MTR_SteelDark")
+    rubber = ab.bm("MTR_RubberBlack")
+    octo_yellow = ab.bm("MTR_OctopusYellow")
+    orange = ab.bm("MTR_OctopusOrange")
+    blue = ab.bm("MTR_OctopusBlue")
+    sky_cyan = ab.bm("MTR_GateSkyCyan")
+    avm_screen = ab.bm("MTR_AVMScreen")
+    led_green = ab.bm("MTR_LEDGreen")
+
+    # 1. Recessed dark charcoal kickplate plinth (Z = 0.000..0.090 m)
+    add_box(rubber, (0.0, 0.005, 0.012), (0.596, 0.456, 0.024))
+    add_box(dark, (0.0, 0.005, 0.057), (0.586, 0.442, 0.066))
+
+    # 2. Glossy White Box Outer Cabinet (0.65m W x 0.54m D x 1.52m H, hd_29 & c27!)
+    # Thick crisp white side box cheeks stopping cleanly at Z = 1.480 underneath top cap (ZERO coplanar overlap!)
+    for sx in (-1, 1):
+        add_beveled_box(white, (sx * 0.285, -0.035, 0.785), (0.080, 0.470, 1.390), bevel=0.006, segments=1)
+    # Crisp white top cap slab resting cleanly atop side cheeks (Z = 1.480..1.520) & lower base apron
+    add_beveled_box(white, (0.0, 0.0, 1.500), (0.650, 0.540, 0.040), bevel=0.005, segments=1)
+    add_box(white, (0.0, -0.030, 0.112), (0.490, 0.460, 0.044))
+
+    # 3. Finished Freestanding Rear Housing (warm painted terracotta rear panel framed in dark slate, c24!)
+    add_box(dark_steel, (0.0, 0.228, 0.785), (0.638, 0.056, 1.390))
+    add_beveled_box(terracotta, (0.0, 0.266, 0.785), (0.560, 0.018, 1.320), bevel=0.005, segments=1)
+    add_cylinder(steel, (0.215, 0.273, 0.740), (0.215, 0.281, 0.740), 0.010, segs=8)
+
+    # 4. Sleek White Top Acrylic Sign Blade (Z = 1.52..1.66 m, hd_29 & c27!)
+    add_box(steel, (0.0, -0.080, 1.529), (0.540, 0.034, 0.018))
+    add_box(white, (0.0, -0.080, 1.596), (0.520, 0.014, 0.128))
+    # Small bright yellow Octopus header badge on left edge of top white acrylic blade (c27!)
+    add_box(octo_yellow, (-0.212, -0.089, 1.596), (0.056, 0.005, 0.048))
+
+    # 5. Recessed Dark-Slate Inner Faceplate (MTR_AnodizedBlack, recessed 45mm inside white box at Y = -0.225!)
+    add_box(dark, (0.0, -0.018, 0.808), (0.490, 0.414, 1.346))
+    # Subtle dark blue-slate upper inner surround panel framing yellow/blue header & note bay
+    add_box(navy, (0.0, -0.227, 1.150), (0.474, 0.008, 0.630))
+
+    # 5A. Thin Yellow & Blue Top Header Accent Strips (MTR_OctopusYellow / MTR_OctopusBlue, hd_29 & c27!)
+    add_box(octo_yellow, (0.0, -0.233, 1.442), (0.456, 0.008, 0.036))
+    add_box(blue, (0.0, -0.233, 1.384), (0.456, 0.008, 0.072))
+    # Right-aligned yellow hotline/instruction strip directly below blue header (hd_29 & c27!)
+    add_box(octo_yellow, (0.095, -0.233, 1.308), (0.256, 0.008, 0.040))
+
+    # 5B. Recessed Blue-Framed Banknote Feeder & Status LCD Display Bay (Z = 0.94..1.26 m, c25 & c27!)
+    add_beveled_box(blue, (0.0, -0.234, 1.105), (0.386, 0.018, 0.304), bevel=0.004, segments=1)
+    add_box(sky_cyan, (0.0, -0.244, 1.105), (0.354, 0.006, 0.274))
+    add_box(dark, (0.0, -0.248, 1.105), (0.330, 0.008, 0.250))
+    # Left side of bay: clean 0..1 UV-mapped backlit status LCD window (MTR_AVMScreen) + ready LED
+    add_uv_quad(
+        avm_screen,
+        (-0.150, -0.255, 1.070),
+        (-0.010, -0.255, 1.070),
+        (-0.010, -0.255, 1.200),
+        (-0.150, -0.255, 1.200),
+    )
+    add_box(led_green, (-0.080, -0.255, 1.044), (0.088, 0.006, 0.012))
+    # Right side of bay: recessed brushed-stainless banknote feeder + dark note mouth + green active bar
+    add_beveled_box(steel, (0.082, -0.258, 1.148), (0.144, 0.024, 0.082), bevel=0.003, segments=1)
+    add_box(rubber, (0.082, -0.271, 1.148), (0.106, 0.008, 0.016))
+    add_box(led_green, (0.082, -0.272, 1.168), (0.092, 0.006, 0.007))
+    # White note-denomination graphic plate below banknote slot (c25 & c27)
+    add_box(white, (0.082, -0.254, 1.036), (0.132, 0.006, 0.072))
+
+    # 5C. Angled Blue Octopus Card Cradle & Stainless Receipt Slot (Z = 0.68..0.91 m)
+    rot_cradle = Matrix.Rotation(math.radians(-24), 3, "X")
+    cradle_ctr = Vector((0.068, -0.256, 0.790))
+    cradle_n = (rot_cradle @ Vector((0.0, -1.0, 0.0))).normalized()
+    add_beveled_box(blue, cradle_ctr, (0.214, 0.062, 0.148), bevel=0.006, segments=1, rot=rot_cradle)
+    # Recessed yellow/orange Octopus card rest target inside blue cradle
+    c_pad = cradle_ctr + cradle_n * 0.032
+    add_box(octo_yellow, c_pad, (0.156, 0.008, 0.098), rot=rot_cradle)
+    add_cylinder(orange, c_pad + cradle_n * 0.004, c_pad + cradle_n * 0.010, 0.028, segs=10)
+    # Left: brushed-stainless receipt dispenser bezel & dark slot
+    add_box(steel, (-0.146, -0.236, 0.800), (0.118, 0.022, 0.056))
+    add_box(rubber, (-0.146, -0.248, 0.800), (0.084, 0.008, 0.014))
+
+    # 5D. Lower White Bilingual Instruction Plaque & Flush Cash-Vault Service Door (Z = 0.17..0.64 m)
+    add_box(white, (0.0, -0.231, 0.560), (0.376, 0.008, 0.156))
+    add_box(dark_steel, (0.0, -0.230, 0.300), (0.420, 0.010, 0.240))
+    add_cylinder(steel, (0.165, -0.234, 0.340), (0.165, -0.244, 0.340), 0.010, segs=8)
 
     return ab
 
@@ -1839,70 +1911,67 @@ def build_cctv_dome():
     return ab
 
 
-# --------------------------------------------------------------------- 13. Brushed Cylindrical Stainless MTR Litter Bin
-# Grounded in ref_southbound_platform.jpg (center-left beside red mosaic pillar):
-# Brushed stainless cylinder with recessed rubber base, machined horizontal bead ribs,
-# curved chamfered stainless dome hood & deep hollow circular/slotted disposal throat!
+# --------------------------------------------------------------------- 13. Brushed Cylindrical Stainless MTR Litter Bin (c54 left)
+# Grounded 1:1 in 1080p concourse frame c54_02m52.75s.png (left beside red mosaic pillar):
+# - Sleek brushed-stainless cylinder (r = 0.22 m, h = 0.86 m), optimized to <= 800 tris
+# - Recessed black rubber protective floor base, horizontal machined stiffening ribs,
+#   dark shadow collar, chamfered brushed-stainless open-top funnel throat & dark hollow liner
 def build_trash_bin():
-    ab = AssetBuilder("MTR_Trash_Bin", smooth_angle_deg=55.0)
+    ab = AssetBuilder("MTR_Trash_Bin", smooth_angle_deg=58.0)
     steel = ab.bm("MTR_Steel")
     dark_steel = ab.bm("MTR_SteelDark")
     dark = ab.bm("MTR_AnodizedBlack")
     rubber = ab.bm("MTR_RubberBlack")
 
-    # Recessed black rubber protective floor bumper skirt
+    # 1. Recessed black rubber protective floor bumper skirt (Z = 0.000..0.048 m)
     base_prof = [
-        (0.214, 0.000),
-        (0.222, 0.008),
-        (0.222, 0.048),
-        (0.212, 0.054),
+        (0.206, 0.000),
+        (0.214, 0.008),
+        (0.214, 0.048),
     ]
-    add_lathe(rubber, base_prof, segs=28, cap_bottom=True, cap_top=False)
+    add_lathe(rubber, base_prof, segs=16, cap_bottom=True, cap_top=False)
 
-    # Brushed stainless cylindrical body with subtle machined horizontal stiffening grooves
+    # 2. Brushed-stainless cylindrical body (r = 0.220 m) with subtle horizontal machined ribs
     body_prof = [
-        (0.216, 0.048),
-        (0.230, 0.056),
-        (0.230, 0.148),
-        (0.224, 0.156),  # lower decorative bead groove
-        (0.230, 0.164),
-        (0.230, 0.682),
-        (0.224, 0.690),  # upper decorative bead groove
-        (0.230, 0.698),
-        (0.230, 0.778),
-        (0.220, 0.786),
+        (0.210, 0.046),
+        (0.220, 0.056),
+        (0.220, 0.148),
+        (0.214, 0.156),  # lower machined stiffening rib groove
+        (0.220, 0.164),
+        (0.220, 0.662),
+        (0.214, 0.670),  # upper machined stiffening rib groove
+        (0.220, 0.678),
+        (0.220, 0.774),
+        (0.211, 0.782),
     ]
-    add_lathe(steel, body_prof, segs=28, cap_bottom=False, cap_top=False)
+    add_lathe(steel, body_prof, segs=16, cap_bottom=False, cap_top=False)
 
-    # Crisp dark charcoal shadow collar between body and removable dome hood
-    add_lathe(dark, [(0.221, 0.784), (0.221, 0.806)], segs=28, cap_bottom=False, cap_top=False)
+    # 3. Crisp dark charcoal shadow collar between barrel and removable chamfered stainless top rim
+    add_lathe(dark, [(0.212, 0.780), (0.212, 0.796)], segs=16, cap_bottom=False, cap_top=False)
 
-    # Smoothly curved brushed-stainless dome hood sloping into a recessed hollow disposal throat
+    # 4. Chamfered brushed-stainless open-top disposal throat (Z = 0.794..0.860 m, matching c54 left!)
     hood_prof = [
+        (0.214, 0.794),
         (0.222, 0.804),
-        (0.234, 0.812),
-        (0.234, 0.834),
-        (0.224, 0.858),
-        (0.200, 0.878),
-        (0.165, 0.892),
-        (0.132, 0.892),
-        (0.120, 0.880),
-        (0.118, 0.840),
+        (0.222, 0.838),
+        (0.198, 0.860),
+        (0.144, 0.860),
+        (0.132, 0.842),
+        (0.130, 0.808),
     ]
-    add_lathe(steel, hood_prof, segs=28, cap_bottom=False, cap_top=False)
+    add_lathe(steel, hood_prof, segs=16, cap_bottom=False, cap_top=False)
 
-    # Dark inner liner throat descending inside the bin (looks genuinely hollow!)
+    # 5. Deep hollow dark rubber inner liner throat descending inside the cylinder
     liner_prof = [
-        (0.120, 0.844),
-        (0.116, 0.750),
-        (0.002, 0.745),
+        (0.131, 0.812),
+        (0.126, 0.690),
     ]
-    add_lathe(rubber, liner_prof, segs=22, cap_bottom=False, cap_top=False)
+    add_lathe(rubber, liner_prof, segs=14, cap_bottom=True, cap_top=False)
 
-    # Subtle side lock escutcheon & recessed side handle slots
-    add_beveled_cylinder(dark_steel, (0.0, -0.226, 0.742), (0.0, -0.235, 0.742), 0.014, segs=12, bevel=0.002, bevel_segs=1)
+    # 6. Subtle front cam lock boss & recessed side grab-handle slots
+    add_cylinder(dark_steel, (0.0, -0.216, 0.736), (0.0, -0.224, 0.736), 0.012, segs=8)
     for sx in (-1, 1):
-        add_beveled_box(dark, (sx * 0.228, 0.0, 0.62), (0.012, 0.095, 0.026), bevel=0.004, segments=1)
+        add_box(dark, (sx * 0.218, 0.0, 0.610), (0.010, 0.088, 0.022))
 
     return ab
 
@@ -2532,6 +2601,7 @@ def main():
         ("mtr-air-cooler.glb", build_air_cooler, (24.0, 0.0, 0.0)),
         ("mtr-emergency-phone.glb", build_emergency_phone, (26.5, 0.0, 1.2)),
         ("mtr-ticket-machine.glb", build_ticket_machine, (29.0, 0.0, 0.0)),
+        ("mtr-avm-machine.glb", build_avm_machine, (30.5, 0.0, 0.0)),
         ("mtr-railing-unit.glb", build_railing_unit, (32.0, 0.0, 0.0)),
         ("mtr-cctv-dome.glb", build_cctv_dome, (35.0, 0.0, 1.5)),
         ("mtr-trash-bin.glb", build_trash_bin, (37.0, 0.0, 0.0)),

@@ -30,14 +30,20 @@ const SVG_DECALS = [
     { name: 'station-layout-map', width: 1024, height: 1024 },
     { name: 'phone-plate', width: 1024, height: 1024 },
     { name: 'track-ads', width: 2048, height: 1024 },
-    { name: 'concourse-fascia', width: 2048, height: 1024 },
+    { name: 'concourse-fascia', width: 2048, height: 2048 },
     { name: 'platform-microsigns', width: 2048, height: 1024 },
     { name: 'exit-signs-atlas', width: 2048, height: 1024 },
     { name: 'lift-priority-panel', width: 1536, height: 1200 },
     { name: 'concourse-exit-mural', width: 2048, height: 768 },
+    { name: 'concourse-signs-l1', width: 2048, height: 2048 },
+    { name: 'concourse-floor-decals', width: 1024, height: 1024 },
     { name: 'platform-signs-extra', width: 2048, height: 2048 },
     { name: 'platform-signs-hd', width: 2048, height: 2048 },
 ];
+
+// Optional `--only=name1,name2` filter to regenerate specific textures without touching unrelated assets
+const onlyArgument = process.argv.find((argument) => argument.startsWith('--only='));
+const onlySet = onlyArgument ? new Set(onlyArgument.slice('--only='.length).split(',').filter(Boolean)) : undefined;
 
 // Clean up legacy Round 1/2 raster files replaced by pure SVG decals & 3D Blender sculpted relief
 const OBSOLETE_FILES = ['concourse-artwork.webp', 'sign-mongkok-red.webp', 'sign-mongkok-grey.webp'];
@@ -51,8 +57,10 @@ function findTool(name) {
 
 async function buildTextures() {
     await mkdir(graphicsDirectory, { recursive: true });
-    for (const stale of OBSOLETE_FILES) {
-        await rm(join(graphicsDirectory, stale), { force: true });
+    if (!onlySet) {
+        for (const stale of OBSOLETE_FILES) {
+            await rm(join(graphicsDirectory, stale), { force: true });
+        }
     }
 
     const boardingMatSvg = await readFile(join(svgDirectory, 'boarding-mat.svg'), 'utf8');
@@ -63,15 +71,21 @@ async function buildTextures() {
         await page.evaluate(() => globalThis.document.fonts.ready);
 
         // 1. Procedural continuous PBR surface textures (21mm mosaic, 600mm terrazzo, enamel, coping, soffit, stairs, lift)
-        const surfaces = await page.evaluate((svg) => globalThis.renderMongKokPbrSurfaces(svg), boardingMatSvg);
-        for (const [name, dataUrl] of Object.entries(surfaces)) {
-            const buffer = Buffer.from(dataUrl.split(',')[1], 'base64');
-            await writeFile(join(graphicsDirectory, `${name}.webp`), buffer);
-            console.warn(`pbr ${name}.webp (${(buffer.length / 1024).toFixed(1)} KB)`);
+        const svgNames = new Set(SVG_DECALS.map((d) => d.name));
+        const needsPbr = !onlySet || [...onlySet].some((name) => !svgNames.has(name));
+        if (needsPbr) {
+            const surfaces = await page.evaluate((svg) => globalThis.renderMongKokPbrSurfaces(svg), boardingMatSvg);
+            for (const [name, dataUrl] of Object.entries(surfaces)) {
+                if (onlySet && !onlySet.has(name)) continue;
+                const buffer = Buffer.from(dataUrl.split(',')[1], 'base64');
+                await writeFile(join(graphicsDirectory, `${name}.webp`), buffer);
+                console.warn(`pbr ${name}.webp (${(buffer.length / 1024).toFixed(1)} KB)`);
+            }
         }
 
         // 2. Pure vector SVG stickers rasterized natively by Chromium for razor-sharp 1:1 HK MTR signage on 3D geometry
         for (const decal of SVG_DECALS) {
+            if (onlySet && !onlySet.has(decal.name)) continue;
             const svgText = await readFile(join(svgDirectory, `${decal.name}.svg`), 'utf8');
             const dataUrl = await page.evaluate(
                 ({ text, width, height }) => globalThis.rasterizeSvgToWebp(text, width, height, 0.93),
@@ -113,4 +127,6 @@ async function buildAudio() {
 }
 
 await buildTextures();
-await buildAudio();
+if (!onlySet) {
+    await buildAudio();
+}

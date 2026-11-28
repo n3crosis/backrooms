@@ -109,35 +109,43 @@
     <text x="828" y="402" class="en" font-size="72" text-anchor="middle" font-weight="700" letter-spacing="3">EXIT</text>
   </g>
 
-  <!-- Slot 5 (1024,1024): Concourse Yellow EXITS A B C D E -->
+  <!-- Slot 5 (1024,1024): Authentic MTR Green 出 EXIT + Slate Letter Badges A B C D E -->
   <g transform="translate(1024,1024)">
     <rect width="1024" height="512" fill="url(#boxBg)"/>
     <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="44" y="60" width="254" height="392" rx="8" fill="#f4cb29"/>
-    <text x="171" y="244" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="96" fill="#14181c" text-anchor="middle">出口</text>
-    <text x="171" y="368" class="en" style="fill:#14181c" font-weight="700" font-size="48" text-anchor="middle" letter-spacing="2">EXITS</text>
-    <g transform="translate(334,132)">
-      <rect x="0" y="0" width="90" height="248" rx="10" fill="#f4cb29"/>
-      <text x="45" y="142" class="en" style="fill:#14181c" font-weight="700" font-size="102" text-anchor="middle">A</text>
-      <text x="45" y="218" class="en" style="fill:#1c2026" font-weight="700" font-size="24" text-anchor="middle">A1-A2</text>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <!-- Authentic MTR Green 出 EXIT Square -->
+    <rect x="44" y="64" width="218" height="384" rx="10" fill="#009e49"/>
+    <text x="153" y="256" class="zh" font-size="144" fill="#ffffff" text-anchor="middle">出</text>
+    <text x="153" y="388" class="en" font-weight="700" font-size="60" fill="#ffffff" text-anchor="middle" letter-spacing="3">EXIT</text>
+    <!-- Authentic MTR Slate-Steel Exit Letter Badges (A-E) -->
+    <g transform="translate(292,108)">
+      <rect x="0" y="0" width="102" height="296" rx="10" fill="#586d84"/>
+      <text x="51" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">A</text>
+      <rect x="10" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
+      <text x="51" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">A1-A2</text>
 
-      <rect x="108" y="0" width="90" height="248" rx="10" fill="#f4cb29"/>
-      <text x="153" y="142" class="en" style="fill:#14181c" font-weight="700" font-size="102" text-anchor="middle">B</text>
-      <text x="153" y="218" class="en" style="fill:#1c2026" font-weight="700" font-size="24" text-anchor="middle">B1-B4</text>
+      <rect x="116" y="0" width="102" height="296" rx="10" fill="#586d84"/>
+      <text x="167" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">B</text>
+      <rect x="126" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
+      <text x="167" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">B1-B4</text>
 
-      <rect x="216" y="0" width="90" height="248" rx="10" fill="#f4cb29"/>
-      <text x="261" y="142" class="en" style="fill:#14181c" font-weight="700" font-size="102" text-anchor="middle">C</text>
-      <text x="261" y="218" class="en" style="fill:#1c2026" font-weight="700" font-size="24" text-anchor="middle">C1-C4</text>
+      <rect x="232" y="0" width="102" height="296" rx="10" fill="#586d84"/>
+      <text x="283" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">C</text>
+      <rect x="242" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
+      <text x="283" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">C1-C4</text>
 
-      <rect x="324" y="0" width="90" height="248" rx="10" fill="#f4cb29"/>
-      <text x="369" y="142" class="en" style="fill:#14181c" font-weight="700" font-size="102" text-anchor="middle">D</text>
-      <text x="369" y="218" class="en" style="fill:#1c2026" font-weight="700" font-size="24" text-anchor="middle">D1-D3</text>
+      <rect x="348" y="0" width="102" height="296" rx="10" fill="#586d84"/>
+      <text x="399" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">D</text>
+      <rect x="358" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
+      <text x="399" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">D1-D3</text>
 
-      <rect x="432" y="0" width="90" height="248" rx="10" fill="#f4cb29"/>
-      <text x="477" y="142" class="en" style="fill:#14181c" font-weight="700" font-size="102" text-anchor="middle">E</text>
-      <text x="477" y="218" class="en" style="fill:#1c2026" font-weight="700" font-size="24" text-anchor="middle">E1-E2</text>
+      <rect x="464" y="0" width="102" height="296" rx="10" fill="#586d84"/>
+      <text x="515" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">E</text>
+      <rect x="474" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
+      <text x="515" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">E1-E2</text>
     </g>
-    <use href="#mtr-arrow" transform="translate(938,256) scale(0.82)"/>
+    <use href="#mtr-arrow" transform="translate(932,256) scale(0.86)"/>
   </g>
 
   <!-- Slot 6 (0,1536): Dual Line Platforms Overhead Sign (往月台 Platforms) -->

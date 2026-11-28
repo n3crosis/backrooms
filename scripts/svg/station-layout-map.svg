@@ -20,10 +20,9 @@
     <style>
       .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; }
       .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; }
-      .exit-tag-zh { font-family: 'Noto Sans CJK HK', sans-serif; font-weight: 700; font-size: 11px; fill: #ffffff; text-anchor: middle; }
-      .exit-tag-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 12px; fill: #ffffff; text-anchor: middle; }
-      .dir-zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; font-size: 18px; fill: #142233; }
-      .dir-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 600; font-size: 12.5px; fill: #4a5e74; }
+      .exit-tag-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 11.5px; fill: #ffffff; text-anchor: middle; }
+      .dir-zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; font-size: 17.5px; fill: #142233; }
+      .dir-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 600; font-size: 12px; fill: #4a5e74; }
     </style>
 
     <!-- MTR Roundel Emblem -->
@@ -32,11 +31,18 @@
       <path d="M-12,-7 C-4,-2 4,-2 12,-7 M-12,7 C-4,2 4,2 12,7 M0,-8 L0,8" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
     </g>
 
-    <!-- Authentic HK MTR Green/Navy Exit Badge (top-left origin, 46x22) -->
+    <!-- Authentic HK MTR Green 出 EXIT Badge (22x22) -->
     <g id="exit-badge-frame">
-      <rect x="0" y="0" width="22" height="22" rx="2.5" fill="#008c46"/>
+      <rect x="0" y="0" width="22" height="22" rx="2.5" fill="#009E49"/>
       <text x="11" y="13.5" class="zh" font-weight="700" font-size="11.5" fill="#ffffff" text-anchor="middle">出</text>
       <text x="11" y="20" class="en" font-weight="700" font-size="5.5" fill="#ffffff" text-anchor="middle">EXIT</text>
+    </g>
+
+    <!-- Directory Table Green+Slate Exit Badge Pair (78x48, origin 0,0) -->
+    <g id="dir-exit-green">
+      <rect x="0" y="0" width="32" height="48" rx="5" fill="#009E49"/>
+      <text x="16" y="26" class="zh" font-weight="700" font-size="18" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="16" y="40" class="en" font-weight="700" font-size="8.5" fill="#ffffff" text-anchor="middle">EXIT</text>
     </g>
   </defs>
 
@@ -57,8 +63,8 @@
   <text x="923" y="61" class="zh" font-weight="700" font-size="21" fill="#ffffff" text-anchor="middle">旺角 MOK</text>
 
   <!-- ====================================================================== -->
-  <!-- TOP HALF (y=104..566): Official 3-Level Isometric Cutaway Diagram      -->
-  <!-- Matching mok_layout_official.png                                       -->
+  <!-- TOP HALF (y=108..564): Official Oct 2025 3-Level Isometric Cutaway     -->
+  <!-- Unified Central Paid Area + E/W Unpaid Corridors + Paid NW WC + 2 CSCs -->
   <!-- ====================================================================== -->
   <rect x="24" y="108" width="976" height="456" rx="10" fill="url(#diagramBg)" stroke="#bfd0e0" stroke-width="2"/>
 
@@ -91,33 +97,16 @@
 
   <!-- ================= L3 LOWER PLATFORM DECK (Platforms 2 & 4) ================= -->
   <g>
-    <!-- 3D Slab Side Wall -->
     <polygon points="188,524 892,436 892,448 188,538" fill="#3a6899"/>
     <polygon points="188,524 146,482 146,494 188,538" fill="#4f80b4"/>
-    <!-- Top Deck Surface -->
     <polygon points="146,482 850,396 892,436 188,524" fill="url(#platDeck)" stroke="#3b6b9e" stroke-width="1.8"/>
 
     <!-- Train 4 (East/upper side of L3: Kwun Tong Green to Whampoa ->) -->
-    <g>
-      <polygon points="210,468 784,398 794,408 220,478" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
-      <line x1="216" y1="473" x2="788" y2="403" stroke="#00a651" stroke-width="3.5"/>
-      <g stroke="#2a3846" stroke-width="1.2" opacity="0.65">
-        <line x1="290" y1="459" x2="298" y2="467"/><line x1="370" y1="449" x2="378" y2="457"/>
-        <line x1="450" y1="439" x2="458" y2="447"/><line x1="530" y1="429" x2="538" y2="437"/>
-        <line x1="610" y1="419" x2="618" y2="427"/><line x1="690" y1="409" x2="698" y2="417"/>
-      </g>
-    </g>
-
+    <polygon points="210,468 784,398 794,408 220,478" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
+    <line x1="216" y1="473" x2="788" y2="403" stroke="#00a651" stroke-width="3.5"/>
     <!-- Train 2 (West/lower side of L3: Tsuen Wan Red to Central ->) -->
-    <g>
-      <polygon points="224,504 824,430 834,440 234,514" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
-      <line x1="230" y1="509" x2="828" y2="435" stroke="#e2231a" stroke-width="3.5"/>
-      <g stroke="#2a3846" stroke-width="1.2" opacity="0.65">
-        <line x1="306" y1="494" x2="314" y2="502"/><line x1="386" y1="484" x2="394" y2="492"/>
-        <line x1="466" y1="474" x2="474" y2="482"/><line x1="546" y1="464" x2="554" y2="472"/>
-        <line x1="626" y1="454" x2="634" y2="462"/><line x1="706" y1="444" x2="714" y2="452"/>
-      </g>
-    </g>
+    <polygon points="224,504 824,430 834,440 234,514" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
+    <line x1="230" y1="509" x2="828" y2="435" stroke="#e2231a" stroke-width="3.5"/>
 
     <!-- L3 Platform 4 & Platform 2 Callout Labels (Right) -->
     <circle cx="888" cy="402" r="12" fill="#00a651"/>
@@ -133,16 +122,12 @@
 
   <!-- Escalators & Stairwells connecting L2 <-> L3 -->
   <g stroke="#2a5582" stroke-width="10" stroke-linecap="round">
-    <line x1="296" y1="406" x2="264" y2="488"/>
-    <line x1="364" y1="398" x2="336" y2="478"/>
-    <line x1="598" y1="368" x2="574" y2="452"/>
-    <line x1="712" y1="354" x2="690" y2="438"/>
+    <line x1="296" y1="406" x2="264" y2="488"/><line x1="364" y1="398" x2="336" y2="478"/>
+    <line x1="598" y1="368" x2="574" y2="452"/><line x1="712" y1="354" x2="690" y2="438"/>
   </g>
   <g stroke="#8db7e2" stroke-width="5" stroke-linecap="round">
-    <line x1="296" y1="406" x2="264" y2="488"/>
-    <line x1="364" y1="398" x2="336" y2="478"/>
-    <line x1="598" y1="368" x2="574" y2="452"/>
-    <line x1="712" y1="354" x2="690" y2="438"/>
+    <line x1="296" y1="406" x2="264" y2="488"/><line x1="364" y1="398" x2="336" y2="478"/>
+    <line x1="598" y1="368" x2="574" y2="452"/><line x1="712" y1="354" x2="690" y2="438"/>
   </g>
 
   <!-- ================= L2 UPPER PLATFORM DECK (Platforms 1 & 3) ================= -->
@@ -152,16 +137,11 @@
     <polygon points="146,370 850,284 892,324 188,412" fill="url(#platDeck)" stroke="#3b6b9e" stroke-width="1.8"/>
 
     <!-- Train 3 (East/upper side of L2: Kwun Tong Green to Tiu Keng Leng <-) -->
-    <g>
-      <polygon points="210,356 784,286 794,296 220,366" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
-      <line x1="216" y1="361" x2="788" y2="291" stroke="#00a651" stroke-width="3.5"/>
-    </g>
-
+    <polygon points="210,356 784,286 794,296 220,366" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
+    <line x1="216" y1="361" x2="788" y2="291" stroke="#00a651" stroke-width="3.5"/>
     <!-- Train 1 (West/lower side of L2: Tsuen Wan Red to Tsuen Wan <-) -->
-    <g>
-      <polygon points="224,392 824,318 834,328 234,402" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
-      <line x1="230" y1="397" x2="828" y2="323" stroke="#e2231a" stroke-width="3.5"/>
-    </g>
+    <polygon points="224,392 824,318 834,328 234,402" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
+    <line x1="230" y1="397" x2="828" y2="323" stroke="#e2231a" stroke-width="3.5"/>
 
     <!-- L2 Platform 3 & Platform 1 Callout Labels (Left) -->
     <circle cx="144" cy="340" r="12" fill="#00a651"/>
@@ -175,69 +155,92 @@
     <text x="162" y="415" class="en" font-weight="600" font-size="9" fill="#6e2824">to Tsuen Wan</text>
   </g>
 
-  <!-- Escalators connecting L1 Concourse <-> L2 Platform -->
+  <!-- Escalators connecting L1 Concourse <-> L2 Platform (all emerging inside Unified Paid Area!) -->
   <g stroke="#2a5582" stroke-width="10" stroke-linecap="round">
-    <line x1="336" y1="274" x2="310" y2="368"/>
-    <line x1="418" y1="264" x2="394" y2="358"/>
-    <line x1="578" y1="244" x2="600" y2="334"/>
-    <line x1="726" y1="226" x2="706" y2="318"/>
+    <line x1="290" y1="274" x2="266" y2="372"/>
+    <line x1="418" y1="258" x2="394" y2="356"/>
+    <line x1="578" y1="238" x2="600" y2="334"/>
+    <line x1="726" y1="220" x2="706" y2="318"/>
   </g>
   <g stroke="#8db7e2" stroke-width="5" stroke-linecap="round">
-    <line x1="336" y1="274" x2="310" y2="368"/>
-    <line x1="418" y1="264" x2="394" y2="358"/>
-    <line x1="578" y1="244" x2="600" y2="334"/>
-    <line x1="726" y1="226" x2="706" y2="318"/>
+    <line x1="290" y1="274" x2="266" y2="372"/>
+    <line x1="418" y1="258" x2="394" y2="356"/>
+    <line x1="578" y1="238" x2="600" y2="334"/>
+    <line x1="726" y1="220" x2="706" y2="318"/>
   </g>
 
-  <!-- ================= L1 CONCOURSE DECK (Yellow Slab + Exit Arms) ================= -->
+  <!-- ================= L1 CONCOURSE DECK (Official Oct 2025 Unified Topology!) ================= -->
   <g>
-    <!-- Exit B arm (North-East, top-left) -->
+    <!-- Exit B arm (North-East) -->
     <polygon points="222,256 168,180 184,174 238,250" fill="#edd85a" stroke="#a89420" stroke-width="1.5"/>
     <polygon points="168,180 132,146 144,140 182,174" fill="#f2e172" stroke="#a89420" stroke-width="1.3"/>
-    <!-- Exit D arm (Middle-East, top-center) -->
+    <!-- Exit D arm (Middle-East Argyle Bridge) -->
     <polygon points="598,208 532,146 550,140 618,202" fill="#edd85a" stroke="#a89420" stroke-width="1.5"/>
-    <!-- Exit E arm (South-East, top-right) -->
-    <polygon points="822,190 870,136 888,142 842,196" fill="#edd85a" stroke="#a89420" stroke-width="1.5"/>
-    <!-- Exit C arm (West/Langham Place, extending down-right from mid concourse) -->
+    <!-- Exit E Mezzanine splitting to BOTH Exit E2 (East/up-right) AND Exit E1 (West/right-down)! -->
+    <polygon points="824,186 868,150 912,174 844,200" fill="#edd85a" stroke="#a89420" stroke-width="1.5"/>
+    <!-- Exit E2 arm (+X) -->
+    <polygon points="866,154 888,128 902,134 880,160" fill="#f2e172" stroke="#a89420" stroke-width="1.3"/>
+    <!-- Exit E1 arm (-X) -->
+    <polygon points="894,168 940,186 932,198 886,180" fill="#f2e172" stroke="#a89420" stroke-width="1.3"/>
+    <!-- Exit C arm (West/Langham Place) -->
     <polygon points="622,238 742,302 760,294 642,230" fill="#edd85a" stroke="#a89420" stroke-width="1.5"/>
 
-    <!-- Main L1 Concourse Slab -->
+    <!-- Main L1 Concourse Yellow Unpaid Slab (East + West continuous unpaid bypass corridors!) -->
     <polygon points="208,288 852,208 852,220 208,300" fill="#bba428"/>
     <polygon points="184,256 828,178 852,208 208,288" fill="url(#l1Deck)" stroke="#9e8818" stroke-width="1.8"/>
 
-    <!-- Paid-area blue fare zone floor highlight inside concourse -->
-    <polygon points="318,248 742,196 756,214 332,266" fill="#89b8e6" fill-opacity="0.72" stroke="#4a7eb0" stroke-width="1.2"/>
+    <!-- SINGLE UNIFIED CENTRAL LONGITUDINAL PAID AREA (North Car 1 + Paid Toilets -> South Zone 4!) -->
+    <!-- Clearly flanked by continuous yellow East (top) & West (bottom) unpaid corridors! -->
+    <polygon points="248,256 762,192 778,210 264,274" fill="#7FB4E6" fill-opacity="0.88" stroke="#366BA0" stroke-width="1.6"/>
 
-    <!-- Purple Station Shops blocks (matching mok_layout_official.png) -->
-    <g fill="#9e74ba" stroke="#684582" stroke-width="1.4">
-      <polygon points="392,248 486,236 494,248 400,260"/>
-      <polygon points="682,188 764,178 772,190 690,200"/>
-      <polygon points="306,232 346,227 352,238 312,243"/>
+    <!-- 4 Authentic Purple Station Shop Clusters in Unpaid Corridors (exact layout_L1_*.png!) -->
+    <g fill="#9e74ba" stroke="#684582" stroke-width="1.2">
+      <!-- 1. NE 2 Shops + BOC ATM -->
+      <polygon points="330,236 376,230 382,239 336,245"/>
+      <!-- 2. West 6 Shops -->
+      <polygon points="392,262 512,247 518,256 398,271"/>
+      <!-- 3. SE Hang Seng + 5 Shops -->
+      <polygon points="656,195 758,182 764,191 662,204"/>
+      <!-- 4. Exit E Mezzanine 4+1 Shops -->
+      <polygon points="852,162 882,158 888,168 858,172"/>
     </g>
 
-    <!-- Fare Gates bars -->
-    <g stroke="#2a3d52" stroke-width="2.4">
-      <line x1="348" y1="254" x2="360" y2="266"/>
-      <line x1="358" y1="253" x2="370" y2="265"/>
-      <line x1="368" y1="252" x2="380" y2="264"/>
-      <line x1="722" y1="208" x2="734" y2="220"/>
-      <line x1="732" y1="207" x2="744" y2="219"/>
+    <!-- Perimeter Fare Gate Banks (North-East, West, East, South closing bank) -->
+    <g stroke="#1C2E42" stroke-width="2.1">
+      <!-- NE Bank #1 -->
+      <line x1="296" y1="246" x2="314" y2="244"/>
+      <!-- NW Bank #3 + Central-West Bank #5 -->
+      <line x1="344" y1="264" x2="380" y2="260"/>
+      <line x1="534" y1="240" x2="572" y2="236"/>
+      <!-- South Closing Bank #10 -->
+      <line x1="758" y1="194" x2="774" y2="210"/>
+      <line x1="766" y1="193" x2="782" y2="209"/>
     </g>
 
-    <!-- Customer Service Centre (?) -->
-    <rect x="652" y="198" width="22" height="20" rx="4" fill="#0d2240" stroke="#ffffff" stroke-width="1.5"/>
-    <text x="663" y="213" class="en" font-weight="800" font-size="14" fill="#ffffff" text-anchor="middle">?</text>
+    <!-- PAID NORTH-WEST PUBLIC TOILETS (INSIDE blue Paid Area, separated from Unpaid Exit A1!) -->
+    <rect x="260" y="253" width="28" height="17" rx="3" fill="#1A2430" stroke="#ffffff" stroke-width="1.2"/>
+    <text x="274" y="265" class="en" font-weight="700" font-size="9.5" fill="#ffffff" text-anchor="middle">WC</text>
 
-    <!-- Toilets Icon near Exit A -->
-    <rect x="242" y="250" width="28" height="18" rx="3" fill="#0d2240"/>
-    <text x="256" y="263" class="en" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle">WC</text>
+    <!-- CSC #1: Central-East Circular Yellow CSC (straddling Paid/Unpaid beside Lift!) -->
+    <circle cx="516" cy="222" r="9.5" fill="#F4BE00" stroke="#18222C" stroke-width="1.6"/>
+    <text x="516" y="226.5" class="en" font-weight="800" font-size="12" fill="#14181C" text-anchor="middle">?</text>
 
-    <!-- AED Icon -->
-    <rect x="614" y="204" width="22" height="18" rx="3" fill="#c41e1a"/>
-    <text x="625" y="217" class="en" font-weight="800" font-size="8.5" fill="#ffffff" text-anchor="middle">AED</text>
+    <!-- CSC #2: Main Oval Argyle South-Central CSC (beside AED!) -->
+    <rect x="646" y="200" width="22" height="19" rx="7" fill="#F4BE00" stroke="#18222C" stroke-width="1.6"/>
+    <text x="657" y="214" class="en" font-weight="800" font-size="13" fill="#14181C" text-anchor="middle">?</text>
+
+    <!-- AED Icon right beside Main Oval CSC -->
+    <rect x="616" y="205" width="24" height="17" rx="3" fill="#c41e1a"/>
+    <text x="628" y="217" class="en" font-weight="800" font-size="8.5" fill="#ffffff" text-anchor="middle">AED</text>
   </g>
 
-  <!-- Central Lift Shaft (Green Dotted Line connecting L1 -> L2 -> L3!) -->
+  <!-- Exit A1 Street-to-Concourse Lift (Green Dotted Vertical Line at Exit A1, layout_L1_north_mid.png!) -->
+  <line x1="226" y1="168" x2="226" y2="274" stroke="#008c46" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <rect x="214" y="150" width="24" height="19" rx="4" fill="#f4cb22" stroke="#182028" stroke-width="1.6"/>
+  <text x="226" y="162.5" class="en" font-weight="800" font-size="8.5" fill="#14181c" text-anchor="middle">LIFT</text>
+  <text x="244" y="163" class="zh" font-weight="700" font-size="10.5" fill="#2a3846">快富街路面升降機</text>
+
+  <!-- Central 3-Level Lift Shaft (Green Dotted Line connecting L1 -> L2 -> L3!) -->
   <line x1="482" y1="242" x2="482" y2="482" stroke="#008c46" stroke-width="3.2" stroke-dasharray="5 4"/>
   <g fill="#f4cb22" stroke="#182028" stroke-width="1.8">
     <rect x="470" y="232" width="24" height="20" rx="4"/>
@@ -245,127 +248,128 @@
     <rect x="470" y="468" width="24" height="20" rx="4"/>
   </g>
   <g class="en" font-weight="800" font-size="9" fill="#14181c" text-anchor="middle">
-    <text x="482" y="245">LIFT</text>
-    <text x="482" y="361">LIFT</text>
-    <text x="482" y="481">LIFT</text>
+    <text x="482" y="245">LIFT</text><text x="482" y="361">LIFT</text><text x="482" y="481">LIFT</text>
   </g>
 
-  <!-- Authentic MTR Exit Badges positioned on L1 Concourse -->
-  <!-- Exit B1-B4 -->
+  <!-- Authentic MTR Exit Badges positioned on L1 Concourse (including E1 & E2!) -->
   <g transform="translate(132,120)">
-    <use href="#exit-badge-frame"/>
-    <rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
+    <use href="#exit-badge-frame"/><rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
     <text x="44" y="15.5" class="exit-tag-en">B1-B4</text>
   </g>
-  <!-- Exit A1-A2 -->
   <g transform="translate(148,256)">
-    <use href="#exit-badge-frame"/>
-    <rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
+    <use href="#exit-badge-frame"/><rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
     <text x="44" y="15.5" class="exit-tag-en">A1-A2</text>
   </g>
-  <!-- Exit D1-D3 -->
   <g transform="translate(508,118)">
-    <use href="#exit-badge-frame"/>
-    <rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
+    <use href="#exit-badge-frame"/><rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
     <text x="44" y="15.5" class="exit-tag-en">D1-D3</text>
   </g>
-  <!-- Exit E1-E2 -->
-  <g transform="translate(866,118)">
-    <use href="#exit-badge-frame"/>
-    <rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
-    <text x="44" y="15.5" class="exit-tag-en">E1-E2</text>
+  <!-- Split E2 (East) & E1 (West) -->
+  <g transform="translate(888,114)">
+    <use href="#exit-badge-frame"/><rect x="22" y="0" width="28" height="22" rx="2.5" fill="#0d2240"/>
+    <text x="36" y="15.5" class="exit-tag-en">E2</text>
   </g>
-  <!-- Exit C1-C4 -->
+  <g transform="translate(938,184)">
+    <use href="#exit-badge-frame"/><rect x="22" y="0" width="28" height="22" rx="2.5" fill="#0d2240"/>
+    <text x="36" y="15.5" class="exit-tag-en">E1</text>
+  </g>
   <g transform="translate(744,284)">
-    <use href="#exit-badge-frame"/>
-    <rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
+    <use href="#exit-badge-frame"/><rect x="22" y="0" width="44" height="22" rx="2.5" fill="#0d2240"/>
     <text x="44" y="15.5" class="exit-tag-en">C1-C4</text>
   </g>
 
   <!-- Concise Facility Labels inside Cutaway -->
-  <text x="278" y="218" class="zh" font-weight="700" font-size="12" fill="#4a3d06">洗手間 · 快富街</text>
-  <text x="646" y="176" class="zh" font-weight="700" font-size="12" fill="#0d2240">客務中心 · 商店</text>
+  <text x="316" y="216" class="zh" font-weight="700" font-size="11.5" fill="#234872">已付車費區洗手間 (Paid WC)</text>
+  <text x="646" y="176" class="zh" font-weight="700" font-size="11.5" fill="#0d2240">雙客務中心 · 東西非付費通道及商店</text>
 
   <!-- ====================================================================== -->
-  <!-- BOTTOM HALF (y=576..998): Authentic Bilingual Exit Directory Table     -->
+  <!-- BOTTOM HALF (y=578..942): VERIFIED BILINGUAL EXIT DIRECTORY TABLE      -->
+  <!-- Argyle Centre FIXED to Exit D2! NO fake Public Toilets on Exit A!      -->
   <!-- ====================================================================== -->
   <rect x="24" y="578" width="976" height="364" rx="10" fill="#ffffff" stroke="#bfd0e0" stroke-width="2"/>
   <rect x="24" y="578" width="976" height="44" rx="10" fill="#0e2c54"/>
   <rect x="24" y="606" width="976" height="16" fill="#0e2c54"/>
-  <rect x="40" y="586" width="76" height="28" rx="5" fill="#f4cb22"/>
-  <text x="78" y="606" class="zh" font-weight="700" font-size="16" fill="#14181c" text-anchor="middle">出口</text>
-  <text x="130" y="607" class="zh" font-weight="700" font-size="20" fill="#ffffff">出口指南  ·  Mong Kok Station Exit Directory</text>
+  <rect x="40" y="586" width="66" height="28" rx="5" fill="#009E49"/>
+  <text x="73" y="606" class="zh" font-weight="700" font-size="16" fill="#ffffff" text-anchor="middle">出 EXIT</text>
+  <text x="122" y="607" class="zh" font-weight="700" font-size="20" fill="#ffffff">出口指南  ·  Mong Kok Station Exit Directory</text>
   <text x="980" y="606" class="en" font-weight="600" font-size="13" fill="#b8d4f2" text-anchor="end">A1–A2 · B1–B4 · C1–C4 · D1–D3 · E1–E2</text>
 
-  <!-- Row A (A1-A2) -->
+  <!-- Row A (A1-A2) — Street Lift verified; Toilets moved to Paid L1 legend! -->
   <g transform="translate(40,634)">
-    <rect width="74" height="50" rx="7" fill="#f4cb22" stroke="#c49e08" stroke-width="1.5"/>
-    <text x="37" y="26" class="en" font-weight="800" font-size="24" fill="#14181c" text-anchor="middle">A</text>
-    <text x="37" y="43" class="en" font-weight="700" font-size="11.5" fill="#2c2404" text-anchor="middle">A1 – A2</text>
-    <text x="94" y="22" class="dir-zh">快富街 · 彌敦道 · 旺角道 · 公共洗手間及路面升降機</text>
-    <text x="94" y="42" class="dir-en">Fife Street · Nathan Road · Mong Kok Road · Public Toilets &amp; Street Lift</text>
+    <use href="#dir-exit-green"/>
+    <rect x="34" y="0" width="46" height="48" rx="5" fill="#586D84"/>
+    <text x="57" y="26" class="en" font-weight="800" font-size="23" fill="#ffffff" text-anchor="middle">A</text>
+    <text x="57" y="42" class="en" font-weight="700" font-size="10.5" fill="#E4EEF8" text-anchor="middle">A1–A2</text>
+    <text x="96" y="21" class="dir-zh">快富街 · 彌敦道 · 旺角道 · 砵蘭街 · A1 路面升降機</text>
+    <text x="96" y="41" class="dir-en">Fife Street · Nathan Road · Mong Kok Road · Portland Street · A1 Street Lift</text>
   </g>
   <line x1="40" y1="693" x2="984" y2="693" stroke="#dce5ee" stroke-width="1.5"/>
 
-  <!-- Row B (B1-B4) -->
+  <!-- Row B (B1-B4) — FIXED: NO Argyle Centre! Verified T.O.P / Fa Yuen St / MOKO / Mong Kok East! -->
   <g transform="translate(40,700)">
-    <rect width="74" height="50" rx="7" fill="#f4cb22" stroke="#c49e08" stroke-width="1.5"/>
-    <text x="37" y="26" class="en" font-weight="800" font-size="24" fill="#14181c" text-anchor="middle">B</text>
-    <text x="37" y="43" class="en" font-weight="700" font-size="11.5" fill="#2c2404" text-anchor="middle">B1 – B4</text>
-    <text x="94" y="22" class="dir-zh">旺角中心 · 西洋菜南街 · 旺角道行人天橋 (往東鐵綫旺角東站)</text>
-    <text x="94" y="42" class="dir-en">Argyle Centre · Sai Yeung Choi St South · Footbridge to East Rail Mong Kok East</text>
+    <use href="#dir-exit-green"/>
+    <rect x="34" y="0" width="46" height="48" rx="5" fill="#586D84"/>
+    <text x="57" y="26" class="en" font-weight="800" font-size="23" fill="#ffffff" text-anchor="middle">B</text>
+    <text x="57" y="42" class="en" font-weight="700" font-size="10.5" fill="#E4EEF8" text-anchor="middle">B1–B4</text>
+    <text x="96" y="21" class="dir-zh">彌敦道700號 T.O.P · 花園街市政大廈 · 新世紀廣場 MOKO · 旺角東站</text>
+    <text x="96" y="41" class="dir-en">700 Nathan Rd T.O.P · Fa Yuen St Municipal Services Bldg · MOKO · Mong Kok East Station</text>
   </g>
   <line x1="40" y1="759" x2="984" y2="759" stroke="#dce5ee" stroke-width="1.5"/>
 
   <!-- Row C (C1-C4) -->
   <g transform="translate(40,766)">
-    <rect width="74" height="50" rx="7" fill="#f4cb22" stroke="#c49e08" stroke-width="1.5"/>
-    <text x="37" y="26" class="en" font-weight="800" font-size="24" fill="#14181c" text-anchor="middle">C</text>
-    <text x="37" y="43" class="en" font-weight="700" font-size="11.5" fill="#2c2404" text-anchor="middle">C1 – C4</text>
-    <text x="94" y="22" class="dir-zh">朗豪坊 · 缽蘭街 · 亞皆老街 · 彌敦道</text>
-    <text x="94" y="42" class="dir-en">Langham Place · Portland Street · Argyle Street · Nathan Road</text>
+    <use href="#dir-exit-green"/>
+    <rect x="34" y="0" width="46" height="48" rx="5" fill="#586D84"/>
+    <text x="57" y="26" class="en" font-weight="800" font-size="23" fill="#ffffff" text-anchor="middle">C</text>
+    <text x="57" y="42" class="en" font-weight="700" font-size="10.5" fill="#E4EEF8" text-anchor="middle">C1–C4</text>
+    <text x="96" y="21" class="dir-zh">朗豪坊 · 康得思酒店 · 砵蘭街 · 亞皆老街 · 恒生旺角大廈</text>
+    <text x="96" y="41" class="dir-en">Langham Place · Cordis Hotel · Portland Street · Argyle Street · Hang Seng Mongkok Bldg</text>
   </g>
   <line x1="40" y1="825" x2="984" y2="825" stroke="#dce5ee" stroke-width="1.5"/>
 
-  <!-- Row D (D1-D3) -->
+  <!-- Row D (D1-D3) — FIXED: Argyle Centre (D2) properly placed here! -->
   <g transform="translate(40,832)">
-    <rect width="74" height="50" rx="7" fill="#f4cb22" stroke="#c49e08" stroke-width="1.5"/>
-    <text x="37" y="26" class="en" font-weight="800" font-size="24" fill="#14181c" text-anchor="middle">D</text>
-    <text x="37" y="43" class="en" font-weight="700" font-size="11.5" fill="#2c2404" text-anchor="middle">D1 – D3</text>
-    <text x="94" y="22" class="dir-zh">亞皆老街 · 先達廣場 · 西洋菜南街 · 女人街 (通菜街)</text>
-    <text x="94" y="42" class="dir-en">Argyle Street · Sincere Podium · Sai Yeung Choi St S · Ladies' Market (Tung Choi St)</text>
+    <use href="#dir-exit-green"/>
+    <rect x="34" y="0" width="46" height="48" rx="5" fill="#586D84"/>
+    <text x="57" y="26" class="en" font-weight="800" font-size="23" fill="#ffffff" text-anchor="middle">D</text>
+    <text x="57" y="42" class="en" font-weight="700" font-size="10.5" fill="#E4EEF8" text-anchor="middle">D1–D3</text>
+    <text x="96" y="21" class="dir-zh">亞皆老街 · 旺角中心 (D2) · 先達廣場 · 西洋菜南街 · 女人街 (通菜街)</text>
+    <text x="96" y="41" class="dir-en">Argyle Street · Argyle Centre (D2) · Sincere Podium · Sai Yeung Choi St S · Ladies' Market</text>
   </g>
   <line x1="40" y1="891" x2="984" y2="891" stroke="#dce5ee" stroke-width="1.5"/>
 
   <!-- Row E (E1-E2) -->
   <g transform="translate(40,898)">
-    <rect width="74" height="38" rx="7" fill="#f4cb22" stroke="#c49e08" stroke-width="1.5"/>
-    <text x="37" y="22" class="en" font-weight="800" font-size="22" fill="#14181c" text-anchor="middle">E</text>
-    <text x="37" y="34" class="en" font-weight="700" font-size="10.5" fill="#2c2404" text-anchor="middle">E1 – E2</text>
-    <text x="94" y="17" class="dir-zh">銀行中心 · 奶路臣街 · 波鞋街 (花園街) · 雅蘭中心</text>
-    <text x="94" y="35" class="dir-en">Bank Centre · Nelson Street · Sneakers Street (Fa Yuen St) · Grand Plaza</text>
+    <rect x="0" y="0" width="32" height="38" rx="5" fill="#009E49"/>
+    <text x="16" y="21" class="zh" font-weight="700" font-size="16" fill="#ffffff" text-anchor="middle">出</text>
+    <text x="16" y="33" class="en" font-weight="700" font-size="8" fill="#ffffff" text-anchor="middle">EXIT</text>
+    <rect x="34" y="0" width="46" height="38" rx="5" fill="#586D84"/>
+    <text x="57" y="21" class="en" font-weight="800" font-size="20" fill="#ffffff" text-anchor="middle">E</text>
+    <text x="57" y="34" class="en" font-weight="700" font-size="10" fill="#E4EEF8" text-anchor="middle">E1–E2</text>
+    <text x="96" y="17" class="dir-zh">雅蘭中心 (E1) · 銀行中心 · 奶路臣街 · 波鞋街 (花園街 E2)</text>
+    <text x="96" y="35" class="dir-en">Grand Plaza (E1) · Bank Centre · Nelson Street · Sneakers Street (Fa Yuen St E2)</text>
   </g>
 
-  <!-- Compact Bottom Legend Footer -->
+  <!-- Compact Bottom Legend Footer (Updated: Paid L1 Toilets!) -->
   <rect x="24" y="952" width="976" height="46" rx="8" fill="#14263b"/>
   <g transform="translate(44,965)">
     <rect x="0" y="0" width="22" height="20" rx="4" fill="#f4cb22"/>
     <text x="11" y="13.5" class="en" font-weight="800" font-size="8" fill="#14181c" text-anchor="middle">LIFT</text>
     <text x="30" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">升降機 Lift</text>
 
-    <rect x="150" y="0" width="20" height="20" rx="4" fill="#0d2240" stroke="#ffffff" stroke-width="1.5"/>
-    <text x="160" y="15" class="en" font-weight="800" font-size="13" fill="#ffffff" text-anchor="middle">?</text>
-    <text x="178" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">客務中心 Customer Service</text>
+    <circle cx="152" cy="10" r="10" fill="#F4BE00"/>
+    <text x="152" y="14.5" class="en" font-weight="800" font-size="13" fill="#14181C" text-anchor="middle">?</text>
+    <text x="170" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">客務中心 CSC (×2)</text>
 
-    <rect x="406" y="0" width="26" height="20" rx="4" fill="#234872"/>
-    <text x="419" y="14" class="en" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle">WC</text>
-    <text x="440" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">洗手間 Toilets (Exit A)</text>
+    <rect x="358" y="0" width="26" height="20" rx="4" fill="#234872" stroke="#88b8e8" stroke-width="1.2"/>
+    <text x="371" y="14" class="en" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle">WC</text>
+    <text x="392" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">洗手間 Toilets (L1 Paid)</text>
 
-    <rect x="634" y="0" width="28" height="20" rx="4" fill="#c41e1a"/>
-    <text x="648" y="14" class="en" font-weight="800" font-size="9" fill="#ffffff" text-anchor="middle">AED</text>
-    <text x="670" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">心臟除顫器</text>
+    <rect x="614" y="0" width="28" height="20" rx="4" fill="#c41e1a"/>
+    <text x="628" y="14" class="en" font-weight="800" font-size="9" fill="#ffffff" text-anchor="middle">AED</text>
+    <text x="650" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">心臟除顫器</text>
 
-    <rect x="782" y="2" width="16" height="16" rx="3" fill="#9e74ba"/>
-    <text x="806" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">車站商店 Shops</text>
+    <rect x="768" y="2" width="16" height="16" rx="3" fill="#9e74ba"/>
+    <text x="792" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">車站商店 Shops</text>
   </g>
 </svg>

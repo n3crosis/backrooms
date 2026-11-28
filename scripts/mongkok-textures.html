@@ -337,112 +337,127 @@ function buildMosaicSet({
   return { albedo, normalCanvas, roughCanvas };
 }
 
-// 3. Concourse High-Gloss Vibrant Fire-Engine MTR Crimson Vitreous Enamelled Steel Panels (#be1c20, 1.20m vertical seams + oil-canning)
+// 3. Concourse High-Gloss Vermilion-Crimson Vitreous Enamelled Steel Panels (#C82A16, 1.20m vertical + 3-tier horizontal seams 0.14-0.90 / 0.90-2.15 / 2.15-3.00m)
 function buildConcourseEnamelSet() {
   const w = 1024;
   const h = 1024;
-  const dadoY = 424;
+  // Exact 3-tier vertical panel seam layout (top=3.00m -> 2.15m -> 0.90m -> 0.00m bottom)
+  // Also maps cleanly under ENAMEL_TILE=2.4 world tiling without duplicate seams!
+  const upperSeamY = 290;
+  const lowerSeamY = 717;
+  const tierBounds = [
+    { y0: 0, y1: upperSeamY },
+    { y0: upperSeamY, y1: lowerSeamY },
+    { y0: lowerSeamY, y1: h },
+  ];
   const albedo = makeCanvas(w, h);
   const ctx = albedo.getContext('2d');
   const rand = seededRandom(5512);
 
-  // Vibrant high-gloss fire-engine MTR crimson vitreous enamelled steel (#b81a1e - #c61f24, centered on #be1c20)
+  // Authentic Mong Kok warm vivid vermilion vitreous enamelled steel (#C82A16 family, c24/c27/ref_mok_exit_map.jpg)
   const bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#bc1b1f');
-  bg.addColorStop(0.28, '#c61f24');
-  bg.addColorStop(0.66, '#be1c20');
-  bg.addColorStop(1, '#b81a1e');
+  bg.addColorStop(0, '#D02E19');
+  bg.addColorStop(0.28, '#CE2D18');
+  bg.addColorStop(0.66, '#C82A16');
+  bg.addColorStop(1, '#BC2513');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle modular 1.20m architectural panel batch nuance + porcelain bend depth
-  const panelBounds = [
-    { x: 0, y: 0, pw: 512, ph: dadoY, tint: 'rgba(255,216,220,0.016)' },
-    { x: 512, y: 0, pw: 512, ph: dadoY, tint: 'rgba(56,9,12,0.012)' },
-    { x: 0, y: dadoY, pw: 512, ph: h - dadoY, tint: 'rgba(56,9,12,0.011)' },
-    { x: 512, y: dadoY, pw: 512, ph: h - dadoY, tint: 'rgba(255,212,216,0.015)' },
+  // Subtle modular 1.20m x 3-tier architectural panel batch nuance + rolled porcelain bend depth
+  const tints = [
+    'rgba(255,222,208,0.018)', 'rgba(54,10,8,0.014)',
+    'rgba(54,10,8,0.012)', 'rgba(255,220,206,0.016)',
+    'rgba(255,218,204,0.014)', 'rgba(54,10,8,0.016)',
   ];
-  for (const pb of panelBounds) {
-    ctx.fillStyle = pb.tint;
-    ctx.fillRect(pb.x, pb.y, pb.pw, pb.ph);
+  let panelIdx = 0;
+  for (const tb of tierBounds) {
+    for (const px of [0, 512]) {
+      const pw = 512;
+      const ph = tb.y1 - tb.y0;
+      ctx.fillStyle = tints[panelIdx++];
+      ctx.fillRect(px, tb.y0, pw, ph);
 
-    // Delicate rolled-enamel edge depth near panel return bends
-    const edgeH = ctx.createLinearGradient(pb.x, pb.y, pb.x + pb.pw, pb.y);
-    edgeH.addColorStop(0, 'rgba(56, 9, 12, 0.12)');
-    edgeH.addColorStop(0.022, 'rgba(255, 214, 218, 0.065)');
-    edgeH.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
-    edgeH.addColorStop(0.978, 'rgba(255, 214, 218, 0.055)');
-    edgeH.addColorStop(1, 'rgba(56, 9, 12, 0.13)');
-    ctx.fillStyle = edgeH;
-    ctx.fillRect(pb.x, pb.y, pb.pw, pb.ph);
+      // Delicate rolled-enamel edge depth near panel return bends
+      const edgeH = ctx.createLinearGradient(px, tb.y0, px + pw, tb.y0);
+      edgeH.addColorStop(0, 'rgba(42, 8, 6, 0.14)');
+      edgeH.addColorStop(0.022, 'rgba(255, 224, 212, 0.08)');
+      edgeH.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+      edgeH.addColorStop(0.978, 'rgba(255, 224, 212, 0.065)');
+      edgeH.addColorStop(1, 'rgba(42, 8, 6, 0.15)');
+      ctx.fillStyle = edgeH;
+      ctx.fillRect(px, tb.y0, pw, ph);
+    }
   }
 
   // Ultra-fine porcelain enamel micro-polish
   for (let i = 0; i < 2000; i++) {
-    ctx.fillStyle = rand() > 0.5 ? 'rgba(255,218,222,0.010)' : 'rgba(56,9,12,0.009)';
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(255,224,212,0.010)' : 'rgba(48,9,6,0.009)';
     ctx.fillRect(rand() * w, rand() * h, 2, 2);
   }
 
-  // Crisp subtle dark vertical 1.20m panel expansion seams (#34080b) + rolled vitreous enamel highlight edges
+  // Crisp 8 mm recessed dark black vertical 1.20m panel expansion seams (#160808) + rolled enamel edge highlights
   for (const px of [0, 512]) {
-    ctx.fillStyle = '#34080b';
-    ctx.fillRect(px, 0, 3.0, h);
-    ctx.fillStyle = 'rgba(255, 210, 214, 0.22)';
-    ctx.fillRect(px + 3.0, 0, 1.4, h);
-    ctx.fillStyle = 'rgba(52, 8, 11, 0.38)';
+    ctx.fillStyle = '#160808';
+    ctx.fillRect(px, 0, 3.4, h);
+    ctx.fillStyle = 'rgba(255, 222, 210, 0.24)';
+    ctx.fillRect(px + 3.4, 0, 1.4, h);
+    ctx.fillStyle = 'rgba(32, 8, 6, 0.45)';
     ctx.fillRect((px - 1.4 + w) % w, 0, 1.4, h);
   }
-  // Subtle horizontal architectural dado seam (#34080b)
-  ctx.fillStyle = '#34080b';
-  ctx.fillRect(0, dadoY - 1.25, w, 2.5);
-  ctx.fillStyle = 'rgba(255, 210, 214, 0.18)';
-  ctx.fillRect(0, dadoY + 1.25, w, 1.3);
-  ctx.fillStyle = 'rgba(52, 8, 11, 0.34)';
-  ctx.fillRect(0, dadoY - 2.55, w, 1.3);
+  // Crisp 8 mm recessed dark black 3-tier horizontal seams (2.15m & 0.90m)
+  for (const sy of [upperSeamY, lowerSeamY]) {
+    ctx.fillStyle = '#160808';
+    ctx.fillRect(0, sy - 1.7, w, 3.4);
+    ctx.fillStyle = 'rgba(255, 222, 210, 0.22)';
+    ctx.fillRect(0, sy + 1.7, w, 1.4);
+    ctx.fillStyle = 'rgba(32, 8, 6, 0.44)';
+    ctx.fillRect(0, sy - 3.1, w, 1.4);
+  }
 
-  // Glossy vitreous enamel roughness (0.14-0.18) + subtle sheet-metal oil-canning normal map
+  // High-gloss vitreous enamel roughness (0.12-0.16) + subtle sheet-metal oil-canning normal map across all 6 panels
   const heights = new Float32Array(w * h);
   const roughField = new Float32Array(w * h);
-  const panelPhases = [0.4, 2.1, 3.7, 5.2];
+  const panelPhases = [0.4, 2.1, 3.7, 5.2, 1.3, 4.6];
 
   for (let y = 0; y < h; y++) {
-    const isLower = y >= dadoY;
-    const py = isLower ? (y - dadoY) : y;
-    const ph = isLower ? (h - dadoY) : dadoY;
+    const tier = y < upperSeamY ? 0 : (y < lowerSeamY ? 1 : 2);
+    const tb = tierBounds[tier];
+    const py = y - tb.y0;
+    const ph = tb.y1 - tb.y0;
     const v = py / ph;
-    const dY = Math.abs(y - dadoY);
+    const dY = Math.min(Math.abs(y - upperSeamY), Math.abs(y - lowerSeamY));
     for (let x = 0; x < w; x++) {
       const col = x < 512 ? 0 : 1;
       const px = x - col * 512;
       const u = px / 512;
       const dX = Math.min(x, Math.abs(x - 512), w - x);
       const idx = y * w + x;
-      const phase = panelPhases[(isLower ? 2 : 0) + col];
+      const phase = panelPhases[tier * 2 + col];
 
       // Subtle sheet-metal oil-canning pinned smoothly to 0 at clamped panel seams
       const edgePin = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
       const oilCan = edgePin * (
-        0.016 * Math.sin(u * Math.PI * 2 + phase)
-        + 0.013 * Math.cos(v * Math.PI * 2 - phase * 0.7)
+        0.017 * Math.sin(u * Math.PI * 2 + phase)
+        + 0.014 * Math.cos(v * Math.PI * 2 - phase * 0.7)
         + 0.008 * Math.sin((u + v) * Math.PI * 3 + phase * 1.3)
       );
 
-      // Smooth vitreous enamel gloss variation strictly within 0.14-0.18
-      const panelRough = 0.16 + 0.014 * Math.sin(u * Math.PI * 2.5 + phase) * Math.cos(v * Math.PI * 2.0)
+      // Smooth high-gloss vitreous enamel variation strictly within 0.12-0.16 for crisp ceiling tube streaks
+      const panelRough = 0.14 + 0.014 * Math.sin(u * Math.PI * 2.5 + phase) * Math.cos(v * Math.PI * 2.0)
         + 0.006 * Math.sin((u - v) * Math.PI * 4.0);
 
       const dSeam = Math.min(dX, dY);
-      if (dSeam < 1.6) {
+      if (dSeam < 1.8) {
         heights[idx] = 0.0;
-        roughField[idx] = 0.62;
-      } else if (dSeam < 4.2) {
-        const t = (dSeam - 1.6) / 2.6;
+        roughField[idx] = 0.66;
+      } else if (dSeam < 4.6) {
+        const t = (dSeam - 1.8) / 2.8;
         const roll = t * t * (3 - 2 * t);
         heights[idx] = roll * (0.94 + oilCan);
-        roughField[idx] = 0.62 + roll * (panelRough - 0.62);
+        roughField[idx] = 0.66 + roll * (panelRough - 0.66);
       } else {
         heights[idx] = 0.94 + oilCan;
-        roughField[idx] = Math.max(0.14, Math.min(0.18, panelRough));
+        roughField[idx] = Math.max(0.12, Math.min(0.16, panelRough));
       }
     }
   }
@@ -451,9 +466,9 @@ function buildConcourseEnamelSet() {
     heights,
     w,
     h,
-    1.55,
-    0.14,
-    0.62,
+    1.65,
+    0.12,
+    0.66,
     null,
     null,
     roughField,
@@ -1054,6 +1069,118 @@ function buildTactileStripSet() {
   return { albedo, normalCanvas, roughCanvas };
 }
 
+// 6B. L1 Concourse Dark Charcoal-Slate (#282B30) HK BFA 2008 Fig. 6C Directional Tactile Guide Strip (c22, c31, c40-c45)
+function buildTactileCharcoalSet() {
+  const w = 1024;
+  const h = 256;
+  const albedo = makeCanvas(w, h);
+  const ctx = albedo.getContext('2d');
+  const rand = seededRandom(6689);
+
+  // Dark charcoal-slate base (#282B30) matching real Mong Kok L1 tactile tiles
+  ctx.fillStyle = '#282B30';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle matte mineral-charcoal micro-grain
+  for (let i = 0; i < 4200; i++) {
+    const v = 32 + Math.floor(rand() * 24);
+    ctx.fillStyle = `rgba(${v},${v + 2},${v + 5},0.22)`;
+    ctx.fillRect(rand() * w, rand() * h, 1.8, 1.5);
+  }
+
+  const tileW = w / 4;
+  const padY = 4;
+  const tileH = h - padY * 2;
+  const barCentersY = [37.5, 112.5, 187.5, 262.5];
+
+  for (let t = 0; t < 4; t++) {
+    ctx.save();
+    ctx.translate(t * tileW, padY);
+    ctx.scale(tileW / 300, tileH / 300);
+
+    // Recessed tile mortar perimeter joint
+    ctx.strokeStyle = '#181A1E';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, 296, 296);
+    ctx.strokeStyle = 'rgba(92, 98, 108, 0.34)';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(5, 5, 290, 290);
+
+    for (const cy of barCentersY) {
+      // Crisp lower drop shadow beneath raised dark bar
+      ctx.fillStyle = 'rgba(10, 12, 16, 0.68)';
+      ctx.beginPath();
+      ctx.roundRect(9.2, cy - 15.2, 285, 34.8, 17);
+      ctx.fill();
+
+      // Sloped charcoal-slate directional rib flanks
+      const barGrad = ctx.createLinearGradient(0, cy - 17, 0, cy + 17);
+      barGrad.addColorStop(0, '#4A4F58');
+      barGrad.addColorStop(0.24, '#383C44');
+      barGrad.addColorStop(0.76, '#26292F');
+      barGrad.addColorStop(1, '#181A1E');
+      ctx.fillStyle = barGrad;
+      ctx.beginPath();
+      ctx.roundRect(7.5, cy - 17, 285, 34, 17);
+      ctx.fill();
+
+      // Flat satin charcoal-slate top crest
+      ctx.fillStyle = '#363A42';
+      ctx.beginPath();
+      ctx.roundRect(13.5, cy - 11, 273, 22, 11);
+      ctx.fill();
+
+      // Delicate upper specular shoulder glint catching transverse ceiling lights
+      ctx.fillStyle = 'rgba(148, 156, 168, 0.28)';
+      ctx.beginPath();
+      ctx.roundRect(16.0, cy - 10.2, 268, 4.0, 2.0);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Dark slate perimeter edging
+  ctx.fillStyle = '#181A1E';
+  ctx.fillRect(0, 0, w, padY);
+  ctx.fillRect(0, h - padY, w, padY);
+  ctx.fillStyle = 'rgba(116, 122, 132, 0.24)';
+  ctx.fillRect(0, padY, w, 1.4);
+
+  // Calibrated BFA-2008 directional normal + semi-matte charcoal-slate roughness map
+  const heights = new Float32Array(w * h);
+  const roughField = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = y * w + x;
+      const grain = (rand() - 0.5) * 2;
+      if (y < padY || y >= h - padY) {
+        heights[idx] = 0.08;
+        roughField[idx] = 0.72;
+      } else {
+        const t = Math.min(3, Math.floor(x / tileW));
+        const uMm = ((x - t * tileW) / tileW) * 300;
+        const vMm = ((y - padY) / tileH) * 300;
+        const pbr = sampleBfaDirectionalPbr(uMm, vMm, grain);
+        heights[idx] = pbr.h;
+        roughField[idx] = Math.min(0.76, pbr.r + 0.08);
+      }
+    }
+  }
+
+  const { normalCanvas, roughCanvas } = heightToMaps(
+    heights,
+    w,
+    h,
+    2.65,
+    0.42,
+    0.76,
+    null,
+    null,
+    roughField,
+  );
+  return { albedo, normalCanvas, roughCanvas };
+}
+
 // 7. Sleek Flush Light-Silver / Champagne Anodized Aluminium Linear Ceiling Soffit Planks (#c4beb4 - #b8b2a8, crisp #46433e hairlines)
 function buildSoffitPanelTexture() {
   const w = 512;
@@ -1409,6 +1536,7 @@ globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(bo
   const terrazzo = buildTerrazzoSet();
   const platformEdge = await buildPlatformEdgeSet(boardingMatSvg);
   const tactileStrip = buildTactileStripSet();
+  const tactileCharcoal = buildTactileCharcoalSet();
   const soffitPanel = buildSoffitPanelTexture();
   const stairTread = buildStairTreadTexture();
   const liftDoors = buildLiftDoorsTexture();
@@ -1432,6 +1560,9 @@ globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(bo
     'tactile-strip': toWebp(tactileStrip.albedo, 0.90),
     'tactile-strip-normal': toWebp(tactileStrip.normalCanvas, 0.90),
     'tactile-strip-rough': toWebp(tactileStrip.roughCanvas, 0.88),
+    'tactile-charcoal': toWebp(tactileCharcoal.albedo, 0.90),
+    'tactile-charcoal-normal': toWebp(tactileCharcoal.normalCanvas, 0.90),
+    'tactile-charcoal-rough': toWebp(tactileCharcoal.roughCanvas, 0.88),
     'soffit-panel': toWebp(soffitPanel, 0.90),
     'stair-tread': toWebp(stairTread, 0.90),
     'lift-doors': toWebp(liftDoors, 0.90),
