@@ -52,8 +52,8 @@ export const KEYFRAMES = [
         slug: 'escalator_starburst_artwork',
         timestamp: '03:10 (f038)',
         refFile: 'frames/frame_038_t190s.png',
-        title: 'L1 -> L2 Central Escalator Well — Twin Escalators, Stepped Posters & Solid Grey-Mosaic Shaft',
-        x: -0.78, y: Y_L1 + 1.48, z: -9.8, yaw: Math.PI, pitch: -0.26, fov: 66,
+        title: 'L1 -> L2 Central Escalator Well (cz=+1) — Twin Escalators, Stepped Posters & Grey-Mosaic Shaft',
+        x: -0.78, y: Y_L1 + 1.48, z: 14.2, yaw: Math.PI, pitch: -0.26, fov: 66,
     },
     {
         id: '05',
@@ -76,16 +76,16 @@ export const KEYFRAMES = [
         slug: 'grey_mosaic_stairwell_yellow_nosings',
         timestamp: '07:35 (f091)',
         refFile: 'frames/frame_091_t455s.png',
-        title: 'L2 -> L3 Enclosed Grey-Mosaic Stairwell — Mid-Landing, Yellow Tactile Pads & Center Divider',
-        x: 0, y: 4.78, z: 24 + 10.55, yaw: 0, pitch: -0.23, fov: 56,
+        title: 'L2 -> L3 North Enclosed Grey-Mosaic Stairwell (cz=-4) — Mid-Landing, Yellow Tactile Pads & Divider',
+        x: 0, y: 4.78, z: -96 + 0.05, yaw: 0, pitch: -0.23, fov: 56,
     },
     {
         id: '08',
         slug: 'lift_lobby_core_red_pillars',
         timestamp: '08:10 (f098)',
         refFile: 'frames/frame_098_t490s.png',
-        title: 'L3 -> L2 Side-by-Side Open Granite Staircase & Escalator Bank — Grey Pier & Green Exit Sign',
-        x: -1.65, y: 1.62, z: 48 + 8.3, yaw: -0.15, pitch: 0.02, fov: 64,
+        title: 'L3 -> L2 Side-by-Side Open Granite Staircase & Single Escalator (cz=+1) — Grey Pier & Exit Sign',
+        x: -0.25, y: 1.62, z: 39.2, yaw: 0.04, pitch: 0.02, fov: 64,
     },
     {
         id: '09',
@@ -100,8 +100,8 @@ export const KEYFRAMES = [
         slug: 'red_wall_mongkok_sign_closeup',
         timestamp: '09:25 (f113)',
         refFile: 'frames/frame_113_t565s.png',
-        title: 'L3 Crimson Mosaic Feature Wall — Full 旺角 Mong Kok Left, Grey Core Center & East Aisle Right',
-        x: 1.85, y: 1.72, z: -24 + 9, yaw: 0.2, pitch: 0.02, fov: 60,
+        title: 'L3 Crimson Bullnose Column 旺角 Mong Kok Close-Up & Wide Platform Hall',
+        x: 5.05, y: 1.72, z: 1.65, yaw: 0.72, pitch: 0.02, fov: 56,
     },
     {
         id: '11',
@@ -178,7 +178,7 @@ async function main() {
     try {
         await waitForServer(`http://127.0.0.1:${PORT}/`);
         const browser = await chromium.launch({
-            args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'],
+            args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox', '--disable-dev-shm-usage'],
         });
         try {
             const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -203,9 +203,9 @@ async function main() {
 
             await page.waitForTimeout(400);
 
-            // Capture spatially grouped by cz neighborhood (cz = 0 -> cz = -1 -> cz = +1 -> cz = +2)
+            // Capture spatially grouped by cz neighborhood (cz = 0 -> cz = -1 -> cz = +1 -> cz = +2 -> cz = -4)
             // so chunk streaming stays minimal across L3, L2, and L1.
-            const fullOrder = ['01', '04', '06', '09', '11', '12', '05', '10', '03', '07', '02', '08'];
+            const fullOrder = ['01', '06', '09', '10', '11', '12', '05', '03', '04', '08', '02', '07'];
             const onlySet = process.env.ONLY_FRAMES ? new Set(process.env.ONLY_FRAMES.split(',').map((s) => s.trim())) : undefined;
             const order = onlySet ? fullOrder.filter((id) => onlySet.has(id)) : fullOrder;
             for (const id of order) {

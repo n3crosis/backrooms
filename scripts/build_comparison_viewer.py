@@ -17,8 +17,8 @@ ZONE_META = {
         "zone": "Platform 4 Southbound (L3)",
         "checks": [
             "Rounded bullnose 1.15 × 0.95 m ruby-crimson 22 mm glass-mosaic column (ICE Paper 8390) & 7-picket chrome rail",
-            "Crystal reflective 4.50 m Gilgen PSDs with dual grab bars, 7-5 plaques, safety decals & glowing track billboards",
-            "600 mm champagne terrazzo, 0.50 m dark-charcoal terrazzo border bands, HK BFA 2008 tactile & SEIKO clock",
+            "Satin-silver frameless 4.50 m Gilgen PSDs (zero fake grab bars), 2024 platform edge strip & glowing track billboards",
+            "Uninterrupted glossy 600 mm cream terrazzo, deep 3D off-white transverse ceiling baffles & Rado clock",
         ],
     },
     "02": {
@@ -41,74 +41,74 @@ ZONE_META = {
     },
     "04": {
         "short": "L1 → L2 Escalators",
-        "zone": "Central Escalator Well (L1 → L2)",
+        "zone": "Central-South Escalator Well (cz=+1, L1 → L2)",
         "checks": [
-            "Walkable twin 29.9° escalators descending through a seamless 22 mm grey-mosaic shaft opening",
+            "Walkable twin 29.9° escalators descending through a seamless 22 mm grey-mosaic shaft opening at Car 5",
             "1.05 m solid grey-mosaic & brushed-stainless escalator-well parapets with raised chrome top rails",
             "Stepped silver-bezel backlit Hong Kong ad lightboxes climbing both shaft walls cleanly",
         ],
     },
     "05": {
         "short": "Grey Core 旺角",
-        "zone": "Central Core West Face (L3)",
+        "zone": "3-Level Lift Core West Face (cz=-1, L3)",
         "checks": [
-            "Transparent-alpha pure SVG Song calligraphy (旺角 / Mong Kok) mounted directly onto 22 mm grey mosaic",
+            "Transparent-alpha pure SVG Song calligraphy (旺角 / Mong Kok) mounted directly onto cool neutral 22 mm grey mosaic",
             "Kiln-domed silvery-grey ceramic mosaic with realistic fluorescent wash reflections",
             "Platform 2 side aisle recession framing rounded bullnose crimson columns & PSD cove glow",
         ],
     },
     "06": {
         "short": "Interchange Spine",
-        "zone": "Cross-Platform Center Hall (L3)",
+        "zone": "Wide-Open Cross-Platform Hero Hall (cz=0, L3)",
         "checks": [
             "13.50 m clear PSD-to-PSD island platform with twin bullnose columns at ±3.30 m (8.0 m pitch)",
             "Sculpted pure glossy white cantilevered fiberglass pillar benches & 7-picket chrome crowd-control rail",
-            "Continuous 0.50 m dark-charcoal terrazzo tie-bands, 3.00 m ICE headroom & 5-slot AC soffit beams",
+            "Uninterrupted glossy cream terrazzo, 3.00 m ICE headroom, 3.82 m transverse lights & 3D ceiling baffles",
         ],
     },
     "07": {
         "short": "Mid-Landing Stairwell",
-        "zone": "Enclosed L2 → L3 Stairwell",
+        "zone": "Car 1 North Enclosed L2 → L3 Stairwell (cz=-4)",
         "checks": [
             "Authentic 2-flight (12 + 12 steps) split with 1.4 m flat bright-granite mid-landing, bold yellow tactile bands & center yellow traffic line",
-            "Full-length 8.0 m enclosed warm-charcoal sloped concrete ceiling tunnel with 5 recessed fluorescent cages",
+            "Full-length 8.0 m enclosed matte-charcoal sloped concrete ceiling tunnel with 5 recessed fluorescent cages",
             "Seamless full-height 22 mm grey-mosaic stairwell walls & dual wall-bracketed brushed-stainless handrails",
         ],
     },
     "08": {
         "short": "Open Stair & Escalator",
-        "zone": "Side-by-Side L3 → L2 Bank (cz=+2)",
+        "zone": "Side-by-Side L3 → L2 Bank (cz=+1, Car 5–6)",
         "checks": [
-            "Iconic side-by-side 26-step open granite staircase & ascending escalator with zero slab sliver",
-            "Widened 0.78 m 22 mm grey-mosaic entrance pier with centered framed white MTR notice board",
-            "Single crisp backlit green 往大堂 / 出 EXIT hanging sign, dark terrazzo approach bands & Platform 2 aisle",
+            "Iconic side-by-side 26-step open granite staircase & open-balustrade single escalator with zero slab sliver",
+            "Widened 0.78 m 22 mm grey-mosaic entrance pier (West column omitted on L3) with centered white MTR notice board",
+            "Single backlit green 往大堂 / 出 EXIT sign, dark tactile floor lead-in strip & open sightline to Platform 4 red column",
         ],
     },
     "09": {
         "short": "Wide Hall & Cooler",
-        "zone": "Platform 2/4 Open Interchange",
+        "zone": "Platform 2/4 Open Hero Hall (cz=0)",
         "checks": [
-            "4,008-tri Blender evaporative air cooler with 14 angled discharge louvers & LED panel",
-            "Rounded bullnose crimson mosaic column with pure-white cantilevered fiberglass bench & dark terrazzo border band",
-            "Transverse HK BFA 2008 tactile guide path linking Platform 2 and Platform 4 crystal PSDs",
+            "4,008-tri Blender evaporative air cooler inside orange floor safety parking box",
+            "Rounded bullnose crimson mosaic column with pure-white cantilevered fiberglass bench & glossy cream terrazzo",
+            "Deep 3D off-white transverse ceiling baffles with vertical slot AO & wide center fluorescent light bars",
         ],
     },
     "10": {
-        "short": "Crimson 旺角 Wall",
-        "zone": "South Feature Wall Corner",
+        "short": "Crimson 旺角 Column",
+        "zone": "Hero Bullnose Column Close-Up (cz=0)",
         "checks": [
-            "Rich ruby-crimson 22 mm glass mosaic feature wall beside central grey-mosaic lift core",
-            "Crisp transparent-alpha SVG 旺角 / Mong Kok typography & freestanding Station Guide kiosk",
-            "Jet-black granite plinth & warm polished terrazzo reflections along the Platform 4 aisle",
+            "Rich ruby-crimson 22 mm glass mosaic bullnose column framing Platform 4",
+            "Crisp transparent-alpha SVG 旺角 / Mong Kok typography & track-facing Help Line / Emergency Train Stop",
+            "Jet-black granite plinth & warm polished terrazzo reflections along the wide interchange hall",
         ],
     },
     "11": {
         "short": "Platform 2 Perspective",
         "zone": "Platform 2 Southbound (TWL)",
         "checks": [
-            "Crystal reflective 4.50 m Gilgen PSDs with dual grab bars, red TWL header & backlit HK billboards behind glass",
-            "Infinite receding bullnose crimson columns, white benches, SEIKO clock & ceiling-mounted industrial fans",
-            "Continuous 0.50 m dark-charcoal terrazzo border band, brushed-silver tactile strip & safety yellow sill",
+            "Satin-silver frameless 4.50 m Gilgen PSDs with red TWL header & backlit HK billboards behind glass",
+            "Infinite receding bullnose crimson columns, white benches, Rado clock & ceiling-mounted industrial fans",
+            "1.18 m 2024 platform edge strip (navy border, grey tactile, speckled granite & green/white boarding arrows)",
         ],
     },
     "12": {
@@ -116,7 +116,7 @@ ZONE_META = {
         "zone": "Platform 4 Side Aisle (KTL)",
         "checks": [
             "Platform 4 aisle framed by rounded bullnose crimson columns, pure-white benches & Kwun Tong Line green PSDs",
-            "Hanging SVG next-train PIDS monitor with MTR emblem & circular platform badges",
+            "Hanging SVG next-train PIDS monitor aligned cleanly on single 4.8 cm dark ceiling suspension channel (x = ±4.72)",
             "Backlit Hong Kong trackside billboards glowing cleanly behind dark concrete tunnel glass",
         ],
     },

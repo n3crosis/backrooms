@@ -93,7 +93,7 @@ async function main() {
     try {
         await waitForServer(`http://127.0.0.1:${PORT}/`);
         const browser = await chromium.launch({
-            args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'],
+            args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox', '--disable-dev-shm-usage'],
         });
         try {
             const page = await browser.newPage({ viewport: { width: 640, height: 360 } });

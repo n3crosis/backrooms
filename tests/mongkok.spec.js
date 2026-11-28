@@ -113,12 +113,12 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
     expect(overlapsAnyBlock3D(argyleBlocks, 4.4, Y_L1, 7.6)).toBe(true);
     expect(overlapsAnyBlock3D(argyleBlocks, 7.4, Y_L1, 6.4)).toBe(false);
 
-    // Widened 0.78 m cz = +2 open-stair entrance pier blocks L3 (x ∈ [-2.79, -2.01]) while keeping L2 & West aisle walkable.
-    expect(overlapsAnyBlock3D(argyleBlocks, -2.75, Y_L3, 4.15)).toBe(true);
-    expect(overlapsAnyBlock3D(argyleBlocks, -2.75, Y_L2, 4.15)).toBe(false);
+    // Widened 0.78 m cz = +1 open-stair entrance pier blocks L3 (x ∈ [-2.79, -2.01], z = 9.65) while keeping L2 & West aisle walkable.
+    expect(overlapsAnyBlock3D(southGateBlocks, -2.75, Y_L3, 9.65)).toBe(true);
+    expect(overlapsAnyBlock3D(southGateBlocks, -2.75, Y_L2, 9.65)).toBe(false);
     for (const westX of [-5.8, -5, -4, -3.3]) {
-        expect(overlapsAnyBlock3D(argyleBlocks, westX, Y_L3, 4.15)).toBe(false);
-        expect(overlapsAnyBlock3D(argyleBlocks, westX, Y_L2, 4.15)).toBe(false);
+        expect(overlapsAnyBlock3D(southGateBlocks, westX, Y_L3, 9.65)).toBe(false);
+        expect(overlapsAnyBlock3D(southGateBlocks, westX, Y_L2, 9.65)).toBe(false);
     }
 
     // North and South headwalls seal all three levels at the station ends.
@@ -131,27 +131,28 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
 });
 
 test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 5 L1 Exit Subways (A-E)', () => {
-    expect(VERTICAL_LINKS).toHaveLength(9);
+    expect(VERTICAL_LINKS).toHaveLength(12);
     expect(EXIT_CHUNKS).toHaveLength(5);
-    const l3ToL2Stairs = VERTICAL_LINKS.filter((link) => link.fromY === Y_L3 && link.toY === Y_L2 && link.kind === 'stairwell');
-    const l3ToL2OpenStairs = VERTICAL_LINKS.filter((link) => link.fromY === Y_L3 && link.toY === Y_L2 && link.kind === 'open_stair');
-    const l3ToL2Escalators = VERTICAL_LINKS.filter((link) => link.fromY === Y_L3 && link.toY === Y_L2 && link.kind === 'escalator');
-    const l2ToL1Escalators = VERTICAL_LINKS.filter((link) => link.fromY === Y_L2 && link.toY === Y_L1 && link.kind === 'escalator');
-    expect(l3ToL2Stairs.length).toBeGreaterThanOrEqual(2);
-    expect(l3ToL2OpenStairs).toHaveLength(1);
-    expect(l3ToL2Escalators.length).toBeGreaterThanOrEqual(3);
-    expect(l2ToL1Escalators.length).toBeGreaterThanOrEqual(3);
+    const enclosedStairs = VERTICAL_LINKS.filter((link) => link.kind === 'stairwell');
+    const openStairs = VERTICAL_LINKS.filter((link) => link.kind === 'open_stair');
+    const escalators = VERTICAL_LINKS.filter((link) => link.kind === 'escalator');
+    const totalEscalatorLanes = escalators.reduce((sum, link) => sum + (link.xMax - link.xMin < 2.2 ? 1 : 2), 0);
+    // Matches official HK Rail Wiki / MTR Mong Kok Station paid-area counts: 3 staircases, 11 escalator lanes, 1 3-level lift
+    expect(enclosedStairs.length + openStairs.length).toBe(3);
+    expect(enclosedStairs).toHaveLength(2);
+    expect(openStairs).toHaveLength(1);
+    expect(totalEscalatorLanes).toBe(11);
 
-    // Side-by-side cz = +2 Open Granite Staircase + Escalator pair meets seamlessly at x = 0 with zero slab sliver.
-    const argyleOpenings = getFloorOpenings(0, 2, Y_L2);
-    const westOpen = argyleOpenings.find((opening) => opening.id === 'stair_argyle_l3_l2');
-    const eastEsc = argyleOpenings.find((opening) => opening.id === 'esc_argyle_l3_l2');
+    // Side-by-side cz = +1 Central Open Granite Staircase + Escalator pair meets seamlessly at x = 0 with zero slab sliver.
+    const centralOpenings = getFloorOpenings(0, 1, Y_L2);
+    const westOpen = centralOpenings.find((opening) => opening.id === 'stair_central_l3_l2');
+    const eastEsc = centralOpenings.find((opening) => opening.id === 'esc_central_l3_l2');
     expect(westOpen?.xMax).toBe(0);
     expect(eastEsc?.xMin).toBe(0);
 
-    // Enclosed grey-mosaic stairwells (cz = -4 & +1) use two 3.3 m flights split by a flat 1.4 m mid-landing at +2.3 m,
+    // Enclosed grey-mosaic stairwells (cz = -4 stacked L3->L2 & L2->L1) use two 3.3 m flights split by a flat 1.4 m mid-landing at +2.3 m,
     // while open_stair and escalator links stay continuous linear slopes.
-    for (const stair of l3ToL2Stairs) {
+    for (const stair of enclosedStairs) {
         const dir = Math.sign(stair.zEnd - stair.zStart);
         const midX = (stair.xMin + stair.xMax) / 2;
         const sampleAtS = (s) => groundHeightAt(midX, stair.cz * 24 + stair.zStart + dir * s, stair.fromY + 2.3);
@@ -161,7 +162,7 @@ test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 
         expect(sampleAtS(4.7)).toBeCloseTo(stair.fromY + 2.3, 5);
         expect(sampleAtS(6.35)).toBeCloseTo(stair.fromY + 3.45, 5);
     }
-    const openStair = l3ToL2OpenStairs[0];
+    const openStair = openStairs[0];
     const openDir = Math.sign(openStair.zEnd - openStair.zStart);
     expect(groundHeightAt((openStair.xMin + openStair.xMax) / 2, openStair.cz * 24 + openStair.zStart + openDir * 3.3, Y_L3 + 1.9))
         .toBeCloseTo((3.3 / 8) * FLOOR_PITCH, 5);
@@ -322,10 +323,10 @@ test('Level 79 launches cleanly in Chromium, climbs L3 -> L2 enclosed stairwell,
         return snapshot.chunks;
     }).toBeGreaterThan(0);
 
-    // Climb the L3 -> L2 enclosed grey-mosaic stairwell in chunk (0, 1) (local z = 3.0 -> 11.0, y = 0.0 -> 4.6 m)
+    // Climb the L3 -> L2 Central Open Granite Staircase in chunk (0, 1) (x = -1.05, local z = 9.5 -> 1.5, y = 0.0 -> 4.6 m)
     // and verify the player's eye height smoothly rises above 5.5 m onto L2.
-    for (const localZ of [5, 8, 10.8]) {
-        await page.evaluate((z) => globalThis.mongkokBrowserTest.move(0, 24 + z), localZ);
+    for (const localZ of [7.5, 4.5, 1.7]) {
+        await page.evaluate((z) => globalThis.mongkokBrowserTest.move(-1.05, 24 + z), localZ);
         await page.waitForTimeout(250);
     }
     await expect.poll(

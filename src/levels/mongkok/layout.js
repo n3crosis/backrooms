@@ -92,19 +92,34 @@ const EXIT_OPENINGS_BY_CZ = new Map([
     ],
 ]);
 
-// All walkable inter-level escalators, open granite staircases & enclosed stairwells across the 216 m station spine.
+// All walkable inter-level escalators, open granite staircase & enclosed stairwells across the 216 m station spine,
+// mapped 1:1 to the official MTR Mong Kok Station 3-level blueprint (mok_layout_official.png) and HK Rail Wiki:
+// - Paid-area 3-level Passenger Lift: 1 (station_core cz = -1, Car 3-4 boundary, South-facing lobby)
+// - Paid-area Staircases: 3 (Car 1 North stacked L3->L2 & L2->L1 enclosed stairwells + Car 5-6 paired open granite stair)
+// - Paid-area Escalator lanes: 11 across 9 escalator banks (Car 2 2016 single L3->L2, Car 2-3 North-Mid inverted-V 1+2 lanes,
+//   Car 5 Central twin L2->L1 + paired single L3->L2, Car 6-7 South-Mid stacked inverted-V 1+1 L2->L1 & 1+1 L3->L2)
+// - Wide-open Hero Cross-Platform Interchange Hall at cz = 0 (Car 4-5) & open Car 8 South platform at cz = +4.
 // Every link has an exact 8.0 m horizontal run for a 4.60 m rise (atan(4.6 / 8.0) = 29.9° HKRS slope)
 // and zero vertical overlap on any chunk.
 export const VERTICAL_LINKS = [
-    { id: 'stair_north_l3_l2', cz: -4, fromY: Y_L3, toY: Y_L2, xMin: -1.24, xMax: 1.24, zStart: 2.0, zEnd: -6.0, kind: 'stairwell' },
-    { id: 'esc_north_l2_l1', cz: -3, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: 5.0, zEnd: -3.0, kind: 'escalator' },
-    { id: 'esc_nmid_l3_l2', cz: -2, fromY: Y_L3, toY: Y_L2, xMin: -1.55, xMax: 1.55, zStart: 4.0, zEnd: -4.0, kind: 'escalator' },
-    { id: 'esc_central_l2_l1', cz: 0, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: -1.5, zEnd: -9.5, kind: 'escalator' },
-    { id: 'esc_south_l3_l2', cz: 1, fromY: Y_L3, toY: Y_L2, xMin: -1.55, xMax: 1.55, zStart: -1.5, zEnd: -9.5, kind: 'escalator' },
-    { id: 'stair_south_l3_l2', cz: 1, fromY: Y_L3, toY: Y_L2, xMin: -1.24, xMax: 1.24, zStart: 3.0, zEnd: 11.0, kind: 'stairwell' },
-    { id: 'stair_argyle_l3_l2', cz: 2, fromY: Y_L3, toY: Y_L2, xMin: -1.95, xMax: -0.15, zStart: 4.0, zEnd: -4.0, kind: 'open_stair', pairedSide: 'west' },
-    { id: 'esc_argyle_l3_l2', cz: 2, fromY: Y_L3, toY: Y_L2, xMin: 0.15, xMax: 1.95, zStart: 4.0, zEnd: -4.0, kind: 'escalator', pairedSide: 'east' },
-    { id: 'esc_south_l2_l1', cz: 3, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: 3.5, zEnd: -4.5, kind: 'escalator' },
+    // Car 1 North End (cz = -4): Stacked enclosed 26-step mid-landing staircases (Stairs #1 & #2 of 3)
+    { id: 'stair_north_l3_l2', cz: -4, fromY: Y_L3, toY: Y_L2, xMin: -1.24, xMax: 1.24, zStart: -8.5, zEnd: -0.5, kind: 'stairwell' },
+    { id: 'stair_north_l2_l1', cz: -4, fromY: Y_L2, toY: Y_L1, xMin: -1.24, xMax: 1.24, zStart: 1.5, zEnd: 9.5, kind: 'stairwell' },
+    // Car 2 North (cz = -3): 2016 single-lane North L3 -> L2 escalator (Esc lane #1 of 11)
+    { id: 'esc_north_2016_l3_l2', cz: -3, fromY: Y_L3, toY: Y_L2, xMin: -0.95, xMax: 0.95, zStart: -4, zEnd: 4, kind: 'escalator' },
+    // Car 2-3 North-Mid (cz = -2): Iconic Inverted-V (∧) L2 -> L1 escalator bank (Esc lanes #2 + #3-4 of 11)
+    { id: 'esc_nmid_north_l2_l1', cz: -2, fromY: Y_L2, toY: Y_L1, xMin: -0.95, xMax: 0.95, zStart: -9.5, zEnd: -1.5, kind: 'escalator' },
+    { id: 'esc_nmid_south_l2_l1', cz: -2, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: 9.5, zEnd: 1.5, kind: 'escalator' },
+    // Car 5-6 Central-South (cz = +1): Central twin L2 -> L1 bank (Esc lanes #5-6) + paired Open Stair (#3) & single Escalator (#7) L3 -> L2
+    { id: 'esc_central_l2_l1', cz: 1, fromY: Y_L2, toY: Y_L1, xMin: -1.55, xMax: 1.55, zStart: -1.5, zEnd: -9.5, kind: 'escalator' },
+    { id: 'stair_central_l3_l2', cz: 1, fromY: Y_L3, toY: Y_L2, xMin: -1.95, xMax: -0.15, zStart: 9.5, zEnd: 1.5, kind: 'open_stair', pairedSide: 'west' },
+    { id: 'esc_central_l3_l2', cz: 1, fromY: Y_L3, toY: Y_L2, xMin: 0.15, xMax: 1.95, zStart: 9.5, zEnd: 1.5, kind: 'escalator', pairedSide: 'east' },
+    // Car 6-7 South-Mid Upper (cz = +2): South Inverted-V (∧) L2 -> L1 bank under Exit C (Esc lanes #8 & #9 of 11)
+    { id: 'esc_south_n_l2_l1', cz: 2, fromY: Y_L2, toY: Y_L1, xMin: -0.95, xMax: 0.95, zStart: -9.5, zEnd: -1.5, kind: 'escalator' },
+    { id: 'esc_south_s_l2_l1', cz: 2, fromY: Y_L2, toY: Y_L1, xMin: -0.95, xMax: 0.95, zStart: 9.5, zEnd: 1.5, kind: 'escalator' },
+    // Car 7 South-Mid Lower (cz = +3): South Inverted-V (∧) L3 -> L2 bank (Esc lanes #10 & #11 of 11)
+    { id: 'esc_south_n_l3_l2', cz: 3, fromY: Y_L3, toY: Y_L2, xMin: -0.95, xMax: 0.95, zStart: -10.5, zEnd: -2.5, kind: 'escalator' },
+    { id: 'esc_south_s_l3_l2', cz: 3, fromY: Y_L3, toY: Y_L2, xMin: -0.95, xMax: 0.95, zStart: 7.5, zEnd: -0.5, kind: 'escalator' },
 ];
 
 // Pure integer hash: identical across JS engines (passes sonarjs/pseudo-random).
@@ -193,6 +208,17 @@ function makeBlock(x, floorY, z, sx, sy, sz, kind, floor = floorLabelForY(floorY
     return { x, y: floorY + sy / 2, z, sx, sy, sz, kind, floor };
 }
 
+function addPlatformColumnBlocks(blocks, cz, floorY, floor, h) {
+    // Twin rows of rectangular crimson mosaic structural columns at 8.0 m pitch
+    // (Skip West column at (-3.3, +8) on L3 cz = +1 where the widened 0.78 m open-stair grey pier fronts Platform 2, matching u_098)
+    for (const pz of PILLAR_Z_POSITIONS) {
+        if (!(cz === 1 && floorY === Y_L3 && pz === 8)) {
+            blocks.push(makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
+        }
+        blocks.push(makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
+    }
+}
+
 function addPlatformDeckBlocks(blocks, cz, floorY, links) {
     const floor = floorLabelForY(floorY);
     const h = CEILING_HEIGHT;
@@ -212,11 +238,11 @@ function addPlatformDeckBlocks(blocks, cz, floorY, links) {
         blocks.push(makeBlock(0, floorY, HEADWALL_CENTER_Z, PLATFORM_HALF_WIDTH * 2 + 0.6, h, HEADWALL_THICKNESS, 'headwall', floor));
     }
 
-    // Central 5.4 x 11.6 m grey-mosaic lift & utility core at cz = -1
+    // Central 5.4 x 11.6 m grey-mosaic 3-level lift & utility core at cz = -1 (South-facing lift door at z = +5.8, North kiosk at z = -6.3)
     if (cz === -1) {
         const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
         const kioskX = floorY === Y_L2 ? 0 : -2.05;
-        const kioskZ = floorY === Y_L2 ? 6.28 : 6.65;
+        const kioskZ = floorY === Y_L2 ? -6.28 : -6.55;
         blocks.push(
             makeBlock(0, floorY, 0, 5.4, h, 11.6, 'grey_core', floor),
             makeBlock(kioskX, floorY, kioskZ, 0.76, 1.88, 0.32, 'station_kiosk', floor),
@@ -232,13 +258,7 @@ function addPlatformDeckBlocks(blocks, cz, floorY, links) {
         return;
     }
 
-    // Twin rows of rectangular crimson mosaic structural columns at 8.0 m pitch
-    for (const pz of PILLAR_Z_POSITIONS) {
-        blocks.push(
-            makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
-            makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
-        );
-    }
+    addPlatformColumnBlocks(blocks, cz, floorY, floor, h);
 
     // Hero L3 platform furniture (inward column faces, keeping spawn (0, 0, 0) & x = ±5 aisles clear)
     if (cz === 0 && floorY === Y_L3) {
@@ -625,7 +645,7 @@ export function getPhoneSpot(cx, cz) {
         return { x: 0, y: Y_L1 + 1.48, z: -EXIT_HALF_Z + 0.02, nx: 0, nz: 1 };
     }
     if (archetype === 'station_core') {
-        return { x: 2.72, y: Y_L3 + 1.48, z: -2.8, nx: 1, nz: 0 };
+        return { x: 2.72, y: Y_L3 + 1.48, z: 4.6, nx: 1, nz: 0 };
     }
     if (archetype === 'outside') {
         return { x: 0, y: 1.48, z: 0, nx: 0, nz: 1 };

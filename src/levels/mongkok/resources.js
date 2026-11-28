@@ -298,10 +298,11 @@ function createMaterials() {
     const baffleLit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xe6e5e0,
+                color: 0xefeee9,
                 roughness: 0.32,
                 metalness: 0.16,
                 envMapIntensity: 0.46,
+                vertexColors: true,
             }),
             { soffitLift: true },
         ),
