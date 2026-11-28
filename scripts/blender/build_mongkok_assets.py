@@ -548,12 +548,10 @@ def build_psd_bay():
     add_box(alum, (ex_box, -0.108, ez_box - 0.026), (0.010, 0.008, 0.024))
     add_box(fascia, (ex_box, -0.108, ez_box + 0.040), (0.048, 0.005, 0.028))
 
-    # Full-height tempered glass vertical bounds: Z = 0.200 .. 2.180 m (1.980 m clear height!)
+    # Full-height tempered glass vertical bounds: Z = 0.200 .. 2.180 m (1.980 m clear height, matching ref_mok_2024_1.jpg!)
     glass_z0, glass_z1 = 0.200, 2.180
     glass_zc = (glass_z0 + glass_z1) * 0.5
     glass_h = glass_z1 - glass_z0
-    grab_heights = (0.900, 1.020)
-    grab_r = 0.014
 
     # Fixed outer glass panels (-2.180..-1.020 and +1.020..+2.180 => 1.30m module each side)
     for sign in (-1, 1):
@@ -570,17 +568,6 @@ def build_psd_bay():
             add_box(rubber, (cx + side_g * (pw * 0.5 - 0.008), fy, glass_zc), (0.014, 0.026, glass_h + 0.004))
         # Full-height crystal-clear tempered glass pane (Z = 0.20..2.18 m, strictly inset inside gaskets)
         add_box(glass, (cx, fy, glass_zc), (pw - 0.032, 0.014, glass_h))
-        # TWO slender horizontal brushed-stainless grab/safety bars at Z = 0.90 m and Z = 1.02 m (r = 0.014 m)
-        bar_x0 = cx - pw * 0.455
-        bar_x1 = cx + pw * 0.455
-        bar_y = fy - 0.036  # cleanly proud on passenger side (-0.052) with zero glass overlap
-        for bz in grab_heights:
-            add_cylinder(alum, (bar_x0, bar_y, bz), (bar_x1, bar_y, bz), grab_r, segs=14)
-            for bx in (bar_x0 + 0.045, bar_x1 - 0.045):
-                add_cylinder(alum, (bx, fy - 0.007, bz), (bx, bar_y, bz), 0.0085, segs=10)
-                # Glass clamping rosettes on front & rear faces
-                add_beveled_cylinder(alum, (bx, fy - 0.014, bz), (bx, fy - 0.005, bz), 0.021, segs=12, bevel=0.002, bevel_segs=1)
-                add_beveled_cylinder(alum, (bx, fy + 0.005, bz), (bx, fy + 0.013, bz), 0.019, segs=12, bevel=0.002, bevel_segs=1)
 
     # Twin bi-parting sliding door leaves (2 x 0.95m = 1.90m clear opening, recessed at Y = +0.042)
     for sign in (-1, 1):
@@ -615,15 +602,6 @@ def build_psd_bay():
             (cx - dec_hw, dec_y, dec_z + dec_hh),
             uvs=badge_uvs,
         )
-        # TWO slender horizontal brushed-stainless grab/safety bars at Z = 0.90 m and Z = 1.02 m (r = 0.014 m)
-        gx0, gx1 = sign * 0.090, sign * 0.870
-        gy_bar = dy - 0.025  # +0.017: cleanly proud on passenger side of sliding glass & clear behind fixed panel
-        for bz in grab_heights:
-            add_cylinder(alum, (gx0, gy_bar, bz), (gx1, gy_bar, bz), grab_r, segs=14)
-            for bx in (sign * 0.130, sign * 0.830):
-                add_cylinder(alum, (bx, dy - 0.007, bz), (bx, gy_bar, bz), 0.0085, segs=10)
-                add_beveled_cylinder(alum, (bx, dy - 0.013, bz), (bx, dy - 0.005, bz), 0.020, segs=12, bevel=0.002, bevel_segs=1)
-                add_beveled_cylinder(alum, (bx, dy + 0.005, bz), (bx, dy + 0.013, bz), 0.019, segs=12, bevel=0.002, bevel_segs=1)
         # Bottom guide shoes sitting cleanly in track trough
         for sx in (sign * 0.20, sign * 0.78):
             add_box(dark_steel, (sx, dy, 0.020), (0.07, 0.022, 0.020))

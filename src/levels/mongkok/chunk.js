@@ -672,30 +672,21 @@ function addPlatformEdgeSegment(parts, side, stripW, bz, len, floorY) {
     parts.platformEdge.push(geom);
 }
 
-function addBayEdgeAndQueues(parts, stripW, b0, b1, bayCenter, zMin, zMax, floorY) {
+function addBayEdgeAndQueues(parts, stripW, b0, b1, floorY) {
     const bz = (b0 + b1) / 2;
     for (const side of [-1, 1]) {
         addPlatformEdgeSegment(parts, side, stripW, bz, b1 - b0, floorY);
-        const queueX = side * (PLATFORM_HALF_WIDTH - stripW - 0.28);
-        for (const qz of [-0.95, 0.95]) {
-            const targetZ = bayCenter + qz;
-            if (targetZ > zMin + 0.25 && targetZ < zMax - 0.25) {
-                parts.queueOrange.push(
-                    new THREE.PlaneGeometry(0.46, 0.045).rotateX(-Math.PI / 2).translate(queueX, floorY + 0.005, targetZ),
-                );
-            }
-        }
     }
 }
 
 function addPlatformEdgeStrips(parts, floorY, zMin, zMax) {
-    const stripW = 0.9;
+    const stripW = 1.18;
     const bayOffset = (PSD_BAY_WIDTH * PSD_BAYS_PER_CHUNK) / 2;
     for (let bay = 0; bay < PSD_BAYS_PER_CHUNK; bay++) {
         const b0 = Math.max(zMin, -bayOffset + bay * PSD_BAY_WIDTH);
         const b1 = Math.min(zMax, -bayOffset + (bay + 1) * PSD_BAY_WIDTH);
         if (b1 - b0 < 0.1) continue;
-        addBayEdgeAndQueues(parts, stripW, b0, b1, -bayOffset + (bay + 0.5) * PSD_BAY_WIDTH, zMin, zMax, floorY);
+        addBayEdgeAndQueues(parts, stripW, b0, b1, floorY);
     }
     for (const endSign of [-1, 1]) {
         const e0 = Math.max(zMin, endSign < 0 ? -HALF_CHUNK : bayOffset);
@@ -724,52 +715,21 @@ function collectAscendingLinkRects(links, floorY) {
 }
 
 function addPlatformFloorDetails(parts, floorY, zMin, zMax, floorOpenings, archetype, links = []) {
+    // Authentic 2024 Mong Kok continuous glossy speckled terrazzo floor (ref_mok_2024_1.jpg & ref_mok_2024_2.jpg):
+    // Clean uninterrupted terrazzo between the red bullnose pillars right up to the 1.18m navy/charcoal/granite edge strip.
     addPlatformEdgeStrips(parts, floorY, zMin, zMax);
-
-    const zLen = zMax - zMin;
-    const zMid = (zMin + zMax) / 2;
-    // Vivid 0.11 m PSD threshold yellow safety line cleanly visible between boarding-arrow mat & silver tactile paving (u_129)
-    for (const side of [-1, 1]) {
-        parts.stairYellow.push(
-            new THREE.PlaneGeometry(0.11, zLen).rotateX(-Math.PI / 2).translate(side * 6.59, floorY + 0.007, zMid),
-        );
-        parts.plinth.push(
-            new THREE.PlaneGeometry(0.04, zLen).rotateX(-Math.PI / 2).translate(side * 6.69, floorY + 0.006, zMid),
-        );
-    }
 
     const blocked = [...floorOpenings, ...collectAscendingLinkRects(links, floorY)];
     if (archetype === 'station_core') {
         blocked.push({ xMin: -2.85, xMax: 2.85, zMin: -5.95, zMax: 5.95 });
-    }
-
-    // Authentic 0.50 m polished dark-charcoal terrazzo border bands at x = ±4.55 + transverse tie-stripes at z = -8, 0, +8
-    addTerrazzoBorderBand(parts, -4.8, -4.3, zMin, zMax, floorY, blocked);
-    addTerrazzoBorderBand(parts, 4.3, 4.8, zMin, zMax, floorY, blocked);
-    for (const tz of PILLAR_Z_POSITIONS) {
-        if (tz > zMin + 0.35 && tz < zMax - 0.35) {
-            addTerrazzoBorderBand(parts, -4.3, 4.3, tz - 0.25, tz + 0.25, floorY, blocked);
-        }
-    }
-    // Dark-charcoal terrazzo approach framing lines leading from z = +8 cleanly into the cz = +2 open stair & escalator bank (u_098)
-    if (archetype === 'station_argyle_hall' && Math.abs(floorY - Y_L3) < 0.01) {
-        addTerrazzoBorderBand(parts, -2.58, -2.22, 4.46, 7.75, floorY, []);
-        addTerrazzoBorderBand(parts, -0.18, 0.18, 4.84, 7.75, floorY, []);
-        addTerrazzoBorderBand(parts, 1.98, 2.34, 4.0, 7.75, floorY, []);
-    }
-
-    const spanHalf = PLATFORM_HALF_WIDTH - 0.9;
-    // Keep tactile strips ONLY along PSD platform edges and authentic transverse cross-platform
-    // paths at lift/escalator/help-point bays (no fake x = 0 center-spine tactile strip).
-    for (const tz of [-4, 4]) {
-        if (tz > zMin + 0.8 && tz < zMax - 0.8) {
-            addTactileRunClipped(parts, tz, -spanHalf, spanHalf, floorY, false, blocked);
-        }
+        const spanHalf = PLATFORM_HALF_WIDTH - 1.24;
+        addTactileRunClipped(parts, 2.4, -spanHalf, -2.75, floorY, false, blocked);
+        addTactileRunClipped(parts, -1, 2.75, spanHalf, floorY, false, blocked);
     }
 
     const hatches = [
-        [-5.1, -2.2, 0.68],
-        [5.1, 1.9, 0.68],
+        [-5.0, -2.2, 0.68],
+        [5.0, 1.9, 0.68],
         [0.42, 2.55, 0.72],
         [1.18, 2.55, 0.72],
     ];
@@ -824,20 +784,50 @@ function addPlatformSoffitBeam(parts, sx, width, floorY, zMin, zMax, ceilOpening
         under.translate(rx, beamY, rz);
         parts.soffit.push(under);
 
+        // Single razor-slim recessed edge shadow reveal along outer beam trim (matching ref_mok_2024_2.jpg)
         for (const side of [-1, 1]) {
-            const slotX = rx + side * Math.max(0.06, rw / 2 - 0.11);
-            parts.steel.push(new THREE.BoxGeometry(0.088, 0.008, rl).translate(slotX, beamY - 0.003, rz));
-            parts.ceilingGroove.push(new THREE.BoxGeometry(0.036, 0.01, rl).translate(slotX, beamY - 0.005, rz));
+            const slotX = rx + side * Math.max(0.04, rw / 2 - 0.03);
+            parts.ceilingGroove.push(new THREE.BoxGeometry(0.02, 0.008, rl).translate(slotX, beamY - 0.003, rz));
         }
     }
     addSoffitBeamFixtures(parts, sx, beamY, zMin, zMax, ceilOpenings, lit);
 }
 
-// Authentic TRANSVERSE (East–West) champagne-aluminium linear ceiling planks cut cleanly around upper-floor openings
+// 3-face-only extruded ceiling baffle fin (bottom -Y, front +Z, back -Z; skips unseen top & end caps = 50% fewer tris)
+function createBaffleFinGeometry(w, h, d, cx, yBottom, cz) {
+    const hw = w / 2;
+    const hd = d / 2;
+    const yTop = yBottom + h;
+    const positions = new Float32Array([
+        // Bottom face (-Y)
+        cx - hw, yBottom, cz - hd, cx + hw, yBottom, cz - hd, cx + hw, yBottom, cz + hd,
+        cx - hw, yBottom, cz - hd, cx + hw, yBottom, cz + hd, cx - hw, yBottom, cz + hd,
+        // Front face (+Z)
+        cx - hw, yBottom, cz + hd, cx + hw, yBottom, cz + hd, cx + hw, yTop, cz + hd,
+        cx - hw, yBottom, cz + hd, cx + hw, yTop, cz + hd, cx - hw, yTop, cz + hd,
+        // Back face (-Z)
+        cx + hw, yBottom, cz - hd, cx - hw, yBottom, cz - hd, cx - hw, yTop, cz - hd,
+        cx + hw, yBottom, cz - hd, cx - hw, yTop, cz - hd, cx + hw, yTop, cz - hd,
+    ]);
+    const normals = new Float32Array([
+        0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0,
+        0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1,
+        0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1,
+    ]);
+    const uvs = new Float32Array(36);
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geom.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+    geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    return geom;
+}
+
+// Authentic Mong Kok DEEP 3D extruded off-white transverse aluminium ceiling baffle fins (ref_mok_2024_1.jpg & ref_mok_2024_2.jpg)
 function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenings, barZList) {
-    const plankDepth = 0.028;
-    const grooveZ = 0.026;
-    const barHalfZ = 0.145;
+    const finDepth = 0.105;
+    const pitch = 0.25;
+    const gapZ = 0.14;
+    const barHalfZ = 0.14;
     const rects = splitRectAroundOpenings(xMin, xMax, zMin, zMax, ceilOpenings);
 
     for (const r of rects) {
@@ -846,37 +836,36 @@ function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenin
         if (sx < 0.12 || sz < 0.12) continue;
         const mx = (r.xMin + r.xMax) / 2;
         const mz = (r.zMin + r.zMax) / 2;
-        parts.ceilingGroove.push(createSubdividedPlane(mx, yFace + plankDepth, mz, sx, sz, false, 2));
+        // Dark matte acoustic plenum backing clearly visible between deep white extruded baffle fins
+        parts.plenum.push(createSubdividedPlane(mx, yFace + finDepth + 0.02, mz, sx, sz, false, 2));
 
         const barGaps = barZList.map((bz) => [bz - barHalfZ, bz + barHalfZ]);
         const zSpans = splitInterval1D(r.zMin, r.zMax, barGaps);
         for (const [s0, s1] of zSpans) {
             const spanLen = s1 - s0;
-            if (spanLen < 0.08) continue;
-            const count = Math.max(1, Math.round(spanLen / 0.34));
-            const plankZ = (spanLen - (count + 1) * grooveZ) / count;
-            if (plankZ < 0.05) continue;
+            if (spanLen < 0.12) continue;
+            const count = Math.max(1, Math.round(spanLen / pitch));
+            const finZ = Math.max(0.05, (spanLen - (count + 1) * gapZ) / count);
+            const step = (spanLen - gapZ) / count;
             for (let i = 0; i < count; i++) {
-                const pz = s0 + grooveZ + plankZ / 2 + i * (plankZ + grooveZ);
-                parts.baffleLit.push(
-                    new THREE.BoxGeometry(sx, plankDepth, plankZ).translate(mx, yFace + plankDepth / 2, pz),
-                );
+                const pz = s0 + gapZ + finZ / 2 + i * step;
+                parts.baffleLit.push(createBaffleFinGeometry(sx, finDepth, finZ, mx, yFace, pz));
             }
         }
     }
 }
 
 function addTransverseLightCoffer(parts, barX, barW, barZ, yFace, barD = 0.22) {
-    const rim = 0.032;
-    const depth = 0.044;
+    const rim = 0.022;
+    const depth = 0.04;
     const wallY = yFace + depth / 2;
-    parts.ceilingGroove.push(
+    parts.steel.push(
         new THREE.BoxGeometry(barW + rim * 2, depth, rim).translate(barX, wallY, barZ - barD / 2 - rim / 2),
         new THREE.BoxGeometry(barW + rim * 2, depth, rim).translate(barX, wallY, barZ + barD / 2 + rim / 2),
         new THREE.BoxGeometry(rim, depth, barD).translate(barX - barW / 2 - rim / 2, wallY, barZ),
         new THREE.BoxGeometry(rim, depth, barD).translate(barX + barW / 2 + rim / 2, wallY, barZ),
-        createSubdividedPlane(barX, yFace + depth, barZ, barW, barD, false, 2),
     );
+    parts.plenum.push(createSubdividedPlane(barX, yFace + depth, barZ, barW, barD, false, 1));
 }
 
 // 1.60 m vertical 22 mm grey-mosaic throat lining sealing the structural slab between lower ceiling and upper floor
@@ -911,45 +900,34 @@ function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY) {
 
 function addPlatformTransverseCeiling(ctx, floorY, zMin, zMax, ceilOpenings) {
     const { parts, lit, transverseBarInstances } = ctx;
-    const sideY = floorY + SOFFIT_BOTTOM + 0.04;
-    const centerY = floorY + SOFFIT_BOTTOM + 0.05;
+    const sideY = floorY + SOFFIT_BOTTOM + 0.02;
+    const centerY = floorY + SOFFIT_BOTTOM + 0.02;
     const zLen = zMax - zMin;
     const zMid = (zMin + zMax) / 2;
 
-    addPlatformSoffitBeam(parts, -PILLAR_X, 1.2, floorY, zMin, zMax, ceilOpenings, lit);
-    addPlatformSoffitBeam(parts, PILLAR_X, 1.2, floorY, zMin, zMax, ceilOpenings, lit);
+    addPlatformSoffitBeam(parts, -PILLAR_X, 1.15, floorY, zMin, zMax, ceilOpenings, lit);
+    addPlatformSoffitBeam(parts, PILLAR_X, 1.15, floorY, zMin, zMax, ceilOpenings, lit);
 
     const activeCenterBars = TRANSVERSE_BAR_Z.filter(
         (bz) => bz > zMin + 0.35 && bz < zMax - 0.35 && !overlapsAnyOpening(-1.25, 1.25, bz - 0.2, bz + 0.2, ceilOpenings),
     );
-    addTransversePlankZone(parts, -2.7, 2.7, zMin, zMax, centerY, ceilOpenings, activeCenterBars);
+    addTransversePlankZone(parts, -2.72, 2.72, zMin, zMax, centerY, ceilOpenings, activeCenterBars);
     for (const bz of activeCenterBars) {
         addTransverseLightCoffer(parts, 0, 2.2, bz, centerY, 0.22);
         transverseBarInstances.push({ x: 0, y: centerY + 0.02, z: bz, sx: 1, sz: 1, powered: lit });
         parts.baffleLit.push(
-            new THREE.BoxGeometry(1.56, 0.028, 0.26).translate(-1.92, centerY + 0.014, bz),
-            new THREE.BoxGeometry(1.56, 0.028, 0.26).translate(1.92, centerY + 0.014, bz),
+            createBaffleFinGeometry(1.56, 0.105, 0.105, -1.92, centerY, bz),
+            createBaffleFinGeometry(1.56, 0.105, 0.105, 1.92, centerY, bz),
         );
     }
 
+    // Both platform side aisles carry unbroken continuous 3D white extruded transverse baffle fins + bright PSD cove light (ref_mok_2024_1.jpg & ref_mok_2024_2.jpg)
     for (const side of [-1, 1]) {
-        const sMin = side < 0 ? -6.68 : 3.9;
-        const sMax = side < 0 ? -3.9 : 6.68;
-        const sideBars = TRANSVERSE_BAR_Z.filter(
-            (bz) => bz > zMin + 0.35 && bz < zMax - 0.35 && !overlapsAnyOpening(sMin, sMax, bz - 0.2, bz + 0.2, ceilOpenings),
-        );
-        addTransversePlankZone(parts, sMin, sMax, zMin, zMax, sideY, ceilOpenings, sideBars);
-        const barCenterX = side * 5.28;
-        for (const bz of sideBars) {
-            addTransverseLightCoffer(parts, barCenterX, 1.76, bz, sideY, 0.22);
-            transverseBarInstances.push({ x: barCenterX, y: sideY + 0.02, z: bz, sx: 1.76 / 2.2, sz: 1, powered: lit });
-        }
+        const sMin = side < 0 ? -6.68 : 3.88;
+        const sMax = side < 0 ? -3.88 : 6.68;
+        addTransversePlankZone(parts, sMin, sMax, zMin, zMax, sideY, ceilOpenings, []);
 
-        const acX = side * 4.02;
-        parts.steel.push(new THREE.BoxGeometry(0.16, 0.018, zLen).translate(acX, sideY + 0.012, zMid));
-        parts.ceilingGroove.push(new THREE.BoxGeometry(0.05, 0.022, zLen).translate(acX, sideY + 0.008, zMid));
-
-        const coveStrip = new THREE.BoxGeometry(0.1, 0.04, zLen).translate(side * 6.66, floorY + SOFFIT_BOTTOM + 0.01, zMid);
+        const coveStrip = new THREE.BoxGeometry(0.12, 0.05, zLen).translate(side * 6.66, floorY + SOFFIT_BOTTOM + 0.01, zMid);
         parts[lit ? 'lightPanel' : 'soffitPlain'].push(coveStrip);
     }
 
@@ -1008,9 +986,10 @@ function addTrackTunnels(parts, floorY, cx, cz, lit, levelIdx) {
         parts.railSteel.push(
             new THREE.BoxGeometry(0.08, 0.12, CHUNK_SIZE, 1, 1, 5).translate(railX - 0.716, floorY - 0.94, 0),
             new THREE.BoxGeometry(0.08, 0.12, CHUNK_SIZE, 1, 1, 5).translate(railX + 0.716, floorY - 0.94, 0),
-            new THREE.BoxGeometry(0.07, 0.07, CHUNK_SIZE, 1, 1, 5).translate(side * (TRACK_WALL_X - 0.11), floorY + 0.36, 0),
-            new THREE.BoxGeometry(0.07, 0.07, CHUNK_SIZE, 1, 1, 5).translate(side * (TRACK_WALL_X - 0.11), floorY + 0.5, 0),
-            new THREE.BoxGeometry(0.055, 0.055, CHUNK_SIZE, 1, 1, 5).translate(side * (TRACK_WALL_X - 0.1), floorY + 2.58, 0),
+        );
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.05, 0.05, CHUNK_SIZE, 1, 1, 5).translate(side * (TRACK_WALL_X - 0.03), floorY + 0.14, 0),
+            new THREE.BoxGeometry(0.05, 0.05, CHUNK_SIZE, 1, 1, 5).translate(side * (TRACK_WALL_X - 0.03), floorY + 2.66, 0),
         );
         // Tuck yellow third-rail protective cover cleanly underneath the platform overhang / PSD bottom sill
         parts.tunnelYellow.push(
@@ -1022,16 +1001,16 @@ function addTrackTunnels(parts, floorY, cx, cz, lit, levelIdx) {
                 new THREE.BoxGeometry(0.24, wallH, 0.34, 1, 2, 1).translate(side * (TRACK_WALL_X - 0.12), wallMidY, pz),
                 new THREE.BoxGeometry(trackW, 0.22, 0.28).translate(trackCenterX, roofY - 0.11, pz),
             );
-            parts.steel.push(new THREE.BoxGeometry(0.22, 0.055, 2.1).translate(trackCenterX, roofY - 0.04, pz));
-            const diffuser = new THREE.PlaneGeometry(0.15, 1.98).rotateX(Math.PI / 2).translate(trackCenterX, roofY - 0.072, pz);
+            parts.steel.push(new THREE.BoxGeometry(0.28, 0.055, 2.8).translate(trackCenterX, roofY - 0.04, pz));
+            const diffuser = new THREE.PlaneGeometry(0.22, 2.68).rotateX(Math.PI / 2).translate(trackCenterX, roofY - 0.072, pz);
             parts[lit ? 'lightPanel' : 'soffitPlain'].push(diffuser);
         }
 
         const facing = side > 0 ? '-x' : '+x';
-        [-6.75, 0, 6.75].forEach((az, idx) => {
+        [-8.7, -2.9, 2.9, 8.7].forEach((az, idx) => {
             const uvRect = adUvs[Math.abs(cx * 3 + cz * 5 + idx + levelIdx * 2 + (side > 0 ? 1 : 0)) % adUvs.length];
-            parts.plinth.push(new THREE.BoxGeometry(0.12, 1.88, 3.66).translate(side * (TRACK_WALL_X - 0.06), floorY + 1.32, az));
-            parts.trackAds.push(createVerticalQuad(side * (TRACK_WALL_X - 0.14), floorY + 1.32, az, 3.5, 1.74, facing, uvRect));
+            parts.steel.push(new THREE.BoxGeometry(0.1, 1.92, 3.84).translate(side * (TRACK_WALL_X - 0.05), floorY + 1.32, az));
+            parts.trackAds.push(createVerticalQuad(side * (TRACK_WALL_X - 0.12), floorY + 1.32, az, 3.7, 1.78, facing, uvRect));
         });
     }
 }
@@ -1075,12 +1054,12 @@ function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
     addContactShadow(parts, 0, 0, 5.4, 11.6, 0.45, floorY);
 
     if (!isUpperL2) {
-        parts.redMosaic.push(createMosaicBox(-1.2, floorY + CEILING_HEIGHT / 2, 5.83, 2.8, CEILING_HEIGHT, 0.1, MOSAIC_TILE));
-        parts.signMongKok.push(createVerticalQuad(-1.2, floorY + 1.88, 5.9, 2.15, 1.08, '+z'));
+        parts.redMosaic.push(createMosaicBox(-0.9, floorY + CEILING_HEIGHT / 2, 5.83, 3.55, CEILING_HEIGHT, 0.1, MOSAIC_TILE));
+        parts.signMongKok.push(createVerticalQuad(-0.9, floorY + 2.0, 5.9, 2.65, 1.32, '+z'));
     }
     parts.signMongKok.push(
-        createVerticalQuad(-2.72, floorY + 1.94, -3.2, 2.15, 1.08, '-x'),
-        createVerticalQuad(2.72, floorY + 1.94, 3.5, 2.15, 1.08, '+x'),
+        createVerticalQuad(-2.72, floorY + 2.02, -3.2, 2.7, 1.35, '-x'),
+        createVerticalQuad(2.72, floorY + 2.02, 3.5, 2.7, 1.35, '+x'),
     );
 
     const hasLiftPanel = Boolean(models?.liftPanel);
@@ -1313,11 +1292,11 @@ function addPlatformPropsAndSigns(ctx, floorY, isUpperL2, zMin, zMax, ceilOpenin
     addPlatformHangingSigns(group, models.hangingSigns || [], floorY, isUpperL2, lit, ceilOpenings);
 
     if (cz !== STATION_MIN_CZ) {
-        addClonedModel(group, models.pidMonitor, 5.22, floorY + 2.58, -5.8, 0);
+        addClonedModel(group, models.pidMonitor, 5.15, floorY + 2.58, -5.8, 0);
     }
-    addClonedModel(group, models.pidMonitor, -5.22, floorY + 2.58, 2.6, 0);
-    addClonedModel(group, models.clock, 5.22, floorY + 2.62, -2.2, 0);
-    addClonedModel(group, models.clock, -5.22, floorY + 2.62, -4.5, 0);
+    addClonedModel(group, models.pidMonitor, -5.15, floorY + 2.58, 2.6, 0);
+    addClonedModel(group, models.clock, 4.22, floorY + 2.58, -2.2, 0);
+    addClonedModel(group, models.clock, -4.22, floorY + 2.58, -4.5, 0);
     addClonedModel(group, models.platformFan, 3.9, floorY + 2.98, -4.2, Math.PI);
     addClonedModel(group, models.platformFan, -3.9, floorY + 2.98, 4.2, 0);
     addClonedModel(group, models.cctv, -PILLAR_X, floorY + SOFFIT_BOTTOM, -4, 0);
@@ -2021,8 +2000,8 @@ function buildStairwellLink(ctx, link) {
     addContactShadow(parts, midX, midZ, width + 0.64, run + 0.48, 0.24, toY);
 
     // Full-length continuous 8.0 m dark-concrete sloped ceiling tunnel + 5 receding horizontal fluorescent cages (u_091 / u_092)
-    const soffitStartY = fromY + 2.95;
-    const soffitEndY = toY + 2.92;
+    const soffitStartY = fromY + 3;
+    const soffitEndY = toY + 3;
     const soffitRise = soffitEndY - soffitStartY;
     const soffitAngle = Math.atan2(soffitRise, run);
     const soffitLen = Math.hypot(soffitRise, run);

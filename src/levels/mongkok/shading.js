@@ -147,9 +147,9 @@ function buildMosaicGlazeGlsl() {
         pow(max(dot(mkMosRefl, mkSparkleDirA), 0.0001), 46.0) * 1.15 +
         pow(max(dot(mkMosRefl, mkSparkleDirB), 0.0001), 30.0) * 0.55
     ) * (0.48 + mkUpperBand * 0.95);
-    // Balanced proportional fill matching real Mong Kok olive-pewter grey mosaic & vibrant cherry-crimson midtones
-    gl_FragColor.rgb += diffuseColor.rgb * vec3(0.14, 0.132, 0.12) * (0.55 + mkWashBand * 0.78);
-    vec3 mkGlazeSpec = vec3(1.0, 0.975, 0.94) * (mkCeilSpec * 0.19 + mkCoveSpec * 0.12 + mkMicroSparkle * 0.22 + mkMosFresnel * 0.075);
+    // Balanced neutral fill preserving both vibrant cherry-crimson & true cool silver-grey ceramic mosaic
+    gl_FragColor.rgb += diffuseColor.rgb * vec3(0.14, 0.14, 0.14) * (0.55 + mkWashBand * 0.78);
+    vec3 mkGlazeSpec = vec3(1.0, 0.985, 0.965) * (mkCeilSpec * 0.19 + mkCoveSpec * 0.12 + mkMicroSparkle * 0.22 + mkMosFresnel * 0.075);
     gl_FragColor.rgb += mkGlazeSpec * mkTileGlaze;
     `;
 }
@@ -258,7 +258,7 @@ function buildSoffitLiftGlsl() {
     float mkPeakRad = max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b));
     float mkHeadroom = clamp(1.0 - mkPeakRad * 0.85, 0.15, 1.0);
     float mkSoffitUp = mkSoffitHeight * mkHeadroom;
-    gl_FragColor.rgb += diffuseColor.rgb * vec3(0.22, 0.205, 0.185) * mkSoffitUp;
+    gl_FragColor.rgb += diffuseColor.rgb * vec3(0.28, 0.275, 0.265) * mkSoffitUp;
     `;
 }
 

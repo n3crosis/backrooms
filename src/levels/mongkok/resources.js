@@ -176,13 +176,13 @@ function createMaterials() {
             new THREE.MeshPhysicalMaterial({
                 map: loadPbrTex('terrazzo-albedo.webp'),
                 normalMap: loadPbrTex('terrazzo-normal.webp', { srgb: false }),
-                normalScale: new THREE.Vector2(0.28, 0.28),
+                normalScale: new THREE.Vector2(0.24, 0.24),
                 roughnessMap: loadPbrTex('terrazzo-rough.webp', { srgb: false }),
-                roughness: 1,
+                roughness: 0.92,
                 metalness: 0.04,
-                clearcoat: 0.55,
-                clearcoatRoughness: 0.2,
-                envMapIntensity: 0.56,
+                clearcoat: 0.68,
+                clearcoatRoughness: 0.16,
+                envMapIntensity: 0.72,
             }),
             { glossyFloor: true },
         ),
@@ -206,7 +206,7 @@ function createMaterials() {
         ),
     );
 
-    // 4. Platform edge strip (0.90m: speckled granite coping + SVG boarding arrow mat + light silver-grey BFA 2008 tactile)
+    // 4. Platform edge strip (1.18m: speckled granite coping + SVG boarding mat + dark-charcoal BFA 2008 tactile + deep navy border)
     const platformEdge = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
@@ -253,7 +253,7 @@ function createMaterials() {
         ),
     );
 
-    // 5. Architectural trim, dark-bronze shadow grooves, warm champagne-aluminium ceiling planks & soffits, stainless steel
+    // 5. Architectural trim, dark acoustic plenum, crisp off-white extruded ceiling baffles & pearl-silver soffits
     const plinth = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
@@ -267,10 +267,10 @@ function createMaterials() {
     const ceilingGroove = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x282624,
-                roughness: 0.46,
-                metalness: 0.28,
-                envMapIntensity: 0.28,
+                color: 0x1a1c20,
+                roughness: 0.62,
+                metalness: 0.18,
+                envMapIntensity: 0.16,
             }),
         ),
     );
@@ -287,10 +287,10 @@ function createMaterials() {
     const baffle = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xa69f92,
-                roughness: 0.38,
-                metalness: 0.26,
-                envMapIntensity: 0.34,
+                color: 0xe2e1dc,
+                roughness: 0.34,
+                metalness: 0.18,
+                envMapIntensity: 0.42,
             }),
             { soffitLift: true },
         ),
@@ -298,10 +298,10 @@ function createMaterials() {
     const baffleLit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xa69f92,
-                roughness: 0.38,
-                metalness: 0.26,
-                envMapIntensity: 0.34,
+                color: 0xe6e5e0,
+                roughness: 0.32,
+                metalness: 0.16,
+                envMapIntensity: 0.46,
             }),
             { soffitLift: true },
         ),
@@ -309,9 +309,9 @@ function createMaterials() {
     const baffleDark = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x2a2928,
-                roughness: 0.46,
-                metalness: 0.24,
+                color: 0x22252a,
+                roughness: 0.52,
+                metalness: 0.22,
                 envMapIntensity: 0.2,
             }),
         ),
@@ -319,11 +319,11 @@ function createMaterials() {
     const soffit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xb4ada2,
+                color: 0xdeddd8,
                 map: loadPbrTex('soffit-panel.webp'),
-                roughness: 0.38,
-                metalness: 0.26,
-                envMapIntensity: 0.34,
+                roughness: 0.34,
+                metalness: 0.22,
+                envMapIntensity: 0.42,
             }),
             { soffitLift: true },
         ),
@@ -331,10 +331,10 @@ function createMaterials() {
     const soffitPlain = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xa69f92,
-                roughness: 0.38,
-                metalness: 0.26,
-                envMapIntensity: 0.34,
+                color: 0xdcdbd6,
+                roughness: 0.34,
+                metalness: 0.2,
+                envMapIntensity: 0.4,
             }),
             { soffitLift: true },
         ),
@@ -342,11 +342,11 @@ function createMaterials() {
     const concourseCeiling = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xc2bcb2,
+                color: 0xd0cec8,
                 map: loadPbrTex('soffit-panel.webp'),
-                roughness: 0.34,
-                metalness: 0.32,
-                envMapIntensity: 0.45,
+                roughness: 0.32,
+                metalness: 0.28,
+                envMapIntensity: 0.48,
             }),
             { soffitLift: true },
         ),
@@ -485,21 +485,23 @@ function createMaterials() {
             }),
         ),
     );
-    // Deep architectural concrete track tunnel behind crystal-clear reflective Gilgen PSD glass
+    // Lit architectural concrete track tunnel visible cleanly behind crystal-clear reflective Gilgen PSD glass
     const tunnelConcrete = registerPbrMaterial(
         new THREE.MeshStandardMaterial({
-            color: 0x383d44,
-            roughness: 0.86,
-            metalness: 0.04,
-            envMapIntensity: 0.22,
+            color: 0x6c727a,
+            roughness: 0.78,
+            metalness: 0.06,
+            envMapIntensity: 0.36,
+            emissive: 0x30363e,
+            emissiveIntensity: 0.55,
         }),
     );
     const railSteel = registerPbrMaterial(
         new THREE.MeshStandardMaterial({
-            color: 0x9aa0a8,
-            roughness: 0.24,
+            color: 0xaab2bc,
+            roughness: 0.22,
             metalness: 0.88,
-            envMapIntensity: 0.82,
+            envMapIntensity: 0.9,
         }),
     );
 
@@ -507,11 +509,11 @@ function createMaterials() {
     const lightPanel = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
     const psdGlass = registerPbrMaterial(
         createPsdGlassMaterial({
-            color: 0x202830,
-            opacity: 0.16,
-            roughness: 0.04,
+            color: 0x2a3440,
+            opacity: 0.14,
+            roughness: 0.03,
             clearcoat: 1,
-            envMapIntensity: 1.65,
+            envMapIntensity: 1.75,
         }),
     );
     const contactShadow = new THREE.MeshBasicMaterial({
@@ -621,10 +623,10 @@ function createMaterials() {
                 map: trackAdsTex,
                 emissive: 0xffffff,
                 emissiveMap: trackAdsTex,
-                emissiveIntensity: 0.78,
+                emissiveIntensity: 1.05,
                 roughness: 0.14,
                 metalness: 0.04,
-                envMapIntensity: 0.55,
+                envMapIntensity: 0.58,
             }),
         ),
     );
@@ -858,8 +860,8 @@ const GLB_MATERIAL_TUNING = {
     MTR_SilverSculpt: { color: 0xdce2ea, metalness: 0.96, roughness: 0.08, envMapIntensity: 1.18 },
     MTR_BrushedSteel: BRUSHED_STAINLESS_SPEC,
     MTR_Stainless: BRUSHED_STAINLESS_SPEC,
-    MTR_PSDFrame: { color: 0x3a3e44, metalness: 0.78, roughness: 0.26, envMapIntensity: 0.95 },
-    MTR_PSDAluminium: { color: 0xdce1e7, metalness: 0.68, roughness: 0.22, envMapIntensity: 1.05 },
+    MTR_PSDFrame: { color: 0xc4cad2, metalness: 0.72, roughness: 0.24, envMapIntensity: 1.04 },
+    MTR_PSDAluminium: { color: 0xdce1e7, metalness: 0.68, roughness: 0.22, envMapIntensity: 1.06 },
     MTR_GateSteel: BRUSHED_STAINLESS_SPEC,
     MTR_Steel: BRUSHED_STAINLESS_SPEC,
     MTR_EscalatorStep: { color: 0x8e9399, metalness: 0.74, roughness: 0.3, envMapIntensity: 0.75 },

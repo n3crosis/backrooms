@@ -263,9 +263,9 @@ function buildMosaicSet({
         rad.addColorStop(0.62, 'rgba(210, 30, 40, 0.0)');
         rad.addColorStop(1, 'rgba(84, 10, 15, 0.20)');
       } else {
-        rad.addColorStop(0, 'rgba(244, 242, 232, 0.10)');
-        rad.addColorStop(0.66, 'rgba(160, 159, 145, 0.0)');
-        rad.addColorStop(1, 'rgba(102, 101, 91, 0.09)');
+        rad.addColorStop(0, 'rgba(242, 246, 250, 0.11)');
+        rad.addColorStop(0.66, 'rgba(162, 166, 172, 0.0)');
+        rad.addColorStop(1, 'rgba(92, 96, 102, 0.10)');
       }
       ctx.fillStyle = rad;
       ctx.beginPath();
@@ -273,7 +273,7 @@ function buildMosaicSet({
       ctx.fill();
 
       // Delicate upper-edge vitreous meniscus catchlight
-      ctx.fillStyle = isGlass ? 'rgba(255, 200, 205, 0.14)' : 'rgba(248, 246, 236, 0.12)';
+      ctx.fillStyle = isGlass ? 'rgba(255, 200, 205, 0.14)' : 'rgba(244, 248, 252, 0.13)';
       ctx.beginPath();
       ctx.roundRect(x0 + 2.2, y0 + 1.4, tw - 4.4, 1.7, 0.85);
       ctx.fill();
@@ -853,54 +853,45 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
   const ctx = albedo.getContext('2d');
   const rand = seededRandom(8844);
 
-  // Calibrated architectural speckled grey Hong Kong granite coping (#94928a, y = 0..274)
-  drawHongKongGranite(ctx, 0, 0, w, 274, 8845, '#94928a');
+  // Authentic Mong Kok bright speckled light-grey HK granite coping (#b0aea8, y = 0..274, ref_mok_2024_1.jpg)
+  drawHongKongGranite(ctx, 0, 0, w, 274, 8845, '#b0aea8');
 
   // Subtle per-slab granite tone shifts + crisp mortar expansion joints every 256px (0.60m exact)
   for (let sx = 0; sx < w; sx += 256) {
-    ctx.fillStyle = ((sx / 256) % 2 === 0) ? 'rgba(255,254,250,0.025)' : 'rgba(58,56,52,0.035)';
+    ctx.fillStyle = ((sx / 256) % 2 === 0) ? 'rgba(255,254,250,0.03)' : 'rgba(58,56,52,0.035)';
     ctx.fillRect(sx, 0, 256, 274);
-    ctx.fillStyle = 'rgba(66, 64, 60, 0.70)';
+    ctx.fillStyle = 'rgba(72, 70, 66, 0.58)';
     ctx.fillRect(sx, 0, 2.5, 274);
-    ctx.fillStyle = 'rgba(210, 208, 202, 0.24)';
+    ctx.fillStyle = 'rgba(222, 220, 214, 0.26)';
     ctx.fillRect(sx + 2.5, 0, 1.4, 274);
   }
   // Subtle PSD threshold ambient shadow along top edge (y=0)
-  const topShadow = ctx.createLinearGradient(0, 0, 0, 20);
-  topShadow.addColorStop(0, 'rgba(38, 40, 44, 0.24)');
-  topShadow.addColorStop(1, 'rgba(38, 40, 44, 0)');
+  const topShadow = ctx.createLinearGradient(0, 0, 0, 16);
+  topShadow.addColorStop(0, 'rgba(34, 38, 44, 0.22)');
+  topShadow.addColorStop(1, 'rgba(34, 38, 44, 0)');
   ctx.fillStyle = topShadow;
-  ctx.fillRect(0, 0, w, 20);
+  ctx.fillRect(0, 0, w, 16);
 
-  // Paired iconic Mong Kok terracotta-orange perpendicular queue demarcation lines flanking boarding mat (ref_mok_platform_2022.jpg!)
-  for (const qx of [424, 1598]) {
-    ctx.fillStyle = '#d8552a';
-    ctx.fillRect(qx, 12, 26, 254);
-    ctx.fillStyle = 'rgba(255, 224, 200, 0.28)';
-    ctx.fillRect(qx + 4, 12, 5, 254);
-  }
-
-  // Composite crisp pure-SVG Mong Kok charcoal-navy boarding arrow mat directly onto the granite coping
+  // Composite crisp pure-SVG Mong Kok charcoal-navy boarding arrow mat flush at the sliding door PSD edge (ref_mok_2024_1.jpg!)
   const matImg = await loadSvgImage(boardingMatSvg);
-  ctx.drawImage(matImg, 474, 26, 1100, 214);
+  ctx.drawImage(matImg, 474, 6, 1100, 196);
 
-  // Sleek brushed silver-pewter aluminum threshold divider strip between granite coping and tactile tiles (y = 274..286)
-  ctx.fillStyle = '#92979e';
+  // Sleek brushed silver-pewter divider trim between granite coping and dark charcoal tactile tiles (y = 274..286)
+  ctx.fillStyle = '#80868e';
   ctx.fillRect(0, 274, w, 12);
-  ctx.fillStyle = 'rgba(234, 238, 244, 0.45)';
-  ctx.fillRect(0, 276, w, 2.5);
-  ctx.fillStyle = 'rgba(92, 97, 104, 0.58)';
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.36)';
+  ctx.fillRect(0, 276, w, 2.2);
+  ctx.fillStyle = 'rgba(54, 58, 64, 0.62)';
   ctx.fillRect(0, 274, w, 1.5);
   ctx.fillRect(0, 284.5, w, 1.5);
 
-  // Light silver-grey stainless-pewter tactile bed (#b8bcc2, y = 286..452 = 166px; 16 exact 300x300mm tiles)
+  // Authentic 2024 Mong Kok dark charcoal-slate BFA 2008 tactile paving (y = 286..452 = 166px, ref_mok_2024_1.jpg & ref_mok_2024_2.jpg!)
   ctx.fillStyle = '#b8bcc2';
   ctx.fillRect(0, 286, w, 166);
   drawTactileMicroGrain(ctx, 0, 286, w, 166, 8846, 6400);
 
   // 16 exact 300x300mm HK BFA 2008 Fig. 6C tactile tiles (128px x 166px each):
-  // Tiles 7 & 8 (center door opening) = 6x6 Ø35mm Blister Warning Tiles; all others = 4-bar Directional Tiles
-  const tileW = w / 16; // 128px = 300mm exact on 4.80m bay
+  const tileW = w / 16;
   const tileH = 166;
   for (let t = 0; t < 16; t++) {
     const tx = t * tileW;
@@ -910,12 +901,18 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
       drawBfaDirectionalTile(ctx, tx, 286, tileW, tileH);
     }
   }
+  // Tint platform tactile band cleanly to dark charcoal-slate stainless matching ref_mok_2024_1.jpg & ref_mok_2024_2.jpg
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = '#565c66';
+  ctx.fillRect(0, 286, w, 166);
+  ctx.restore();
 
   // Signature Mong Kok deep MTR navy-blue inner platform border stripe along terrazzo side (y = 452..506, ref_mok_2024_1.jpg & ref_mok_2024_2.jpg!)
   const navyGrad = ctx.createLinearGradient(0, 452, 0, 506);
-  navyGrad.addColorStop(0, '#1e3252');
-  navyGrad.addColorStop(0.5, '#192a46');
-  navyGrad.addColorStop(1, '#14223a');
+  navyGrad.addColorStop(0, '#1e355a');
+  navyGrad.addColorStop(0.5, '#192d4e');
+  navyGrad.addColorStop(1, '#142542');
   ctx.fillStyle = navyGrad;
   ctx.fillRect(0, 452, w, 54);
   ctx.fillStyle = 'rgba(218, 228, 240, 0.34)';
@@ -1065,18 +1062,18 @@ function buildSoffitPanelTexture() {
   const ctx = c.getContext('2d');
   const rand = seededRandom(4109);
 
-  // 8 flush longitudinal light-silver / warm-grey anodized aluminium linear ceiling planks (64px pitch across 512px)
+  // 8 flush longitudinal bright pearl-silver anodized aluminium ceiling soffit planks (ref_mok_2024_2.jpg)
   const plankCount = 8;
   const plankW = w / plankCount;
   const plankTones = [
-    ['#c0bab0', '#c4beb4', '#bab4aa'],
-    ['#bcb6ac', '#c0bab0', '#b8b2a8'],
-    ['#c2bcb2', '#c4beb4', '#bbb5ab'],
-    ['#bab4aa', '#beb8ae', '#b8b2a8'],
-    ['#c0bab0', '#c4beb4', '#bab4aa'],
-    ['#bbb5ab', '#bfb9af', '#b8b2a8'],
-    ['#c0bab0', '#c4beb4', '#bab4aa'],
-    ['#bab4aa', '#beb8ae', '#b8b2a8'],
+    ['#dddcda', '#e3e2df', '#d7d6d3'],
+    ['#d9d8d5', '#dfdedb', '#d4d3d0'],
+    ['#dfdedc', '#e5e4e1', '#d9d8d5'],
+    ['#d8d7d4', '#deddd9', '#d3d2cf'],
+    ['#dddcda', '#e3e2df', '#d7d6d3'],
+    ['#d9d8d5', '#dfdedb', '#d4d3d0'],
+    ['#deddd9', '#e4e3e0', '#d8d7d4'],
+    ['#d8d7d4', '#deddd9', '#d3d2cf'],
   ];
 
   for (let p = 0; p < plankCount; p++) {
@@ -1091,51 +1088,49 @@ function buildSoffitPanelTexture() {
   }
 
   // Subtle tonal shift between modular 512px longitudinal soffit spans
-  ctx.fillStyle = 'rgba(232, 226, 216, 0.024)';
+  ctx.fillStyle = 'rgba(248, 248, 246, 0.03)';
   ctx.fillRect(0, 0, w, 512);
-  ctx.fillStyle = 'rgba(74, 70, 64, 0.024)';
+  ctx.fillStyle = 'rgba(64, 66, 70, 0.02)';
   ctx.fillRect(0, 512, w, 512);
 
   // Slim subtle brushed anodized aluminium longitudinal grain
   for (let x = 0; x < w; x += 2) {
-    const a = 0.009 + rand() * 0.018;
-    ctx.fillStyle = rand() > 0.5 ? `rgba(232,226,216,${a})` : `rgba(80,76,70,${a})`;
+    const a = 0.008 + rand() * 0.015;
+    ctx.fillStyle = rand() > 0.5 ? `rgba(250,250,248,${a})` : `rgba(88,90,94,${a})`;
     ctx.fillRect(x, 0, 1, h);
   }
   for (let i = 0; i < 1600; i++) {
     const sx = rand() * w;
     const sy = rand() * h;
     const sl = 24 + rand() * 110;
-    const a = 0.012 + rand() * 0.016;
-    ctx.fillStyle = rand() > 0.5 ? `rgba(232,226,216,${a})` : `rgba(76,72,66,${a})`;
+    const a = 0.01 + rand() * 0.014;
+    ctx.fillStyle = rand() > 0.5 ? `rgba(250,250,248,${a})` : `rgba(82,84,88,${a})`;
     ctx.fillRect(sx, sy, 1, sl);
   }
 
-  // Crisp narrow shadow-reveal hairlines (#423f3a) between flush linear planks (NO giant black stripes!)
+  // Crisp narrow shadow-reveal hairlines (#66686c) between flush linear planks
   for (let p = 0; p < plankCount; p++) {
     const sx = p * plankW;
-    ctx.fillStyle = '#423f3a';
-    ctx.fillRect(sx, 0, 2.2, h);
-    ctx.fillStyle = 'rgba(222, 216, 206, 0.30)';
-    ctx.fillRect(sx + 2.2, 0, 1.1, h);
-    ctx.fillStyle = 'rgba(66, 63, 58, 0.26)';
-    ctx.fillRect((sx - 1.0 + w) % w, 0, 1.0, h);
+    ctx.fillStyle = '#66686c';
+    ctx.fillRect(sx, 0, 1.8, h);
+    ctx.fillStyle = 'rgba(248, 248, 246, 0.34)';
+    ctx.fillRect(sx + 1.8, 0, 1.0, h);
   }
 
   // Sleek narrow recessed architectural edge shadow-reveal trims along outer plank margins
-  for (const edgeX of [10, w - 14]) {
-    ctx.fillStyle = '#423f3a';
-    ctx.fillRect(edgeX, 0, 4.0, h);
-    ctx.fillStyle = 'rgba(222, 216, 206, 0.28)';
-    ctx.fillRect(edgeX + 4.0, 0, 1.2, h);
+  for (const edgeX of [8, w - 11]) {
+    ctx.fillStyle = '#5c5e62';
+    ctx.fillRect(edgeX, 0, 3.0, h);
+    ctx.fillStyle = 'rgba(248, 248, 246, 0.32)';
+    ctx.fillRect(edgeX + 3.0, 0, 1.0, h);
   }
 
   // Crisp narrow transverse butt-joint hairlines at modular panel ends (y = 0, 512)
   for (const sy of [0, 512]) {
-    ctx.fillStyle = '#423f3a';
-    ctx.fillRect(0, sy, w, 2.2);
-    ctx.fillStyle = 'rgba(222, 216, 206, 0.32)';
-    ctx.fillRect(0, sy + 2.2, w, 1.1);
+    ctx.fillStyle = '#66686c';
+    ctx.fillRect(0, sy, w, 1.8);
+    ctx.fillStyle = 'rgba(248, 248, 246, 0.36)';
+    ctx.fillRect(0, sy + 1.8, w, 1.0);
   }
 
   return c;
@@ -1396,12 +1391,12 @@ globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(bo
   });
   const greyMosaic = buildMosaicSet({
     seed: 2026,
-    baseRgb: [160, 159, 145], // Brightened silky olive-pewter glossy ceramic mosaic (+8% luminance, ±4% shift)
-    varRgb: [5.2, 5.2, 4.9],
-    accentRange: 2.4,
-    warmShiftAmp: 1.3,
-    groutRgb: [116, 115, 106], // Softened stone-grey recessed grout (#74736a)
-    recessShadowRgba: 'rgba(74, 73, 66, 0.30)',
+    baseRgb: [162, 165, 168], // True cool neutral architectural silver-grey ceramic mosaic (u_049 / u_093 / u_104)
+    varRgb: [5.0, 5.0, 5.2],
+    accentRange: 2.5,
+    warmShiftAmp: 0.7,
+    groutRgb: [108, 112, 118], // Crisp cool slate-grey recessed grout (#6c7076)
+    recessShadowRgba: 'rgba(64, 68, 74, 0.30)',
     roughTileMin: 0.16,
     roughTileMax: 0.22,
     roughGrout: 0.78,
