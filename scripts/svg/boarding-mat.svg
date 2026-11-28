@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="160" viewBox="0 0 512 160">
+  <defs>
+    <linearGradient id="matBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222a36"/>
+      <stop offset="50%" stop-color="#1b232e"/>
+      <stop offset="100%" stop-color="#161d27"/>
+    </linearGradient>
+    <!-- Authentic HK MTR Mong Kok bold architectural boarding / alighting arrow (ref_mok_2024_1.jpg & ref_mok_2024_2.jpg) -->
+    <path id="mtr-arrow" d="M0 -42 L30 -4 L13 -4 L13 42 L-13 42 L-13 -4 L-30 -4 Z"/>
+  </defs>
+
+  <!-- Deep charcoal-navy anti-slip vinyl boarding mat directly in front of PSD doorway -->
+  <rect x="2" y="2" width="508" height="156" rx="4" fill="url(#matBase)" stroke="#5c6776" stroke-width="3.5"/>
+  <rect x="7" y="7" width="498" height="146" rx="2" fill="none" stroke="#0d121a" stroke-width="2" stroke-opacity="0.72"/>
+
+  <!-- Subtle zone dividers separating outer white boarding wings from twin green center alighting lanes -->
+  <line x1="156" y1="16" x2="156" y2="144" stroke="#4c5868" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="0.6"/>
+  <line x1="356" y1="16" x2="356" y2="144" stroke="#4c5868" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="0.6"/>
+
+  <!-- Left wing: 1 bold angled white boarding arrow (pointing toward PSD doors) -->
+  <use href="#mtr-arrow" fill="#f5f7f9" transform="translate(80,82) rotate(22) scale(1.06)"/>
+
+  <!-- Center alighting zone: 2 vivid emerald-green alighting arrows pointing out onto platform -->
+  <use href="#mtr-arrow" fill="#00bf62" transform="translate(212,78) rotate(180) scale(1.04)"/>
+  <use href="#mtr-arrow" fill="#00bf62" transform="translate(300,78) rotate(180) scale(1.04)"/>
+
+  <!-- Right wing: 1 bold angled white boarding arrow (pointing toward PSD doors) -->
+  <use href="#mtr-arrow" fill="#f5f7f9" transform="translate(432,82) rotate(-22) scale(1.06)"/>
+</svg>

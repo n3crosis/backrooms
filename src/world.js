@@ -322,15 +322,15 @@ export function queryWallsNearBox(index, box, target = []) {
     return target;
 }
 
-export function queryWallsAlongSegment(index, fromX, fromZ, toX, toZ, target = []) {
-    tempChunkMin.set(Math.min(fromX, toX), 0, Math.min(fromZ, toZ));
-    tempChunkMax.set(Math.max(fromX, toX), WALL_HEIGHT, Math.max(fromZ, toZ));
+export function queryWallsAlongSegment(index, fromX, fromZ, toX, toZ, target = [], minY = 0, maxY = WALL_HEIGHT) {
+    tempChunkMin.set(Math.min(fromX, toX), minY, Math.min(fromZ, toZ));
+    tempChunkMax.set(Math.max(fromX, toX), maxY, Math.max(fromZ, toZ));
     tempChunkBounds.min.copy(tempChunkMin);
     tempChunkBounds.max.copy(tempChunkMax);
     return queryWallsNearBox(index, tempChunkBounds, target);
 }
 
-export function hasLineOfSight(fromX, fromZ, toX, toZ, walls, wallSpatialIndex = null) {
+export function hasLineOfSight(fromX, fromZ, toX, toZ, walls, wallSpatialIndex = null, eyeY = SIGHT_LINE_HEIGHT) {
     const dirX = toX - fromX;
     const dirZ = toZ - fromZ;
     const rayLength = Math.hypot(dirX, dirZ);
@@ -342,11 +342,13 @@ export function hasLineOfSight(fromX, fromZ, toX, toZ, walls, wallSpatialIndex =
     const normX = dirX / rayLength;
     const normZ = dirZ / rayLength;
 
-    const wallsToCheck = wallSpatialIndex ? queryWallsAlongSegment(wallSpatialIndex, fromX, fromZ, toX, toZ, tempLineWalls) : walls;
+    const wallsToCheck = wallSpatialIndex
+        ? queryWallsAlongSegment(wallSpatialIndex, fromX, fromZ, toX, toZ, tempLineWalls, Math.max(0, eyeY - 1.7), eyeY + 1.6)
+        : walls;
 
     for (const wall of wallsToCheck) {
         tempWallBounds.copy(wall.userData.worldBox);
-        if (tempWallBounds.max.y < SIGHT_LINE_HEIGHT) {
+        if (tempWallBounds.max.y < eyeY - 0.15 || tempWallBounds.min.y > eyeY + 0.25) {
             continue;
         }
 

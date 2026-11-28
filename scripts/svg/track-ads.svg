@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; }
+      .zh-serif { font-family: 'Noto Serif CJK HK', 'Noto Serif CJK TC', serif; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+
+    <!-- Ad 0: Deep Electric Indigo & Neon Cyan HK 5G+ Flagship Telecom Lightbox -->
+    <linearGradient id="ad0Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#041547"/>
+      <stop offset="44%" stop-color="#093b9e"/>
+      <stop offset="78%" stop-color="#0f78d8"/>
+      <stop offset="100%" stop-color="#041b54"/>
+    </linearGradient>
+    <radialGradient id="ad0Glow" cx="0.76" cy="0.48" r="0.48">
+      <stop offset="0%" stop-color="#66f4ff" stop-opacity="0.76"/>
+      <stop offset="46%" stop-color="#009cff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#041547" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phoneBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#283d62"/>
+      <stop offset="48%" stop-color="#091224"/>
+      <stop offset="100%" stop-color="#1c2f4f"/>
+    </linearGradient>
+    <linearGradient id="phoneScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f2ff"/>
+      <stop offset="48%" stop-color="#0a5ce8"/>
+      <stop offset="100%" stop-color="#7622ff"/>
+    </linearGradient>
+
+    <!-- Ad 1: Rich Crimson-Noir & Champagne-Gold HK Luxury Fashion / Kowloon Arts Lightbox -->
+    <linearGradient id="ad1Bg" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#1a0408"/>
+      <stop offset="42%" stop-color="#480a16"/>
+      <stop offset="78%" stop-color="#2c060e"/>
+      <stop offset="100%" stop-color="#0e0205"/>
+    </linearGradient>
+    <radialGradient id="ad1Spot" cx="0.24" cy="0.46" r="0.52">
+      <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.54"/>
+      <stop offset="45%" stop-color="#c93824" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#140307" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ad1Gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="45%" stop-color="#ebb94f"/>
+      <stop offset="100%" stop-color="#b57718"/>
+    </linearGradient>
+    <linearGradient id="ad1Arch" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#d62820"/>
+      <stop offset="52%" stop-color="#8c1014"/>
+      <stop offset="100%" stop-color="#380408"/>
+    </linearGradient>
+
+    <!-- Ad 2: Victoria Harbour Twilight Smart Hong Kong Lightbox -->
+    <linearGradient id="ad2Sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#031224"/>
+      <stop offset="44%" stop-color="#07394c"/>
+      <stop offset="78%" stop-color="#0a6666"/>
+      <stop offset="100%" stop-color="#04212e"/>
+    </linearGradient>
+    <radialGradient id="ad2Horizon" cx="0.52" cy="0.72" r="0.58">
+      <stop offset="0%" stop-color="#ffda70" stop-opacity="0.56"/>
+      <stop offset="45%" stop-color="#1ad4bc" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#031224" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ad2Water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#073342"/>
+      <stop offset="100%" stop-color="#02101a"/>
+    </linearGradient>
+
+    <!-- Ad 3: Rich Obsidian-Emerald & Brushed-Gold HK Premier Digital Banking Lightbox -->
+    <linearGradient id="ad3Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#03191f"/>
+      <stop offset="46%" stop-color="#073842"/>
+      <stop offset="82%" stop-color="#04262e"/>
+      <stop offset="100%" stop-color="#021116"/>
+    </linearGradient>
+    <radialGradient id="ad3Glow" cx="0.26" cy="0.5" r="0.52">
+      <stop offset="0%" stop-color="#28f0cc" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#f2c048" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#021116" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2b3a"/>
+      <stop offset="45%" stop-color="#0c1522"/>
+      <stop offset="100%" stop-color="#172434"/>
+    </linearGradient>
+    <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b0"/>
+      <stop offset="48%" stop-color="#e5b342"/>
+      <stop offset="100%" stop-color="#a87316"/>
+    </linearGradient>
+
+    <!-- Glossy Backlit Lightbox Glass Reflection -->
+    <linearGradient id="lightboxGloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="26%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="27%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <!-- Exact 4 Quadrant Clip Paths -->
+    <clipPath id="clip0"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+    <clipPath id="clip1"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+    <clipPath id="clip2"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+    <clipPath id="clip3"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+  </defs>
+
+  <!-- ====================================================================== -->
+  <!-- AD 0 (0,0): Electric Indigo & Cyan HK 5G+ Flagship Telecom Lightbox    -->
+  <!-- ====================================================================== -->
+  <g transform="translate(0,0)" clip-path="url(#clip0)">
+    <rect width="1024" height="512" fill="url(#ad0Bg)"/>
+    <rect width="1024" height="512" fill="url(#ad0Glow)"/>
+
+    <!-- Luminous bokeh & neon fibre light trails -->
+    <circle cx="885" cy="96" r="144" fill="#68f2ff" fill-opacity="0.18"/>
+    <circle cx="670" cy="432" r="176" fill="#00d4ff" fill-opacity="0.14"/>
+    <path d="M-40 390 Q320 250 660 318 T1080 174" fill="none" stroke="#80f4ff" stroke-opacity="0.38" stroke-width="5.5"/>
+    <path d="M-40 422 Q340 308 680 356 T1080 222" fill="none" stroke="#ffe45c" stroke-opacity="0.28" stroke-width="2.5"/>
+
+    <!-- Concentric glowing 5G signal rings -->
+    <g fill="none" stroke="#84f4ff" transform="translate(808,256)">
+      <circle r="198" stroke-opacity="0.16" stroke-width="2"/>
+      <circle r="158" stroke-opacity="0.30" stroke-width="3" stroke-dasharray="18 10"/>
+      <circle r="120" stroke-opacity="0.42" stroke-width="2.2"/>
+    </g>
+
+    <!-- Rim-lit Floating Flagship Smartphone Hero -->
+    <g transform="translate(808,252) rotate(-7)">
+      <rect x="-102" y="-172" width="204" height="344" rx="28" fill="#020b1f" fill-opacity="0.46" transform="translate(14,18)"/>
+      <rect x="-102" y="-172" width="204" height="344" rx="28" fill="url(#phoneBody)" stroke="#8ee4ff" stroke-width="3.2"/>
+      <rect x="-90" y="-158" width="180" height="316" rx="20" fill="url(#phoneScreen)"/>
+      <polygon points="-90,-158 46,-158 -90,54" fill="#ffffff" fill-opacity="0.22"/>
+      <rect x="-32" y="-144" width="64" height="14" rx="7" fill="#060f20"/>
+      <text x="0" y="10" class="en" font-weight="800" font-size="90" fill="#ffffff" text-anchor="middle" letter-spacing="-3">5G+</text>
+      <rect x="-62" y="34" width="124" height="28" rx="14" fill="#ffe24a"/>
+      <text x="0" y="54" class="en" font-weight="800" font-size="16" fill="#062052" text-anchor="middle">ULTRA SPEED</text>
+      <g fill="#ffffff" fill-opacity="0.92" transform="translate(-44,102)">
+        <rect x="0" y="18" width="12" height="16" rx="3"/>
+        <rect x="20" y="10" width="12" height="24" rx="3"/>
+        <rect x="40" y="2" width="12" height="32" rx="3"/>
+        <rect x="60" y="-8" width="12" height="42" rx="3"/>
+        <rect x="80" y="-18" width="12" height="52" rx="3" fill="#ffe24a"/>
+      </g>
+    </g>
+
+    <!-- Left High-Contrast Bilingual Editorial Copy -->
+    <rect x="54" y="60" width="194" height="38" rx="19" fill="#ffe24a"/>
+    <text x="151" y="86" class="zh" font-weight="700" font-size="21" fill="#052158" text-anchor="middle">全港最強覆蓋</text>
+
+    <text x="52" y="180" class="zh" font-weight="700" font-size="68" fill="#ffffff">極速 5G 無限穿梭</text>
+    <text x="54" y="236" class="en" font-weight="700" font-size="27" fill="#9cf2ff" letter-spacing="1.6">HONG KONG ULTRA 5G+ NETWORK</text>
+
+    <rect x="54" y="264" width="470" height="3.5" fill="#68f0ff" fill-opacity="0.72"/>
+    <text x="54" y="318" class="zh" font-weight="700" font-size="28" fill="#ffffff">港鐵全綫無縫連接 · 低時延暢享影視遊戲</text>
+
+    <g transform="translate(54,356)">
+      <rect width="276" height="72" rx="12" fill="#041845" fill-opacity="0.75" stroke="#78e8ff" stroke-opacity="0.7" stroke-width="2.2"/>
+      <text x="20" y="29" class="zh" font-weight="700" font-size="18" fill="#bceeff">月費低至</text>
+      <text x="20" y="60" class="en" font-weight="800" font-size="36" fill="#ffe24a">HK$148</text>
+      <text x="162" y="58" class="zh" font-weight="700" font-size="21" fill="#ffffff">/ 月起</text>
+    </g>
+
+    <text x="54" y="476" class="en" font-weight="600" font-size="13.5" fill="#a8e0ff" fill-opacity="0.9">METRO TELECOM HK · 5G+ COVERAGE ACROSS ALL MTR LINES</text>
+    <rect width="1024" height="512" fill="url(#lightboxGloss)"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- AD 1 (1024,0): Crimson-Noir & Champagne-Gold HK Luxury & Arts Lightbox -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1024,0)" clip-path="url(#clip1)">
+    <rect width="1024" height="512" fill="url(#ad1Bg)"/>
+    <rect width="1024" height="512" fill="url(#ad1Spot)"/>
+
+    <!-- Dramatic Golden Stage Light Beams -->
+    <polygon points="230,0 440,512 20,512" fill="#ffcf6e" fill-opacity="0.08"/>
+    <circle cx="230" cy="248" r="190" fill="none" stroke="url(#ad1Gold)" stroke-opacity="0.22" stroke-width="2"/>
+
+    <!-- Sculptural Illuminated Crimson-Gold Architectural Arch Medallion -->
+    <g transform="translate(36,36)">
+      <rect width="388" height="440" rx="8" fill="#120206" stroke="url(#ad1Gold)" stroke-opacity="0.65" stroke-width="2.5"/>
+      <path d="M40 440 L40 198 A154 154 0 0 1 348 198 L348 440 Z" fill="url(#ad1Arch)"/>
+      <circle cx="194" cy="204" r="112" fill="none" stroke="url(#ad1Gold)" stroke-width="3" stroke-opacity="0.82"/>
+      <circle cx="194" cy="204" r="94" fill="#1f0308" fill-opacity="0.62" stroke="#ffe7a8" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <text x="194" y="206" class="zh-serif" font-weight="700" font-size="78" fill="url(#ad1Gold)" text-anchor="middle" letter-spacing="8">旺角</text>
+      <text x="194" y="254" class="en" font-weight="700" font-size="22" fill="#fff4d4" text-anchor="middle" letter-spacing="5">MONG KOK</text>
+      <line x1="138" y1="278" x2="250" y2="278" stroke="url(#ad1Gold)" stroke-width="2"/>
+      <text x="194" y="310" class="en" font-weight="700" font-size="16" fill="#ffdf96" text-anchor="middle" letter-spacing="3.5">KOWLOON · EST. 1979</text>
+    </g>
+
+    <!-- Right High-Contrast Luminous Editorial Typography -->
+    <rect x="464" y="64" width="298" height="36" rx="18" fill="url(#ad1Gold)"/>
+    <text x="613" y="88" class="en" font-weight="800" font-size="15.5" fill="#24040a" text-anchor="middle" letter-spacing="2.5">AUTUMN / WINTER GALA</text>
+
+    <text x="462" y="182" class="zh-serif" font-weight="700" font-size="68" fill="#ffffff" letter-spacing="2">都會光影新風尚</text>
+    <text x="464" y="236" class="en" font-weight="700" font-size="25" fill="url(#ad1Gold)" letter-spacing="2">KOWLOON LUXURY, ARTS &amp; DINING</text>
+
+    <line x1="464" y1="266" x2="964" y2="266" stroke="url(#ad1Gold)" stroke-opacity="0.65" stroke-width="2.5"/>
+    <text x="464" y="314" class="zh" font-weight="600" font-size="23" fill="#ffe9d6">旺角站 C3 / E1 出口直達 · 潮流旗艦與當代藝廊</text>
+
+    <!-- Luminous Gold CTA + Crisp Light-Border Hours Button -->
+    <rect x="464" y="352" width="234" height="62" rx="6" fill="url(#ad1Gold)"/>
+    <text x="581" y="392" class="zh" font-weight="700" font-size="27" fill="#210308" text-anchor="middle">立即探索 →</text>
+
+    <rect x="716" y="352" width="248" height="62" rx="6" fill="#24040b" fill-opacity="0.72" stroke="#ffd878" stroke-width="2.5"/>
+    <text x="840" y="391" class="en" font-weight="700" font-size="20" fill="#fff2d0" text-anchor="middle" letter-spacing="1.2">DAILY 10:00 – 22:00</text>
+
+    <text x="464" y="466" class="en" font-weight="600" font-size="13.5" fill="#d9b28a" letter-spacing="1.5">NATHAN ROAD · ARGYLE STREET · DIRECT MTR CONNECTION</text>
+    <rect x="18" y="18" width="988" height="476" fill="none" stroke="url(#ad1Gold)" stroke-opacity="0.38" stroke-width="2"/>
+    <rect width="1024" height="512" fill="url(#lightboxGloss)"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- AD 2 (0,512): Victoria Harbour Twilight Smart Hong Kong Lightbox       -->
+  <!-- ====================================================================== -->
+  <g transform="translate(0,512)" clip-path="url(#clip2)">
+    <rect width="1024" height="512" fill="url(#ad2Sky)"/>
+    <rect width="1024" height="512" fill="url(#ad2Horizon)"/>
+
+    <!-- Victoria Harbour Symphony of Lights Laser Beams -->
+    <g stroke-linecap="round">
+      <line x1="180" y1="225" x2="380" y2="0" stroke="#5cf5e0" stroke-opacity="0.28" stroke-width="4"/>
+      <line x1="756" y1="176" x2="540" y2="0" stroke="#ffe27a" stroke-opacity="0.32" stroke-width="4"/>
+      <line x1="830" y1="190" x2="980" y2="0" stroke="#42e8ff" stroke-opacity="0.26" stroke-width="3.5"/>
+    </g>
+
+    <!-- Radiant Golden Orbital Arcs -->
+    <path d="M-80 320 Q512 36 1104 288" fill="none" stroke="#ffe27a" stroke-opacity="0.42" stroke-width="3"/>
+    <path d="M-80 356 Q512 88 1104 324" fill="none" stroke="#42f5dc" stroke-opacity="0.26" stroke-width="2"/>
+
+    <!-- Layered Victoria Harbour HK Skyline Silhouette (ICC, Bank of China, IFC Two) -->
+    <g fill="#041e2a" fill-opacity="0.94">
+      <rect x="30" y="330" width="48" height="90"/>
+      <rect x="86" y="295" width="42" height="125"/>
+      <polygon points="146,420 156,225 204,225 214,420"/>
+      <rect x="228" y="320" width="52" height="100"/>
+      <rect x="292" y="346" width="60" height="74"/>
+      <rect x="650" y="328" width="54" height="92"/>
+      <polygon points="716,420 716,250 756,210 756,420"/>
+      <polygon points="756,420 756,230 784,258 784,420"/>
+      <line x1="756" y1="210" x2="756" y2="174" stroke="#8ff5e6" stroke-width="2.5"/>
+      <rect x="802" y="206" width="56" height="214"/>
+      <rect x="812" y="190" width="36" height="16"/>
+      <rect x="872" y="294" width="48" height="126"/>
+      <rect x="930" y="334" width="64" height="86"/>
+    </g>
+    <!-- Crisp Lit Skyline Windows & Neon Edges -->
+    <g fill="#ffe484" fill-opacity="0.82">
+      <rect x="168" y="244" width="24" height="3.5"/><rect x="168" y="262" width="24" height="3.5"/><rect x="168" y="280" width="24" height="3.5"/>
+      <rect x="814" y="224" width="32" height="3.5"/><rect x="814" y="246" width="32" height="3.5"/><rect x="814" y="268" width="32" height="3.5"/><rect x="814" y="290" width="32" height="3.5"/>
+      <line x1="718" y1="292" x2="754" y2="256" stroke="#76f8e8" stroke-width="2.5" stroke-opacity="0.78"/>
+      <line x1="718" y1="340" x2="782" y2="276" stroke="#76f8e8" stroke-width="2.5" stroke-opacity="0.68"/>
+    </g>
+
+    <!-- Victoria Harbour Water & Shimmering Golden Light Reflections -->
+    <rect x="0" y="416" width="1024" height="96" fill="url(#ad2Water)"/>
+    <g fill="#ffe682" fill-opacity="0.44">
+      <rect x="158" y="428" width="48" height="3.5" rx="1.5"/>
+      <rect x="164" y="444" width="34" height="2.5" rx="1"/>
+      <rect x="734" y="426" width="52" height="3.5" rx="1.5"/>
+      <rect x="806" y="430" width="58" height="3.5" rx="1.5"/>
+      <rect x="816" y="446" width="36" height="2.5" rx="1"/>
+      <rect x="424" y="434" width="176" height="3" rx="1.5" fill="#5af5e0" fill-opacity="0.5"/>
+    </g>
+
+    <rect x="26" y="26" width="972" height="460" fill="none" stroke="#ffe48c" stroke-opacity="0.52" stroke-width="2.5"/>
+
+    <text x="512" y="106" class="en" font-weight="700" font-size="20" fill="#7df8e6" text-anchor="middle" letter-spacing="6">CONNECTING HONG KONG</text>
+    <text x="512" y="210" class="zh" font-weight="700" font-size="82" fill="#ffe888" text-anchor="middle">璀璨維港 智創未來</text>
+    <text x="512" y="274" class="en" font-weight="700" font-size="30" fill="#ffffff" text-anchor="middle" letter-spacing="3.2">SMART TRANSIT · GREEN CITY</text>
+
+    <rect x="336" y="314" width="352" height="50" rx="25" fill="#00a852" stroke="#98ffca" stroke-width="2"/>
+    <text x="512" y="347" class="zh" font-weight="700" font-size="24" fill="#ffffff" text-anchor="middle">貫通全港十八區 · 綠色出行</text>
+    <rect width="1024" height="512" fill="url(#lightboxGloss)"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- AD 3 (1024,512): Obsidian-Emerald & Gold HK Premier Banking Lightbox   -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1024,512)" clip-path="url(#clip3)">
+    <rect width="1024" height="512" fill="url(#ad3Bg)"/>
+    <rect width="1024" height="512" fill="url(#ad3Glow)"/>
+
+    <!-- Geometric Architectural Gold & Emerald Accent Beams -->
+    <polygon points="0,0 448,0 326,512 0,512" fill="#00d8b4" fill-opacity="0.06"/>
+    <line x1="448" y1="0" x2="326" y2="512" stroke="url(#goldFoil)" stroke-opacity="0.48" stroke-width="3"/>
+    <circle cx="238" cy="256" r="206" fill="none" stroke="#4cf2d6" stroke-opacity="0.18" stroke-width="2"/>
+
+    <!-- Gleaming Dark-Titanium & Brushed-Gold Contactless Transit Banking Card -->
+    <g transform="translate(238,256) rotate(-10)">
+      <rect x="-182" y="-114" width="364" height="228" rx="18" fill="#00080a" fill-opacity="0.52" transform="translate(16,22)"/>
+      <rect x="-182" y="-114" width="364" height="228" rx="18" fill="url(#cardMetal)" stroke="url(#goldFoil)" stroke-width="3"/>
+      <!-- Holographic metallic diagonal sheen -->
+      <polygon points="-40,-114 106,-114 -20,114 -136,114" fill="#ffffff" fill-opacity="0.09"/>
+      <polygon points="96,-114 162,-114 46,114 -10,114" fill="#32f0d0" fill-opacity="0.14"/>
+      <!-- Metallic Gold EMV Chip -->
+      <rect x="-144" y="-34" width="54" height="40" rx="7" fill="url(#goldFoil)"/>
+      <line x1="-144" y1="-14" x2="-90" y2="-14" stroke="#7a5410" stroke-width="1.6"/>
+      <line x1="-117" y1="-34" x2="-117" y2="6" stroke="#7a5410" stroke-width="1.6"/>
+      <!-- Glowing Contactless Wave Arcs -->
+      <g fill="none" stroke="#ffe28c" stroke-width="3.2" stroke-linecap="round" transform="translate(-60,-14)">
+        <path d="M0 -8 A12 12 0 0 1 0 8"/>
+        <path d="M8 -14 A20 20 0 0 1 8 14"/>
+        <path d="M16 -20 A28 28 0 0 1 16 20"/>
+      </g>
+      <text x="-144" y="-74" class="en" font-weight="800" font-size="21" fill="#ffffff" letter-spacing="2.5">VICTORIA PAY</text>
+      <text x="144" y="-74" class="en" font-weight="700" font-size="15" fill="#ffd970" text-anchor="end" letter-spacing="2">BLACK</text>
+      <text x="-144" y="62" class="en" font-weight="600" font-size="21" fill="#e6f6ff" letter-spacing="3.5">4532  ••••  ••••  1979</text>
+      <text x="-144" y="92" class="zh" font-weight="700" font-size="16" fill="#6cf2dc">港鐵全線免觸式拍卡直入</text>
+      <circle cx="114" cy="76" r="21" fill="#e12d20" fill-opacity="0.92"/>
+      <circle cx="139" cy="76" r="21" fill="#f4b824" fill-opacity="0.90"/>
+    </g>
+
+    <!-- Right Luminous Bilingual Campaign Copy -->
+    <rect x="478" y="66" width="228" height="38" rx="19" fill="url(#goldFoil)"/>
+    <text x="592" y="92" class="zh" font-weight="700" font-size="20" fill="#061e24" text-anchor="middle">一拍即付 · 免年費</text>
+
+    <text x="476" y="184" class="zh" font-weight="700" font-size="66" fill="#ffffff">全天候智慧理財</text>
+    <text x="478" y="236" class="en" font-weight="700" font-size="22" fill="#6cf2dc" letter-spacing="1.6">24/7 DIGITAL BANKING · INSTANT PAY</text>
+
+    <!-- High-Contrast Obsidian & Gold Cashback Callout Box -->
+    <g transform="translate(478,274)">
+      <rect width="486" height="108" rx="12" fill="#041920" fill-opacity="0.88" stroke="url(#goldFoil)" stroke-width="2.5"/>
+      <rect width="154" height="108" rx="12" fill="url(#goldFoil)"/>
+      <rect x="134" y="0" width="20" height="108" fill="url(#goldFoil)"/>
+      <text x="77" y="44" class="zh" font-weight="700" font-size="21" fill="#061e24" text-anchor="middle">高達</text>
+      <text x="77" y="90" class="en" font-weight="800" font-size="50" fill="#061e24" text-anchor="middle">5%</text>
+      <text x="176" y="48" class="zh" font-weight="700" font-size="28" fill="#ffffff">港鐵及餐飲現金回贈</text>
+      <text x="176" y="84" class="en" font-weight="700" font-size="16" fill="#ffe28c">ZERO FX FEE · APPLE &amp; GOOGLE PAY</text>
+    </g>
+
+    <text x="478" y="458" class="zh" font-weight="600" font-size="16" fill="#9cdcd4">借定唔借？還得到先好借！ · 受條款及細則約束</text>
+    <rect x="18" y="18" width="988" height="476" fill="none" stroke="url(#goldFoil)" stroke-opacity="0.32" stroke-width="2"/>
+    <rect width="1024" height="512" fill="url(#lightboxGloss)"/>
+  </g>
+</svg>

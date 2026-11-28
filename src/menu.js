@@ -72,12 +72,20 @@ export function createLevelMenu(levels, onLaunch) {
                 style="${tileStyles.join('; ')}"
                 ${isPlayable ? '' : 'disabled'}
             >
+                <span class="tile-bg" aria-hidden="true"></span>
                 <span class="tile-static"></span>
-                <span class="level-badge">${level.badge}</span>
-                <span class="level-name">${level.menuLabel}</span>
-                <span class="level-status">${level.menuStatus}</span>
-                <span class="level-teaser">${level.teaser}</span>
-                ${level.builtWith ? `<span class="level-model">Built with <b>${level.builtWith}</b></span>` : ''}
+                <span class="tile-top">
+                    <span class="level-badge">${level.badge}</span>
+                    <span class="level-status">${level.menuStatus}</span>
+                </span>
+                <span class="tile-body">
+                    <span class="level-name">${level.menuLabel}</span>
+                    <span class="level-teaser">${level.teaser}</span>
+                </span>
+                <span class="tile-foot">
+                    ${level.builtWith ? `<span class="level-model">Built with <b>${level.builtWith}</b></span>` : '<span></span>'}
+                    <span class="tile-cta" aria-hidden="true">Inspect →</span>
+                </span>
             </button>`;
         }).join('');
 
@@ -102,6 +110,11 @@ export function createLevelMenu(levels, onLaunch) {
         }
 
         startScreen.style.setProperty('--level-accent', level.accent);
+        if (level.preview) {
+            detailView.style.setProperty('--detail-preview', `url('${level.preview}')`);
+        } else {
+            detailView.style.removeProperty('--detail-preview');
+        }
         titleElement.textContent = 'BACKROOMS';
         subtitleElement.textContent = 'Choose your descent';
         detailBadge.textContent = level.badge;

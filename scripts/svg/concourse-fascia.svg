@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; }
+      .zh-serif { font-family: 'Noto Serif CJK HK', 'Noto Serif CJK TC', serif; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+
+    <!-- Quadrant Clip Paths (exact 1024x512 sub-rectangles preserved 100%) -->
+    <clipPath id="clipQ0"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+    <clipPath id="clipQ1"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+    <clipPath id="clipQ2"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+    <clipPath id="clipQ3"><rect x="0" y="0" width="1024" height="512"/></clipPath>
+
+    <!-- Q0: Authentic MTR Deep Navy Customer Service Centre Gradients -->
+    <linearGradient id="cscNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102b52"/>
+      <stop offset="38%" stop-color="#0d2240"/>
+      <stop offset="100%" stop-color="#07152a"/>
+    </linearGradient>
+    <radialGradient id="cscBacklight" cx="0.48" cy="0.48" r="0.58">
+      <stop offset="0%" stop-color="#2c63b5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#07152a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cscCrimson" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c91f1a"/>
+      <stop offset="50%" stop-color="#b81d18"/>
+      <stop offset="100%" stop-color="#961310"/>
+    </linearGradient>
+
+    <!-- Q1 Left: Luminous Warm Golden Bakery Fascia Gradients -->
+    <linearGradient id="bakeryGoldBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8e8"/>
+      <stop offset="48%" stop-color="#fce9c2"/>
+      <stop offset="100%" stop-color="#f2cd84"/>
+    </linearGradient>
+    <radialGradient id="bakeryHalo" cx="0.45" cy="0.45" r="0.58">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f2b84b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bakeryRibbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8c2314"/>
+      <stop offset="50%" stop-color="#b8321c"/>
+      <stop offset="100%" stop-color="#7c1d10"/>
+    </linearGradient>
+    <linearGradient id="bakeryGoldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c88a24"/>
+      <stop offset="50%" stop-color="#f5c654"/>
+      <stop offset="100%" stop-color="#b87b1a"/>
+    </linearGradient>
+
+    <!-- Q1 Right: Crisp Bright Convenience Fascia (Express Mart) -->
+    <linearGradient id="martWhiteBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#f2f8f5"/>
+      <stop offset="100%" stop-color="#dff0e8"/>
+    </linearGradient>
+    <linearGradient id="martGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#008c4a"/>
+      <stop offset="100%" stop-color="#006b38"/>
+    </linearGradient>
+
+    <!-- Q2: Emerald-Green Glowing Bank ATM Header Gradients -->
+    <linearGradient id="atmEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#008a5e"/>
+      <stop offset="45%" stop-color="#006e4a"/>
+      <stop offset="100%" stop-color="#00442e"/>
+    </linearGradient>
+    <radialGradient id="atmBloom" cx="0.42" cy="0.38" r="0.62">
+      <stop offset="0%" stop-color="#36d49c" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#003825" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Q3: Iconic Dark-Navy + Glowing Yellow/Green Exit D1-D3 Lintel -->
+    <linearGradient id="exitNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#112640"/>
+      <stop offset="50%" stop-color="#0c1c30"/>
+      <stop offset="100%" stop-color="#071220"/>
+    </linearGradient>
+    <linearGradient id="exitYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe045"/>
+      <stop offset="55%" stop-color="#f6cc1c"/>
+      <stop offset="100%" stop-color="#e0b20c"/>
+    </linearGradient>
+    <linearGradient id="exitGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00c45e"/>
+      <stop offset="55%" stop-color="#009e4b"/>
+      <stop offset="100%" stop-color="#007838"/>
+    </linearGradient>
+
+    <!-- Subtle Backlit Acrylic Sheen -->
+    <linearGradient id="backlitSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="32%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="33%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Authentic HK MTR Roundel Emblem (radius 54) -->
+    <g id="mtr-roundel">
+      <circle cx="0" cy="0" r="54" fill="#b81d18" stroke="#ffffff" stroke-width="5.5"/>
+      <path d="M-27,-17 C-10,-4 10,-4 27,-17 M-27,17 C-10,4 10,4 27,17 M0,-18 L0,18" fill="none" stroke="#ffffff" stroke-width="7.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Authentic HK MTR Ascending Staircase + Yellow Arrow Icon -->
+    <g id="exit-stairs-up">
+      <path d="M-54 58 L-54 38 L-28 38 L-28 16 L-2 16 L-2 -6 L24 -6 L24 -28 L58 -28 L58 -14 L38 -14 L38 8 L12 8 L12 30 L-14 30 L-14 52 L-40 52 L-40 58 Z" fill="#ffffff"/>
+      <circle cx="-16" cy="-40" r="10.5" fill="#ffffff"/>
+      <path d="M-20 -26 L-2 -12 L-11 -2 L-22 -12 Z M-24 -12 L-38 8 L-28 14 L-14 -4 Z" fill="#ffffff"/>
+      <path d="M44 -76 L44 -40 L34 -40 L34 -59 L10 -35 L3 -42 L27 -66 L8 -66 L8 -76 Z" fill="#ffe045"/>
+    </g>
+  </defs>
+
+  <!-- ======================================================================== -->
+  <!-- TOP-LEFT (0,0 -> 1024x512): MTR Customer Service Centre (客務中心)        -->
+  <!-- Virtual 2844x512 scaled X=0.36 (geometric mean of 4.15:1 & 8.48:1 faces) -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,0)" clip-path="url(#clipQ0)">
+    <g transform="scale(0.36006, 1)">
+      <rect width="2844" height="512" fill="url(#cscNavy)"/>
+      <rect width="2844" height="512" fill="url(#cscBacklight)"/>
+
+      <!-- Iconic Mong Kok / Nathan Rd Luminous Golden-Amber CSC Service Band (ref_csc_counter.jpg) -->
+      <rect x="0" y="0" width="2844" height="86" fill="#f5a600"/>
+      <rect x="0" y="86" width="2844" height="6" fill="#fff0b8" fill-opacity="0.82"/>
+      <text x="1422" y="59" class="zh" font-weight="700" font-size="46" fill="#101a28" text-anchor="middle" letter-spacing="10">增值 Add Value   ·   推廣項目 Promotions   ·   協助 Assistance</text>
+
+      <!-- Iconic MTR Crimson Accent Bottom Trim Bar -->
+      <rect x="0" y="476" width="2844" height="36" fill="url(#cscCrimson)"/>
+      <rect x="0" y="472" width="2844" height="4" fill="#dce9fa" fill-opacity="0.45"/>
+
+      <!-- Brushed stainless fascia border -->
+      <rect x="16" y="16" width="2812" height="480" rx="8" fill="none" stroke="#d0dce8" stroke-opacity="0.55" stroke-width="6"/>
+
+      <!-- Left: Crisp MTR Roundel -->
+      <use href="#mtr-roundel" transform="translate(186,286) scale(2.05)"/>
+
+      <!-- Main Luminous White Bilingual Title -->
+      <text x="364" y="282" class="zh" font-weight="700" font-size="162" fill="#ffffff" letter-spacing="22">客務中心</text>
+      <text x="372" y="374" class="en" font-weight="700" font-size="76" fill="#dcebff" letter-spacing="2.5">Customer Service Centre</text>
+
+      <!-- Subtle vertical glowing divider -->
+      <line x1="1420" y1="128" x2="1420" y2="438" stroke="#7aa8e6" stroke-opacity="0.42" stroke-width="4"/>
+
+      <!-- Right-Center: Service Capabilities Strip with Mini Octopus Emblem -->
+      <g transform="translate(1520,286)">
+        <circle cx="0" cy="0" r="64" fill="#0d356e" stroke="#70aef8" stroke-width="4"/>
+        <path d="M-32,-10 C-32,-30 -6,-30 0,-8 C6,14 32,14 32,-8 C32,-28 6,-28 0,-6 C-6,16 -32,16 -32,-10 Z" fill="none" stroke="#ff9d1c" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="-16" cy="-8" r="4.5" fill="#ffffff"/>
+        <circle cx="16" cy="-8" r="4.5" fill="#ffffff"/>
+      </g>
+      <text x="1630" y="256" class="zh" font-weight="700" font-size="66" fill="#ffffff" letter-spacing="6">八達通 · 票務 · 查詢</text>
+      <text x="1634" y="324" class="en" font-weight="600" font-size="40" fill="#a8ccf5" letter-spacing="1.4">Octopus · Ticketing · Enquiries</text>
+      <rect x="1634" y="358" width="380" height="58" rx="10" fill="#b81d18"/>
+      <text x="1824" y="398" class="zh" font-weight="700" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="4">MOK · 旺角站大堂</text>
+
+      <!-- Far Right: Luminous HK MTR Enquiry '?' Badge -->
+      <g transform="translate(2606,286)">
+        <rect x="-122" y="-122" width="244" height="244" rx="38" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="7"/>
+        <circle cx="0" cy="0" r="90" fill="#ffffff"/>
+        <text x="0" y="50" class="en" font-weight="800" font-size="148" fill="#0d2240" text-anchor="middle">?</text>
+        <circle cx="92" cy="-92" r="18" fill="#f5a600" stroke="#ffffff" stroke-width="4"/>
+      </g>
+
+      <rect width="2844" height="512" fill="url(#backlitSheen)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- TOP-RIGHT (1024,0 -> 1024x512): MONG KOK SHOPFRONTS (MAXIM'S + 7-ELEVEN) -->
+  <!-- Physical quad 2.54m x 0.36m (7.06:1) -> virtual 3612x512 scaled X=0.2835 -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,0)" clip-path="url(#clipQ1)">
+    <g transform="scale(0.28350, 1)">
+      <!-- LEFT 58% (x: 0..2090): Authentic Mong Kok "美心西餅 maxim's cakes" Champagne-Beige Fascia (ref_mok_shop_maxims.jpg) -->
+      <rect x="0" y="0" width="2090" height="512" fill="#d4d1c2"/>
+      <rect x="0" y="0" width="2090" height="512" fill="url(#bakeryHalo)" opacity="0.45"/>
+      <!-- Clean architectural horizontal seam lines matching Maxim's MTR lightbox -->
+      <rect x="0" y="0" width="2090" height="14" fill="#a8a496"/>
+      <rect x="0" y="498" width="2090" height="14" fill="#9a9688"/>
+      <line x1="210" y1="0" x2="210" y2="512" stroke="#8a877a" stroke-opacity="0.35" stroke-width="4"/>
+      <line x1="1890" y1="0" x2="1890" y2="512" stroke="#8a877a" stroke-opacity="0.35" stroke-width="4"/>
+
+      <!-- Iconic Maxim's Cakes Stylized Orange-Red Double-Ribbon Heart Emblem -->
+      <g transform="translate(410,258)">
+        <path d="M-12 108 C-28 52 -118 8 -114 -56 C-112 -106 -52 -128 -12 -80 C28 -134 102 -108 102 -46 C102 8 34 52 -12 108 Z" fill="none" stroke="#e84b1a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-6 70 C-22 30 -72 -2 -68 -42 C-66 -70 -30 -82 -4 -52 C22 -88 64 -70 64 -34 C64 4 22 36 -6 70 Z" fill="none" stroke="#f58b1f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Crisp Luminous White Maxim's Cakes Typography -->
+      <text x="572" y="308" class="zh" font-weight="700" font-size="164" fill="#ffffff" letter-spacing="14">美心西餅</text>
+      <text x="1296" y="308" class="en" font-weight="500" font-size="96" fill="#ffffff" letter-spacing="1">maxim's cakes</text>
+
+      <!-- Vertical Brushed-Stainless Pilaster Mullion Seam separating Maxim's & 7-Eleven -->
+      <rect x="2090" y="0" width="38" height="512" fill="#4c5660"/>
+      <rect x="2098" y="0" width="22" height="512" fill="#cfd6dc"/>
+
+      <!-- RIGHT 42% (x: 2128..3612): Authentic Mong Kok "7-ELEVEN" Crisp White Fascia (ref_mok_shop_711.jpg) -->
+      <rect x="2128" y="0" width="1484" height="512" fill="#ecefed"/>
+      <rect x="2128" y="0" width="1484" height="16" fill="#bfc6c4"/>
+      <rect x="2128" y="496" width="1484" height="16" fill="#b4bcba"/>
+      <!-- Authentic bold glowing orange-red "7" + vivid emerald-green "-ELEVEN" typography -->
+      <text x="2340" y="338" class="en" font-weight="800" font-size="240" fill="#e6331a">7</text>
+      <rect x="2496" y="232" width="58" height="32" rx="4" fill="#00a859"/>
+      <text x="2578" y="330" class="en" font-weight="800" font-size="184" fill="#00b05c" letter-spacing="-2">ELEVEN</text>
+      <!-- Tiny subtle orange top bar on the 7 matching authentic 7-Eleven icon -->
+      <rect x="2342" y="156" width="132" height="34" rx="4" fill="#f57818"/>
+
+      <rect width="3612" height="512" fill="url(#backlitSheen)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- BOTTOM-LEFT (0,512 -> 1024x512): HANG SENG BANK ATM HEADER (ref_mok_shop_hsb.jpg) -->
+  <!-- Physical quad 1.39m x 0.36m (3.86:1) -> virtual 1976x512 scaled X=0.5182 -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,512)" clip-path="url(#clipQ2)">
+    <g transform="scale(0.51822, 1)">
+      <!-- Authentic Luminous Crisp White Hang Seng Bank ATM Lightbox Header -->
+      <rect width="1976" height="512" fill="#f2f5f2"/>
+      <!-- Bottom Vivid Hang Seng Emerald-Green Accent Band -->
+      <rect x="0" y="356" width="1976" height="156" fill="url(#atmEmerald)"/>
+      <rect x="0" y="346" width="1976" height="12" fill="#00a862"/>
+      <rect x="0" y="0" width="1976" height="16" fill="#cdd4d0"/>
+
+      <!-- Left Authentic Circular Red Hang Seng Traditional Coin Emblem -->
+      <g transform="translate(216,178)">
+        <circle cx="0" cy="0" r="118" fill="#d41e24"/>
+        <circle cx="0" cy="0" r="98" fill="none" stroke="#ffffff" stroke-width="11"/>
+        <!-- Iconic traditional square-hole stylized coin silhouette -->
+        <path d="M-46 -56 L46 -56 L46 -22 L18 -22 L18 58 L-18 58 L-18 -22 L-46 -22 Z" fill="#ffffff"/>
+        <rect x="-12" y="-36" width="24" height="24" fill="#d41e24"/>
+        <path d="M-56 12 L-24 12 L-24 58 L-56 58 Z M24 12 L56 12 L56 58 L24 58 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- Crisp Hang Seng Emerald-Green Bilingual Bank Header Typography -->
+      <text x="386" y="232" class="zh" font-weight="700" font-size="146" fill="#00734b" letter-spacing="18">恒生銀行</text>
+      <text x="1088" y="226" class="en" font-weight="700" font-size="88" fill="#00734b" letter-spacing="1.5">HANG SENG BANK</text>
+
+      <!-- Bottom Vivid Emerald Strip: 24-Hour ATM + Network Acceptance Badges -->
+      <text x="86" y="454" class="zh" font-weight="700" font-size="60" fill="#ffffff" letter-spacing="6">24小時自動櫃員機  ATM</text>
+      <g transform="translate(918,392)">
+        <rect width="194" height="82" rx="10" fill="#ffffff"/>
+        <text x="97" y="58" class="en" font-weight="800" font-size="48" fill="#0c2f70" text-anchor="middle">EPS</text>
+      </g>
+      <g transform="translate(1140,392)">
+        <rect width="276" height="82" rx="10" fill="#ffffff"/>
+        <rect x="14" y="14" width="26" height="54" rx="4" fill="#d92424"/>
+        <rect x="40" y="14" width="26" height="54" rx="4" fill="#00448c"/>
+        <rect x="66" y="14" width="26" height="54" rx="4" fill="#007c82"/>
+        <text x="106" y="57" class="en" font-weight="800" font-size="36" fill="#18222e">銀聯</text>
+      </g>
+      <g transform="translate(1444,392)">
+        <rect width="222" height="82" rx="10" fill="#122c7c"/>
+        <text x="111" y="56" class="en" font-weight="800" font-size="40" fill="#ffffff" text-anchor="middle">VISA</text>
+      </g>
+      <g transform="translate(1694,392)">
+        <rect width="224" height="82" rx="10" fill="#004e34" stroke="#90f0c8" stroke-width="3"/>
+        <text x="112" y="56" class="en" font-weight="800" font-size="38" fill="#ffffff" text-anchor="middle">JETCO</text>
+      </g>
+
+      <rect width="1976" height="512" fill="url(#backlitSheen)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- BOTTOM-RIGHT (1024,512 -> 1024x512): EXIT D1-D3 DARK-NAVY & YELLOW/GREEN -->
+  <!-- Physical quad 3.24m x 0.45m (7.20:1) -> virtual 3686x512 scaled X=0.2778 -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,512)" clip-path="url(#clipQ3)">
+    <g transform="scale(0.27781, 1)">
+      <rect width="3686" height="512" fill="url(#exitNavy)"/>
+
+      <!-- Glowing Emerald-Green MTR Exit Perimeter Accent Strips -->
+      <rect x="0" y="0" width="3686" height="22" fill="url(#exitGreen)"/>
+      <rect x="0" y="490" width="3686" height="22" fill="url(#exitGreen)"/>
+      <rect x="18" y="18" width="3650" height="476" rx="10" fill="none" stroke="#dce6f0" stroke-opacity="0.72" stroke-width="6"/>
+
+      <!-- Glowing MTR Golden-Yellow "出口 EXIT" Block -->
+      <rect x="64" y="58" width="430" height="396" rx="20" fill="url(#exitYellow)"/>
+      <text x="279" y="232" class="zh" font-weight="700" font-size="152" fill="#0d1826" text-anchor="middle" letter-spacing="10">出口</text>
+      <rect x="108" y="276" width="342" height="8" fill="#0d1826" fill-opacity="0.22"/>
+      <text x="279" y="392" class="en" font-weight="800" font-size="108" fill="#0d1826" text-anchor="middle" letter-spacing="8">EXIT</text>
+
+      <!-- Three Crisp Luminous Yellow D1 / D2 / D3 Exit Badges -->
+      <g transform="translate(544,58)">
+        <rect x="0" y="0" width="286" height="396" rx="20" fill="url(#exitYellow)"/>
+        <text x="143" y="242" class="en" font-weight="800" font-size="172" fill="#0c1826" text-anchor="middle">D1</text>
+        <rect x="24" y="294" width="238" height="74" rx="10" fill="#0c1c30"/>
+        <text x="143" y="348" class="zh" font-weight="700" font-size="44" fill="#ffe045" text-anchor="middle">亞皆老街</text>
+
+        <rect x="322" y="0" width="286" height="396" rx="20" fill="url(#exitYellow)"/>
+        <text x="465" y="242" class="en" font-weight="800" font-size="172" fill="#0c1826" text-anchor="middle">D2</text>
+        <rect x="346" y="294" width="238" height="74" rx="10" fill="#0c1c30"/>
+        <text x="465" y="348" class="zh" font-weight="700" font-size="44" fill="#ffe045" text-anchor="middle">先達廣場</text>
+
+        <rect x="644" y="0" width="286" height="396" rx="20" fill="url(#exitYellow)"/>
+        <text x="787" y="242" class="en" font-weight="800" font-size="172" fill="#0c1826" text-anchor="middle">D3</text>
+        <rect x="668" y="294" width="238" height="74" rx="10" fill="#0c1c30"/>
+        <text x="787" y="348" class="zh" font-weight="700" font-size="44" fill="#ffe045" text-anchor="middle">彌敦道</text>
+      </g>
+
+      <!-- Illuminated Street Directory Copy -->
+      <line x1="1542" y1="74" x2="1542" y2="438" stroke="#00c45e" stroke-opacity="0.72" stroke-width="6"/>
+      <text x="1604" y="218" class="zh" font-weight="700" font-size="108" fill="#ffffff" letter-spacing="8">亞皆老街 · 彌敦道 · 朗豪坊</text>
+      <text x="1608" y="330" class="en" font-weight="700" font-size="60" fill="#d4e4f5" letter-spacing="2">Argyle Street · Nathan Road · Langham Place</text>
+      <rect x="1608" y="370" width="540" height="58" rx="10" fill="url(#exitGreen)"/>
+      <text x="1878" y="411" class="zh" font-weight="700" font-size="36" fill="#ffffff" text-anchor="middle" letter-spacing="4">地面街道  STREET LEVEL</text>
+
+      <!-- Far Right: Glowing Emerald-Green Ascending Stairway & Yellow Arrow Panel -->
+      <rect x="3210" y="58" width="404" height="396" rx="20" fill="url(#exitGreen)" stroke="#88ffbe" stroke-opacity="0.55" stroke-width="5"/>
+      <g transform="translate(3412,268) scale(2.45)">
+        <use href="#exit-stairs-up"/>
+      </g>
+
+      <rect width="3686" height="512" fill="url(#backlitSheen)"/>
+    </g>
+  </g>
+</svg>

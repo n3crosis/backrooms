@@ -87,6 +87,32 @@ export const BACKROOM_LEVELS = [
             'Level 0 survival rules: sanity, torch, stamina, and a gentler Wander mode.',
         ],
     },
+    {
+        id: 'mongkok',
+        playable: true,
+        load: () => import('./levels/mongkok/index.js'),
+        accent: '#f05c52',
+        preview: '/graphics/mongkok-preview.jpg',
+        builtWith: 'Antigravity + Blender 4',
+        badge: 'Level 79 / Survival',
+        callToAction: 'Enter Level 79',
+        detailTitle: 'Level 79: Mong Kok Station (旺角站)',
+        detailSubtitle: 'Crimson mosaic pillars, amber terrazzo, and an endless 1979 interchange where the last train never arrives.',
+        menuLabel: 'Mong Kok Station',
+        menuStatus: 'Signal detected',
+        objective: `Three MTR Emergency Help Points ring across the sealed platforms and concourses. Connect three lines to open Exit E. The first two restore ${PHONE_SANITY_RECOVERY} sanity; the third brings rescue.`,
+        summary: 'Hong Kong’s red-and-grey mosaic interchange stretched into infinity. Full-height Platform Screen Doors seal empty tunnels while trackside billboards hum behind the glass.',
+        teaser: 'Crimson mosaic pillars, slatted aluminum ceilings, Octopus fare gates, and an empty interchange.',
+        detailParagraphs: [
+            'Level 79 recreates Mong Kok MTR Station (opened 31 December 1979) after the last train has gone: twin rows of 21 mm crimson glass-mosaic pillars, warm-grey escalator cores, 600 mm speckled terrazzo floors, and sealed Platform 2 / Platform 4 screen doors.',
+            'Climb the enclosed grey-mosaic stairwells, pass through the Octopus fare-gate concourses, and follow the ringing to three wall-mounted Emergency Help Points before the circuits fail.',
+        ],
+        features: [
+            '15 custom Blender 4 models: PSDs, sculpted pillar benches, escalators, Octopus gates, 3D starburst relief, and Help Points.',
+            'Pure SVG-on-3D Hong Kong MTR typography (旺角 / Mong Kok), 135 mm aluminum louver ceilings, and glossy floor reflections.',
+            'Level 0 survival rules: sanity, torch, stamina, echoing underground acoustics, and Wander mode.',
+        ],
+    },
 ];
 
 const REQUIRED_DEFINITION_KEYS = ['environment', 'copy', 'loadAssets', 'getDarkenableMaterials', 'buildChunk', 'createLightingContext'];

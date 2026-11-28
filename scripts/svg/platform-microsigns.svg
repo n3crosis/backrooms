@@ -1,0 +1,779 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; }
+      .zh-serif { font-family: 'Noto Serif CJK HK', 'Noto Serif CJK TC', serif; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+
+    <!-- Clip Path for all 8 (512x512) atlas slots -->
+    <clipPath id="clipS"><rect x="0" y="0" width="512" height="512"/></clipPath>
+
+    <!-- Slot 0: Brushed Metal + HKFSD Fire Hose Reel Vitreous Crimson Enamel -->
+    <linearGradient id="brushedMetal" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#c6cdd4"/>
+      <stop offset="28%" stop-color="#dfe5eb"/>
+      <stop offset="52%" stop-color="#aeb7c0"/>
+      <stop offset="78%" stop-color="#d8dfe6"/>
+      <stop offset="100%" stop-color="#9ca6b0"/>
+    </linearGradient>
+    <linearGradient id="fireEnamel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cf1818"/>
+      <stop offset="18%" stop-color="#c41414"/>
+      <stop offset="72%" stop-color="#a80f0f"/>
+      <stop offset="100%" stop-color="#7c0909"/>
+    </linearGradient>
+    <linearGradient id="enamelGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="43%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Slot 1: HK MTR Brushed Charcoal Lift Fascia + Amber Dot-Matrix Glow -->
+    <linearGradient id="liftAnodized" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222a34"/>
+      <stop offset="14%" stop-color="#171e26"/>
+      <stop offset="84%" stop-color="#11171e"/>
+      <stop offset="100%" stop-color="#0a0e13"/>
+    </linearGradient>
+    <linearGradient id="liftYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe047"/>
+      <stop offset="55%" stop-color="#f5c618"/>
+      <stop offset="100%" stop-color="#dba808"/>
+    </linearGradient>
+    <radialGradient id="amberLedHalo" cx="0.5" cy="0.5" r="0.58">
+      <stop offset="0%" stop-color="#ffaa14" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#ff7e00" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06080b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Slot 2: Octopus Enquiry & AED Cabinet Gradients -->
+    <linearGradient id="octoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#007bd1"/>
+      <stop offset="55%" stop-color="#005ba3"/>
+      <stop offset="100%" stop-color="#003d75"/>
+    </linearGradient>
+    <linearGradient id="aedBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#009652"/>
+      <stop offset="55%" stop-color="#007841"/>
+      <stop offset="100%" stop-color="#00522c"/>
+    </linearGradient>
+
+    <!-- Slot 3: Sleek Translucent PSD Glass Safety Stripe Gradients -->
+    <linearGradient id="psdSilverRail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d2dae2" stop-opacity="0.72"/>
+      <stop offset="25%" stop-color="#f2f6fa" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#cfd8e2" stop-opacity="0.88"/>
+      <stop offset="75%" stop-color="#f4f8fc" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#cfd7e0" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="psdYellowBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f2be12"/>
+      <stop offset="50%" stop-color="#ffe045"/>
+      <stop offset="100%" stop-color="#e8b20c"/>
+    </linearGradient>
+    <linearGradient id="psdFrostedCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19232f" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#111922" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#1a2430" stop-opacity="0.90"/>
+    </linearGradient>
+
+    <!-- Poster A (0,512): Airport Express Midnight Blue & Gold Neon Skyline -->
+    <linearGradient id="pA_sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#030a1c"/>
+      <stop offset="38%" stop-color="#081a3d"/>
+      <stop offset="70%" stop-color="#0e2c5c"/>
+      <stop offset="100%" stop-color="#040d1f"/>
+    </linearGradient>
+    <radialGradient id="pA_goldBloom" cx="0.68" cy="0.34" r="0.54">
+      <stop offset="0%" stop-color="#ffd566" stop-opacity="0.46"/>
+      <stop offset="42%" stop-color="#d48c1a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#040d1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pA_cyanBloom" cx="0.24" cy="0.64" r="0.48">
+      <stop offset="0%" stop-color="#00e5df" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#040d1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pA_goldText" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a8"/>
+      <stop offset="45%" stop-color="#f7c844"/>
+      <stop offset="100%" stop-color="#cf8d16"/>
+    </linearGradient>
+    <linearGradient id="pA_trainBody" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#0d2a42"/>
+      <stop offset="52%" stop-color="#1d5668"/>
+      <stop offset="100%" stop-color="#c9dfe6"/>
+    </linearGradient>
+
+    <!-- Poster B (512,512): CHRONO Luxury Obsidian & Warm Gold Swiss Timepiece -->
+    <linearGradient id="pB_bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="48%" stop-color="#13100d"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <radialGradient id="pB_spot" cx="0.5" cy="0.5" r="0.46">
+      <stop offset="0%" stop-color="#f5c668" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#9e6d24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pB_goldMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0bc"/>
+      <stop offset="28%" stop-color="#dfb054"/>
+      <stop offset="58%" stop-color="#9c6c1e"/>
+      <stop offset="82%" stop-color="#f2cb72"/>
+      <stop offset="100%" stop-color="#7c5212"/>
+    </linearGradient>
+    <radialGradient id="pB_dial" cx="0.42" cy="0.38" r="0.65">
+      <stop offset="0%" stop-color="#26221e"/>
+      <stop offset="60%" stop-color="#110f0d"/>
+      <stop offset="100%" stop-color="#060607"/>
+    </radialGradient>
+
+    <!-- Poster C (1024,512): Deep Burgundy & Golden-Hour HK Philharmonic Symphony -->
+    <linearGradient id="pC_bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#1f040b"/>
+      <stop offset="38%" stop-color="#4d0a1a"/>
+      <stop offset="68%" stop-color="#6e1124"/>
+      <stop offset="100%" stop-color="#140307"/>
+    </linearGradient>
+    <radialGradient id="pC_goldenHour" cx="0.52" cy="0.48" r="0.54">
+      <stop offset="0%" stop-color="#ffca66" stop-opacity="0.52"/>
+      <stop offset="44%" stop-color="#d96b2b" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#1c040a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pC_goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2bd"/>
+      <stop offset="50%" stop-color="#f2b846"/>
+      <stop offset="100%" stop-color="#b87318"/>
+    </linearGradient>
+
+    <!-- Poster D (1536,512): Crisp Emerald-Teal & Cream Octopus Smart-Pay -->
+    <linearGradient id="pD_bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#02292f"/>
+      <stop offset="45%" stop-color="#06565c"/>
+      <stop offset="85%" stop-color="#043f46"/>
+      <stop offset="100%" stop-color="#021f24"/>
+    </linearGradient>
+    <radialGradient id="pD_glow" cx="0.65" cy="0.42" r="0.52">
+      <stop offset="0%" stop-color="#2ef2d4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#00a89a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#021f24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pD_cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf4"/>
+      <stop offset="100%" stop-color="#f2e6cf"/>
+    </linearGradient>
+    <linearGradient id="pD_card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffaa1c"/>
+      <stop offset="52%" stop-color="#f27a0c"/>
+      <stop offset="100%" stop-color="#c94b06"/>
+    </linearGradient>
+
+    <!-- Subtle Editorial Poster Glass Sheen -->
+    <linearGradient id="posterGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="29%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Authentic HK MTR Roundel Emblem (radius 24) -->
+    <g id="mtr-mini">
+      <circle cx="0" cy="0" r="24" fill="#b81d18" stroke="#ffffff" stroke-width="2.6"/>
+      <path d="M-12,-7 C-4,-2 4,-2 12,-7 M-12,7 C-4,2 4,2 12,7 M0,-8 L0,8" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Crisp Wheelchair Pictogram (centered at 0,0) -->
+    <g id="wheelchair-icon">
+      <circle cx="-4" cy="-34" r="9.5"/>
+      <path d="M-4 -20 L-4 2 L20 2 L30 26 L40 22" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-4 -8 L16 -8" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M-16 -2 A22 22 0 1 0 14 24" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- ======================================================================== -->
+  <!-- TOP ROW SLOT 0 (0,0 -> 512x512): FIRE HOSE REEL (消防喉轆)               -->
+  <!-- Physical plaque 0.596m x 0.176m (3.386:1) -> virtual 1734x512 scaled X   -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,0)" clip-path="url(#clipS)">
+    <g transform="scale(0.29527, 1)">
+      <!-- Brushed stainless outer mounting plate -->
+      <rect width="1734" height="512" fill="url(#brushedMetal)"/>
+      <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="2">
+        <line x1="0" y1="22" x2="1734" y2="22"/>
+        <line x1="0" y1="490" x2="1734" y2="490"/>
+      </g>
+      <!-- Four industrial countersunk steel screws -->
+      <g fill="#737d87" stroke="#f0f4f8" stroke-width="3">
+        <circle cx="38" cy="40" r="14"/><circle cx="1696" cy="40" r="14"/>
+        <circle cx="38" cy="472" r="14"/><circle cx="1696" cy="472" r="14"/>
+      </g>
+
+      <!-- Recessed Crimson Vitreous Enamel Plate -->
+      <rect x="74" y="28" width="1586" height="456" rx="18" fill="url(#fireEnamel)" stroke="#4c0707" stroke-width="6"/>
+      <rect x="92" y="46" width="1550" height="420" rx="12" fill="none" stroke="#ffffff" stroke-width="6"/>
+      <rect x="104" y="58" width="1526" height="396" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2.5"/>
+
+      <!-- Left Coiled Hose Reel & Flame Emblem Box -->
+      <rect x="128" y="84" width="356" height="344" rx="14" fill="#6b0707" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
+      <g transform="translate(262,256)">
+        <circle cx="0" cy="0" r="106" fill="none" stroke="#ffffff" stroke-width="16"/>
+        <circle cx="0" cy="0" r="70" fill="none" stroke="#ffffff" stroke-width="12"/>
+        <circle cx="0" cy="0" r="36" fill="none" stroke="#ffffff" stroke-width="10"/>
+        <circle cx="0" cy="0" r="11" fill="#ffffff"/>
+        <!-- Hose & Brass Nozzle -->
+        <path d="M0 106 L112 106 L138 78" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="132,84 166,52 176,64 142,96" fill="#ffd84a"/>
+        <!-- Spray lines -->
+        <line x1="176" y1="42" x2="196" y2="24" stroke="#ffe570" stroke-width="6" stroke-linecap="round"/>
+        <line x1="184" y1="54" x2="206" y2="48" stroke="#ffe570" stroke-width="6" stroke-linecap="round"/>
+        <!-- Stylized HKFSD flame -->
+        <path d="M164 -26 C168 -58 192 -82 184 -108 C206 -92 216 -66 210 -40 C218 -48 224 -60 224 -70 C240 -52 242 -14 218 4 C208 12 194 14 182 10 C166 4 160 -12 164 -26 Z" fill="#ffffff"/>
+        <path d="M190 -2 C182 -14 188 -30 198 -40 C206 -28 212 -14 204 -2 Z" fill="#b81010"/>
+      </g>
+
+      <!-- Center Bold Bilingual Industrial Typography -->
+      <text x="536" y="218" class="zh" font-weight="700" font-size="148" fill="#ffffff" letter-spacing="18">消防喉轆</text>
+      <rect x="536" y="246" width="690" height="5" fill="#ffffff" fill-opacity="0.55"/>
+      <text x="538" y="328" class="en" font-weight="800" font-size="72" fill="#fff2f2" letter-spacing="4">FIRE HOSE REEL</text>
+      <text x="538" y="394" class="en" font-weight="700" font-size="34" fill="#ffd4d4" letter-spacing="2.5">HKFSD · MTR EMERGENCY EQUIPMENT</text>
+
+      <!-- Right Crisp White Break-Glass Instruction Panel -->
+      <rect x="1264" y="84" width="342" height="344" rx="14" fill="#ffffff"/>
+      <rect x="1282" y="102" width="306" height="72" rx="8" fill="#b81010"/>
+      <text x="1435" y="152" class="en" font-weight="800" font-size="40" fill="#ffffff" text-anchor="middle" letter-spacing="3">EMERGENCY</text>
+      <text x="1435" y="256" class="zh" font-weight="700" font-size="46" fill="#a80e0e" text-anchor="middle" letter-spacing="2">遇火警時</text>
+      <text x="1435" y="314" class="zh" font-weight="700" font-size="46" fill="#a80e0e" text-anchor="middle" letter-spacing="2">打破玻璃</text>
+      <text x="1435" y="368" class="en" font-weight="800" font-size="25" fill="#1b2026" text-anchor="middle">BREAK GLASS IN</text>
+      <text x="1435" y="400" class="en" font-weight="800" font-size="25" fill="#1b2026" text-anchor="middle">CASE OF FIRE</text>
+
+      <!-- Subtle vitreous enamel top gloss -->
+      <rect x="74" y="28" width="1586" height="456" rx="18" fill="url(#enamelGloss)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- TOP ROW SLOT 1 (512,0 -> 512x512): LIFT BACKLIT HEADER & LED INDICATOR   -->
+  <!-- Physical lintel 1.176m x 0.220m (5.345:1) -> virtual 2736x512 scaled X   -->
+  <!-- ======================================================================== -->
+  <g transform="translate(512,0)" clip-path="url(#clipS)">
+    <g transform="scale(0.18713, 1)">
+      <rect width="2736" height="512" fill="url(#liftAnodized)"/>
+      <!-- Brushed aluminum perimeter frame -->
+      <rect x="14" y="14" width="2708" height="484" rx="16" fill="none" stroke="#c8d2dc" stroke-width="10"/>
+      <rect x="30" y="30" width="2676" height="452" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+
+      <!-- Left: Luminous Yellow MTR Lift & Wheelchair Pictogram Box -->
+      <g transform="translate(64,58)">
+        <rect width="416" height="396" rx="22" fill="url(#liftYellow)"/>
+        <!-- Up / Down tiny lift arrows -->
+        <polygon points="168,36 196,68 140,68" fill="#12161c"/>
+        <polygon points="248,68 276,36 220,36" fill="#12161c"/>
+        <!-- Elevator Cabin Frame -->
+        <rect x="44" y="88" width="328" height="268" rx="18" fill="none" stroke="#12161c" stroke-width="15"/>
+        <!-- Wheelchair user -->
+        <g transform="translate(148,242) scale(1.82)" color="#12161c" fill="#12161c">
+          <use href="#wheelchair-icon"/>
+        </g>
+        <!-- Standing passenger -->
+        <circle cx="290" cy="156" r="22" fill="#12161c"/>
+        <rect x="266" y="188" width="48" height="72" rx="12" fill="#12161c"/>
+        <rect x="270" y="256" width="17" height="68" rx="6" fill="#12161c"/>
+        <rect x="293" y="256" width="17" height="68" rx="6" fill="#12161c"/>
+      </g>
+
+      <!-- MTR Roundel + Backlit Bilingual "升降機 LIFT" -->
+      <use href="#mtr-mini" transform="translate(594,154) scale(2.8)"/>
+      <text x="706" y="220" class="zh" font-weight="700" font-size="168" fill="#ffffff" letter-spacing="18">升降機</text>
+      <text x="1310" y="220" class="en" font-weight="800" font-size="146" fill="#e6f0fa" letter-spacing="8">LIFT</text>
+
+      <!-- Clean horizontal illuminated divider & destination route -->
+      <line x1="534" y1="274" x2="1812" y2="274" stroke="#ffffff" stroke-opacity="0.28" stroke-width="5"/>
+      <rect x="534" y="308" width="166" height="84" rx="14" fill="#f5c618"/>
+      <text x="617" y="368" class="en" font-weight="800" font-size="56" fill="#10151c" text-anchor="middle">L3→L1</text>
+      <text x="738" y="370" class="zh" font-weight="700" font-size="76" fill="#ffffff" letter-spacing="8">往大堂</text>
+      <text x="1032" y="370" class="en" font-weight="700" font-size="62" fill="#a8c2dc" letter-spacing="2">to Concourse</text>
+
+      <!-- Right: Recessed Dark Smoked-Acrylic Amber Dot-Matrix LED Indicator ("L3 ↑") -->
+      <g transform="translate(1874,54)">
+        <rect width="796" height="404" rx="22" fill="#07090c" stroke="#5b6775" stroke-width="9"/>
+        <rect x="14" y="14" width="768" height="376" rx="14" fill="url(#amberLedHalo)"/>
+        <!-- Subtle unlit LED matrix background grid -->
+        <g fill="#2b200c" fill-opacity="0.65">
+          <circle cx="72" cy="70" r="8"/><circle cx="108" cy="70" r="8"/><circle cx="144" cy="70" r="8"/><circle cx="180" cy="70" r="8"/><circle cx="216" cy="70" r="8"/>
+          <circle cx="72" cy="112" r="8"/><circle cx="108" cy="112" r="8"/><circle cx="144" cy="112" r="8"/><circle cx="180" cy="112" r="8"/><circle cx="216" cy="112" r="8"/>
+          <circle cx="72" cy="154" r="8"/><circle cx="108" cy="154" r="8"/><circle cx="144" cy="154" r="8"/><circle cx="180" cy="154" r="8"/><circle cx="216" cy="154" r="8"/>
+          <circle cx="72" cy="196" r="8"/><circle cx="108" cy="196" r="8"/><circle cx="144" cy="196" r="8"/><circle cx="180" cy="196" r="8"/><circle cx="216" cy="196" r="8"/>
+          <circle cx="72" cy="238" r="8"/><circle cx="108" cy="238" r="8"/><circle cx="144" cy="238" r="8"/><circle cx="180" cy="238" r="8"/><circle cx="216" cy="238" r="8"/>
+          <circle cx="72" cy="280" r="8"/><circle cx="108" cy="280" r="8"/><circle cx="144" cy="280" r="8"/><circle cx="180" cy="280" r="8"/><circle cx="216" cy="280" r="8"/>
+          <circle cx="72" cy="322" r="8"/><circle cx="108" cy="322" r="8"/><circle cx="144" cy="322" r="8"/><circle cx="180" cy="322" r="8"/><circle cx="216" cy="322" r="8"/>
+        </g>
+
+        <!-- Glowing Amber Dot-Matrix "L" -->
+        <g fill="#ffbb22" stroke="#ffe799" stroke-width="2">
+          <circle cx="88" cy="96" r="13"/><circle cx="88" cy="136" r="13"/><circle cx="88" cy="176" r="13"/>
+          <circle cx="88" cy="216" r="13"/><circle cx="88" cy="256" r="13"/><circle cx="88" cy="296" r="13"/>
+          <circle cx="128" cy="296" r="13"/><circle cx="168" cy="296" r="13"/><circle cx="208" cy="296" r="13"/>
+        </g>
+
+        <!-- Glowing Amber Dot-Matrix "3" -->
+        <g fill="#ffbb22" stroke="#ffe799" stroke-width="2">
+          <circle cx="298" cy="96" r="13"/><circle cx="338" cy="96" r="13"/><circle cx="378" cy="96" r="13"/>
+          <circle cx="418" cy="126" r="13"/><circle cx="418" cy="164" r="13"/>
+          <circle cx="338" cy="196" r="13"/><circle cx="378" cy="196" r="13"/>
+          <circle cx="418" cy="228" r="13"/><circle cx="418" cy="266" r="13"/>
+          <circle cx="298" cy="296" r="13"/><circle cx="338" cy="296" r="13"/><circle cx="378" cy="296" r="13"/>
+        </g>
+
+        <!-- Glowing Amber Dot-Matrix Up Arrow "↑" -->
+        <g fill="#ffbb22" stroke="#ffe799" stroke-width="2">
+          <circle cx="628" cy="84" r="14"/>
+          <circle cx="592" cy="120" r="14"/><circle cx="628" cy="120" r="14"/><circle cx="664" cy="120" r="14"/>
+          <circle cx="556" cy="156" r="14"/><circle cx="628" cy="156" r="14"/><circle cx="700" cy="156" r="14"/>
+          <circle cx="628" cy="196" r="14"/>
+          <circle cx="628" cy="236" r="14"/>
+          <circle cx="628" cy="276" r="14"/>
+          <circle cx="628" cy="316" r="14"/>
+        </g>
+        <!-- Crisp vertical divider inside LED window -->
+        <line x1="496" y1="54" x2="496" y2="350" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+      </g>
+
+      <!-- Subtle glass sheen across backlit fascia -->
+      <rect width="2736" height="512" fill="url(#enamelGloss)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- TOP ROW SLOT 2 (1024,0 -> 512x512): OCTOPUS ENQUIRY + AED DEFIBRILLATOR  -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,0)" clip-path="url(#clipS)">
+    <!-- TOP HALF (y: 0..254): Octopus Card Enquiry Machine -->
+    <rect x="0" y="0" width="512" height="254" fill="url(#octoBg)"/>
+    <rect x="10" y="10" width="492" height="234" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3.5"/>
+
+    <!-- Octopus Figure-8 Loop Emblem -->
+    <g transform="translate(96,108)">
+      <circle cx="0" cy="0" r="60" fill="#ffffff"/>
+      <path d="M-34,-8 C-34,-28 -8,-28 0,-6 C8,16 34,16 34,-6 C34,-26 8,-26 0,-4 C-8,18 -34,18 -34,-8 Z" fill="none" stroke="#f39200" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-24,10 C-14,22 -4,18 2,6" fill="none" stroke="#0085d8" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="-17" cy="-8" r="4.5" fill="#00559c"/>
+      <circle cx="17" cy="-8" r="4.5" fill="#00559c"/>
+    </g>
+
+    <text x="176" y="96" class="zh" font-weight="700" font-size="45" fill="#ffffff" letter-spacing="2">八達通查閱機</text>
+    <text x="178" y="138" class="en" font-weight="700" font-size="23" fill="#cfeaff" letter-spacing="0.6">Octopus Enquiry</text>
+
+    <rect x="28" y="182" width="456" height="48" rx="8" fill="#ffffff"/>
+    <text x="256" y="214" class="zh" font-weight="700" font-size="22" fill="#00559c" text-anchor="middle" letter-spacing="1.5">請拍八達通卡 · TAP OCTOPUS CARD</text>
+
+    <!-- Split Divider -->
+    <rect x="0" y="254" width="512" height="6" fill="#14181e"/>
+
+    <!-- BOTTOM HALF (y: 260..512): AED Emergency Defibrillator Cabinet -->
+    <rect x="0" y="260" width="512" height="252" fill="url(#aedBg)"/>
+    <rect x="10" y="270" width="492" height="232" rx="10" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+
+    <g transform="translate(106,386)">
+      <rect x="-66" y="-68" width="132" height="136" rx="16" fill="#ffffff"/>
+      <path d="M0 44 C-42 18 -52 -12 -46 -30 C-40 -48 -18 -54 -4 -38 L0 -32 L4 -38 C18 -54 40 -48 46 -30 C52 -12 42 18 0 44 Z" fill="#d91e1e"/>
+      <polygon points="8,-34 -16,2 0,2 -10,34 18,-6 2,-6" fill="#ffffff"/>
+      <rect x="36" y="-60" width="22" height="22" rx="4" fill="#007d44"/>
+      <rect x="44.5" y="-56" width="5" height="14" fill="#ffffff"/>
+      <rect x="40" y="-51.5" width="14" height="5" fill="#ffffff"/>
+    </g>
+
+    <text x="196" y="346" class="en" font-weight="800" font-size="64" fill="#ffffff" letter-spacing="4">AED</text>
+    <text x="196" y="400" class="zh" font-weight="700" font-size="37" fill="#ffffff" letter-spacing="1.5">心臟除顫器</text>
+    <text x="196" y="438" class="en" font-weight="700" font-size="18.5" fill="#d4ffe8">Automated External</text>
+    <text x="196" y="462" class="en" font-weight="700" font-size="18.5" fill="#d4ffe8">Defibrillator</text>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- TOP ROW SLOT 3 (1536,0 -> 512x512): SLEEK TRANSPARENT PSD GLASS DECAL    -->
+  <!-- Physical quad 0.680m x 0.170m (4.0:1) -> virtual 2048x512 scaled X=0.25  -->
+  <!-- NO OPAQUE BACKGROUND! Top & bottom stay 100% transparent over clear glass-->
+  <!-- ======================================================================== -->
+  <g transform="translate(1536,0)" clip-path="url(#clipS)">
+    <g transform="scale(0.25, 1)">
+      <!-- Slim refined horizontal architectural safety stripe floating cleanly at mid-band (y=138..374) -->
+      <!-- Top brushed-silver hairline glass-etch band -->
+      <rect x="16" y="138" width="2016" height="16" rx="8" fill="url(#psdSilverRail)"/>
+      <!-- Luminous HK MTR safety-yellow accent strip -->
+      <rect x="16" y="158" width="2016" height="18" fill="url(#psdYellowBand)"/>
+      <!-- Translucent frosted dark-graphite micro-signage strip for crisp contrast on clear glass -->
+      <rect x="16" y="176" width="2016" height="178" fill="url(#psdFrostedCore)"/>
+      <!-- Bottom brushed-silver hairline glass-etch band -->
+      <rect x="16" y="358" width="2016" height="16" rx="8" fill="url(#psdSilverRail)"/>
+
+      <!-- Left: Subtle Compact HK MTR Door Code Badge (4-2) -->
+      <g transform="translate(46,196)">
+        <rect width="194" height="138" rx="12" fill="#ffffff" fill-opacity="0.94" stroke="#d0d8e2" stroke-width="4"/>
+        <rect x="0" y="0" width="194" height="42" rx="10" fill="#18222e"/>
+        <rect x="0" y="28" width="194" height="14" fill="#18222e"/>
+        <text x="97" y="30" class="zh" font-weight="700" font-size="24" fill="#ffffff" text-anchor="middle" letter-spacing="3">車門 DOOR</text>
+        <text x="97" y="116" class="en" font-weight="800" font-size="78" fill="#121820" text-anchor="middle" letter-spacing="2">4-2</text>
+      </g>
+
+      <!-- Subtle vertical frosted hairline divider -->
+      <line x1="278" y1="200" x2="278" y2="330" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
+
+      <!-- Crisp HK MTR Yellow Caution Triangle Micro-Icon (Do not lean on doors) -->
+      <g transform="translate(388,270)">
+        <polygon points="0,-78 78,60 -78,60" fill="#f7cb18" stroke="#10141a" stroke-width="10" stroke-linejoin="round"/>
+        <!-- Door line & leaning passenger pictogram -->
+        <line x1="24" y1="-28" x2="24" y2="46" stroke="#10141a" stroke-width="7.5" stroke-linecap="round"/>
+        <circle cx="-14" cy="-20" r="11" fill="#10141a"/>
+        <path d="M-8 -4 L18 10 M-10 -4 L-26 26 L-18 46 M-6 14 L6 46" fill="none" stroke="#10141a" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Red prohibition slash -->
+        <line x1="-34" y1="-28" x2="36" y2="42" stroke="#d91e1e" stroke-width="8" stroke-linecap="round"/>
+      </g>
+
+      <!-- Center Razor-Sharp Bilingual Micro-Typography -->
+      <text x="514" y="254" class="zh" font-weight="700" font-size="76" fill="#ffffff" letter-spacing="8">請勿依靠門邊</text>
+      <text x="518" y="318" class="en" font-weight="700" font-size="44" fill="#dce6f2" letter-spacing="2.5">Do not lean on doors</text>
+
+      <!-- Subtle vertical frosted hairline divider -->
+      <line x1="1272" y1="200" x2="1272" y2="330" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
+
+      <!-- Right: Sleek Minimal Priority & Caution Micro-Icons -->
+      <g transform="translate(1312,198)">
+        <rect width="142" height="134" rx="14" fill="#0060b4" stroke="#7ec2ff" stroke-opacity="0.55" stroke-width="3"/>
+        <g transform="translate(71,69) scale(1.12)" color="#ffffff" fill="#ffffff">
+          <use href="#wheelchair-icon"/>
+        </g>
+      </g>
+      <text x="1484" y="256" class="zh" font-weight="700" font-size="50" fill="#f7cb18" letter-spacing="4">小心空隙</text>
+      <text x="1486" y="310" class="en" font-weight="700" font-size="33" fill="#cfdbe8" letter-spacing="1.6">MIND THE GAP</text>
+
+      <!-- Far Right: Subtle Frosted Architectural Chevron Accent -->
+      <g fill="none" stroke="#f7cb18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(1902,264)">
+        <polyline points="-44,-36 -8,0 -44,36" stroke-opacity="0.5"/>
+        <polyline points="0,-36 36,0 0,36" stroke-opacity="0.9"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- BOTTOM ROW POSTER A (0,512 -> 512x512): AIRPORT EXPRESS NEON SKYLINE     -->
+  <!-- Physical 0.64m x 0.88m (portrait 0.727:1) -> virtual 512x704 scaled Y    -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,512)" clip-path="url(#clipS)">
+    <g transform="scale(1, 0.72727)">
+      <rect width="512" height="704" fill="url(#pA_sky)"/>
+      <rect width="512" height="704" fill="url(#pA_goldBloom)"/>
+      <rect width="512" height="704" fill="url(#pA_cyanBloom)"/>
+
+      <!-- Glowing golden orbital jet arcs -->
+      <path d="M-30 278 Q240 130 542 204" fill="none" stroke="#ffd866" stroke-opacity="0.46" stroke-width="3"/>
+      <path d="M-30 302 Q256 172 542 238" fill="none" stroke="#00f0e4" stroke-opacity="0.34" stroke-width="2"/>
+
+      <!-- Dramatic Neon Hong Kong Skyline Silhouette (IFC, Bank of China, ICC) -->
+      <g fill="#071630" fill-opacity="0.92">
+        <rect x="16" y="344" width="44" height="170"/>
+        <polygon points="72,514 80,280 120,280 128,514"/>
+        <rect x="138" y="362" width="42" height="152"/>
+        <rect x="190" y="328" width="48" height="186"/>
+        <!-- Bank of China Tower -->
+        <polygon points="296,514 296,294 334,256 334,514"/>
+        <polygon points="334,514 334,274 364,304 364,514"/>
+        <line x1="334" y1="256" x2="334" y2="218" stroke="#ffe484" stroke-width="2.5"/>
+        <!-- IFC Two -->
+        <rect x="380" y="236" width="52" height="278"/>
+        <rect x="390" y="218" width="32" height="18"/>
+        <rect x="444" y="334" width="54" height="180"/>
+      </g>
+      <!-- Illuminated golden & neon-cyan skyscraper facade accents -->
+      <g fill="#ffe280" fill-opacity="0.78">
+        <rect x="90" y="298" width="20" height="3"/><rect x="90" y="316" width="20" height="3"/><rect x="90" y="334" width="20" height="3"/>
+        <rect x="392" y="256" width="28" height="3.5"/><rect x="392" y="276" width="28" height="3.5"/><rect x="392" y="296" width="28" height="3.5"/><rect x="392" y="316" width="28" height="3.5"/>
+      </g>
+      <g stroke="#00f2ea" stroke-width="2.2" stroke-opacity="0.72">
+        <line x1="298" y1="336" x2="332" y2="302"/>
+        <line x1="298" y1="382" x2="362" y2="318"/>
+        <line x1="334" y1="274" x2="362" y2="342"/>
+      </g>
+
+      <!-- Ascending Commercial Jetliner Silhouette + Golden Contrail -->
+      <g transform="translate(384,126) rotate(-22)">
+        <line x1="-138" y1="5" x2="-58" y2="5" stroke="#ffd866" stroke-opacity="0.72" stroke-width="3.5" stroke-dasharray="14 6"/>
+        <path d="M-54 0 L38 -4 C54 -4 62 0 54 6 L-54 10 Z" fill="#fff4cf"/>
+        <path d="M-4 -2 L-24 -42 L-6 -42 L22 -3 Z" fill="#ffd866"/>
+        <path d="M-2 7 L-20 42 L-4 42 L22 7 Z" fill="#ffd866"/>
+        <path d="M-46 0 L-62 -20 L-50 -20 L-34 0 Z" fill="#fff4cf"/>
+      </g>
+
+      <!-- Top Brand Bar -->
+      <use href="#mtr-mini" transform="translate(56,64) scale(1.1)"/>
+      <text x="98" y="62" class="zh" font-weight="700" font-size="30" fill="#ffffff" letter-spacing="3">機場快綫</text>
+      <text x="100" y="88" class="en" font-weight="700" font-size="16" fill="#ffd866" letter-spacing="3">AIRPORT EXPRESS</text>
+
+      <!-- Hero Metallic Gold "24" & Bold Editorial Headline -->
+      <text x="34" y="256" class="en" font-weight="800" font-size="146" fill="url(#pA_goldText)" letter-spacing="-6">24</text>
+      <text x="208" y="206" class="zh" font-weight="700" font-size="48" fill="#ffffff" letter-spacing="2">分鐘</text>
+      <text x="210" y="246" class="en" font-weight="800" font-size="24" fill="#70f5ed" letter-spacing="3">MINUTES</text>
+      <rect x="34" y="274" width="444" height="3" fill="url(#pA_goldText)"/>
+      <text x="34" y="324" class="zh" font-weight="700" font-size="38" fill="#ffffff" letter-spacing="3">直達香港國際機場</text>
+
+      <!-- Glowing High-Speed Viaduct & Streamlined Airport Express Train -->
+      <rect x="0" y="492" width="512" height="114" fill="#041024" fill-opacity="0.9"/>
+      <line x1="0" y1="538" x2="512" y2="538" stroke="#ffd866" stroke-width="5"/>
+      <line x1="0" y1="548" x2="512" y2="548" stroke="#00f0e4" stroke-width="3" stroke-opacity="0.8"/>
+      <!-- Light-speed motion streaks behind train -->
+      <line x1="0" y1="496" x2="210" y2="496" stroke="#ffd866" stroke-opacity="0.55" stroke-width="3"/>
+      <line x1="0" y1="518" x2="260" y2="518" stroke="#00f0e4" stroke-opacity="0.7" stroke-width="4"/>
+
+      <g transform="translate(274,492)">
+        <path d="M-240 42 L-240 -26 L124 -26 C178 -26 212 8 220 42 Z" fill="url(#pA_trainBody)" stroke="#88e8e6" stroke-width="2"/>
+        <!-- Panoramic dark cockpit & glowing interior windows -->
+        <path d="M126 -16 C158 -16 184 0 194 18 L126 18 Z" fill="#07121e"/>
+        <rect x="-210" y="-12" width="66" height="24" rx="4" fill="#0b1d2e" stroke="#ffe180" stroke-opacity="0.55" stroke-width="1.5"/>
+        <rect x="-130" y="-12" width="66" height="24" rx="4" fill="#0b1d2e" stroke="#ffe180" stroke-opacity="0.55" stroke-width="1.5"/>
+        <rect x="-50" y="-12" width="66" height="24" rx="4" fill="#0b1d2e" stroke="#ffe180" stroke-opacity="0.55" stroke-width="1.5"/>
+        <rect x="30" y="-12" width="76" height="24" rx="4" fill="#0b1d2e" stroke="#ffe180" stroke-opacity="0.55" stroke-width="1.5"/>
+        <!-- Luminous gold & teal speed livery -->
+        <rect x="-240" y="20" width="448" height="7" fill="#00f0e4"/>
+        <rect x="-240" y="29" width="454" height="4" fill="#ffd866"/>
+        <!-- Glowing Headlight Beam -->
+        <polygon points="204,24 260,8 260,40" fill="#fff2a8" fill-opacity="0.34"/>
+        <ellipse cx="204" cy="24" rx="8" ry="4.5" fill="#fffbe0"/>
+      </g>
+
+      <!-- Bottom Luxury Midnight Footer -->
+      <rect x="0" y="606" width="512" height="98" fill="#030a18"/>
+      <line x1="28" y1="606" x2="484" y2="606" stroke="#ffd866" stroke-opacity="0.65" stroke-width="2"/>
+      <text x="256" y="646" class="zh" font-weight="700" font-size="24" fill="#ffffff" text-anchor="middle" letter-spacing="2">香港站 · 九龍站 · 市區預辦登機</text>
+      <text x="256" y="678" class="en" font-weight="700" font-size="14" fill="#ffd866" text-anchor="middle" letter-spacing="2">HONG KONG · KOWLOON · IN-TOWN CHECK-IN</text>
+
+      <!-- Editorial inner gold hairline & gloss -->
+      <rect x="14" y="14" width="484" height="676" fill="none" stroke="#ffd866" stroke-opacity="0.35" stroke-width="2"/>
+      <rect width="512" height="704" fill="url(#posterGlass)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- BOTTOM ROW POSTER B (512,512 -> 512x512): CHRONO LUXURY SWISS TIMEPIECE  -->
+  <!-- Physical 0.64m x 0.88m (portrait 0.727:1) -> virtual 512x704 scaled Y    -->
+  <!-- ======================================================================== -->
+  <g transform="translate(512,512)" clip-path="url(#clipS)">
+    <g transform="scale(1, 0.72727)">
+      <rect width="512" height="704" fill="url(#pB_bg)"/>
+      <rect width="512" height="704" fill="url(#pB_spot)"/>
+
+      <!-- Subtle geometric luxury architectural rays -->
+      <g stroke="#d4a448" stroke-opacity="0.16" stroke-width="1.5">
+        <line x1="256" y1="0" x2="256" y2="704"/>
+        <line x1="0" y1="364" x2="512" y2="364"/>
+        <circle cx="256" cy="364" r="218" fill="none"/>
+        <circle cx="256" cy="364" r="196" fill="none" stroke-dasharray="6 10"/>
+      </g>
+
+      <!-- Top Luxury Maison Wordmark -->
+      <text x="256" y="64" class="en" font-weight="600" font-size="14" fill="#d9b25e" text-anchor="middle" letter-spacing="7">HAUTE HORLOGERIE</text>
+      <text x="256" y="128" class="zh-serif" font-weight="700" font-size="62" fill="url(#pB_goldMetal)" text-anchor="middle" letter-spacing="12">CHRONO</text>
+      <line x1="150" y1="146" x2="362" y2="146" stroke="#dfb054" stroke-opacity="0.65" stroke-width="1.8"/>
+      <text x="256" y="172" class="en" font-weight="600" font-size="14" fill="#e8d4a6" text-anchor="middle" letter-spacing="5">GENÈVE · EST. 1892</text>
+
+      <!-- Hero Luxury Mechanical Chronograph Watch Illustration -->
+      <g transform="translate(256,368)">
+        <!-- Metallic Dark-Obsidian & Gold Strap Lugs (Top & Bottom) -->
+        <path d="M-76 -176 L76 -176 L64 -116 L-64 -116 Z" fill="#1b1815" stroke="url(#pB_goldMetal)" stroke-width="3"/>
+        <path d="M-64 116 L64 116 L76 176 L-76 176 Z" fill="#1b1815" stroke="url(#pB_goldMetal)" stroke-width="3"/>
+        <rect x="-42" y="-172" width="84" height="44" fill="#29241f"/>
+        <rect x="-42" y="128" width="84" height="44" fill="#29241f"/>
+
+        <!-- Crown & Chronograph Pushers -->
+        <rect x="130" y="-16" width="18" height="32" rx="4" fill="url(#pB_goldMetal)"/>
+        <rect x="116" y="-66" width="20" height="18" rx="4" transform="rotate(-24 126 -57)" fill="url(#pB_goldMetal)"/>
+        <rect x="116" y="48" width="20" height="18" rx="4" transform="rotate(24 126 57)" fill="url(#pB_goldMetal)"/>
+
+        <!-- Outer Brushed Gold Case & Fluted Bezel -->
+        <circle cx="0" cy="0" r="136" fill="url(#pB_goldMetal)"/>
+        <circle cx="0" cy="0" r="122" fill="#100e0c" stroke="#ffe9a8" stroke-width="2.5"/>
+        <!-- Sunburst Obsidian Dial -->
+        <circle cx="0" cy="0" r="112" fill="url(#pB_dial)"/>
+        <circle cx="0" cy="0" r="102" fill="none" stroke="#d4a448" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+        <!-- 12 Gold Baton Hour Indices -->
+        <g fill="url(#pB_goldMetal)">
+          <rect x="-4.5" y="-102" width="9" height="22" rx="2"/>
+          <rect x="-3.5" y="82" width="7" height="20" rx="2"/>
+          <rect x="82" y="-3.5" width="20" height="7" rx="2"/>
+          <rect x="-102" y="-3.5" width="20" height="7" rx="2"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(30)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(60)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(120)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(150)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(210)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(240)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(300)"/>
+          <rect x="-2.5" y="-100" width="5" height="14" transform="rotate(330)"/>
+        </g>
+
+        <!-- Twin Recessed Gold-Ring Chronograph Sub-Dials -->
+        <circle cx="-44" cy="14" r="24" fill="#090807" stroke="#c89b42" stroke-width="2"/>
+        <line x1="-44" y1="14" x2="-44" y2="-4" stroke="#f5ce74" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="44" cy="14" r="24" fill="#090807" stroke="#c89b42" stroke-width="2"/>
+        <line x1="44" y1="14" x2="58" y2="6" stroke="#f5ce74" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="0" cy="54" r="20" fill="#090807" stroke="#c89b42" stroke-width="1.8"/>
+        <line x1="0" y1="54" x2="0" y2="38" stroke="#d93026" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Dial Signature -->
+        <text x="0" y="-44" class="en" font-weight="700" font-size="13" fill="#e8c36c" text-anchor="middle" letter-spacing="3.5">CHRONO</text>
+
+        <!-- Faceted Dauphine Gold Watch Hands (Classic 10:10 Pose) -->
+        <polygon points="-5,14 -3,-66 0,-74 3,-66 5,14" fill="url(#pB_goldMetal)" transform="rotate(-56)"/>
+        <polygon points="-4,18 -2.5,-88 0,-96 2.5,-88 4,18" fill="#fff2c4" transform="rotate(56)"/>
+        <line x1="0" y1="26" x2="0" y2="-96" stroke="#e03226" stroke-width="2.2" transform="rotate(142)"/>
+        <circle cx="0" cy="0" r="7" fill="url(#pB_goldMetal)" stroke="#12100d" stroke-width="2"/>
+
+        <!-- Sapphire Crystal Specular Glint -->
+        <path d="M-88 -66 A110 110 0 0 1 66 -88 L-66 88 A110 110 0 0 1 -88 -66 Z" fill="#ffffff" fill-opacity="0.09"/>
+      </g>
+
+      <!-- Bottom Causeway Bay Flagship Boutique Footer -->
+      <rect x="0" y="574" width="512" height="130" fill="#080706" fill-opacity="0.94"/>
+      <line x1="48" y1="574" x2="464" y2="574" stroke="url(#pB_goldMetal)" stroke-width="2"/>
+      <text x="256" y="618" class="zh-serif" font-weight="700" font-size="34" fill="#fff4d4" text-anchor="middle" letter-spacing="6">銅鑼灣旗艦店</text>
+      <text x="256" y="650" class="en" font-weight="700" font-size="16" fill="#dfb054" text-anchor="middle" letter-spacing="3.2">CAUSEWAY BAY FLAGSHIP</text>
+      <text x="256" y="680" class="en" font-weight="600" font-size="12.5" fill="#9e8e74" text-anchor="middle" letter-spacing="2">RUSSELL STREET · CENTRAL · KOWLOON</text>
+
+      <!-- Gold Double Hairline Border & Gloss -->
+      <rect x="16" y="16" width="480" height="672" fill="none" stroke="url(#pB_goldMetal)" stroke-opacity="0.6" stroke-width="2"/>
+      <rect width="512" height="704" fill="url(#posterGlass)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- BOTTOM ROW POSTER C (1024,512 -> 512x512): HK PHILHARMONIC SYMPHONY      -->
+  <!-- Physical 0.64m x 0.88m (portrait 0.727:1) -> virtual 512x704 scaled Y    -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,512)" clip-path="url(#clipS)">
+    <g transform="scale(1, 0.72727)">
+      <rect width="512" height="704" fill="url(#pC_bg)"/>
+      <rect width="512" height="704" fill="url(#pC_goldenHour)"/>
+
+      <!-- Golden-Hour Acoustic Harmonic Waves Radiating Across Poster -->
+      <g fill="none" stroke="url(#pC_goldLine)">
+        <path d="M-20 326 Q130 236 256 318 T532 288" stroke-opacity="0.58" stroke-width="3.5"/>
+        <path d="M-20 356 Q142 272 256 346 T532 320" stroke-opacity="0.38" stroke-width="2.2"/>
+        <path d="M-20 386 Q156 312 256 376 T532 354" stroke-opacity="0.25" stroke-width="1.8"/>
+        <circle cx="256" cy="346" r="168" stroke-opacity="0.24" stroke-width="2"/>
+        <circle cx="256" cy="346" r="128" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="10 8"/>
+      </g>
+
+      <!-- Stylized Golden Cello / Concert Violin Sculptural Motif -->
+      <g transform="translate(362,334) rotate(14)">
+        <path d="M-20 -150 L20 -150 L12 -46 C52 -32 62 12 36 42 C68 68 62 132 0 144 C-62 132 -68 68 -36 42 C-62 12 -52 -32 -12 -46 Z" fill="#2c050d" fill-opacity="0.72" stroke="url(#pC_goldLine)" stroke-width="4"/>
+        <!-- Golden strings -->
+        <line x1="-8" y1="-152" x2="-8" y2="112" stroke="#ffe599" stroke-width="1.5" stroke-opacity="0.8"/>
+        <line x1="-2.5" y1="-152" x2="-2.5" y2="112" stroke="#ffe599" stroke-width="1.5" stroke-opacity="0.8"/>
+        <line x1="2.5" y1="-152" x2="2.5" y2="112" stroke="#ffe599" stroke-width="1.5" stroke-opacity="0.8"/>
+        <line x1="8" y1="-152" x2="8" y2="112" stroke="#ffe599" stroke-width="1.5" stroke-opacity="0.8"/>
+        <!-- Elegant f-holes -->
+        <path d="M-24 44 C-32 58 -22 76 -28 92" fill="none" stroke="#ffd870" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 44 C32 58 22 76 28 92" fill="none" stroke="#ffd870" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <!-- Iconic Hong Kong Cultural Centre Sweeping Curved Roof Silhouette + Harbour Shimmer -->
+      <path d="M0 548 L0 492 Q156 492 276 418 Q364 466 512 484 L512 548 Z" fill="#1a0308"/>
+      <path d="M0 492 Q156 492 276 418 Q364 466 512 484" fill="none" stroke="#ffd870" stroke-width="3.5" stroke-opacity="0.85"/>
+      <!-- Victoria Harbour Golden Water Reflections -->
+      <rect x="0" y="544" width="512" height="58" fill="#120206"/>
+      <g fill="#ffcf66" fill-opacity="0.46">
+        <rect x="52" y="556" width="94" height="3" rx="1.5"/>
+        <rect x="192" y="564" width="142" height="3.5" rx="1.5"/>
+        <rect x="364" y="558" width="96" height="3" rx="1.5"/>
+        <rect x="112" y="578" width="110" height="2.5" rx="1"/>
+        <rect x="278" y="582" width="128" height="2.5" rx="1"/>
+      </g>
+
+      <!-- Top Season Pill -->
+      <rect x="34" y="34" width="234" height="34" rx="17" fill="url(#pC_goldLine)"/>
+      <text x="151" y="57" class="en" font-weight="800" font-size="15" fill="#2b050d" text-anchor="middle" letter-spacing="2.2">2026 GALA SEASON</text>
+
+      <!-- Bold Editorial Serif Bilingual Headlines -->
+      <text x="34" y="138" class="zh-serif" font-weight="700" font-size="58" fill="#fffaf0" letter-spacing="4">香港管弦樂團</text>
+      <text x="34" y="218" class="zh-serif" font-weight="700" font-size="68" fill="url(#pC_goldLine)" letter-spacing="10">維港樂韻</text>
+      <rect x="34" y="240" width="280" height="3" fill="#ffcf66" fill-opacity="0.72"/>
+      <text x="34" y="274" class="en" font-weight="700" font-size="19" fill="#ffe6b0" letter-spacing="2.6">HK PHILHARMONIC</text>
+      <text x="34" y="300" class="en" font-weight="600" font-size="16" fill="#f0b6c2" letter-spacing="2">SYMPHONY BY THE HARBOUR</text>
+
+      <!-- Bottom Concert Hall Footer -->
+      <rect x="0" y="600" width="512" height="104" fill="#120206"/>
+      <line x1="28" y1="600" x2="484" y2="600" stroke="#ffd870" stroke-opacity="0.58" stroke-width="2"/>
+      <text x="256" y="642" class="zh" font-weight="700" font-size="25" fill="#ffffff" text-anchor="middle" letter-spacing="2.5">香港文化中心音樂廳 · 晚上 8:00</text>
+      <text x="256" y="676" class="en" font-weight="700" font-size="14" fill="#ffd26e" text-anchor="middle" letter-spacing="1.6">HK CULTURAL CENTRE CONCERT HALL · TSIM SHA TSUI</text>
+
+      <rect x="16" y="16" width="480" height="672" fill="none" stroke="#ffd26e" stroke-opacity="0.4" stroke-width="2"/>
+      <rect width="512" height="704" fill="url(#posterGlass)"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- BOTTOM ROW POSTER D (1536,512 -> 512x512): EMERALD & CREAM OCTOPUS PAY   -->
+  <!-- Physical 0.64m x 0.88m (portrait 0.727:1) -> virtual 512x704 scaled Y    -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1536,512)" clip-path="url(#clipS)">
+    <g transform="scale(1, 0.72727)">
+      <rect width="512" height="704" fill="url(#pD_bg)"/>
+      <rect width="512" height="704" fill="url(#pD_glow)"/>
+
+      <!-- Crisp Architectural Warm-Cream Editorial Lower Geometry -->
+      <path d="M0 442 Q256 382 512 436 L512 704 L0 704 Z" fill="url(#pD_cream)"/>
+      <path d="M0 434 Q256 374 512 428" fill="none" stroke="#ff9d1c" stroke-width="6"/>
+
+      <!-- Radiant NFC Contactless Pulse Rings -->
+      <g fill="none" stroke="#5cf5e0" transform="translate(270,322)">
+        <circle r="154" stroke-opacity="0.16" stroke-width="2.5"/>
+        <circle r="118" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="14 8"/>
+        <circle r="84" stroke-opacity="0.42" stroke-width="2.5"/>
+      </g>
+
+      <!-- Top Brand Pill & Octopus Figure-8 Emblem -->
+      <rect x="34" y="34" width="218" height="36" rx="18" fill="#ff9d1c"/>
+      <text x="143" y="58" class="en" font-weight="800" font-size="16" fill="#03262b" text-anchor="middle" letter-spacing="2">SMART TRANSIT PAY</text>
+
+      <!-- Hero Bilingual Title -->
+      <text x="34" y="140" class="zh" font-weight="700" font-size="74" fill="#ffffff" letter-spacing="6">八達通</text>
+      <text x="34" y="198" class="zh" font-weight="700" font-size="44" fill="#6cf5e2" letter-spacing="4">全港暢行無阻</text>
+      <text x="36" y="232" class="en" font-weight="700" font-size="17" fill="#d0f5ef" letter-spacing="2.2">OCTOPUS · TAP &amp; GO HONG KONG</text>
+
+      <!-- Gleaming Angled Octopus Smart Card Hero Graphic -->
+      <g transform="translate(256,374) rotate(-9)">
+        <rect x="-152" y="-94" width="304" height="188" rx="18" fill="#02191c" fill-opacity="0.34" transform="translate(12,16)"/>
+        <rect x="-152" y="-94" width="304" height="188" rx="18" fill="url(#pD_card)" stroke="#ffe09e" stroke-width="2.5"/>
+        <!-- Gloss diagonal sweep -->
+        <polygon points="-152,-94 34,-94 -76,94 -152,94" fill="#ffffff" fill-opacity="0.18"/>
+        <!-- Iconic Octopus Figure-8 White Loop -->
+        <g transform="translate(-76,-8)">
+          <circle cx="0" cy="0" r="46" fill="#ffffff"/>
+          <path d="M-26,-6 C-26,-21 -6,-21 0,-4 C6,13 26,13 26,-4 C26,-20 6,-20 0,-3 C-6,14 -26,14 -26,-6 Z" fill="none" stroke="#f27a0c" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M-18,8 C-10,18 -3,14 2,4" fill="none" stroke="#0085d8" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        <!-- Card Copy & Contactless Arcs -->
+        <text x="-8" y="-36" class="zh" font-weight="700" font-size="30" fill="#ffffff" letter-spacing="2">八達通</text>
+        <text x="-6" y="-12" class="en" font-weight="700" font-size="14" fill="#fff0c8" letter-spacing="2">OCTOPUS</text>
+        <text x="-8" y="42" class="en" font-weight="800" font-size="18" fill="#ffffff" letter-spacing="1.5">MOBILE · CARD</text>
+        <g fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" transform="translate(106,-28)">
+          <path d="M0 -8 A10 10 0 0 1 0 8"/>
+          <path d="M8 -15 A19 19 0 0 1 8 15"/>
+          <path d="M16 -22 A28 28 0 0 1 16 22"/>
+        </g>
+      </g>
+
+      <!-- Crisp Cream Lower Info Section -->
+      <text x="256" y="540" class="zh" font-weight="700" font-size="31" fill="#04393f" text-anchor="middle" letter-spacing="2">港鐵 · 巴士 · 餐飲 · 購物</text>
+      <text x="256" y="576" class="en" font-weight="800" font-size="17" fill="#d9670a" text-anchor="middle" letter-spacing="2">INSTANT CONTACTLESS BANKING &amp; TRANSIT</text>
+
+      <!-- Deep Emerald Pill Footer -->
+      <rect x="44" y="608" width="424" height="58" rx="29" fill="#04474d"/>
+      <text x="256" y="646" class="zh" font-weight="700" font-size="24" fill="#ffffff" text-anchor="middle" letter-spacing="2">一拍即付 · 支援手機八達通</text>
+
+      <rect x="14" y="14" width="484" height="676" fill="none" stroke="#5cf5e0" stroke-opacity="0.32" stroke-width="2"/>
+      <rect width="512" height="704" fill="url(#posterGlass)"/>
+    </g>
+  </g>
+</svg>

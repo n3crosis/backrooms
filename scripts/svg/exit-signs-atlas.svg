@@ -1,0 +1,540 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+      .num { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    </style>
+
+    <!-- Exact 1024x256 panel clip path to prevent atlas cell bleed -->
+    <clipPath id="clipPanel">
+      <rect x="0" y="0" width="1024" height="256"/>
+    </clipPath>
+
+    <!-- MTR Corporate Dark Navy Backlit Lightbox Gradient (#0d1828 / #0e1726) -->
+    <linearGradient id="mtrNavyBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132136"/>
+      <stop offset="48%" stop-color="#0d1828"/>
+      <stop offset="100%" stop-color="#09111d"/>
+    </linearGradient>
+
+    <!-- Brushed Aluminium Perimeter Bezel Metallic Gradient -->
+    <linearGradient id="aluBezel" x1="0" y1="0" x2="1" y2="0.18">
+      <stop offset="0%" stop-color="#bcc6d0"/>
+      <stop offset="22%" stop-color="#e5ecf2"/>
+      <stop offset="50%" stop-color="#aeb9c4"/>
+      <stop offset="78%" stop-color="#e0e7ee"/>
+      <stop offset="100%" stop-color="#9aa6b2"/>
+    </linearGradient>
+
+    <!-- Iconic MTR Golden-Yellow Exit Badge (#f4c622) -->
+    <linearGradient id="mtrYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffde45"/>
+      <stop offset="52%" stop-color="#f4c622"/>
+      <stop offset="100%" stop-color="#dca90c"/>
+    </linearGradient>
+
+    <!-- Iconic MTR Emerald Green Exit Accent (#00984a) -->
+    <linearGradient id="mtrGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00b85a"/>
+      <stop offset="52%" stop-color="#00984a"/>
+      <stop offset="100%" stop-color="#007638"/>
+    </linearGradient>
+
+    <!-- Public Toilets Deep Corporate Navy (#0d2240) + Luminous Cyan-Blue Accent -->
+    <linearGradient id="toiletNavyBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#122e56"/>
+      <stop offset="50%" stop-color="#0d2240"/>
+      <stop offset="100%" stop-color="#08162b"/>
+    </linearGradient>
+    <radialGradient id="toiletCyanGlow" cx="0.24" cy="0.45" r="0.58">
+      <stop offset="0%" stop-color="#28c8ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#08162b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="toiletCyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00a8e8"/>
+      <stop offset="45%" stop-color="#3ce0ff"/>
+      <stop offset="100%" stop-color="#0098db"/>
+    </linearGradient>
+
+    <!-- Octopus Fare Gate Angled LCD Deep Sapphire-Blue Gradient (#0b2e5e -> #071e40) -->
+    <linearGradient id="gateLcdBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2e5e"/>
+      <stop offset="58%" stop-color="#09264f"/>
+      <stop offset="100%" stop-color="#071e40"/>
+    </linearGradient>
+    <radialGradient id="gateLcdGlow" cx="0.5" cy="0.46" r="0.56">
+      <stop offset="0%" stop-color="#2ea8ff" stop-opacity="0.24"/>
+      <stop offset="62%" stop-color="#0d4a8c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#071e40" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gateWelcomeGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#008e44"/>
+      <stop offset="50%" stop-color="#00b056"/>
+      <stop offset="100%" stop-color="#008840"/>
+    </linearGradient>
+
+    <!-- Subtle Backlit Acrylic Glass Sheen -->
+    <linearGradient id="backlitSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="31%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <!-- Reusable Brushed-Aluminium Perimeter Bezel Frame (1024x256) -->
+    <g id="sign-bezel">
+      <rect x="4" y="4" width="1016" height="248" rx="8" fill="none" stroke="url(#aluBezel)" stroke-width="8"/>
+      <rect x="9" y="9" width="1006" height="238" rx="5" fill="none" stroke="#040910" stroke-opacity="0.72" stroke-width="2"/>
+      <rect x="12" y="12" width="1000" height="232" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+    </g>
+
+    <!-- Authentic HK MTR Geometric Chevron Arrow (pointing right, centered at 0,0) -->
+    <path id="mtr-arrow-right" d="M38 0 L4 -34 L-13 -34 L12 -9 L-38 -9 L-38 9 L12 9 L-13 34 L4 34 Z" fill="#ffffff"/>
+
+    <!-- Authentic HK MTR Emerald-Green Running-Man Exit Pictogram Badge (84x104, origin 0,0) -->
+    <g id="mtr-green-exit-badge">
+      <rect x="0" y="0" width="84" height="104" rx="10" fill="url(#mtrGreen)" stroke="#7affb8" stroke-opacity="0.45" stroke-width="2"/>
+      <!-- Doorway frame -->
+      <path d="M16 14 L52 14 L52 68 L44 68 L44 22 L24 22 L24 68 L16 68 Z" fill="#ffffff" fill-opacity="0.95"/>
+      <!-- Crisp running person stepping through exit doorway -->
+      <circle cx="52" cy="24" r="6.5" fill="#ffffff"/>
+      <path d="M40 38 L52 34 L63 40 M50 35 L46 50 L36 62 M48 48 L59 54 L65 66 M34 45 L43 38" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Crisp bottom bilingual micro-label -->
+      <rect x="10" y="75" width="64" height="21" rx="4" fill="#005e2c"/>
+      <text x="42" y="90" class="en" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">EXIT</text>
+    </g>
+
+    <!-- Authentic HK MTR Front-View Train Pictogram (centered at 0,0) -->
+    <g id="mtr-train-mini">
+      <rect x="-15" y="-20" width="30" height="34" rx="6" fill="#ffffff"/>
+      <rect x="-7" y="-17" width="14" height="2.5" rx="1" fill="#0d1828"/>
+      <rect x="-11" y="-13" width="22" height="12" rx="2.5" fill="#0d1828"/>
+      <circle cx="-7.5" cy="6.5" r="2.8" fill="#0d1828"/>
+      <circle cx="7.5" cy="6.5" r="2.8" fill="#0d1828"/>
+      <path d="M-10 15 L-15 22 L-9 22 L-5 15 Z M10 15 L15 22 L9 22 L5 15 Z" fill="#ffffff"/>
+      <rect x="-10" y="17.5" width="20" height="2" rx="1" fill="#ffffff"/>
+    </g>
+
+    <!-- Authentic HK MTR Roundel Emblem (radius 18) -->
+    <g id="mtr-roundel-sm">
+      <circle cx="0" cy="0" r="18" fill="#b81d18" stroke="#ffffff" stroke-width="2"/>
+      <path d="M-9,-5.5 C-3.5,-1.5 3.5,-1.5 9,-5.5 M-9,5.5 C-3.5,1.5 3.5,1.5 9,5.5 M0,-6 L0,6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Crisp ISO/MTR Accessible Wheelchair Pictogram (centered at 0,0) -->
+    <g id="icon-wheelchair">
+      <circle cx="-3" cy="-26" r="7.5" fill="#ffffff"/>
+      <path d="M-3 -15 L-3 2 L16 2 L24 21 L32 18" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-3 -6 L13 -6" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round"/>
+      <path d="M-13 -1 A17 17 0 1 0 11 19" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 0, COL 0 (0,0 -> 1024x256): EXIT A (A1 · A2)                         -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,0)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#mtrNavyBg)"/>
+    <rect x="12" y="10" width="1000" height="6" fill="url(#mtrGreen)"/>
+
+    <!-- Bright MTR Yellow Left Badge: 出口 EXIT A (A1 · A2) -->
+    <rect x="24" y="24" width="228" height="208" rx="10" fill="url(#mtrYellow)"/>
+    <text x="80" y="88" class="zh" font-size="38" fill="#0d1828" text-anchor="middle" letter-spacing="3">出口</text>
+    <line x1="38" y1="104" x2="122" y2="104" stroke="#0d1828" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="80" y="140" class="en" font-size="30" fill="#0d1828" text-anchor="middle" letter-spacing="1.5">EXIT</text>
+    <line x1="132" y1="38" x2="132" y2="160" stroke="#0d1828" stroke-opacity="0.22" stroke-width="2.5"/>
+    <text x="190" y="142" class="en" font-weight="800" font-size="112" fill="#0d1828" text-anchor="middle">A</text>
+    <rect x="34" y="176" width="208" height="44" rx="7" fill="#0d1828"/>
+    <text x="138" y="206" class="en" font-size="25" fill="#f4c622" text-anchor="middle" letter-spacing="2">A1 · A2</text>
+
+    <!-- Bilingual Street Landmarks -->
+    <text x="274" y="100" class="zh" font-size="35" fill="#ffffff" letter-spacing="0.8">快富街 · 彌敦道 · 公共洗手間</text>
+    <line x1="274" y1="122" x2="812" y2="122" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="274" y="164" class="en" font-size="24" fill="#d8e7f6" letter-spacing="0.3">Fife St · Nathan Rd · Public Toilets</text>
+
+    <!-- Bottom Micro-Tags -->
+    <rect x="276" y="188" width="166" height="32" rx="6" fill="url(#mtrGreen)"/>
+    <text x="359" y="210" class="zh" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="1">地面 STREET LEVEL</text>
+    <rect x="454" y="188" width="184" height="32" rx="6" fill="#0c3c6e" stroke="#38c8ff" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="546" y="210" class="zh" font-size="16" fill="#9eeeff" text-anchor="middle" letter-spacing="0.8">WC 洗手間 Toilets</text>
+
+    <!-- Right Green Exit Icon & Crisp MTR Right Arrow -->
+    <use href="#mtr-green-exit-badge" transform="translate(836,76)"/>
+    <use href="#mtr-arrow-right" transform="translate(960,128)"/>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 0, COL 1 (1024,0 -> 1024x256): EXIT B (B1 · B2 · B3 · B4)            -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,0)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#mtrNavyBg)"/>
+    <rect x="12" y="10" width="1000" height="6" fill="url(#mtrGreen)"/>
+
+    <!-- Bright MTR Yellow Left Badge: 出口 EXIT B (B1 · B2 · B3 · B4) -->
+    <rect x="24" y="24" width="228" height="208" rx="10" fill="url(#mtrYellow)"/>
+    <text x="80" y="88" class="zh" font-size="38" fill="#0d1828" text-anchor="middle" letter-spacing="3">出口</text>
+    <line x1="38" y1="104" x2="122" y2="104" stroke="#0d1828" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="80" y="140" class="en" font-size="30" fill="#0d1828" text-anchor="middle" letter-spacing="1.5">EXIT</text>
+    <line x1="132" y1="38" x2="132" y2="160" stroke="#0d1828" stroke-opacity="0.22" stroke-width="2.5"/>
+    <text x="190" y="142" class="en" font-weight="800" font-size="112" fill="#0d1828" text-anchor="middle">B</text>
+    <rect x="34" y="176" width="208" height="44" rx="7" fill="#0d1828"/>
+    <text x="138" y="205" class="en" font-size="20" fill="#f4c622" text-anchor="middle" letter-spacing="0.6">B1 · B2 · B3 · B4</text>
+
+    <!-- Bilingual Street Landmarks -->
+    <text x="274" y="100" class="zh" font-size="30" fill="#ffffff" letter-spacing="0.4">彌敦道700號 T.O.P · 花園街 · 旺角東站</text>
+    <line x1="274" y1="122" x2="812" y2="122" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="274" y="164" class="en" font-size="19.5" fill="#d8e7f6" letter-spacing="0.15">700 Nathan Rd T.O.P · Fa Yuen St · MOKO / Mong Kok East</text>
+
+    <!-- Bottom Micro-Tags -->
+    <rect x="274" y="188" width="166" height="32" rx="6" fill="url(#mtrGreen)"/>
+    <text x="357" y="210" class="zh" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="1">地面 STREET LEVEL</text>
+    <text x="454" y="210" class="zh" font-size="15" fill="#92b0ce" letter-spacing="0.4">步行天橋往旺角東 · Walk to East Rail</text>
+
+    <!-- Right Green Exit Icon & Crisp MTR Right Arrow -->
+    <use href="#mtr-green-exit-badge" transform="translate(836,76)"/>
+    <use href="#mtr-arrow-right" transform="translate(960,128)"/>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 1, COL 0 (0,256 -> 1024x256): EXIT C (C1 · C2 · C3 · C4)             -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,256)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#mtrNavyBg)"/>
+    <rect x="12" y="10" width="1000" height="6" fill="url(#mtrGreen)"/>
+
+    <!-- Bright MTR Yellow Left Badge: 出口 EXIT C (C1 · C2 · C3 · C4) -->
+    <rect x="24" y="24" width="228" height="208" rx="10" fill="url(#mtrYellow)"/>
+    <text x="80" y="88" class="zh" font-size="38" fill="#0d1828" text-anchor="middle" letter-spacing="3">出口</text>
+    <line x1="38" y1="104" x2="122" y2="104" stroke="#0d1828" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="80" y="140" class="en" font-size="30" fill="#0d1828" text-anchor="middle" letter-spacing="1.5">EXIT</text>
+    <line x1="132" y1="38" x2="132" y2="160" stroke="#0d1828" stroke-opacity="0.22" stroke-width="2.5"/>
+    <text x="190" y="142" class="en" font-weight="800" font-size="112" fill="#0d1828" text-anchor="middle">C</text>
+    <rect x="34" y="176" width="208" height="44" rx="7" fill="#0d1828"/>
+    <text x="138" y="205" class="en" font-size="20" fill="#f4c622" text-anchor="middle" letter-spacing="0.6">C1 · C2 · C3 · C4</text>
+
+    <!-- Bilingual Street Landmarks -->
+    <text x="274" y="100" class="zh" font-size="35" fill="#ffffff" letter-spacing="1">朗豪坊 · 砵蘭街 · 亞皆老街</text>
+    <line x1="274" y1="122" x2="812" y2="122" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="274" y="164" class="en" font-size="24" fill="#d8e7f6" letter-spacing="0.3">Langham Place · Portland St · Argyle St</text>
+
+    <!-- Bottom Micro-Tags -->
+    <rect x="276" y="188" width="166" height="32" rx="6" fill="url(#mtrGreen)"/>
+    <text x="359" y="210" class="zh" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="1">地面 STREET LEVEL</text>
+    <text x="458" y="210" class="zh" font-size="16" fill="#92b0ce" letter-spacing="0.6">C3 直達朗豪坊 · Direct to Langham Place</text>
+
+    <!-- Right Green Exit Icon & Crisp MTR Right Arrow -->
+    <use href="#mtr-green-exit-badge" transform="translate(836,76)"/>
+    <use href="#mtr-arrow-right" transform="translate(960,128)"/>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 1, COL 1 (1024,256 -> 1024x256): EXIT D (D1 · D2 · D3)               -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,256)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#mtrNavyBg)"/>
+    <rect x="12" y="10" width="1000" height="6" fill="url(#mtrGreen)"/>
+
+    <!-- Bright MTR Yellow Left Badge: 出口 EXIT D (D1 · D2 · D3) -->
+    <rect x="24" y="24" width="228" height="208" rx="10" fill="url(#mtrYellow)"/>
+    <text x="80" y="88" class="zh" font-size="38" fill="#0d1828" text-anchor="middle" letter-spacing="3">出口</text>
+    <line x1="38" y1="104" x2="122" y2="104" stroke="#0d1828" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="80" y="140" class="en" font-size="30" fill="#0d1828" text-anchor="middle" letter-spacing="1.5">EXIT</text>
+    <line x1="132" y1="38" x2="132" y2="160" stroke="#0d1828" stroke-opacity="0.22" stroke-width="2.5"/>
+    <text x="190" y="142" class="en" font-weight="800" font-size="112" fill="#0d1828" text-anchor="middle">D</text>
+    <rect x="34" y="176" width="208" height="44" rx="7" fill="#0d1828"/>
+    <text x="138" y="205" class="en" font-size="22.5" fill="#f4c622" text-anchor="middle" letter-spacing="1.2">D1 · D2 · D3</text>
+
+    <!-- Bilingual Street Landmarks -->
+    <text x="274" y="100" class="zh" font-size="34" fill="#ffffff" letter-spacing="0.8">亞皆老街 · 先達廣場 · 女人街</text>
+    <line x1="274" y1="122" x2="812" y2="122" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="274" y="164" class="en" font-size="22.5" fill="#d8e7f6" letter-spacing="0.25">Argyle St · Sincere Podium · Ladies' Market</text>
+
+    <!-- Bottom Micro-Tags -->
+    <rect x="276" y="188" width="166" height="32" rx="6" fill="url(#mtrGreen)"/>
+    <text x="359" y="210" class="zh" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="1">地面 STREET LEVEL</text>
+    <text x="458" y="210" class="zh" font-size="16" fill="#92b0ce" letter-spacing="0.6">通菜街露天市集 · Tung Choi St Market</text>
+
+    <!-- Right Green Exit Icon & Crisp MTR Right Arrow -->
+    <use href="#mtr-green-exit-badge" transform="translate(836,76)"/>
+    <use href="#mtr-arrow-right" transform="translate(960,128)"/>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 2, COL 0 (0,512 -> 1024x256): EXIT E (E1 · E2)                       -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,512)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#mtrNavyBg)"/>
+    <rect x="12" y="10" width="1000" height="6" fill="url(#mtrGreen)"/>
+
+    <!-- Bright MTR Yellow Left Badge: 出口 EXIT E (E1 · E2) -->
+    <rect x="24" y="24" width="228" height="208" rx="10" fill="url(#mtrYellow)"/>
+    <text x="80" y="88" class="zh" font-size="38" fill="#0d1828" text-anchor="middle" letter-spacing="3">出口</text>
+    <line x1="38" y1="104" x2="122" y2="104" stroke="#0d1828" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="80" y="140" class="en" font-size="30" fill="#0d1828" text-anchor="middle" letter-spacing="1.5">EXIT</text>
+    <line x1="132" y1="38" x2="132" y2="160" stroke="#0d1828" stroke-opacity="0.22" stroke-width="2.5"/>
+    <text x="190" y="142" class="en" font-weight="800" font-size="112" fill="#0d1828" text-anchor="middle">E</text>
+    <rect x="34" y="176" width="208" height="44" rx="7" fill="#0d1828"/>
+    <text x="138" y="206" class="en" font-size="25" fill="#f4c622" text-anchor="middle" letter-spacing="2">E1 · E2</text>
+
+    <!-- Bilingual Street Landmarks -->
+    <text x="274" y="100" class="zh" font-size="31" fill="#ffffff" letter-spacing="0.4">雅蘭中心 · 招商永隆銀行中心 · 波鞋街</text>
+    <line x1="274" y1="122" x2="812" y2="122" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <text x="274" y="164" class="en" font-size="21" fill="#d8e7f6" letter-spacing="0.2">Grand Plaza · CMB Wing Lung Bank Ctr · Sneakers St</text>
+
+    <!-- Bottom Micro-Tags -->
+    <rect x="276" y="188" width="166" height="32" rx="6" fill="url(#mtrGreen)"/>
+    <text x="359" y="210" class="zh" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="1">地面 STREET LEVEL</text>
+    <text x="458" y="210" class="zh" font-size="16" fill="#92b0ce" letter-spacing="0.6">花園街運動用品區 · Fa Yuen Street</text>
+
+    <!-- Right Green Exit Icon & Crisp MTR Right Arrow -->
+    <use href="#mtr-green-exit-badge" transform="translate(836,76)"/>
+    <use href="#mtr-arrow-right" transform="translate(960,128)"/>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 2, COL 1 (1024,512 -> 1024x256): PUBLIC TOILETS FASCIA               -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,512)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#toiletNavyBg)"/>
+    <rect width="1024" height="256" fill="url(#toiletCyanGlow)"/>
+
+    <!-- Luminous Cyan-Blue Corporate Accent Bars (Top & Bottom) -->
+    <rect x="12" y="12" width="1000" height="10" fill="url(#toiletCyanBar)"/>
+    <rect x="12" y="236" width="1000" height="6" fill="url(#toiletCyanBar)" fill-opacity="0.82"/>
+
+    <!-- Four Crisp White MTR Toilet Pictogram Tiles (Male / Female / Accessible / Baby Care) -->
+    <!-- 1. Male Pictogram -->
+    <g transform="translate(30,52)">
+      <rect width="92" height="152" rx="12" fill="#103666" stroke="#3cd8ff" stroke-opacity="0.7" stroke-width="2.5"/>
+      <g transform="translate(46,76)" fill="#ffffff">
+        <circle cx="0" cy="-42" r="11"/>
+        <rect x="-15" y="-26" width="30" height="36" rx="7"/>
+        <rect x="-22" y="-23" width="8" height="32" rx="4"/>
+        <rect x="14" y="-23" width="8" height="32" rx="4"/>
+        <rect x="-12" y="8" width="10" height="44" rx="4.5"/>
+        <rect x="2" y="8" width="10" height="44" rx="4.5"/>
+      </g>
+    </g>
+
+    <!-- 2. Female Pictogram -->
+    <g transform="translate(134,52)">
+      <rect width="92" height="152" rx="12" fill="#103666" stroke="#3cd8ff" stroke-opacity="0.7" stroke-width="2.5"/>
+      <g transform="translate(46,76)" fill="#ffffff">
+        <circle cx="0" cy="-42" r="11"/>
+        <path d="M-11 -26 L11 -26 L22 20 L-22 20 Z"/>
+        <path d="M-12 -24 L-24 6" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M12 -24 L24 6" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+        <rect x="-11" y="18" width="9" height="34" rx="4"/>
+        <rect x="2" y="18" width="9" height="34" rx="4"/>
+      </g>
+    </g>
+
+    <!-- 3. Accessible Wheelchair Pictogram -->
+    <g transform="translate(238,52)">
+      <rect width="92" height="152" rx="12" fill="#0066b8" stroke="#78e8ff" stroke-opacity="0.88" stroke-width="2.5"/>
+      <g transform="translate(42,78) scale(1.12)">
+        <use href="#icon-wheelchair"/>
+      </g>
+    </g>
+
+    <!-- 4. Baby Care Pictogram -->
+    <g transform="translate(342,52)">
+      <rect width="92" height="152" rx="12" fill="#103666" stroke="#3cd8ff" stroke-opacity="0.7" stroke-width="2.5"/>
+      <g transform="translate(46,76)" fill="#ffffff">
+        <!-- Swaddled Baby Figure -->
+        <circle cx="-2" cy="-34" r="11.5"/>
+        <rect x="-13" y="-18" width="22" height="24" rx="6"/>
+        <!-- Baby arms raised -->
+        <path d="M-12 -14 L-23 -20 M8 -14 L19 -20" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+        <!-- Baby diaper / legs -->
+        <path d="M-13 6 L9 6 L6 19 L-10 19 Z"/>
+        <path d="M-9 18 L-15 36 M5 18 L11 36" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+        <!-- Changing table horizontal shelf -->
+        <rect x="-32" y="42" width="64" height="7" rx="3.5" fill="#70e4ff"/>
+        <!-- Tiny feeding bottle accent -->
+        <rect x="20" y="-6" width="10" height="22" rx="3" fill="#70e4ff"/>
+        <rect x="22" y="-12" width="6" height="6" rx="2" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- Vertical Luminous Cyan Divider -->
+    <line x1="456" y1="42" x2="456" y2="214" stroke="#3cd8ff" stroke-opacity="0.55" stroke-width="3"/>
+
+    <!-- Bold Bilingual Toilet Signage Typography -->
+    <text x="480" y="114" class="zh" font-size="66" fill="#ffffff" letter-spacing="6">洗手間</text>
+    <text x="724" y="114" class="en" font-size="52" fill="#8ce8ff" letter-spacing="1.5">Toilets</text>
+    <use href="#mtr-roundel-sm" transform="translate(966,76) scale(1.15)"/>
+
+    <line x1="480" y1="138" x2="984" y2="138" stroke="#3cd8ff" stroke-opacity="0.48" stroke-width="2.5"/>
+
+    <text x="480" y="182" class="zh" font-size="33" fill="#ecf8ff" letter-spacing="2">無障礙洗手間</text>
+    <text x="712" y="182" class="en" font-size="27" fill="#7cdbff" letter-spacing="0.4">Accessible Toilet</text>
+
+    <text x="480" y="218" class="zh" font-size="18" fill="#9bc5e8" letter-spacing="1.2">育嬰室 · Baby Care Room  |  港鐵旺角站大堂 L1</text>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 3, COL 0 (0,768 -> 1024x256): CONCOURSE TO PLATFORMS (L2 & L3)       -->
+  <!-- ======================================================================== -->
+  <g transform="translate(0,768)" clip-path="url(#clipPanel)">
+    <rect width="1024" height="256" fill="url(#mtrNavyBg)"/>
+
+    <!-- Top Corporate Header Strip: 往月台 Platforms + Line Legend -->
+    <rect x="12" y="12" width="1000" height="56" fill="#081220"/>
+    <line x1="12" y1="68" x2="1012" y2="68" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <use href="#mtr-train-mini" transform="translate(46,40) scale(0.95)"/>
+    <text x="78" y="51" class="zh" font-size="32" fill="#ffffff" letter-spacing="4">往月台</text>
+    <text x="200" y="50" class="en" font-size="26" fill="#bfd8f0" letter-spacing="1">Platforms</text>
+
+    <!-- Line Color Key Pills (Right side of header) -->
+    <circle cx="576" cy="40" r="8" fill="#e2231a"/>
+    <text x="592" y="46" class="zh" font-size="16" fill="#dce8f4">荃灣綫 Tsuen Wan Line</text>
+    <circle cx="790" cy="40" r="8" fill="#00984a"/>
+    <text x="806" y="46" class="zh" font-size="16" fill="#dce8f4">觀塘綫 Kwun Tong Line</text>
+
+    <!-- Left: Crisp MTR Downward Escalator Pictogram Box -->
+    <g transform="translate(24,78)">
+      <rect width="134" height="156" rx="10" fill="#132339" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2"/>
+      <!-- Downward Escalator Mechanical Rail & Descending Passenger -->
+      <g transform="translate(67,66)">
+        <!-- Upper landing -> downward slope -> lower landing handrail outline -->
+        <path d="M-48 -24 L-22 -24 L26 24 L48 24 C54 24 54 38 48 38 L16 38 L-32 -10 L-48 -10 C-54 -10 -54 -24 -48 -24 Z" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Crisp passenger standing on descending steps -->
+        <circle cx="-12" cy="-36" r="8" fill="#ffffff"/>
+        <path d="M-12 -26 L-12 -4 L-4 8 M-12 -18 L2 -10" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Bright MTR Yellow Downward Direction Arrow (↘) -->
+        <path d="M10 -34 L34 -10 M34 -10 L18 -10 M34 -10 L34 -26" fill="none" stroke="#f4c622" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <rect x="14" y="122" width="106" height="24" rx="5" fill="#091322"/>
+      <text x="67" y="139" class="zh" font-size="14" fill="#f4c622" text-anchor="middle" letter-spacing="1">往下層 DOWN</text>
+    </g>
+
+    <!-- Right: L2 & L3 Level Platform Badges Grid -->
+    <!-- ROW L2 (y=80..146) -->
+    <rect x="172" y="82" width="68" height="64" rx="8" fill="url(#mtrYellow)"/>
+    <text x="206" y="126" class="en" font-weight="800" font-size="36" fill="#0d1828" text-anchor="middle">L2</text>
+
+    <!-- L2 Platform 1: Red 1 荃灣 Tsuen Wan -->
+    <g transform="translate(254,82)">
+      <rect width="356" height="64" rx="8" fill="#152438" stroke="#e2231a" stroke-opacity="0.58" stroke-width="2"/>
+      <rect x="0" y="0" width="8" height="64" rx="4" fill="#e2231a"/>
+      <circle cx="42" cy="32" r="22" fill="#e2231a" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+      <text x="42" y="32" class="num" font-size="30" fill="#ffffff">1</text>
+      <text x="76" y="43" class="zh" font-size="33" fill="#ffffff" letter-spacing="2">荃灣</text>
+      <text x="160" y="42" class="en" font-size="25" fill="#dbe9f7">Tsuen Wan</text>
+    </g>
+
+    <!-- L2 Platform 3: Green 3 調景嶺 Tiu Keng Leng -->
+    <g transform="translate(624,82)">
+      <rect width="374" height="64" rx="8" fill="#152438" stroke="#00984a" stroke-opacity="0.62" stroke-width="2"/>
+      <rect x="0" y="0" width="8" height="64" rx="4" fill="#00984a"/>
+      <circle cx="42" cy="32" r="22" fill="#00984a" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+      <text x="42" y="32" class="num" font-size="30" fill="#ffffff">3</text>
+      <text x="74" y="43" class="zh" font-size="30" fill="#ffffff" letter-spacing="1">調景嶺</text>
+      <text x="176" y="41" class="en" font-size="22" fill="#dbe9f7">Tiu Keng Leng</text>
+    </g>
+
+    <!-- Horizontal Subtle Row Separator -->
+    <line x1="172" y1="156" x2="998" y2="156" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+    <!-- ROW L3 (y=166..232) -->
+    <rect x="172" y="166" width="68" height="64" rx="8" fill="url(#mtrYellow)"/>
+    <text x="206" y="210" class="en" font-weight="800" font-size="36" fill="#0d1828" text-anchor="middle">L3</text>
+
+    <!-- L3 Platform 2: Red 2 中環 Central -->
+    <g transform="translate(254,166)">
+      <rect width="356" height="64" rx="8" fill="#152438" stroke="#e2231a" stroke-opacity="0.58" stroke-width="2"/>
+      <rect x="0" y="0" width="8" height="64" rx="4" fill="#e2231a"/>
+      <circle cx="42" cy="32" r="22" fill="#e2231a" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+      <text x="42" y="32" class="num" font-size="30" fill="#ffffff">2</text>
+      <text x="76" y="43" class="zh" font-size="33" fill="#ffffff" letter-spacing="2">中環</text>
+      <text x="160" y="42" class="en" font-size="26" fill="#dbe9f7">Central</text>
+    </g>
+
+    <!-- L3 Platform 4: Green 4 黃埔 Whampoa -->
+    <g transform="translate(624,166)">
+      <rect width="374" height="64" rx="8" fill="#152438" stroke="#00984a" stroke-opacity="0.62" stroke-width="2"/>
+      <rect x="0" y="0" width="8" height="64" rx="4" fill="#00984a"/>
+      <circle cx="42" cy="32" r="22" fill="#00984a" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+      <text x="42" y="32" class="num" font-size="30" fill="#ffffff">4</text>
+      <text x="74" y="43" class="zh" font-size="33" fill="#ffffff" letter-spacing="2">黃埔</text>
+      <text x="176" y="42" class="en" font-size="26" fill="#dbe9f7">Whampoa</text>
+    </g>
+
+    <rect width="1024" height="256" fill="url(#backlitSheen)"/>
+    <use href="#sign-bezel"/>
+  </g>
+
+  <!-- ======================================================================== -->
+  <!-- ROW 3, COL 1 (1024,768 -> 1024x256): OCTOPUS FARE GATE TOP LCD DISPLAY   -->
+  <!-- ======================================================================== -->
+  <g transform="translate(1024,768)" clip-path="url(#clipPanel)">
+    <!-- Dark Anodized Gate Housing Surround -->
+    <rect width="1024" height="256" fill="#061224"/>
+    <rect x="4" y="4" width="1016" height="248" rx="10" fill="none" stroke="url(#aluBezel)" stroke-width="6"/>
+
+    <!-- Active Glowing Sapphire-Blue TFT-LCD Screen Viewport -->
+    <rect x="16" y="14" width="992" height="228" rx="8" fill="url(#gateLcdBg)" stroke="#2b80cc" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="16" y="14" width="992" height="228" rx="8" fill="url(#gateLcdGlow)"/>
+
+    <!-- Subtle LCD Pixel Scanline Texture -->
+    <g stroke="#70c8ff" stroke-opacity="0.05" stroke-width="1">
+      <line x1="20" y1="90" x2="1004" y2="90"/>
+      <line x1="20" y1="112" x2="1004" y2="112"/>
+      <line x1="20" y1="134" x2="1004" y2="134"/>
+      <line x1="20" y1="156" x2="1004" y2="156"/>
+    </g>
+
+    <!-- Top LCD Status Strip: Yellow Octopus Icon + 旺角 MONG KOK · 請拍卡 Tap Card -->
+    <rect x="18" y="16" width="988" height="56" rx="6" fill="#04152e" fill-opacity="0.82"/>
+    <line x1="18" y1="72" x2="1006" y2="72" stroke="#36b8ff" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- Yellow Octopus Infinity Icon -->
+    <g transform="translate(56,44)">
+      <circle cx="0" cy="0" r="20" fill="#0d356b" stroke="#f4c622" stroke-width="2.2"/>
+      <path d="M-12,-2.5 C-12,-10 -2.5,-10 0,-2 C2.5,6 12,6 12,-2 C12,-9.5 2.5,-9.5 0,-1.5 C-2.5,6.5 -12,6.5 -12,-2.5 Z" fill="none" stroke="#ffcf2e" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="-6" cy="-2.5" r="1.7" fill="#ffffff"/>
+      <circle cx="6" cy="-2.5" r="1.7" fill="#ffffff"/>
+    </g>
+
+    <text x="90" y="54" class="zh" font-size="27" fill="#ffffff" letter-spacing="1.2">旺角 <tspan class="en" font-size="25" fill="#a8dcff">MONG KOK</tspan> <tspan fill="#38c8ff">·</tspan> <tspan fill="#ffdf48">請拍卡</tspan> <tspan class="en" font-size="24" fill="#ffdf48">Tap Card</tspan></text>
+
+    <!-- Right Operational Status Pill -->
+    <circle cx="786" cy="44" r="6" fill="#00e676"/>
+    <text x="984" y="52" class="zh" font-size="19" fill="#90d2ff" text-anchor="end" letter-spacing="1">成人 ADULT · MOK</text>
+
+    <!-- Main Luminous Balance Readout Panel: 餘額 Balance  HK$ 148.50 -->
+    <rect x="38" y="84" width="948" height="84" rx="10" fill="#041630" fill-opacity="0.65" stroke="#3cbfff" stroke-opacity="0.42" stroke-width="2"/>
+    <text x="72" y="142" class="zh" font-size="44" fill="#8cecff" letter-spacing="4">餘額</text>
+    <text x="184" y="141" class="en" font-size="34" fill="#70ccff" letter-spacing="0.8">Balance</text>
+
+    <!-- Crisp Luminous Numeric Amount -->
+    <text x="952" y="149" class="en" font-weight="800" text-anchor="end"><tspan font-size="40" fill="#7ce2ff" letter-spacing="1">HK$ </tspan><tspan font-size="68" fill="#ffffff" letter-spacing="2">148.50</tspan></text>
+
+    <!-- Bottom Green Confirmation Banner: ✓ 歡迎乘搭港鐵  Welcome -->
+    <rect x="38" y="180" width="948" height="48" rx="8" fill="url(#gateWelcomeGreen)" stroke="#6cffb4" stroke-opacity="0.52" stroke-width="2"/>
+    <text x="512" y="214" class="zh" font-size="30" fill="#ffffff" text-anchor="middle" letter-spacing="2.5"><tspan fill="#c4ffe0">✓</tspan>  歡迎乘搭港鐵   <tspan class="en" font-size="28" letter-spacing="1.2">Welcome</tspan></text>
+
+    <!-- Subtle Glass Reflection Sheen -->
+    <rect x="16" y="14" width="992" height="228" rx="8" fill="url(#backlitSheen)"/>
+  </g>
+</svg>

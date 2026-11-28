@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="320" viewBox="0 0 2048 320">
+  <defs>
+    <linearGradient id="fascia" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafbf8"/>
+      <stop offset="12%" stop-color="#f3f4f0"/>
+      <stop offset="86%" stop-color="#e8eae5"/>
+      <stop offset="100%" stop-color="#d4d7d1"/>
+    </linearGradient>
+    <linearGradient id="enamelSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="23%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="activeStationGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ff3b2f" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e12d20" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 600; fill: #20252b; text-anchor: middle; }
+      .zh-past { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 500; fill: #6c737a; text-anchor: middle; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; fill: #4a5159; text-anchor: middle; }
+      .en-past { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; fill: #848b92; text-anchor: middle; }
+      .xfer { font-family: 'Noto Sans CJK HK', sans-serif; font-weight: 700; font-size: 13px; fill: #ffffff; text-anchor: middle; }
+    </style>
+    <!-- Dual-ring MTR interchange capsule (centered at 0,0) -->
+    <g id="interchange-cap">
+      <rect x="-10" y="-11" width="20" height="36" rx="10" fill="#ffffff" stroke="#1b2025" stroke-width="4.2"/>
+      <circle cx="0" cy="-1" r="4.2" fill="#ffffff" stroke="#1b2025" stroke-width="2.2"/>
+      <circle cx="0" cy="15" r="4.2" fill="#ffffff" stroke="#1b2025" stroke-width="2.2"/>
+    </g>
+    <!-- MTR Emblem -->
+    <g id="mtr-emblem">
+      <rect width="38" height="32" rx="5" fill="#ac1f2d"/>
+      <path d="M9,9 C15,14 23,14 29,9 M9,23 C15,18 23,18 29,23 M19,9 L19,23" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <!-- Directional chevron pointing right along route line -->
+    <polyline id="dir-chev" points="-4,-4 2,0 -4,4" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- Pearl-white vitreous enamel PSD fascia -->
+  <rect width="2048" height="320" fill="url(#fascia)"/>
+  <rect width="2048" height="320" fill="url(#enamelSheen)"/>
+  <!-- Subtle brushed aluminum hairline panel joints -->
+  <g stroke="#868d94" stroke-opacity="0.54" stroke-width="2.5">
+    <line x1="512" y1="0" x2="512" y2="320"/><line x1="1024" y1="0" x2="1024" y2="320"/><line x1="1536" y1="0" x2="1536" y2="320"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.5">
+    <line x1="514" y1="0" x2="514" y2="320"/><line x1="1026" y1="0" x2="1026" y2="320"/><line x1="1538" y1="0" x2="1538" y2="320"/>
+  </g>
+  <!-- Bottom stainless door-track trim -->
+  <rect y="308" width="2048" height="12" fill="#9ba2a8"/>
+  <rect y="308" width="2048" height="2" fill="#676d73"/>
+
+  <!-- Left header badge: ← ② 往中環 to Central + MTR emblem -->
+  <use href="#mtr-emblem" transform="translate(46,34)"/>
+  <text x="94" y="57" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="22" fill="#e12d20">荃灣綫</text>
+  <text x="168" y="57" font-family="'Liberation Sans',Arial,sans-serif" font-weight="600" font-size="16" fill="#525860">Tsuen Wan Line</text>
+
+  <path d="M46 172 L80 142 L94 142 L72 164 L110 164 L110 180 L72 180 L94 202 L80 202 Z" fill="#181e24"/>
+  <circle cx="164" cy="172" r="37" fill="#e12d20"/>
+  <text x="164" y="187" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="48" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="218" y="164" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="48" fill="#181e24">往中環</text>
+  <text x="220" y="206" font-family="'Liberation Sans',Arial,sans-serif" font-weight="600" font-size="25" fill="#464d55">to Central</text>
+
+  <!-- Tsuen Wan Line horizontal route bar: muted passed segment -> vibrant active segment -->
+  <line x1="580" y1="194" x2="1144" y2="194" stroke="#df8d86" stroke-width="11" stroke-linecap="round"/>
+  <line x1="1144" y1="194" x2="1850" y2="194" stroke="#e12d20" stroke-width="11" stroke-linecap="round"/>
+  <!-- Crisp directional travel chevrons toward Central -->
+  <use href="#dir-chev" transform="translate(1214,194)"/>
+  <use href="#dir-chev" transform="translate(1355,194)"/>
+  <use href="#dir-chev" transform="translate(1496,194)"/>
+  <use href="#dir-chev" transform="translate(1637,194)"/>
+  <use href="#dir-chev" transform="translate(1778,194)"/>
+
+  <!-- Interchange line stubs + authentic color-coded transfer line tags -->
+  <g stroke-width="8" stroke-linecap="round">
+    <line x1="580" y1="208" x2="580" y2="244" stroke="#9c5a18"/>
+    <line x1="1003" y1="208" x2="1003" y2="244" stroke="#00a650"/>
+    <line x1="1144" y1="210" x2="1144" y2="244" stroke="#00a650"/>
+    <line x1="1285" y1="208" x2="1285" y2="244" stroke="#00a650"/>
+    <line x1="1708" y1="208" x2="1708" y2="244" stroke="#0072c6"/>
+    <line x1="1850" y1="208" x2="1850" y2="244" stroke="#0072c6"/>
+  </g>
+  <g>
+    <rect x="550" y="246" width="60" height="22" rx="4" fill="#9c5a18"/><text x="580" y="262" class="xfer">屯馬綫</text>
+    <rect x="973" y="246" width="60" height="22" rx="4" fill="#00a650"/><text x="1003" y="262" class="xfer">觀塘綫</text>
+    <rect x="1114" y="246" width="60" height="22" rx="4" fill="#00a650"/><text x="1144" y="262" class="xfer">觀塘綫</text>
+    <rect x="1255" y="246" width="60" height="22" rx="4" fill="#00a650"/><text x="1285" y="262" class="xfer">觀塘綫</text>
+    <rect x="1678" y="246" width="60" height="22" rx="4" fill="#0072c6"/><text x="1708" y="262" class="xfer">港島綫</text>
+    <rect x="1820" y="246" width="60" height="22" rx="4" fill="#0072c6"/><text x="1850" y="262" class="xfer">港島綫</text>
+  </g>
+
+  <!-- Station Nodes & Bilingual Labels -->
+  <g>
+    <use href="#interchange-cap" transform="translate(580,194)"/>
+    <text x="580" y="122" class="zh-past" font-size="24">美孚</text><text x="580" y="148" class="en-past" font-size="14">Mei Foo</text>
+
+    <circle cx="721" cy="194" r="9.5" fill="#ffffff" stroke="#d8867e" stroke-width="5"/>
+    <text x="721" y="122" class="zh-past" font-size="24">長沙灣</text><text x="721" y="148" class="en-past" font-size="14">Cheung Sha Wan</text>
+
+    <circle cx="862" cy="194" r="9.5" fill="#ffffff" stroke="#d8867e" stroke-width="5"/>
+    <text x="862" y="122" class="zh-past" font-size="24">深水埗</text><text x="862" y="148" class="en-past" font-size="14">Sham Shui Po</text>
+
+    <use href="#interchange-cap" transform="translate(1003,194)"/>
+    <text x="1003" y="122" class="zh-past" font-size="24">太子</text><text x="1003" y="148" class="en-past" font-size="14">Prince Edward</text>
+
+    <!-- Current Station Highlight: Mong Kok ("You Are Here" pill + luminous dual-ring capsule) -->
+    <circle cx="1144" cy="200" r="34" fill="url(#activeStationGlow)"/>
+    <rect x="1084" y="74" width="120" height="80" rx="9" fill="#e12d20" stroke="#9e120c" stroke-width="2"/>
+    <polygon points="1136,154 1152,154 1144,167" fill="#e12d20"/>
+    <text x="1144" y="114" class="zh" style="fill:#ffffff" font-size="32" font-weight="700">旺角</text>
+    <text x="1144" y="142" class="en" style="fill:#ffe8e6" font-size="16" font-weight="700">Mong Kok</text>
+    <rect x="1131" y="179" width="26" height="42" rx="13" fill="#e12d20" stroke="#1a2025" stroke-width="4.5"/>
+    <circle cx="1144" cy="193" r="5" fill="#ffffff"/>
+    <circle cx="1144" cy="209" r="5" fill="#ffffff"/>
+
+    <use href="#interchange-cap" transform="translate(1285,194)"/>
+    <text x="1285" y="122" class="zh" font-size="24">油麻地</text><text x="1285" y="148" class="en" font-size="14">Yau Ma Tei</text>
+
+    <circle cx="1426" cy="194" r="10" fill="#ffffff" stroke="#e12d20" stroke-width="5.5"/>
+    <text x="1426" y="122" class="zh" font-size="24">佐敦</text><text x="1426" y="148" class="en" font-size="14">Jordan</text>
+
+    <circle cx="1567" cy="194" r="10" fill="#ffffff" stroke="#e12d20" stroke-width="5.5"/>
+    <text x="1567" y="122" class="zh" font-size="24">尖沙咀</text><text x="1567" y="148" class="en" font-size="14">Tsim Sha Tsui</text>
+
+    <use href="#interchange-cap" transform="translate(1708,194)"/>
+    <text x="1708" y="122" class="zh" font-size="24">金鐘</text><text x="1708" y="148" class="en" font-size="14">Admiralty</text>
+
+    <use href="#interchange-cap" transform="translate(1850,194)"/>
+    <text x="1850" y="122" class="zh" font-size="24">中環</text><text x="1850" y="148" class="en" font-size="14">Central</text>
+  </g>
+
+  <!-- Caution triangle & Door code 7-5 -->
+  <polygon points="1958,108 1994,172 1922,172" fill="#f4cb22" stroke="#1b1e22" stroke-width="4.5" stroke-linejoin="round"/>
+  <text x="1958" y="162" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="38" fill="#1b1e22" text-anchor="middle">!</text>
+  <rect x="1916" y="212" width="84" height="46" rx="5" fill="#ffffff" stroke="#5c636a" stroke-width="2.5"/>
+  <text x="1958" y="245" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="29" fill="#1a1f24" text-anchor="middle">7-5</text>
+</svg>

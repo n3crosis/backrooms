@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="128" viewBox="0 0 1024 128">
+  <defs>
+    <linearGradient id="canopyBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#07172e"/>
+      <stop offset="28%" stop-color="#0d2240"/>
+      <stop offset="52%" stop-color="#13335e"/>
+      <stop offset="76%" stop-color="#0d2240"/>
+      <stop offset="100%" stop-color="#07172e"/>
+    </linearGradient>
+    <linearGradient id="silverTrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2f6"/>
+      <stop offset="50%" stop-color="#b4bec8"/>
+      <stop offset="100%" stop-color="#7c8792"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0%" stop-color="#4e9cf5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0d2240" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Brushed Silver Outer Bezel Frame -->
+  <rect width="1024" height="128" fill="url(#silverTrim)"/>
+  <!-- Dark-Navy Illuminated MTR Lightbox Fascia -->
+  <rect x="6" y="6" width="1012" height="116" rx="4" fill="url(#canopyBg)"/>
+  <rect x="6" y="6" width="1012" height="116" rx="4" fill="url(#centerGlow)"/>
+  <!-- Top Specular Highlight & Bottom Crimson MTR Accent -->
+  <rect x="8" y="8" width="1008" height="2" fill="#ffffff" fill-opacity="0.24"/>
+  <rect x="6" y="116" width="1012" height="6" fill="#d42020"/>
+
+  <!-- Left: Authentic MTR Roundel Emblem -->
+  <g transform="translate(68,62)">
+    <circle cx="0" cy="0" r="34" fill="#c41c24" stroke="#ffffff" stroke-width="3.4"/>
+    <path d="M-17,-10 C-6,-3 6,-3 17,-10 M-17,10 C-6,3 6,3 17,10 M0,-11 L0,11" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/>
+  </g>
+  <line x1="126" y1="26" x2="126" y2="98" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- Center: Luminous Bilingual Ticket & Add Value Machine Header -->
+  <text x="156" y="62" class="zh" font-weight="700" font-size="40" fill="#ffffff" letter-spacing="3">售票機 · 增值機</text>
+  <text x="158" y="98" class="en" font-weight="700" font-size="22" fill="#b8d8fc" letter-spacing="1.2">Tickets  ·  Add Value Machine</text>
+
+  <!-- Subtle Right Divider -->
+  <line x1="772" y1="26" x2="772" y2="98" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- Right: Yellow Octopus Badge + Label -->
+  <rect x="794" y="24" width="204" height="76" rx="10" fill="#f7b924" stroke="#ffffff" stroke-width="2.2"/>
+  <g transform="translate(838,62)">
+    <circle cx="0" cy="0" r="26" fill="#ffffff"/>
+    <path d="M-14,-4 C-14,-13 -3,-13 0,-2 C3,8 14,8 14,-2 C14,-12 3,-12 0,-1 C-3,9 -14,9 -14,-4 Z" fill="none" stroke="#f07e00" stroke-width="4.8" stroke-linecap="round"/>
+    <path d="M-9,5 C-4,10 -1,8 1,2" fill="none" stroke="#0085d8" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="876" y="59" class="zh" font-weight="700" font-size="25" fill="#141c26">八達通</text>
+  <text x="876" y="84" class="en" font-weight="800" font-size="16" fill="#3a2804" letter-spacing="0.5">Octopus</text>
+</svg>

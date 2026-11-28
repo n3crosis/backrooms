@@ -121,6 +121,7 @@ const phoneDirection = new THREE.Vector3();
 // Raycaster for mobile phone tap interaction
 const raycaster = new THREE.Raycaster();
 const collisionPlayerBounds = new THREE.Box3();
+const collisionCenter = new THREE.Vector3();
 const collisionWallBounds = new THREE.Box3();
 const collisionOverlapBounds = new THREE.Box3();
 const collisionOverlapSize = new THREE.Vector3();
@@ -253,7 +254,9 @@ function recordProfile(name, startTime) {
 }
 
 function handleCollision(target) {
-    collisionPlayerBounds.setFromCenterAndSize(target, wallWorldPosition.set(PLAYER_RADIUS * 2, 1.8, PLAYER_RADIUS * 2));
+    const collisionCenterY = groundOffset + 0.9;
+    collisionCenter.set(target.x, collisionCenterY, target.z);
+    collisionPlayerBounds.setFromCenterAndSize(collisionCenter, wallWorldPosition.set(PLAYER_RADIUS * 2, 1.65, PLAYER_RADIUS * 2));
     const wallsToCheck = queryWallsNearBox(wallSpatialIndex, collisionPlayerBounds, nearbyCollisionWalls);
 
     for (const wall of wallsToCheck) {
@@ -269,7 +272,8 @@ function handleCollision(target) {
             } else {
                 target.z += (target.z > wallWorldPosition.z ? 1 : -1) * collisionOverlapSize.z;
             }
-            collisionPlayerBounds.setFromCenterAndSize(target, wallWorldPosition.set(PLAYER_RADIUS * 2, 1.8, PLAYER_RADIUS * 2));
+            collisionCenter.set(target.x, collisionCenterY, target.z);
+            collisionPlayerBounds.setFromCenterAndSize(collisionCenter, wallWorldPosition.set(PLAYER_RADIUS * 2, 1.65, PLAYER_RADIUS * 2));
         }
     }
 }
@@ -335,7 +339,7 @@ function findNearestPhone() {
         }
     }
     if (nearestPhone && nearestPhoneDist <= PHONE_INTERACT_DIST &&
-        !hasLineOfSight(camera.position.x, camera.position.z, nearestPhone.x, nearestPhone.z, walls, wallSpatialIndex)) {
+        !hasLineOfSight(camera.position.x, camera.position.z, nearestPhone.x, nearestPhone.z, walls, wallSpatialIndex, camera.position.y)) {
         nearestPhoneDist = Infinity;
     }
 }
@@ -885,12 +889,12 @@ function updatePlayerMovement(delta, isMobile) {
     flashlight.intensity = session.flashlight ? torchIntensity * Math.min(1, session.battery / 12) : 0;
 }
 
-// Steps the camera down into pools and back up onto the deck.
+// Steps the camera along pools, ramps, escalators, and stacked station floors.
 function followGround(delta) {
     const ground = activeLevel.ground;
     if (!ground) return;
-    const height = ground.heightAt(camera.position.x, camera.position.z);
-    groundOffset = THREE.MathUtils.damp(groundOffset, height, 9, delta);
+    const height = ground.heightAt(camera.position.x, camera.position.z, groundOffset);
+    groundOffset = THREE.MathUtils.damp(groundOffset, height, 11, delta);
     waterDepth = Math.max(0, ground.waterLevel - height);
     camera.position.y += groundOffset;
 }

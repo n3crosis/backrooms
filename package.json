@@ -11,6 +11,7 @@
     "social:preview": "node scripts/generate-social-preview.mjs",
     "assets:hotel": "node scripts/generate-hotel-assets.mjs",
     "assets:pools": "node scripts/generate-pool-assets.mjs",
+    "assets:mongkok": "node scripts/generate-mongkok-assets.mjs && node scripts/generate-mongkok-audio.mjs",
     "preview": "vite preview",
     "test": "playwright test"
   },

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+    </style>
+    <linearGradient id="brushedPlunger" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a8c90"/>
+      <stop offset="48%" stop-color="#76787c"/>
+      <stop offset="100%" stop-color="#606266"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp off-white architectural sign backing (left half = Help Line, right half = Fire & Emergency Stop legends) -->
+  <rect width="1024" height="1024" fill="#ecebe6"/>
+
+  <!-- ==================== LEFT HALF (0..512): HK MTR "召援專線 Help line" VERTICAL SIGN (ref_emergency_panel.jpg) ==================== -->
+  <rect x="20" y="20" width="472" height="984" rx="22" fill="#f4f3ee" stroke="#c8c6be" stroke-width="5"/>
+  <!-- Top Deep MTR Navy Pictogram Header -->
+  <rect x="38" y="38" width="436" height="444" rx="16" fill="#10253a"/>
+
+  <!-- Iconic HK MTR White Speaking-Head + Sound-Dots + '?' Pictogram -->
+  <rect x="76" y="72" width="360" height="236" rx="16" fill="none" stroke="#ffffff" stroke-width="11"/>
+  <!-- Stylized profile head facing right -->
+  <path d="M90 296 L90 242 C90 218 118 206 144 202 L144 186 L134 178 C126 172 134 164 146 156 L132 146 C126 140 132 132 148 124 L154 114 C166 96 158 84 128 84 L90 84 Z" fill="#ffffff"/>
+  <!-- Acoustic dot fan radiating from mouth -->
+  <g fill="#ffffff">
+    <circle cx="174" cy="164" r="5"/><circle cx="192" cy="154" r="5"/><circle cx="192" cy="174" r="5"/>
+    <circle cx="212" cy="142" r="5.5"/><circle cx="212" cy="164" r="5.5"/><circle cx="212" cy="186" r="5.5"/>
+    <circle cx="234" cy="130" r="5.5"/><circle cx="234" cy="152" r="5.5"/><circle cx="234" cy="176" r="5.5"/><circle cx="234" cy="198" r="5.5"/>
+    <circle cx="258" cy="120" r="5"/><circle cx="258" cy="144" r="5"/><circle cx="258" cy="168" r="5"/><circle cx="258" cy="192" r="5"/><circle cx="258" cy="212" r="5"/>
+  </g>
+  <!-- Crisp White '?' inside right of pictogram box -->
+  <text x="364" y="276" class="en" font-size="148" fill="#ffffff" text-anchor="middle">?</text>
+
+  <!-- Bilingual "召援專線 Help line" Header Text -->
+  <text x="256" y="386" class="zh" font-size="76" fill="#ffffff" text-anchor="middle" letter-spacing="8">召援專線</text>
+  <text x="256" y="452" class="en" font-size="54" fill="#d8e8f6" text-anchor="middle" letter-spacing="1.5">Help line</text>
+
+  <!-- Lower Light-Grey Instruction Panel -->
+  <rect x="38" y="502" width="436" height="482" rx="14" fill="#d6d9dd"/>
+  <text x="256" y="586" class="zh" font-size="54" fill="#10253a" text-anchor="middle" letter-spacing="4">如需協助</text>
+  <text x="256" y="652" class="zh" font-size="54" fill="#10253a" text-anchor="middle" letter-spacing="4">請提起聽筒</text>
+  <text x="256" y="714" class="zh" font-size="28" fill="#2d4054" text-anchor="middle" letter-spacing="1">召援專線接駁至港鐵車站控制室</text>
+  <line x1="76" y1="748" x2="436" y2="748" stroke="#10253a" stroke-opacity="0.22" stroke-width="3"/>
+  <text x="256" y="810" class="en" font-size="38" fill="#10253a" text-anchor="middle">For assistance</text>
+  <text x="256" y="856" class="en" font-size="38" fill="#10253a" text-anchor="middle">please pick up</text>
+  <text x="256" y="902" class="en" font-size="38" fill="#10253a" text-anchor="middle">the handset</text>
+  <text x="256" y="952" class="en" font-size="20" fill="#2d4054" text-anchor="middle">Connects to Station Control Room</text>
+
+  <!-- ==================== RIGHT HALF (512..1024): FIRE EXTINGUISHER + FIRE BREAK-GLASS + EMERGENCY TRAIN STOP (ref_emergency_stop.jpg) ==================== -->
+  <!-- Top Green "滅火筒 Fire Extinguisher" Sign -->
+  <rect x="532" y="20" width="472" height="172" rx="16" fill="#008244" stroke="#ffffff" stroke-width="6"/>
+  <path d="M578 58 L578 134 M554 110 L578 138 L602 110" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="626" y="64" width="38" height="86" rx="10" fill="#d9201c" stroke="#ffffff" stroke-width="4"/>
+  <path d="M634 62 L634 48 L662 48" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <text x="692" y="108" class="zh" font-size="60" fill="#ffffff" letter-spacing="6">滅火筒</text>
+  <text x="694" y="156" class="en" font-size="34" fill="#ffffff" letter-spacing="0.6">Fire Extinguisher</text>
+
+  <!-- Mid-Right Red Fire Alarm Call Point Header Block -->
+  <rect x="532" y="212" width="472" height="262" rx="16" fill="#c82b24"/>
+  <text x="562" y="274" class="zh" font-size="40" fill="#ffffff" letter-spacing="3">如遇火警 請打破玻璃</text>
+  <text x="562" y="322" class="en" font-size="30" fill="#ffe4e0">In case of fire, break glass</text>
+  <rect x="562" y="352" width="412" height="96" rx="10" fill="#181c20" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+  <text x="768" y="394" class="en" font-size="27" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">FIRE  火警  BREAK GLASS</text>
+  <text x="768" y="430" class="zh" font-size="18" fill="#ffcf54" text-anchor="middle" letter-spacing="0.5">請即遠離月台 · Leave platform immediately</text>
+
+  <!-- Bottom-Right Iconic Tombstone Brushed-Steel Emergency Train Stop Plaque (ref_emergency_stop.jpg!) -->
+  <path d="M548 498 L988 498 L988 860 A220 144 0 0 1 548 860 Z" fill="url(#brushedPlunger)" stroke="#44484d" stroke-width="5"/>
+  <text x="768" y="576" class="zh" font-size="54" fill="#111418" text-anchor="middle" letter-spacing="5">緊急停車掣</text>
+  <text x="768" y="624" class="en" font-size="32" fill="#181c22" text-anchor="middle">Emergency train stop</text>
+  <!-- Target ring accent where 3D machined stop plunger boss sits in front -->
+  <circle cx="768" cy="726" r="68" fill="#181b20" stroke="#f0f2f4" stroke-width="6"/>
+  <circle cx="768" cy="726" r="44" fill="#c81c18"/>
+  <rect x="692" y="714" width="152" height="24" rx="4" fill="#e01e18" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="768" y="731" class="zh" font-size="13.5" fill="#ffffff" text-anchor="middle">危急時按破封條使用</text>
+  <text x="768" y="844" class="zh" font-size="27" fill="#111418" text-anchor="middle" letter-spacing="1">按紅掣停車 · 只限緊急時使用</text>
+  <text x="768" y="886" class="en" font-size="22" fill="#1c2026" text-anchor="middle">Push red button to stop train</text>
+  <rect x="626" y="914" width="284" height="54" rx="8" fill="#b4b6ba" stroke="#3c4046" stroke-width="2.5"/>
+  <text x="768" y="938" class="zh" font-size="20" fill="#14181c" text-anchor="middle">非法使用罰款 $5,000 元</text>
+  <text x="768" y="960" class="en" font-size="15" fill="#14181c" text-anchor="middle">Penalty for improper use $5,000</text>
+</svg>

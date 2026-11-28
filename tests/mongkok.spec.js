@@ -1,0 +1,340 @@
+import { test, expect } from '@playwright/test';
+import * as THREE from 'three';
+import { sampleFixtureIrradiance } from '../src/lighting.js';
+import {
+    FLOOR_PITCH,
+    HALF_CHUNK,
+    STATION_MAX_CZ,
+    STATION_MIN_CZ,
+    VERTICAL_LINKS,
+    Y_L1,
+    Y_L2,
+    Y_L3,
+    getChunkArchetype,
+    getChunkFixtures,
+    getCollisionBlocks,
+    getExitOpenings,
+    getFloorOpenings,
+    getPhoneSpot,
+    groundHeightAt,
+    isChunkLit,
+} from '../src/levels/mongkok/layout.js';
+import { createMongKokLightingContext } from '../src/levels/mongkok/chunk.js';
+
+const PLAYER_RADIUS = 0.5;
+const EXPECTED_SPINE_ARCHETYPES = [
+    [-4, 'station_north_end'],
+    [-3, 'station_north_gates'],
+    [-2, 'station_north_mid'],
+    [-1, 'station_core'],
+    [0, 'station_hero'],
+    [1, 'station_south_gates'],
+    [2, 'station_argyle_hall'],
+    [3, 'station_south_mid'],
+    [4, 'station_south_end'],
+];
+const EXIT_CHUNKS = [
+    { id: 'A', cx: -1, cz: -4, archetype: 'exit_a' },
+    { id: 'B', cx: 1, cz: -4, archetype: 'exit_b' },
+    { id: 'C', cx: -1, cz: 2, archetype: 'exit_c' },
+    { id: 'D', cx: 1, cz: 2, archetype: 'exit_d' },
+    { id: 'E', cx: 1, cz: 4, archetype: 'exit_e' },
+];
+
+// 3D elevation-aware overlap matching runtime.js (player collision box spans [floorY + 0.075, floorY + 1.725]).
+function overlapsAnyBlock3D(blocks, x, floorY, z, radius = PLAYER_RADIUS) {
+    const playerMinY = floorY + 0.075;
+    const playerMaxY = floorY + 1.725;
+    return blocks.some((block) => {
+        const blockMinY = block.y - block.sy / 2;
+        const blockMaxY = block.y + block.sy / 2;
+        return (
+            Math.abs(x - block.x) < block.sx / 2 + radius &&
+            Math.abs(z - block.z) < block.sz / 2 + radius &&
+            playerMinY < blockMaxY &&
+            playerMaxY > blockMinY
+        );
+    });
+}
+
+test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across cz = -4..+4', () => {
+    for (const [cz, archetype] of EXPECTED_SPINE_ARCHETYPES) {
+        expect(getChunkArchetype(0, cz)).toBe(archetype);
+    }
+    for (const exit of EXIT_CHUNKS) {
+        expect(getChunkArchetype(exit.cx, exit.cz)).toBe(exit.archetype);
+    }
+    expect(getChunkArchetype(2, 0)).toBe('outside');
+    expect(getChunkArchetype(0, 5)).toBe('outside');
+
+    // Player spawn at (0, 0, 0) on L3 is completely unobstructed.
+    const originBlocks = getCollisionBlocks(0, 0);
+    expect(overlapsAnyBlock3D(originBlocks, 0, Y_L3, 0)).toBe(false);
+    expect(groundHeightAt(0, 0, Y_L3)).toBe(Y_L3);
+
+    // Every spine chunk (cz = -4..+4) is walkable along L3 & L2 platform aisles (x = ±5 m)
+    // and along the continuous L1 Concourse spine (x = -3.8 m through all west accessible fare gates).
+    for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
+        const blocks = getCollisionBlocks(0, cz);
+        for (const z of [-9.5, -6, 0, 6, 9.5]) {
+            expect(overlapsAnyBlock3D(blocks, -5, Y_L3, z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, 5, Y_L3, z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, -5, Y_L2, z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, 5, Y_L2, z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, -3.8, Y_L1, z)).toBe(false);
+        }
+    }
+
+    // All four L1 Octopus fare gate banks (cz = -3, +1, +3) leave three clean 1.25 m-wide
+    // accessible passages centered at x = -3.8, +0.4, and +4.6.
+    const fareGateRows = [
+        { cz: -3, z: -6 },
+        { cz: 1, z: 2 },
+        { cz: 3, z: -6.5 },
+        { cz: 3, z: 6.5 },
+    ];
+    for (const row of fareGateRows) {
+        const blocks = getCollisionBlocks(0, row.cz);
+        for (const laneX of [-3.8, 0.4, 4.6]) {
+            expect(overlapsAnyBlock3D(blocks, laneX, Y_L1, row.z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, laneX - 0.1, Y_L1, row.z)).toBe(false);
+            expect(overlapsAnyBlock3D(blocks, laneX + 0.1, Y_L1, row.z)).toBe(false);
+        }
+        for (const gateX of [-1.7, 2.5, 8]) {
+            expect(overlapsAnyBlock3D(blocks, gateX, Y_L1, row.z)).toBe(true);
+        }
+    }
+
+    // Customer Service Centre sits cleanly inline at (-7.8, +2.0) on cz = +1,
+    // and Argyle Hall's station kiosk sits at (4.4, 7.6) on cz = +2 leaving the ticket hall clear.
+    const southGateBlocks = getCollisionBlocks(0, 1);
+    expect(overlapsAnyBlock3D(southGateBlocks, -7.8, Y_L1, 2)).toBe(true);
+    const argyleBlocks = getCollisionBlocks(0, 2);
+    expect(overlapsAnyBlock3D(argyleBlocks, 4.4, Y_L1, 7.6)).toBe(true);
+    expect(overlapsAnyBlock3D(argyleBlocks, 7.4, Y_L1, 6.4)).toBe(false);
+
+    // Widened 0.78 m cz = +2 open-stair entrance pier blocks L3 (x ∈ [-2.79, -2.01]) while keeping L2 & West aisle walkable.
+    expect(overlapsAnyBlock3D(argyleBlocks, -2.75, Y_L3, 4.15)).toBe(true);
+    expect(overlapsAnyBlock3D(argyleBlocks, -2.75, Y_L2, 4.15)).toBe(false);
+    for (const westX of [-5.8, -5, -4, -3.3]) {
+        expect(overlapsAnyBlock3D(argyleBlocks, westX, Y_L3, 4.15)).toBe(false);
+        expect(overlapsAnyBlock3D(argyleBlocks, westX, Y_L2, 4.15)).toBe(false);
+    }
+
+    // North and South headwalls seal all three levels at the station ends.
+    const northBlocks = getCollisionBlocks(0, STATION_MIN_CZ);
+    const southBlocks = getCollisionBlocks(0, STATION_MAX_CZ);
+    for (const floorY of [Y_L3, Y_L2, Y_L1]) {
+        expect(overlapsAnyBlock3D(northBlocks, 0, floorY, -10.8)).toBe(true);
+        expect(overlapsAnyBlock3D(southBlocks, 0, floorY, 10.8)).toBe(true);
+    }
+});
+
+test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 and opens all 5 L1 Exit Subways (A-E)', () => {
+    expect(VERTICAL_LINKS).toHaveLength(9);
+    expect(EXIT_CHUNKS).toHaveLength(5);
+    const l3ToL2Stairs = VERTICAL_LINKS.filter((link) => link.fromY === Y_L3 && link.toY === Y_L2 && link.kind === 'stairwell');
+    const l3ToL2OpenStairs = VERTICAL_LINKS.filter((link) => link.fromY === Y_L3 && link.toY === Y_L2 && link.kind === 'open_stair');
+    const l3ToL2Escalators = VERTICAL_LINKS.filter((link) => link.fromY === Y_L3 && link.toY === Y_L2 && link.kind === 'escalator');
+    const l2ToL1Escalators = VERTICAL_LINKS.filter((link) => link.fromY === Y_L2 && link.toY === Y_L1 && link.kind === 'escalator');
+    expect(l3ToL2Stairs.length).toBeGreaterThanOrEqual(2);
+    expect(l3ToL2OpenStairs).toHaveLength(1);
+    expect(l3ToL2Escalators.length).toBeGreaterThanOrEqual(3);
+    expect(l2ToL1Escalators.length).toBeGreaterThanOrEqual(3);
+
+    // Side-by-side cz = +2 Open Granite Staircase + Escalator pair meets seamlessly at x = 0 with zero slab sliver.
+    const argyleOpenings = getFloorOpenings(0, 2, Y_L2);
+    const westOpen = argyleOpenings.find((opening) => opening.id === 'stair_argyle_l3_l2');
+    const eastEsc = argyleOpenings.find((opening) => opening.id === 'esc_argyle_l3_l2');
+    expect(westOpen?.xMax).toBe(0);
+    expect(eastEsc?.xMin).toBe(0);
+
+    // Enclosed grey-mosaic stairwells (cz = -4 & +1) use two 3.3 m flights split by a flat 1.4 m mid-landing at +2.3 m,
+    // while open_stair and escalator links stay continuous linear slopes.
+    for (const stair of l3ToL2Stairs) {
+        const dir = Math.sign(stair.zEnd - stair.zStart);
+        const midX = (stair.xMin + stair.xMax) / 2;
+        const sampleAtS = (s) => groundHeightAt(midX, stair.cz * 24 + stair.zStart + dir * s, stair.fromY + 2.3);
+        expect(sampleAtS(1.65)).toBeCloseTo(stair.fromY + 1.15, 5);
+        expect(sampleAtS(3.3)).toBeCloseTo(stair.fromY + 2.3, 5);
+        expect(sampleAtS(4)).toBeCloseTo(stair.fromY + 2.3, 5);
+        expect(sampleAtS(4.7)).toBeCloseTo(stair.fromY + 2.3, 5);
+        expect(sampleAtS(6.35)).toBeCloseTo(stair.fromY + 3.45, 5);
+    }
+    const openStair = l3ToL2OpenStairs[0];
+    const openDir = Math.sign(openStair.zEnd - openStair.zStart);
+    expect(groundHeightAt((openStair.xMin + openStair.xMax) / 2, openStair.cz * 24 + openStair.zStart + openDir * 3.3, Y_L3 + 1.9))
+        .toBeCloseTo((3.3 / 8) * FLOOR_PITCH, 5);
+
+    // Every stairwell, open granite staircase, and escalator climbs smoothly by FLOOR_PITCH (4.6 m) with a matching floor slab opening.
+    const steps = 16;
+    for (const link of VERTICAL_LINKS) {
+        const blocks = getCollisionBlocks(0, link.cz);
+        const openings = getFloorOpenings(0, link.cz, link.toY);
+        expect(openings.some((opening) => opening.id === link.id)).toBe(true);
+
+        const linkMidX = (link.xMin + link.xMax) / 2;
+        let currentY = link.fromY;
+        const sampled = [];
+        for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const localZ = link.zStart + t * (link.zEnd - link.zStart);
+            const worldZ = link.cz * 24 + localZ;
+            currentY = groundHeightAt(linkMidX, worldZ, currentY);
+            sampled.push(currentY);
+            expect(overlapsAnyBlock3D(blocks, linkMidX, currentY, localZ)).toBe(false);
+        }
+        expect(sampled[0]).toBeCloseTo(link.fromY, 5);
+        for (let i = 1; i < sampled.length; i++) {
+            expect(sampled[i]).toBeGreaterThanOrEqual(sampled[i - 1] - 1e-6);
+        }
+        expect(sampled.at(-1)).toBeCloseTo(link.toY, 5);
+        expect(link.toY - link.fromY).toBeCloseTo(FLOOR_PITCH, 5);
+    }
+
+    // All 5 Exit Subways (A, B, C, D, E) open cleanly on L1 (y = 9.2 m) and climb the street exit ramp.
+    for (const exit of EXIT_CHUNKS) {
+        const openings = getExitOpenings(0, exit.cz);
+        expect(openings.some((opening) => opening.id === exit.id && opening.side === exit.cx)).toBe(true);
+
+        const spineBlocks = getCollisionBlocks(0, exit.cz);
+        const exitBlocks = getCollisionBlocks(exit.cx, exit.cz);
+        expect(overlapsAnyBlock3D(spineBlocks, exit.cx * (HALF_CHUNK - 0.6), Y_L1, 0)).toBe(false);
+        expect(overlapsAnyBlock3D(exitBlocks, -exit.cx * (HALF_CHUNK - 0.6), Y_L1, 0)).toBe(false);
+        expect(overlapsAnyBlock3D(exitBlocks, 0, Y_L1, 0)).toBe(false);
+
+        const flatY = groundHeightAt(exit.cx * 24, exit.cz * 24, Y_L1);
+        const rampTopY = groundHeightAt(exit.cx * 24 + exit.cx * 10, exit.cz * 24, Y_L1);
+        expect(flatY).toBeCloseTo(Y_L1, 5);
+        expect(rampTopY).toBeCloseTo(Y_L1 + 2, 5);
+    }
+});
+
+test('Every Mong Kok station chunk (cz = -4..+4) and exit subway has a reachable Emergency Help Point', () => {
+    const problems = [];
+    for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
+        const blocks = getCollisionBlocks(0, cz);
+        const spot = getPhoneSpot(0, cz);
+        const floorY = spot.y - 1.48;
+        const standX = spot.x + spot.nx * 1.1;
+        const standZ = spot.z + spot.nz * 1.1;
+        if (overlapsAnyBlock3D(blocks, standX, floorY, standZ)) {
+            problems.push(`blocked spine phone 0,${cz} at (${standX}, ${floorY}, ${standZ})`);
+        }
+    }
+    for (const exit of EXIT_CHUNKS) {
+        const blocks = getCollisionBlocks(exit.cx, exit.cz);
+        const spot = getPhoneSpot(exit.cx, exit.cz);
+        const floorY = spot.y - 1.48;
+        const standX = spot.x + spot.nx * 1.1;
+        const standZ = spot.z + spot.nz * 1.1;
+        if (overlapsAnyBlock3D(blocks, standX, floorY, standZ)) {
+            problems.push(`blocked exit ${exit.id} phone ${exit.cx},${exit.cz} at (${standX}, ${floorY}, ${standZ})`);
+        }
+    }
+    expect(problems).toEqual([]);
+});
+
+function checkSpineBorderLight(cz, lightAt, mismatches, litByFloor) {
+    const here = createMongKokLightingContext(0, cz);
+    const south = createMongKokLightingContext(0, cz + 1);
+    const borderZ = cz * 24 + HALF_CHUNK;
+
+    for (const floorY of [Y_L3, Y_L2, Y_L1]) {
+        for (const offset of [-5, 0, 5]) {
+            const southA = lightAt(offset, floorY, borderZ, here);
+            const southB = lightAt(offset, floorY, borderZ, south);
+            if (southA > 0.1) litByFloor.set(floorY, (litByFloor.get(floorY) ?? 0) + 1);
+            if (Math.abs(southA - southB) > 1e-6) {
+                mismatches.push(`south 0,${cz} y=${floorY} x=${offset} (${southA} vs ${southB})`);
+            }
+        }
+    }
+}
+
+test('3D baked lighting agrees across chunk borders on L3, L2, and L1 plus L1 exit portals', () => {
+    const up = new THREE.Vector3(0, 1, 0);
+    const sample = new THREE.Vector3();
+    const lightAt = (x, y, z, context) => sampleFixtureIrradiance(sample.set(x, y, z), up, context);
+    const mismatches = [];
+    const litByFloor = new Map([
+        [Y_L3, 0],
+        [Y_L2, 0],
+        [Y_L1, 0],
+    ]);
+
+    for (let cz = STATION_MIN_CZ; cz <= STATION_MAX_CZ; cz++) {
+        expect(isChunkLit(0, cz)).toBe(true);
+        expect(getChunkFixtures(0, cz).length).toBeGreaterThan(0);
+        if (cz < STATION_MAX_CZ) {
+            checkSpineBorderLight(cz, lightAt, mismatches, litByFloor);
+        }
+    }
+
+    for (const exit of EXIT_CHUNKS) {
+        const spine = createMongKokLightingContext(0, exit.cz);
+        const portal = createMongKokLightingContext(exit.cx, exit.cz);
+        const borderX = exit.cx * HALF_CHUNK;
+        const borderZ = exit.cz * 24;
+        const spineLight = lightAt(borderX, Y_L1, borderZ, spine);
+        const portalLight = lightAt(borderX, Y_L1, borderZ, portal);
+        if (Math.abs(spineLight - portalLight) > 1e-6) {
+            mismatches.push(`exit ${exit.id} border (${spineLight} vs ${portalLight})`);
+        }
+        expect(spineLight).toBeGreaterThan(0.1);
+    }
+
+    expect(mismatches).toEqual([]);
+    expect(litByFloor.get(Y_L3)).toBeGreaterThan(10);
+    expect(litByFloor.get(Y_L2)).toBeGreaterThan(10);
+    expect(litByFloor.get(Y_L1)).toBeGreaterThan(10);
+});
+
+const browserExports = `
+globalThis.mongkokBrowserTest = {
+    state: () => ({ chunks: chunks.size, height: camera.position.y, yaw: camera.rotation.y, calls: session.calls.size }),
+    move: (x, z) => { camera.position.set(x, camera.position.y, z); velocity.set(0, 0, 0); refreshChunks(true); },
+};`;
+
+test('Level 79 launches cleanly in Chromium, climbs L3 -> L2 enclosed stairwell, and renders without console errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(message.text());
+    });
+    await page.route('**/src/runtime.js*', async (route) => {
+        const response = await route.fetch();
+        const source = await response.text();
+        await route.fulfill({ response, body: `${source}\n${browserExports}` });
+    });
+
+    await page.goto('/?quality=low');
+    await expect(page.locator('[data-level-id="mongkok"] .level-model')).toHaveText('Built with Antigravity + Blender 4');
+    await page.locator('[data-level-id="mongkok"]').click();
+    await page.locator('#launch-level').click();
+    await expect(page.locator('#resume-game')).toBeVisible({ timeout: 45_000 });
+    await page.locator('#resume-game').click();
+    await expect(page.locator('#session-overlay')).toBeHidden({ timeout: 15_000 });
+    await expect(page.locator('#field-archive')).toHaveText('ARCHIVE 079 / LEVEL 79');
+    await expect(page.locator('#field-objective')).toHaveText('Connect three Emergency Help Points');
+    await expect.poll(async () => {
+        const snapshot = await page.evaluate(() => globalThis.mongkokBrowserTest.state());
+        return snapshot.chunks;
+    }).toBeGreaterThan(0);
+
+    // Climb the L3 -> L2 enclosed grey-mosaic stairwell in chunk (0, 1) (local z = 3.0 -> 11.0, y = 0.0 -> 4.6 m)
+    // and verify the player's eye height smoothly rises above 5.5 m onto L2.
+    for (const localZ of [5, 8, 10.8]) {
+        await page.evaluate((z) => globalThis.mongkokBrowserTest.move(0, 24 + z), localZ);
+        await page.waitForTimeout(250);
+    }
+    await expect.poll(
+        async () => {
+            const snapshot = await page.evaluate(() => globalThis.mongkokBrowserTest.state());
+            return snapshot.height;
+        },
+        { timeout: 25_000 },
+    ).toBeGreaterThan(5.5);
+
+    expect(errors).toEqual([]);
+});

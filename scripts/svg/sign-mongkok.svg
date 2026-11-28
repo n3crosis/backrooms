@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <defs>
+    <filter id="reliefShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+  <g filter="url(#reliefShadow)" fill="#fafafa" text-anchor="middle">
+    <text x="512" y="256" font-family="'Noto Serif CJK HK', 'Noto Serif CJK TC', 'Songti TC', serif" font-weight="700" font-size="252" letter-spacing="44">旺角</text>
+    <text x="512" y="408" font-family="'Myriad Pro', 'Noto Sans CJK HK', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="94" letter-spacing="2">Mong Kok</text>
+  </g>
+</svg>
