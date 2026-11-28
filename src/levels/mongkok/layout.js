@@ -94,7 +94,7 @@ const EXIT_OPENINGS_BY_CZ = new Map([
 
 // All walkable inter-level escalators, open granite staircase & enclosed stairwells across the 216 m station spine,
 // mapped 1:1 to the official October 2025 MTR Mong Kok Station layout (`mok.pdf`), HK Rail Wiki, and 13:18 walkthrough video:
-// - Paid-area 3-level Passenger Lift: 1 (station_core cz = -1, Car 4 Door 2 NB / Car 5 Door 4 SB, South-facing lobby)
+// - Paid-area 3-level Passenger Lift: 1 (station_core cz = -1, Car 4 Door 2 NB / Car 5 Door 4 SB, through-car: L2 South-facing / L3 North-facing)
 // - Paid-area Staircases: 3 (Car 1 North vertically stacked L3<->L2 open_stair #1 & L2<->L1 stairwell #2 + Car 5-6 Exit C2 L2<->L1 stairwell #3)
 // - Paid-area Escalator lanes: 11 across 11 single-lane flights — including BOTH iconic direct 2-storey L3 -> L1 express escalators
 //   (Zone 2 North-Mid Express #3 & Zone 3 Center East Express #5 / OTIS #6 passing straight through L2 inside 1.05 m grey-mosaic parapets!),
@@ -373,11 +373,12 @@ export function getFloorOpenings(cx, cz, floorY) {
         const lzMin = Math.max(-HALF_CHUNK, span[0] - chunkBaseZ);
         const lzMax = Math.min(HALF_CHUNK, span[1] - chunkBaseZ);
         if (lzMax - lzMin <= 0.05) continue;
+        const expressPassThroughL2 = isExpressLink(link) && Math.abs(floorY - Y_L2) < 0.05;
         openings.push({
             id: link.id,
             kind: link.kind,
             express: isExpressLink(link),
-            pairedSide: link.pairedSide ?? null,
+            pairedSide: expressPassThroughL2 ? null : (link.pairedSide ?? null),
             xMin: link.pairedSide === 'east' ? 0 : link.xMin - 0.12,
             xMax: link.pairedSide === 'west' ? 0 : link.xMax + 0.12,
             zMin: lzMin,
@@ -447,6 +448,61 @@ export function isPointNearAnyLinkOnFloor(cz, localZ, floorY, margin = 1.5) {
     });
 }
 
+function addStationCoreDeckBlocks(blocks, floorY, floor, h) {
+    const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
+    // Central 5.4 x 11.6 m grey-mosaic 3-level through-car lift & utility core at cz = -1:
+    // - L2 (Y_L2): lift opens South (+Z, z = +5.845); North face (z = -5.83) is the closed
+    //   stainless + sea-green frosted glass bulkhead with 1 centered air cooler (p_19, p_20b).
+    // - L3 (Y_L3): lift opens North (-Z, z = -5.845) into the open waiting hall flanked by
+    //   2 portable air coolers against the North faces of the z = -8 columns (p_31, p_32, hd_21);
+    //   South face (z = +5.83) is the closed rear core bulkhead (p_34b).
+    // No station_kiosk exists on L2 or L3.
+    blocks.push(makeBlock(0, floorY, 0, 5.4, h, 11.6, 'grey_core', floor));
+    if (floorY === Y_L2) {
+        blocks.push(makeBlock(0, floorY, -6.32, 0.84, 1.12, 0.52, 'air_cooler', floor));
+    } else {
+        blocks.push(
+            makeBlock(-PILLAR_X, floorY, -8.88, 0.84, 1.12, 0.52, 'air_cooler', floor),
+            makeBlock(PILLAR_X, floorY, -8.88, 0.84, 1.12, 0.52, 'air_cooler', floor),
+        );
+    }
+
+    // Flanking crimson columns at z = ±8; inward benches sit only on the closed-bulkhead end
+    // (z = -8 on L2 matching p_20b; z = +8 on L3 matching p_34b) so the open lift vestibules
+    // (L2 South z = +5.85..+9.5 and L3 North z = -9.5..-5.85) stay completely clear.
+    const closedEndPz = floorY === Y_L2 ? -8 : 8;
+    for (const pz of [-8, 8]) {
+        blocks.push(
+            makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
+            makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
+        );
+        if (pz === closedEndPz) {
+            blocks.push(
+                makeBlock(-benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor),
+                makeBlock(benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor),
+            );
+        }
+    }
+}
+
+function addHeroL3Blocks(blocks, floorY, floor, h) {
+    // Hero L3 platform furniture (inward column faces, keeping spawn (0, 0, 0), Express Esc #5 & x = ±5 aisles clear)
+    const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
+    for (const bz of [-8, 0]) {
+        blocks.push(
+            makeBlock(-benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
+            makeBlock(benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
+        );
+    }
+    blocks.push(
+        makeBlock(-2.65, floorY, -1.25, 0.84, 1.12, 0.52, 'air_cooler', floor),
+        makeBlock(PILLAR_X - PILLAR_SIZE_X / 2 - 0.14, floorY, -1.5, 0.14, 1, 1.85, 'railing', floor),
+        // Exact hd_27 L3 grey-mosaic utility bulkhead + portable air cooler beside Express Esc #5
+        makeBlock(-0.98, floorY, 7.82, 1.88, h, 2.65, 'utility_bulkhead', floor),
+        makeBlock(-1.52, floorY, 9.48, 0.84, 1.12, 0.52, 'air_cooler', floor),
+    );
+}
+
 function addPlatformDeckBlocks(blocks, cz, floorY) {
     const floor = floorLabelForY(floorY);
     const h = CEILING_HEIGHT;
@@ -466,41 +522,15 @@ function addPlatformDeckBlocks(blocks, cz, floorY) {
         blocks.push(makeBlock(0, floorY, HEADWALL_CENTER_Z, PLATFORM_HALF_WIDTH * 2 + 0.6, h, HEADWALL_THICKNESS, 'headwall', floor));
     }
 
-    // Central 5.4 x 11.6 m grey-mosaic 3-level lift & utility core at cz = -1 (South-facing lift door at z = +5.8, North kiosk at z = -6.3)
     if (cz === -1) {
-        const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
-        const kioskX = floorY === Y_L2 ? 0 : -2.05;
-        const kioskZ = floorY === Y_L2 ? -6.28 : -6.55;
-        blocks.push(
-            makeBlock(0, floorY, 0, 5.4, h, 11.6, 'grey_core', floor),
-            makeBlock(kioskX, floorY, kioskZ, 0.76, 1.88, 0.32, 'station_kiosk', floor),
-        );
-        for (const pz of [-8, 8]) {
-            blocks.push(
-                makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
-                makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
-                makeBlock(-benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor),
-                makeBlock(benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor),
-            );
-        }
+        addStationCoreDeckBlocks(blocks, floorY, floor, h);
         return;
     }
 
     addPlatformColumnBlocks(blocks, cz, floorY, floor, h);
 
-    // Hero L3 platform furniture (inward column faces, keeping spawn (0, 0, 0), Express Esc #5 & x = ±5 aisles clear)
     if (cz === 0 && floorY === Y_L3) {
-        const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
-        for (const bz of [-8, 0]) {
-            blocks.push(
-                makeBlock(-benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
-                makeBlock(benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
-            );
-        }
-        blocks.push(
-            makeBlock(-2.65, floorY, -1.25, 0.84, 1.12, 0.52, 'air_cooler', floor),
-            makeBlock(PILLAR_X - PILLAR_SIZE_X / 2 - 0.14, floorY, -1.5, 0.14, 1, 1.85, 'railing', floor),
-        );
+        addHeroL3Blocks(blocks, floorY, floor, h);
         return;
     }
 
@@ -855,12 +885,15 @@ function addPlatformFloorFixtures(fixtures, cz, floorY, links) {
         );
     }
     if (cz === -1) {
+        // Through-car lift vestibule opens South (+Z) on L2 and North (-Z) on L3;
+        // mirror vestibule downlights & rear bulkhead wash to match each floor's lift portal.
+        const liftSign = floorY === Y_L2 ? 1 : -1;
         fixtures.push(
             { x: -3.2, y: floorY + 2.92, z: -3.4, intensity: 0.5, kind: 'core_wash' },
             { x: 3.2, y: floorY + 2.92, z: 3.4, intensity: 0.64, kind: 'core_wash' },
-            { x: 0.4, y: floorY + 2.92, z: 6.6, intensity: 0.92, kind: 'core_wash' },
-            { x: 2.1, y: floorY + 2.92, z: 6.3, intensity: 0.78, kind: 'core_wash' },
-            { x: 0, y: floorY + 2.92, z: -6.8, intensity: 0.64, kind: 'core_wash' },
+            { x: liftSign * 0.4, y: floorY + 2.92, z: liftSign * 6.6, intensity: 0.92, kind: 'core_wash' },
+            { x: liftSign * 2.1, y: floorY + 2.92, z: liftSign * 6.3, intensity: 0.78, kind: 'core_wash' },
+            { x: 0, y: floorY + 2.92, z: -liftSign * 6.8, intensity: 0.64, kind: 'core_wash' },
         );
     }
     for (const link of links) {

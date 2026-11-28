@@ -1,114 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="1024" viewBox="0 0 512 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1200" viewBox="0 0 1536 1200">
   <defs>
     <style>
       .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; }
       .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+      .en-reg { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
     </style>
     <linearGradient id="liftCrimson" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#be1d2a"/>
-      <stop offset="50%" stop-color="#b21925"/>
-      <stop offset="100%" stop-color="#9c1420"/>
+      <stop offset="0%" stop-color="#c01e2b"/>
+      <stop offset="52%" stop-color="#b21925"/>
+      <stop offset="100%" stop-color="#98131f"/>
     </linearGradient>
     <linearGradient id="dirYellow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffd528"/>
-      <stop offset="100%" stop-color="#eebf10"/>
+      <stop offset="0%" stop-color="#ffd932"/>
+      <stop offset="100%" stop-color="#edc012"/>
     </linearGradient>
+    <linearGradient id="dirNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17243d"/>
+      <stop offset="100%" stop-color="#0f182b"/>
+    </linearGradient>
+
+    <!-- Reusable base column (512 x 1200) without the level-specific "You are here" highlight -->
+    <g id="lift-column-base">
+      <rect width="512" height="1200" fill="url(#liftCrimson)"/>
+      <rect x="3" y="3" width="506" height="1194" fill="none" stroke="#c8cfd6" stroke-width="6"/>
+
+      <!-- 4 White Circular Priority Pictograms (Wheelchair, Elderly w/ Cane, Stroller, Luggage/Pregnant — p_19) -->
+      <g transform="translate(88,124)">
+        <circle r="46" fill="#ffffff"/>
+        <circle cx="-2" cy="-20" r="6.5" fill="#181c22"/>
+        <path d="M-2 -11 L-2 4 L14 4 L20 20 L26 18 M-2 -3 L12 -3" fill="none" stroke="#181c22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-11 2 A14 14 0 1 0 10 18" fill="none" stroke="#181c22" stroke-width="4.8" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(200,124)">
+        <circle r="46" fill="#ffffff"/>
+        <circle cx="-4" cy="-22" r="6.5" fill="#181c22"/>
+        <path d="M-4 -14 C-12 -6 -10 8 -8 24 M-6 2 L4 24 M-4 -8 L12 4 M14 2 L14 25" fill="none" stroke="#181c22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(312,124)">
+        <circle r="46" fill="#ffffff"/>
+        <circle cx="14" cy="-20" r="6" fill="#181c22"/>
+        <path d="M14 -12 L10 6 L18 22 M10 4 L2 22 M12 -6 L-2 2 L-14 2" fill="none" stroke="#181c22" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M-25 2 L-4 2 L-8 14 L-21 14 Z" fill="#181c22"/>
+        <circle cx="-20" cy="21" r="4.5" fill="#181c22"/>
+        <circle cx="-9" cy="21" r="4.5" fill="#181c22"/>
+      </g>
+      <g transform="translate(424,124)">
+        <circle r="46" fill="#ffffff"/>
+        <circle cx="-8" cy="-22" r="6" fill="#181c22"/>
+        <path d="M-8 -14 L-8 8 L-14 24 M-8 8 L-2 24 M-8 -6 L6 6" fill="none" stroke="#181c22" stroke-width="4.6" stroke-linecap="round"/>
+        <rect x="6" y="-2" width="18" height="24" rx="3" fill="#181c22"/>
+        <path d="M12 -2 L12 -10 L18 -10 L18 -2" fill="none" stroke="#181c22" stroke-width="3"/>
+      </g>
+
+      <!-- Crisp White Bilingual "優先使用 Priority" Title -->
+      <text x="256" y="232" class="zh" font-size="45" fill="#ffffff" text-anchor="middle" letter-spacing="3.5">優先使用 <tspan class="en" font-size="38" letter-spacing="0.4">Priority</tspan></text>
+
+      <!-- Authentic Mong Kok Directory Frame (crop_lift_p19.png: Dark Navy Top Header w/ Centered Yellow Lift Icon + Light Off-White L1/L2/L3 Rows!) -->
+      <rect x="52" y="274" width="408" height="532" rx="8" fill="#efeee9" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+      <!-- Dark Navy Header Bar -->
+      <rect x="52" y="274" width="408" height="122" rx="6" fill="url(#dirNavy)"/>
+      <rect x="52" y="384" width="408" height="12" fill="#0f182b"/>
+      <!-- Centered Yellow MTR Lift + Wheelchair Pictogram Square -->
+      <rect x="200" y="286" width="112" height="98" rx="8" fill="url(#dirYellow)"/>
+      <polygon points="242,294 250,304 234,304" fill="#14181e"/>
+      <polygon points="270,304 278,294 262,294" fill="#14181e"/>
+      <rect x="214" y="310" width="84" height="64" rx="5" fill="none" stroke="#14181e" stroke-width="5"/>
+      <!-- Standing figure -->
+      <circle cx="236" cy="327" r="6" fill="#14181e"/>
+      <rect x="230" y="335" width="12" height="28" rx="3" fill="#14181e"/>
+      <!-- Wheelchair figure -->
+      <circle cx="268" cy="328" r="5.5" fill="#14181e"/>
+      <path d="M264 337 L264 352 L279 352 L283 366" fill="none" stroke="#14181e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="265" cy="358" r="10" fill="none" stroke="#14181e" stroke-width="4.5"/>
+
+      <!-- Row Dividers -->
+      <line x1="52" y1="532" x2="460" y2="532" stroke="#c0c2c6" stroke-width="2.5"/>
+      <line x1="52" y1="668" x2="460" y2="668" stroke="#c0c2c6" stroke-width="2.5"/>
+    </g>
+
+    <!-- Reusable L1 / L2 / L3 Directory Text Rows (layered OVER the active-floor yellow highlight!) -->
+    <g id="lift-directory-rows">
+      <!-- ROW L1 (y = 396..532): Concourse & CSC -->
+      <text x="166" y="476" class="en" font-size="38" fill="#14181e" text-anchor="middle">L1</text>
+      <rect x="206" y="414" width="32" height="32" rx="4" fill="#008a48"/>
+      <text x="222" y="438" class="zh" font-size="19" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="250" y="438" class="zh" font-size="25" fill="#14181e">大堂 <tspan class="en-reg" font-size="17" fill="#46505c">Concourse</tspan></text>
+
+      <rect x="206" y="468" width="32" height="32" rx="4" fill="#142642"/>
+      <text x="222" y="492" class="en" font-size="22" fill="#ffffff" text-anchor="middle">?</text>
+      <text x="250" y="488" class="zh" font-size="23" fill="#14181e">客務中心</text>
+      <text x="250" y="510" class="en-reg" font-size="13.5" fill="#46505c">Customer Service Centre</text>
+
+      <!-- ROW L2 (y = 532..668): Platform 1 Tsuen Wan & Platform 3 Tiu Keng Leng -->
+      <text x="166" y="612" class="en" font-size="38" fill="#14181e" text-anchor="middle">L2</text>
+      <circle cx="222" cy="570" r="17" fill="#e2231a"/>
+      <text x="222" y="578" class="en" font-size="23" fill="#ffffff" text-anchor="middle">1</text>
+      <text x="250" y="576" class="zh" font-size="25" fill="#14181e">荃灣 <tspan class="en-reg" font-size="17" fill="#46505c">Tsuen Wan</tspan></text>
+
+      <circle cx="222" cy="628" r="17" fill="#00a651"/>
+      <text x="222" y="636" class="en" font-size="23" fill="#ffffff" text-anchor="middle">3</text>
+      <text x="250" y="634" class="zh" font-size="24" fill="#14181e">調景嶺 <tspan class="en-reg" font-size="14.5" fill="#46505c">Tiu Keng Leng</tspan></text>
+
+      <!-- ROW L3 (y = 668..806): Platform 2 Central & Platform 4 Whampoa -->
+      <text x="166" y="750" class="en" font-size="38" fill="#14181e" text-anchor="middle">L3</text>
+      <circle cx="222" cy="706" r="17" fill="#e2231a"/>
+      <text x="222" y="714" class="en" font-size="23" fill="#ffffff" text-anchor="middle">2</text>
+      <text x="250" y="712" class="zh" font-size="25" fill="#14181e">中環 <tspan class="en-reg" font-size="17" fill="#46505c">Central</tspan></text>
+
+      <circle cx="222" cy="764" r="17" fill="#00a651"/>
+      <text x="222" y="772" class="en" font-size="23" fill="#ffffff" text-anchor="middle">4</text>
+      <text x="250" y="770" class="zh" font-size="25" fill="#14181e">黃埔 <tspan class="en-reg" font-size="17" fill="#46505c">Whampoa</tspan></text>
+
+      <!-- Fire Safety Notice Below Directory -->
+      <text x="256" y="860" class="zh" font-size="22" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">如遇火警切勿使用升降機</text>
+      <text x="256" y="892" class="en" font-size="15.5" fill="#ffdce0" text-anchor="middle" letter-spacing="0.7">IN CASE OF FIRE DO NOT USE THE LIFT</text>
+
+      <!-- Horizontal Stainless Mid-Rail & Lower Bumper Rail -->
+      <rect x="4" y="948" width="504" height="26" fill="#c6ccd2"/>
+      <rect x="4" y="948" width="504" height="3" fill="#eef2f6"/>
+      <rect x="4" y="974" width="504" height="6" fill="#5a1016"/>
+      <rect x="4" y="1142" width="504" height="22" fill="#bfc5cb"/>
+      <rect x="4" y="1164" width="504" height="6" fill="#520e14"/>
+    </g>
+
+    <!-- Reusable Yellow "現在位置 You are here" Active Row Highlight Badge -->
+    <g id="you-are-here-badge">
+      <rect x="52" y="0" width="408" height="134" fill="#fff7cc" fill-opacity="0.72"/>
+      <rect x="52" y="0" width="76" height="134" fill="url(#dirYellow)"/>
+      <polygon points="128,55 140,67 128,79" fill="#edc012"/>
+      <text x="90" y="60" class="zh" font-size="15.5" fill="#14181e" text-anchor="middle">現在位置</text>
+      <text x="90" y="80" class="en" font-size="10.5" fill="#14181e" text-anchor="middle">You are here</text>
+    </g>
   </defs>
 
-  <!-- Iconic Mong Kok Crimson "優先使用 Priority" Lift Architectural Flank Panel (ref_mongkok_lift.jpg!) -->
-  <rect width="512" height="1024" fill="url(#liftCrimson)"/>
-  <!-- Subtle brushed stainless perimeter trim -->
-  <rect x="4" y="4" width="504" height="1016" fill="none" stroke="#c8cfd6" stroke-width="8"/>
-
-  <!-- 4 White Circular Priority Pictograms (Wheelchair, Elderly with Cane, Stroller, Luggage) -->
-  <!-- 1. Wheelchair -->
-  <g transform="translate(86,128)">
-    <circle r="48" fill="#ffffff"/>
-    <circle cx="-2" cy="-20" r="6.5" fill="#181c22"/>
-    <path d="M-2 -11 L-2 4 L14 4 L20 20 L26 18 M-2 -3 L12 -3" fill="none" stroke="#181c22" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-11 2 A14 14 0 1 0 10 18" fill="none" stroke="#181c22" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  <!-- 2. Elderly with Cane -->
-  <g transform="translate(198,128)">
-    <circle r="48" fill="#ffffff"/>
-    <circle cx="-4" cy="-22" r="6.5" fill="#181c22"/>
-    <path d="M-4 -14 C-12 -6 -10 8 -8 24 M-6 2 L4 24 M-4 -8 L12 4 M14 2 L14 25" fill="none" stroke="#181c22" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <!-- 3. Baby Stroller -->
-  <g transform="translate(310,128)">
-    <circle r="48" fill="#ffffff"/>
-    <circle cx="14" cy="-20" r="6" fill="#181c22"/>
-    <path d="M14 -12 L10 6 L18 22 M10 4 L2 22 M12 -6 L-2 2 L-14 2" fill="none" stroke="#181c22" stroke-width="4.6" stroke-linecap="round"/>
-    <path d="M-26 2 L-4 2 L-8 14 L-22 14 Z" fill="#181c22"/>
-    <circle cx="-21" cy="21" r="4.5" fill="#181c22"/>
-    <circle cx="-9" cy="21" r="4.5" fill="#181c22"/>
-  </g>
-  <!-- 4. Luggage -->
-  <g transform="translate(422,128)">
-    <circle r="48" fill="#ffffff"/>
-    <circle cx="-8" cy="-22" r="6" fill="#181c22"/>
-    <path d="M-8 -14 L-8 8 L-14 24 M-8 8 L-2 24 M-8 -6 L6 6" fill="none" stroke="#181c22" stroke-width="4.8" stroke-linecap="round"/>
-    <rect x="6" y="-2" width="18" height="24" rx="3" fill="#181c22"/>
-    <path d="M12 -2 L12 -10 L18 -10 L18 -2" fill="none" stroke="#181c22" stroke-width="3"/>
+  <!-- ====================================================================== -->
+  <!-- COLUMN 0 (x = 0..512, u = 0..1/3): L1 HIGHLIGHTED (Concourse Level)    -->
+  <!-- ====================================================================== -->
+  <g transform="translate(0,0)">
+    <use href="#lift-column-base"/>
+    <use href="#you-are-here-badge" transform="translate(0,396)"/>
+    <use href="#lift-directory-rows"/>
   </g>
 
-  <!-- Crisp White Bilingual "優先使用 Priority" Title -->
-  <text x="256" y="232" class="zh" font-size="46" fill="#ffffff" text-anchor="middle" letter-spacing="4">優先使用 <tspan class="en" font-size="40" letter-spacing="0.5">Priority</tspan></text>
+  <!-- ====================================================================== -->
+  <!-- COLUMN 1 (x = 512..1024, u = 1/3..2/3): L2 HIGHLIGHTED (Platforms 1&3) -->
+  <!-- ====================================================================== -->
+  <g transform="translate(512,0)">
+    <use href="#lift-column-base"/>
+    <use href="#you-are-here-badge" transform="translate(0,532)"/>
+    <use href="#lift-directory-rows"/>
+  </g>
 
-  <!-- Iconic Yellow-Header Mong Kok L1 / L2 / L3 Floor Directory Board (ref_mongkok_lift.jpg!) -->
-  <rect x="74" y="276" width="364" height="456" rx="8" fill="#e6e4de" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
-  <!-- Top Yellow Lift Pictogram Header -->
-  <rect x="74" y="276" width="364" height="104" rx="6" fill="url(#dirYellow)"/>
-  <!-- Up/Down Arrows + Lift Cabin Box -->
-  <text x="256" y="318" class="en" font-size="34" fill="#14181e" text-anchor="middle">↑ ↓</text>
-  <rect x="218" y="324" width="76" height="46" rx="5" fill="none" stroke="#14181e" stroke-width="4"/>
-  <circle cx="238" cy="340" r="5" fill="#14181e"/>
-  <rect x="233" y="347" width="10" height="17" rx="2" fill="#14181e"/>
-  <circle cx="256" cy="340" r="5" fill="#14181e"/>
-  <rect x="251" y="347" width="10" height="17" rx="2" fill="#14181e"/>
-  <circle cx="274" cy="340" r="5" fill="#14181e"/>
-  <rect x="269" y="347" width="10" height="17" rx="2" fill="#14181e"/>
-
-  <!-- Left Yellow Vertical "現在位置 You are here" Strip on L1 -->
-  <rect x="74" y="380" width="66" height="114" fill="url(#dirYellow)"/>
-  <text x="107" y="432" class="zh" font-size="13.5" fill="#14181e" text-anchor="middle">現在位置</text>
-  <text x="107" y="452" class="en" font-size="9.5" fill="#14181e" text-anchor="middle">You are here</text>
-
-  <!-- ROW L1: Concourse & CSC -->
-  <text x="172" y="450" class="en" font-size="36" fill="#14181e" text-anchor="middle">L1</text>
-  <rect x="206" y="394" width="30" height="30" rx="4" fill="#008244"/>
-  <text x="221" y="416" class="zh" font-size="18" fill="#ffffff" text-anchor="middle">出</text>
-  <text x="248" y="416" class="zh" font-size="24" fill="#14181e">大堂 <tspan class="en" font-size="16" fill="#46505c">Concourse</tspan></text>
-  <rect x="206" y="446" width="30" height="30" rx="4" fill="#142642"/>
-  <text x="221" y="468" class="en" font-size="20" fill="#ffffff" text-anchor="middle">?</text>
-  <text x="248" y="466" class="zh" font-size="22" fill="#14181e">客務中心</text>
-  <text x="248" y="486" class="en" font-size="13" fill="#46505c">Customer Service Centre</text>
-  <line x1="74" y1="496" x2="438" y2="496" stroke="#b6b8bc" stroke-width="2.5"/>
-
-  <!-- ROW L2: Platform 1 Tsuen Wan & Platform 3 Tiu Keng Leng -->
-  <text x="164" y="566" class="en" font-size="38" fill="#14181e" text-anchor="middle">L2</text>
-  <circle cx="222" cy="530" r="16" fill="#e12d20"/>
-  <text x="222" y="538" class="en" font-size="22" fill="#ffffff" text-anchor="middle">1</text>
-  <text x="248" y="534" class="zh" font-size="25" fill="#14181e">荃灣 <tspan class="en" font-size="16" fill="#46505c">Tsuen Wan</tspan></text>
-  <circle cx="222" cy="582" r="16" fill="#00984a"/>
-  <text x="222" y="590" class="en" font-size="22" fill="#ffffff" text-anchor="middle">3</text>
-  <text x="248" y="586" class="zh" font-size="24" fill="#14181e">調景嶺 <tspan class="en" font-size="14" fill="#46505c">Tiu Keng Leng</tspan></text>
-  <line x1="74" y1="614" x2="438" y2="614" stroke="#b6b8bc" stroke-width="2.5"/>
-
-  <!-- ROW L3: Platform 2 Central & Platform 4 Whampoa -->
-  <text x="164" y="684" class="en" font-size="38" fill="#14181e" text-anchor="middle">L3</text>
-  <circle cx="222" cy="648" r="16" fill="#e12d20"/>
-  <text x="222" y="656" class="en" font-size="22" fill="#ffffff" text-anchor="middle">2</text>
-  <text x="248" y="652" class="zh" font-size="25" fill="#14181e">中環 <tspan class="en" font-size="16" fill="#46505c">Central</tspan></text>
-  <circle cx="222" cy="700" r="16" fill="#00984a"/>
-  <text x="222" y="708" class="en" font-size="22" fill="#ffffff" text-anchor="middle">4</text>
-  <text x="248" y="704" class="zh" font-size="25" fill="#14181e">黃埔 <tspan class="en" font-size="16" fill="#46505c">Whampoa</tspan></text>
-
-  <!-- Fire Safety Notice Below Directory -->
-  <text x="256" y="772" class="zh" font-size="20" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">如遇火警切勿使用升降機</text>
-  <text x="256" y="798" class="en" font-size="15" fill="#ffd8dc" text-anchor="middle" letter-spacing="0.8">IN CASE OF FIRE DO NOT USE THE LIFT</text>
-
-  <!-- Horizontal Stainless Mid-Rail Dividing Line matching ref_mongkok_lift.jpg -->
-  <rect x="0" y="838" width="512" height="22" fill="#c2c8ce"/>
-  <rect x="0" y="860" width="512" height="5" fill="#5a1016"/>
+  <!-- ====================================================================== -->
+  <!-- COLUMN 2 (x = 1024..1536, u = 2/3..1): L3 HIGHLIGHTED (Platforms 2&4)  -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1024,0)">
+    <use href="#lift-column-base"/>
+    <use href="#you-are-here-badge" transform="translate(0,668)"/>
+    <use href="#lift-directory-rows"/>
+  </g>
 </svg>

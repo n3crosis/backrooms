@@ -35,6 +35,8 @@ EXPLICIT_UV_MATS = {
     "MTR_TicketFace",
     "MTR_PSDDecal",
     "MTR_GateScreen",
+    "MTR_ClockHeader",
+    "MTR_CCTVScreen",
 }
 
 
@@ -43,6 +45,7 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("out_dir", nargs="?", default="public/models/mongkok")
     parser.add_argument("--blend-out", default="scratch/mongkok_assets_v002.blend")
+    parser.add_argument("--only", nargs="+", default=None, help="Optional list of GLB filenames to build/export")
     return parser.parse_args(argv)
 
 
@@ -68,10 +71,12 @@ MAT_SPECS = {
     "MTR_RubberBlack": ((0.024, 0.025, 0.028), 0.0, 0.78, 1.0, None, 0.0),
     "MTR_FasciaWhite": ((0.92, 0.92, 0.90), 0.06, 0.22, 1.0, None, 0.0),
     "MTR_BenchWhite": ((0.88, 0.87, 0.84), 0.0, 0.18, 1.0, None, 0.0),
+    "MTR_BenchCushion": ((0.434, 0.0091, 0.0176), 0.0, 0.34, 1.0, None, 0.0),  # sRGB #b01824 glossy crimson vinyl
     "MTR_Crimson": ((0.56, 0.07, 0.09), 0.0, 0.28, 1.0, None, 0.0),
     "MTR_CoveLight": ((1.0, 0.99, 0.96), 0.0, 0.18, 1.0, (1.0, 0.98, 0.94), 3.8),
     "MTR_PSDGlass": ((0.07, 0.095, 0.11), 0.12, 0.05, 0.32, None, 0.0),
-    "MTR_PSDDecal": ((0.95, 0.78, 0.10), 0.0, 0.28, 1.0, (0.95, 0.78, 0.10), 0.12),
+    "MTR_PSDDecal": ((0.94, 0.94, 0.92), 0.0, 0.26, 1.0, None, 0.0),
+    "MTR_DoorCloseLED": ((0.84, 0.14, 0.025), 0.04, 0.18, 1.0, (1.0, 0.34, 0.04), 2.6),
     "MTR_PSDSafetyGold": ((0.76, 0.47, 0.012), 0.14, 0.24, 1.0, (0.76, 0.47, 0.012), 0.12),
     "MTR_BalustradeGlass": ((0.08, 0.115, 0.125), 0.08, 0.06, 0.28, None, 0.0),
     "MTR_SafetyYellow": ((0.74, 0.58, 0.08), 0.0, 0.34, 1.0, None, 0.0),
@@ -96,10 +101,15 @@ MAT_SPECS = {
     "MTR_SignFace": ((0.16, 0.20, 0.22), 0.0, 0.28, 1.0, (0.88, 0.91, 0.90), 0.95),
     "MTR_HeaderStrip": ((0.92, 0.92, 0.90), 0.04, 0.26, 1.0, (0.35, 0.35, 0.34), 0.35),
     "MTR_ClockFace": ((0.032, 0.036, 0.042), 0.0, 0.28, 1.0, None, 0.0),
+    "MTR_ClockHeader": ((0.032, 0.036, 0.042), 0.0, 0.26, 1.0, None, 0.0),
     "MTR_ClockHand": ((0.95, 0.95, 0.93), 0.0, 0.24, 1.0, (0.95, 0.95, 0.93), 0.65),
     "MTR_PhonePlate": ((0.88, 0.87, 0.85), 0.0, 0.32, 1.0, None, 0.0),
     "MTR_CCTVWhite": ((0.90, 0.90, 0.88), 0.04, 0.24, 1.0, None, 0.0),
     "MTR_CCTVDome": ((0.028, 0.030, 0.036), 0.18, 0.05, 0.90, None, 0.0),
+    "MTR_CCTVScreen": ((0.045, 0.052, 0.060), 0.08, 0.08, 1.0, (0.09, 0.105, 0.12), 0.35),
+    "MTR_RecycleBlue": ((0.005, 0.145, 0.485), 0.04, 0.30, 1.0, None, 0.0),
+    "MTR_RecycleAmber": ((0.800, 0.385, 0.004), 0.04, 0.30, 1.0, None, 0.0),
+    "MTR_RecycleBrown": ((0.205, 0.058, 0.015), 0.04, 0.32, 1.0, None, 0.0),
     "MTR_BronzeDark": ((0.075, 0.060, 0.052), 0.58, 0.42, 1.0, None, 0.0),
     "MTR_BronzeSlab": ((0.10, 0.085, 0.075), 0.65, 0.34, 1.0, None, 0.0),
     "MTR_SilverSculpt": ((0.80, 0.82, 0.85), 0.98, 0.09, 1.0, None, 0.0),
@@ -137,14 +147,15 @@ def add_box(bm, center, size, rot=None):
     return res["verts"]
 
 
-def add_beveled_box(bm, center, size, bevel=0.012, segments=2, rot=None):
+def add_beveled_box(bm, center, size, bevel=0.012, segments=1, rot=None):
     verts = add_box(bm, center, size, rot=rot)
     edges = list({e for v in verts for e in v.link_edges})
-    bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=segments, affect="EDGES", clamp_overlap=True)
+    eff_segs = 1 if bevel <= 0.015 else min(segments, 2)
+    bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=eff_segs, affect="EDGES", clamp_overlap=True)
     return verts
 
 
-def add_cylinder(bm, a, b, r1, r2=None, segs=16, cap=True):
+def add_cylinder(bm, a, b, r1, r2=None, segs=12, cap=True):
     if r2 is None:
         r2 = r1
     va, vb = Vector(a), Vector(b)
@@ -152,15 +163,17 @@ def add_cylinder(bm, a, b, r1, r2=None, segs=16, cap=True):
     length = axis.length
     if length < 1e-6:
         return []
+    max_r = max(r1, r2)
+    eff_segs = min(segs, 8) if max_r <= 0.03 else (min(segs, 12) if max_r <= 0.12 else min(segs, 18))
     rot = axis.to_track_quat("Z", "Y").to_matrix().to_4x4()
     m = Matrix.Translation((va + vb) * 0.5) @ rot
     res = bmesh.ops.create_cone(
-        bm, cap_ends=cap, cap_tris=False, segments=segs, radius1=r1, radius2=r2, depth=length, matrix=m
+        bm, cap_ends=cap, cap_tris=False, segments=eff_segs, radius1=r1, radius2=r2, depth=length, matrix=m
     )
     return res["verts"]
 
 
-def add_beveled_cylinder(bm, a, b, r, segs=18, bevel=0.004, bevel_segs=2):
+def add_beveled_cylinder(bm, a, b, r, segs=12, bevel=0.004, bevel_segs=1):
     verts = add_cylinder(bm, a, b, r, r, segs=segs, cap=True)
     if not verts:
         return verts
@@ -173,7 +186,7 @@ def add_beveled_cylinder(bm, a, b, r, segs=18, bevel=0.004, bevel_segs=2):
         if abs(ev.dot(axis)) < 0.25:
             edges.append(e)
     if edges:
-        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=bevel_segs, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=min(bevel_segs, 1), affect="EDGES", clamp_overlap=True)
     return verts
 
 
@@ -345,6 +358,43 @@ def rounded_rect_2d(w, d, r_front, r_back=None, segs_corner=4):
     return pts
 
 
+def peanut_contour_2d(w, d, pinch, r_front, r_back, y_back, segs_corner=7, front_segs=10):
+    """Return CCW 2D points of a smooth twin-lobe peanut/hourglass contour with flat back at y_back."""
+    hw = w * 0.5
+    y_front = y_back - d
+    rf = min(r_front, hw * 0.48, d * 0.62)
+    rb = min(r_back, hw * 0.35, d * 0.35)
+    raw = []
+    # Front span between left & right front lobe arcs (subdivided for smooth waist pinch)
+    span_x = hw - rf
+    for i in range(front_segs):
+        t = i / front_segs
+        raw.append((-span_x + 2.0 * span_x * t, y_front))
+    # 4 corner arcs in CCW order (skipping first point of each arc after the first to avoid duplicates)
+    arcs = [
+        (hw - rf, y_front + rf, rf, -math.pi * 0.5, 0.0),
+        (hw - rb, y_back - rb, rb, 0.0, math.pi * 0.5),
+        (-hw + rb, y_back - rb, rb, math.pi * 0.5, math.pi),
+        (-hw + rf, y_front + rf, rf, math.pi, math.pi * 1.5),
+    ]
+    for cx, cy, rad, a0, a1 in arcs:
+        for k in range(segs_corner):
+            a = a0 + (k / segs_corner) * (a1 - a0)
+            raw.append((cx + math.cos(a) * rad, cy + math.sin(a) * rad))
+    # Apply C1-smooth raised-cosine waist pinch along the front face (zero distortion on back wall!)
+    pts = []
+    waist_span = max(hw * 0.84, 1e-4)
+    inv_d = 1.0 / max(d, 1e-4)
+    for px, py in raw:
+        t_y = max(0.0, min(1.0, (y_back - py) * inv_d))
+        u_x = abs(px) / waist_span
+        if u_x < 1.0 and t_y > 0.0:
+            bump = 0.5 * (1.0 + math.cos(u_x * math.pi))
+            py = py + pinch * (bump ** 1.35) * (t_y ** 1.75)
+        pts.append((px, py))
+    return pts
+
+
 def add_sculpted_leaf(bm, spine_pts, half_widths, thickness=0.014, cup_depth=0.014, rib_height=0.008):
     """Build a lush, smooth-shaded 3D cupped botanical leaf/frond with central ridge & tapered tip.
 
@@ -502,11 +552,11 @@ def build_psd_bay():
     crimson = ab.bm("MTR_Crimson")
     cove = ab.bm("MTR_CoveLight")
     strip = ab.bm("MTR_HeaderStrip")
-    led_red = ab.bm("MTR_LEDRed")
+    door_led = ab.bm("MTR_DoorCloseLED")
 
     # Recessed brushed-aluminium floor sill with twin chamfered lips forming sliding track groove at Y = +0.042
-    add_beveled_box(alum, (0.0, -0.048, 0.013), (w, 0.114, 0.026), bevel=0.004, segments=2)
-    add_beveled_box(alum, (0.0, 0.098, 0.013), (w, 0.064, 0.026), bevel=0.004, segments=2)
+    add_box(alum, (0.0, -0.048, 0.013), (w, 0.114, 0.026))
+    add_box(alum, (0.0, 0.098, 0.013), (w, 0.064, 0.026))
     add_box(dark_steel, (0.0, 0.038, 0.008), (w, 0.056, 0.016))      # recessed track trough bottom
     add_box(rubber, (0.0, 0.042, 0.018), (w, 0.020, 0.006))          # dark brush/slide guide inside track
 
@@ -514,41 +564,23 @@ def build_psd_bay():
     # Outer edges at +/-2.250m (exact 4.50m pitch); inner opening faces at +/-0.950m (exact 1.90m clear opening)
     mullion_xs = [-2.215, -0.985, 0.985, 2.215]
     for mx in mullion_xs:
-        add_beveled_box(frame, (mx, 0.0, 0.026 + (door_h - 0.026) * 0.5), (0.070, 0.140, door_h - 0.026), bevel=0.006, segments=2)
+        add_beveled_box(frame, (mx, 0.0, 0.026 + (door_h - 0.026) * 0.5), (0.070, 0.140, door_h - 0.026), bevel=0.006, segments=1)
         # Crisp dark-anodized front architectural shadow reveal spline
-        add_beveled_box(black, (mx, -0.073, 0.056 + (door_h - 0.088) * 0.5), (0.026, 0.010, door_h - 0.088), bevel=0.002, segments=1)
+        add_box(black, (mx, -0.073, 0.056 + (door_h - 0.088) * 0.5), (0.026, 0.010, door_h - 0.088))
         # Machined brushed-aluminium base & top anchor collars
-        add_beveled_box(alum, (mx, 0.0, 0.042), (0.078, 0.150, 0.032), bevel=0.004, segments=2)
-        add_beveled_box(alum, (mx, 0.0, door_h - 0.015), (0.078, 0.150, 0.028), bevel=0.004, segments=2)
-
-    # Crisp white overhead car-door number plaque ("7-5") on upper left fixed mullion (Z = 2.095 m)
-    px_plaque, py_plaque, pz_plaque = -0.985, -0.084, 2.095
-    add_beveled_box(alum, (px_plaque, py_plaque + 0.003, pz_plaque), (0.086, 0.008, 0.102), bevel=0.002, segments=1)
-    add_beveled_box(fascia, (px_plaque, py_plaque - 0.003, pz_plaque), (0.076, 0.006, 0.092), bevel=0.001, segments=1)
-    gy = py_plaque - 0.008
-    # "7" (left)
-    add_box(black, (px_plaque - 0.020, gy, pz_plaque + 0.020), (0.022, 0.004, 0.006))
-    rot_7 = Matrix.Rotation(math.radians(22), 3, "Y")
-    add_box(black, (px_plaque - 0.018, gy, pz_plaque - 0.002), (0.006, 0.004, 0.044), rot=rot_7)
-    # "-" (center dash)
-    add_box(black, (px_plaque, gy, pz_plaque), (0.012, 0.004, 0.005))
-    # "5" (right)
-    add_box(black, (px_plaque + 0.020, gy, pz_plaque + 0.020), (0.020, 0.004, 0.0055))
-    add_box(black, (px_plaque + 0.013, gy, pz_plaque + 0.010), (0.0055, 0.004, 0.020))
-    add_box(black, (px_plaque + 0.020, gy, pz_plaque + 0.001), (0.020, 0.004, 0.0055))
-    add_box(black, (px_plaque + 0.027, gy, pz_plaque - 0.010), (0.0055, 0.004, 0.022))
-    add_box(black, (px_plaque + 0.020, gy, pz_plaque - 0.020), (0.020, 0.004, 0.0055))
+        add_box(alum, (mx, 0.0, 0.042), (0.078, 0.150, 0.032))
+        add_box(alum, (mx, 0.0, door_h - 0.015), (0.078, 0.150, 0.028))
 
     # Recessed red Emergency Door Release box on right fixed mullion (Z = 1.35 m)
     ex_box, ez_box = 0.985, 1.350
-    add_beveled_box(alum, (ex_box, -0.082, ez_box), (0.068, 0.014, 0.148), bevel=0.003, segments=1)
-    add_beveled_box(crimson, (ex_box, -0.094, ez_box), (0.062, 0.024, 0.138), bevel=0.004, segments=2)
-    add_box(black, (ex_box, -0.104, ez_box - 0.016), (0.042, 0.008, 0.060))
-    add_beveled_box(alum, (ex_box, -0.109, ez_box - 0.014), (0.032, 0.008, 0.012), bevel=0.002, segments=1)
-    add_box(alum, (ex_box, -0.108, ez_box - 0.026), (0.010, 0.008, 0.024))
-    add_box(fascia, (ex_box, -0.108, ez_box + 0.040), (0.048, 0.005, 0.028))
+    add_box(alum, (ex_box, -0.080, ez_box), (0.064, 0.012, 0.142))
+    add_box(crimson, (ex_box, -0.090, ez_box), (0.058, 0.020, 0.132))
+    add_box(black, (ex_box, -0.099, ez_box - 0.016), (0.038, 0.007, 0.056))
+    add_box(alum, (ex_box, -0.104, ez_box - 0.014), (0.030, 0.007, 0.011))
+    add_box(alum, (ex_box, -0.103, ez_box - 0.025), (0.009, 0.007, 0.022))
+    add_box(fascia, (ex_box, -0.103, ez_box + 0.038), (0.044, 0.005, 0.026))
 
-    # Full-height tempered glass vertical bounds: Z = 0.200 .. 2.180 m (1.980 m clear height, matching ref_mok_2024_1.jpg!)
+    # Full-height tempered glass vertical bounds: Z = 0.200 .. 2.180 m (1.980 m clear height, matching p_15/p_33/p_42)
     glass_z0, glass_z1 = 0.200, 2.180
     glass_zc = (glass_z0 + glass_z1) * 0.5
     glass_h = glass_z1 - glass_z0
@@ -559,8 +591,8 @@ def build_psd_bay():
         pw = 1.160
         fy = -0.016
         # Low 0.18 m brushed-aluminium bottom kickplate (Z = 0.026..0.184) & slim top rail (Z = 2.186..2.214)
-        add_beveled_box(alum, (cx, fy, 0.105), (pw, 0.046, 0.158), bevel=0.004, segments=2)
-        add_beveled_box(frame, (cx, fy, 2.200), (pw, 0.048, 0.028), bevel=0.004, segments=2)
+        add_box(alum, (cx, fy, 0.105), (pw, 0.046, 0.158))
+        add_box(frame, (cx, fy, 2.200), (pw, 0.048, 0.028))
         # Slim dark perimeter rubber glazing gaskets cleanly framing full-height tempered glass
         add_box(rubber, (cx, fy, 0.192), (pw - 0.016, 0.026, 0.014))
         add_box(rubber, (cx, fy, 2.183), (pw - 0.016, 0.026, 0.010))
@@ -575,46 +607,53 @@ def build_psd_bay():
         dw = 0.940
         dy = 0.042
         # Low 0.18 m brushed-aluminium door bottom kickplate (Z = 0.026..0.184)
-        add_beveled_box(alum, (cx, dy, 0.105), (dw, 0.042, 0.158), bevel=0.004, segments=2)
+        add_box(alum, (cx, dy, 0.105), (dw, 0.042, 0.158))
         # Crisp perimeter door stiles & slim top rail (MTR_PSDFrame)
-        add_beveled_box(frame, (cx, dy, 2.200), (dw, 0.044, 0.028), bevel=0.004, segments=2)
-        add_beveled_box(frame, (sign * 0.931, dy, 0.184 + (door_h - 0.184) * 0.5), (0.038, 0.044, door_h - 0.184), bevel=0.004, segments=2)
-        add_beveled_box(frame, (sign * 0.042, dy, 0.184 + (door_h - 0.184) * 0.5), (0.032, 0.044, door_h - 0.184), bevel=0.004, segments=2)
+        add_box(frame, (cx, dy, 2.200), (dw, 0.044, 0.028))
+        add_box(frame, (sign * 0.931, dy, 0.184 + (door_h - 0.184) * 0.5), (0.038, 0.044, door_h - 0.184))
+        add_box(frame, (sign * 0.042, dy, 0.184 + (door_h - 0.184) * 0.5), (0.032, 0.044, door_h - 0.184))
         # Slim profiled black rubber center door-meeting safety stiles (MTR_RubberBlack)
-        add_beveled_box(rubber, (sign * 0.013, dy, 0.026 + (door_h - 0.026) * 0.5), (0.024, 0.048, door_h - 0.026), bevel=0.005, segments=2)
+        add_box(rubber, (sign * 0.013, dy, 0.026 + (door_h - 0.026) * 0.5), (0.024, 0.048, door_h - 0.026))
         # Slim rubber glazing gaskets framing full-height sliding glass
         add_box(rubber, (cx, dy, 0.192), (dw - 0.088, 0.024, 0.014))
         add_box(rubber, (cx, dy, 2.183), (dw - 0.088, 0.024, 0.010))
         # Full-height crystal-clear sliding tempered glass pane (Z = 0.20..2.18 m!)
         door_glass_w = dw - 0.112
         add_box(glass, (cx, dy, glass_zc), (door_glass_w, 0.014, glass_h))
-        # Compact MTR_PSDDecal yellow warning triangle badge (0.18m x 0.12m at Z = 1.48m), 5mm proud of glass
-        dec_hw = 0.090
-        dec_hh = 0.060
-        dec_y = dy - 0.012
-        dec_z = 1.480
-        badge_uvs = [(0.04, 0.335), (0.96, 0.335), (0.96, 0.665), (0.04, 0.665)]
+        # Sleek mid-height white/red hand-warning sticker (0.105m W x 0.145m H at Z = 1.36m near outer stile, p_33/p_42)
+        dec_cx = sign * 0.785
+        dec_hw = 0.0525
+        dec_hh = 0.0725
+        dec_y = dy - 0.013
+        dec_z = 1.360
         add_uv_quad(
             decal,
-            (cx - dec_hw, dec_y, dec_z - dec_hh),
-            (cx + dec_hw, dec_y, dec_z - dec_hh),
-            (cx + dec_hw, dec_y, dec_z + dec_hh),
-            (cx - dec_hw, dec_y, dec_z + dec_hh),
-            uvs=badge_uvs,
+            (dec_cx - dec_hw, dec_y, dec_z - dec_hh),
+            (dec_cx + dec_hw, dec_y, dec_z - dec_hh),
+            (dec_cx + dec_hw, dec_y, dec_z + dec_hh),
+            (dec_cx - dec_hw, dec_y, dec_z + dec_hh),
         )
         # Bottom guide shoes sitting cleanly in track trough
         for sx in (sign * 0.20, sign * 0.78):
             add_box(dark_steel, (sx, dy, 0.020), (0.07, 0.022, 0.020))
 
-    # Crisp horizontal transom beam (Z = 2.208..2.240) + recessed shadow reveal
-    add_beveled_box(alum, (0.0, -0.036, 2.224), (w, 0.204, 0.032), bevel=0.004, segments=2)
-    add_box(dark_steel, (0.0, -0.088, 2.238), (w, 0.014, 0.008))
+    # Crisp horizontal transom beam (Z = 2.208..2.240, front flush at Y = -0.078) + recessed shadow reveal
+    add_box(alum, (0.0, 0.014, 2.224), (w, 0.184, 0.032))
+    add_box(dark_steel, (0.0, -0.078, 2.238), (w, 0.010, 0.008))
 
-    # Sleek brushed-aluminium overhead door-status indicator LED housing centered on transom
-    add_beveled_box(alum, (0.0, -0.104, 2.224), (0.196, 0.036, 0.038), bevel=0.005, segments=2)
-    add_beveled_box(black, (0.0, -0.121, 2.224), (0.152, 0.010, 0.024), bevel=0.002, segments=1)
-    for lx in (-0.040, 0.040):
-        add_beveled_cylinder(led_red, (lx, -0.124, 2.224), (lx, -0.132, 2.224), 0.009, segs=12, bevel=0.002, bevel_segs=1)
+    # Authentic protruding dark-red/amber trapezoidal door-closing LED lamp centered beneath header fascia (p_02, p_15, p_33, p_42)
+    # Compact dark mounting collar (~8.2cm W x 4.2cm H) + glowing trapezoidal lens (~7.6cm W x 4.0cm D x 4.0cm H)
+    add_box(black, (0.0, -0.078, 2.218), (0.084, 0.014, 0.042))
+    led_rings = []
+    for ly, lw, lz0, lz1 in (
+        (-0.082, 0.076, 2.198, 2.238),  # rear base seated against dark transom collar
+        (-0.086, 0.075, 2.199, 2.237),  # crisp housing exit edge
+        (-0.116, 0.060, 2.204, 2.235),  # tapered trapezoidal lens shoulder (protruding 3.6cm forward!)
+        (-0.122, 0.052, 2.207, 2.232),  # softly beveled front glowing nose (total ~4.0cm protrusion)
+    ):
+        hlw = lw * 0.5
+        led_rings.append([(-hlw, ly, lz0), (hlw, ly, lz0), (hlw, ly, lz1), (-hlw, ly, lz1)])
+    add_loft(door_led, led_rings, closed_u=True, cap_start=True, cap_end=True)
 
     # Bright white overhead route-map header housing (Z = 2.238..2.678 m) with smooth curved shoulder profile
     header_prof_yz = [
@@ -626,13 +665,13 @@ def build_psd_bay():
         (-0.068, 2.652),
         (-0.072, 2.630),
     ]
-    add_extruded_profile(fascia, header_prof_yz, depth=w, axis="X", center=(0.0, 0.0, 0.0), bevel=0.005, bevel_segs=2)
+    add_extruded_profile(fascia, header_prof_yz, depth=w, axis="X", center=(0.0, 0.0, 0.0), bevel=0.0, bevel_segs=1)
     # Subtle vertical bay joint lines cleanly inset on white fascia
     for jx in (-2.244, -0.985, 0.985, 2.244):
         add_box(alum, (jx, -0.074, 2.454), (0.007, 0.006, 0.400))
     # Slim brushed-aluminium bottom & top framing lips around the white route-map header strip
-    add_beveled_box(alum, (0.0, -0.078, 2.238), (w, 0.016, 0.012), bevel=0.003, segments=2)
-    add_beveled_box(alum, (0.0, -0.068, 2.672), (w, 0.022, 0.014), bevel=0.003, segments=2)
+    add_box(alum, (0.0, -0.078, 2.238), (w, 0.016, 0.012))
+    add_box(alum, (0.0, -0.068, 2.672), (w, 0.022, 0.014))
 
     # Dedicated UV-mapped front route-map strip quad (MTR_HeaderStrip, Z = 2.24..2.66 m), 10mm proud of fascia!
     z0 = 2.240
@@ -641,113 +680,83 @@ def build_psd_bay():
     add_uv_quad(strip, (-2.244, y_face, z0), (2.244, y_face, z0), (2.244, y_face, z1), (-2.244, y_face, z1))
 
     # Generous angled continuous luminous white cove fascia (MTR_CoveLight, Z = 2.68..3.00 m)
-    add_beveled_box(alum, (0.0, 0.05, total_h + 0.016), (w, 0.36, 0.036), bevel=0.005, segments=2)
+    add_box(alum, (0.0, 0.05, total_h + 0.016), (w, 0.36, 0.036))
     rot_cove = Matrix.Rotation(math.radians(-28), 3, "X")
     # Slim brushed-aluminium lower & upper cove channel lips framing the continuous luminous band
-    add_beveled_box(alum, (0.0, -0.014, 2.686), (w, 0.026, 0.016), bevel=0.004, segments=2, rot=rot_cove)
-    add_beveled_box(alum, (0.0, -0.172, 2.994), (w, 0.028, 0.018), bevel=0.004, segments=2, rot=rot_cove)
+    add_box(alum, (0.0, -0.014, 2.686), (w, 0.026, 0.016), rot=rot_cove)
+    add_box(alum, (0.0, -0.172, 2.994), (w, 0.028, 0.018), rot=rot_cove)
     # Continuous uninterrupted glowing white cove diffuser spanning full 4.50 m bay width & Z = 2.68..3.00 m
     add_box(cove, (0.0, -0.092, 2.840), (w, 0.024, 0.336), rot=rot_cove)
 
     # Structural plenum hanger struts tucked cleanly above 3.00m ceiling line
     for bx in (-1.90, 0.0, 1.90):
-        add_beveled_box(dark_steel, (bx, 0.14, total_h + 0.13), (0.08, 0.08, 0.24), bevel=0.005, segments=1)
+        add_box(dark_steel, (bx, 0.14, total_h + 0.13), (0.08, 0.08, 0.24))
 
     return ab
 
 
 # --------------------------------------------------------------------- 2. Iconic Mong Kok Pillar Bench
-# Grounded in Mong Kok Station platform references (f108, f125, f151):
-# - Sleek PURE GLOSSY WHITE cantilevered curved fiberglass shell (MTR_BenchWhite)
-# - Smooth curved ergonomic seat + integrated sculpted lumbar backrest + tapered pedestal shell
-# - Subtle recessed dark shadow toe-kick plinth (MTR_AnodizedBlack) at floor level
-# - Mounts flush against red crimson mosaic pillar face (Blender +Y = +0.206 m)
+# Grounded 1:1 in 1080p Mong Kok platform frames (p_20b, p_31, p_38, p_48, hd_06):
+# - BACKLESS sculpted glossy-white fiberglass hourglass/peanut pedestal (~1.06m W x 0.48m D x 0.445m H)
+# - Twin-lobe organic front waist pinch + smooth tapered pedestal flare over recessed dark-charcoal toe-kick plinth
+# - Topped by a rounded glossy CRIMSON-RED padded vinyl seat cushion (~4.5cm thick, MTR_BenchCushion #b01824)
+#   nestled cleanly inside the curved glossy-white outer rim lip
+# - Flat back pinned cleanly at Blender +Y = +0.205 m to mount flush against red mosaic pillars with zero clipping
 def build_pillar_bench():
-    ab = AssetBuilder("MTR_Pillar_Bench", smooth_angle_deg=76.0)
+    ab = AssetBuilder("MTR_Pillar_Bench", smooth_angle_deg=78.0)
     white = ab.bm("MTR_BenchWhite")
+    cushion = ab.bm("MTR_BenchCushion")
     plinth = ab.bm("MTR_AnodizedBlack")
 
-    # 1. Subtle recessed dark shadow toe-kick plinth at floor level (Z = 0.000..0.058 m)
+    # 1. Recessed dark-charcoal floor toe-kick plinth following the exact peanut curve (Z = 0.000..0.046 m)
+    plinth_profile = [
+        (0.000, 0.824, 0.305, 0.036, 0.126, 0.032, 0.201),
+        (0.036, 0.824, 0.305, 0.036, 0.126, 0.032, 0.201),
+        (0.046, 0.808, 0.294, 0.034, 0.120, 0.030, 0.201),
+    ]
     plinth_rings = []
-    for pz, sw, sd, rf, rb in (
-        (0.000, 0.74, 0.215, 0.068, 0.022),
-        (0.048, 0.74, 0.215, 0.068, 0.022),
-        (0.060, 0.70, 0.195, 0.062, 0.020),
-    ):
-        pts2 = rounded_rect_2d(sw, sd, rf, rb, segs_corner=10)
-        plinth_rings.append([(px, py + 0.088, pz) for (px, py) in pts2])
+    for pz, sw, sd, pinch, rf, rb, yb in plinth_profile:
+        pts2 = peanut_contour_2d(sw, sd, pinch, rf, rb, yb, segs_corner=7, front_segs=10)
+        plinth_rings.append([(px, py, pz) for (px, py) in pts2])
     add_loft(plinth, plinth_rings, closed_u=True, cap_start=True, cap_end=True)
 
-    # 2. Sleek tapered cantilevered white fiberglass pedestal shell (Z = 0.052..0.398 m)
-    # Profile: (z, width, depth, y_center, r_front, r_back) — keeps back face cleanly aligned near Y = +0.204 m
+    # 2. BACKLESS sculpted glossy-white fiberglass peanut/hourglass pedestal shell (Z = 0.038..0.413 m)
+    # Profile: (z, width, depth, waist_pinch, r_front, r_back, y_back) — rear pinned flush at Y = +0.205 m
     pedestal_profile = [
-        (0.052, 0.780, 0.246, 0.081, 0.080, 0.022),  # tucked cleanly over recessed dark shadow toe-kick
-        (0.068, 0.820, 0.268, 0.070, 0.086, 0.022),  # soft bottom edge roll
-        (0.105, 0.832, 0.274, 0.067, 0.088, 0.022),
-        (0.155, 0.806, 0.258, 0.075, 0.085, 0.022),  # graceful inward hourglass taper
-        (0.215, 0.828, 0.276, 0.066, 0.088, 0.022),
-        (0.278, 0.888, 0.324, 0.042, 0.098, 0.024),  # sweeping cantilevered forward flare
-        (0.335, 0.958, 0.376, 0.016, 0.108, 0.024),
-        (0.376, 1.006, 0.410, -0.001, 0.114, 0.024),
-        (0.398, 1.024, 0.422, -0.007, 0.116, 0.024), # seamless structural junction into cantilevered seat underside
+        (0.038, 0.840, 0.318, 0.038, 0.130, 0.034, 0.204),  # crisp lower edge wrapping cleanly over dark plinth
+        (0.052, 0.858, 0.330, 0.039, 0.134, 0.035, 0.205),  # soft lower fillet roll
+        (0.105, 0.866, 0.336, 0.040, 0.136, 0.036, 0.205),  # slim tapered lower barrel (heel clearance)
+        (0.165, 0.884, 0.350, 0.042, 0.142, 0.038, 0.205),  # smooth transition out of hourglass taper
+        (0.225, 0.932, 0.388, 0.046, 0.154, 0.042, 0.205),  # sweeping organic forward & lateral flare
+        (0.285, 0.996, 0.434, 0.050, 0.166, 0.046, 0.205),  # swelling glossy fiberglass belly
+        (0.335, 1.044, 0.470, 0.053, 0.174, 0.050, 0.205),  # approaching plump upper seat shoulder
+        (0.368, 1.060, 0.480, 0.054, 0.178, 0.052, 0.205),  # peak rounded shoulder lip (1.06m W x 0.48m D)
+        (0.392, 1.052, 0.474, 0.053, 0.176, 0.050, 0.205),  # upper bullnose rounding smoothly inward
+        (0.408, 1.028, 0.456, 0.051, 0.170, 0.046, 0.204),  # outer glossy white top bezel shoulder
+        (0.413, 1.000, 0.436, 0.048, 0.162, 0.040, 0.194),  # crisp ~2.5cm glossy white rim framing cushion
+        (0.405, 0.978, 0.418, 0.046, 0.154, 0.036, 0.186),  # recessed seat pan pocket anchoring red cushion
     ]
     pedestal_rings = []
-    for pz, sw, sd, yc, rf, rb in pedestal_profile:
-        pts2 = rounded_rect_2d(sw, sd, rf, rb, segs_corner=12)
-        pedestal_rings.append([(px, py + yc, pz) for (px, py) in pts2])
+    for pz, sw, sd, pinch, rf, rb, yb in pedestal_profile:
+        pts2 = peanut_contour_2d(sw, sd, pinch, rf, rb, yb, segs_corner=7, front_segs=10)
+        pedestal_rings.append([(px, py, pz) for (px, py) in pts2])
     add_loft(white, pedestal_rings, closed_u=True, cap_start=True, cap_end=True)
 
-    # 3. Seamless PURE GLOSSY WHITE curved ergonomic seat + integrated sculpted backrest fiberglass monocoque
-    # Closed (y, z) ergonomic shell section: waterfall front lip (-Y), gentle seat scoop, sweeping lumbar backrest (+Y)
-    shell_yz = [
-        (-0.172, 0.384),  # underside front tuck meeting pedestal flare
-        (-0.216, 0.396),  # lower waterfall bullnose curve
-        (-0.232, 0.418),  # front waterfall bullnose apex
-        (-0.218, 0.440),  # upper front thigh roll
-        (-0.172, 0.449),  # front ergonomic seat crest
-        (-0.085, 0.439),  # gentle contoured seat pan scoop
-        (0.015, 0.436),   # rear seat pocket
-        (0.082, 0.452),   # smooth concave lumbar transition cove
-        (0.122, 0.494),   # lower sculpted backrest curve
-        (0.144, 0.562),   # mid sculpted backrest
-        (0.155, 0.638),   # upper sculpted backrest sweep
-        (0.166, 0.680),   # backrest upper shoulder roll
-        (0.184, 0.692),   # top rolled fiberglass crest
-        (0.200, 0.680),   # rear top chamfer flush to pillar
-        (0.205, 0.560),   # flat rear face flush against red mosaic pillar
-        (0.205, 0.402),   # lower rear face flush against pillar
-        (0.190, 0.384),   # underside rear return
+    # 3. Rounded glossy CRIMSON-RED padded vinyl seat cushion (~4.5cm thick: Z = 0.404..0.449 m, MTR_BenchCushion)
+    # Centered smoothly on peanut seat (outer Y in [-0.243, +0.193], center Y = -0.025) with concentric domed crown
+    cushion_profile = [
+        (0.404, 0.986, 0.422, 0.046, 0.156, 0.038, 0.189),  # cushion base seated cleanly in white shell pocket
+        (0.417, 1.004, 0.436, 0.047, 0.160, 0.040, 0.193),  # plump rounded vinyl side welt (2.5cm inside white lip)
+        (0.431, 0.992, 0.426, 0.046, 0.156, 0.038, 0.189),  # soft rounded upper cushion roll
+        (0.441, 0.936, 0.382, 0.040, 0.138, 0.032, 0.166),  # pillowed outer crown ring
+        (0.446, 0.780, 0.270, 0.026, 0.095, 0.024, 0.110),  # smooth mid-crown ring
+        (0.449, 0.480, 0.110, 0.008, 0.042, 0.015, 0.030),  # gentle domed vinyl pillow crown
     ]
-    # Compute section centroid (keeping back plane pinned near Y = +0.205 while pillowing outer end-caps smoothly)
-    cy = sum(p[0] for p in shell_yz) / len(shell_yz)
-    cz = sum(p[1] for p in shell_yz) / len(shell_yz)
-
-    # X slices from -0.530 to +0.530 (1.06 m wide: matches 1.06 m shadow & 1.15 m pillar face, clears adjacent railing)
-    x_slices = [
-        (-0.530, 0.78, 0.008),
-        (-0.522, 0.90, 0.004),
-        (-0.506, 0.965, 0.001),
-        (-0.476, 0.995, 0.000),
-        (-0.420, 1.000, 0.000),
-        (0.000, 1.000, 0.000),
-        (0.420, 1.000, 0.000),
-        (0.476, 0.995, 0.000),
-        (0.506, 0.965, 0.001),
-        (0.522, 0.90, 0.004),
-        (0.530, 0.78, 0.008),
-    ]
-    seat_rings = []
-    for sx, scale_yz, z_lift in x_slices:
-        ring = []
-        for py, pz in shell_yz:
-            # Softly round outer fiberglass cheeks while keeping back mounting line cleanly tucked toward the pillar
-            ny = cy + (py - cy) * scale_yz
-            if py > 0.195:
-                ny = min(0.205, ny + (0.205 - ny) * 0.65)
-            nz = cz + (pz - cz) * scale_yz + z_lift
-            ring.append((sx, ny, nz))
-        seat_rings.append(ring)
-    add_loft(white, seat_rings, closed_u=True, cap_start=True, cap_end=True)
+    cushion_rings = []
+    for pz, sw, sd, pinch, rf, rb, yb in cushion_profile:
+        pts2 = peanut_contour_2d(sw, sd, pinch, rf, rb, yb, segs_corner=7, front_segs=10)
+        cushion_rings.append([(px, py, pz) for (px, py) in pts2])
+    add_loft(cushion, cushion_rings, closed_u=True, cap_start=True, cap_end=True)
 
     return ab
 
@@ -1262,70 +1271,88 @@ def build_pid_monitor():
 
 
 # --------------------------------------------------------------------- 7. Authentic Mong Kok Rado-Style Hanging Platform Clock
-# Grounded 1:1 in ref_rado_clock.jpg & ref_mok_2024_2.jpg:
-# - Sleek rounded-corner brushed-stainless rectangular shell (0.42m W x 0.50m H x 0.13m D) with integrated upper dark nameplate band
-# - Recessed stark matte-black square dial behind clear specular glass (MTR_BalustradeGlass)
-# - ALL 60 crisp radial white minute & hour ticks (double-bar at 12, bold bars at 3/6/9, medium bars at remaining hours, 48 thin minute ticks, ZERO numerals!)
-# - Straight crisp white baton hour & minute hands + central brushed boss + ceiling suspension stem
+# Grounded 1:1 in 1080p Mong Kok platform frames (p_13, p_38, hd_26):
+# - Square dark-charcoal brushed aluminum architectural casing (0.43m W x 0.50m H x 0.135m D)
+# - Clean 0..1 UV-mapped MTR_ClockHeader quad on BOTH front (-Y) and back (+Y) top header bezels
+#   so resources.js can map crisp "RADO / SWITZERLAND" typography directly onto both faces (left-to-right!)
+# - Recessed matte dark-charcoal square dial behind clear specular glass (MTR_BalustradeGlass)
+# - 12 crisp white baton hour ticks (double-bar at 12, bold bars at 3/6/9, clean batons at remaining hours)
+# - Straight crisp white baton hour & minute hands + central pivot cap + ceiling suspension stem
 def build_platform_clock():
     ab = AssetBuilder("MTR_Clock", smooth_angle_deg=38.0)
     black = ab.bm("MTR_AnodizedBlack")
     steel = ab.bm("MTR_Steel")
     dark_steel = ab.bm("MTR_SteelDark")
     dial = ab.bm("MTR_ClockFace")
+    clock_header = ab.bm("MTR_ClockHeader")
     hand = ab.bm("MTR_ClockHand")
-    white_led = ab.bm("MTR_WhiteLED")
     glass = ab.bm("MTR_BalustradeGlass")
 
     w, h, d = 0.43, 0.50, 0.135
-    # 1. Rounded-corner brushed-stainless architectural shell (lofted profile along Y depth for authentic Rado bevel!)
-    shell_xz = rounded_rect_2d(w, h, 0.036, 0.036, segs_corner=5)
-    add_extruded_profile(steel, shell_xz, depth=d, axis="Y", center=(0.0, 0.0, 0.035), bevel=0.012, bevel_segs=2)
+    # 1. Rounded-corner dark-charcoal brushed aluminum architectural shell (p_13, p_38, hd_26)
+    shell_xz = rounded_rect_2d(w, h, 0.032, 0.032, segs_corner=5)
+    add_extruded_profile(dark_steel, shell_xz, depth=d, axis="Y", center=(0.0, 0.0, 0.035), bevel=0.012, bevel_segs=2)
 
-    # Central heavy ceiling suspension mounting stem & ceiling escutcheon plate (matching ref_rado_clock.jpg)
-    add_beveled_box(dark_steel, (0.0, 0.0, 0.295), (0.11, 0.085, 0.036), bevel=0.004, segments=1)
-    add_cylinder(steel, (0.0, 0.0, 0.305), (0.0, 0.0, 0.58), 0.022, segs=14)
+    # Central heavy ceiling suspension mounting stem & ceiling escutcheon plate
+    add_beveled_box(black, (0.0, 0.0, 0.295), (0.11, 0.085, 0.036), bevel=0.004, segments=1)
+    add_cylinder(dark_steel, (0.0, 0.0, 0.305), (0.0, 0.0, 0.58), 0.022, segs=14)
     add_beveled_cylinder(black, (0.0, 0.0, 0.535), (0.0, 0.0, 0.562), 0.056, segs=16, bevel=0.004, bevel_segs=2)
+    add_cylinder(steel, (0.0, 0.0, 0.522), (0.0, 0.0, 0.538), 0.028, segs=6)  # locking hex collar
 
-    dial_cz = -0.005  # square dial centered in lower 0.38m; upper 0.095m holds integrated Rado header strip
+    dial_cz = -0.005  # square dial centered in lower 0.38m; upper 0.095m holds RADO / SWITZERLAND header bezel
+    hdr_hw = 0.177    # 0.354 m wide, aligned crisply with 0.354 m dial width
+    hdr_z0 = 0.186
+    hdr_z1 = 0.262    # 0.076 m tall (~4.66:1 horizontal header ratio matching p_13 / p_38)
     for side in (-1, 1):
         fy = side * (d * 0.5 + 0.002)
-        # Integrated dark header nameplate fascia at top of brushed-steel shell + crisp illuminated Swiss-style horizontal logo accent
-        add_box(dial, (0.0, fy, 0.222), (w - 0.072, 0.006, 0.068))
-        # Crisp luminous white geometric nameplate bar ("RADO" proportions, clean minimalist Swiss styling)
-        for bx, bw in ((-0.078, 0.028), (-0.030, 0.028), (0.022, 0.028), (0.074, 0.032)):
-            add_box(white_led, (bx, fy + side * 0.005, 0.230), (bw, 0.004, 0.020))
-        add_box(white_led, (0.0, fy + side * 0.005, 0.205), (0.125, 0.004, 0.006))
+        # Matte-black outer bezel framing top header and square dial
+        add_box(black, (0.0, fy, 0.224), (0.372, 0.005, 0.086))
+        add_box(dial, (0.0, fy + side * 0.003, 0.224), (0.358, 0.004, 0.078))
 
-        # Recessed matte-black square clock dial plate (0.356m x 0.356m) inside brushed-steel chamfer bezel
-        add_box(dark_steel, (0.0, fy, dial_cz), (0.372, 0.005, 0.372))
+        # Clean 0..1 UV-mapped MTR_ClockHeader quad (left-to-right winding on BOTH front -Y and back +Y!)
+        hdr_y = fy + side * 0.007
+        if side < 0:
+            add_uv_quad(
+                clock_header,
+                (-hdr_hw, hdr_y, hdr_z0),
+                (hdr_hw, hdr_y, hdr_z0),
+                (hdr_hw, hdr_y, hdr_z1),
+                (-hdr_hw, hdr_y, hdr_z1),
+            )
+        else:
+            add_uv_quad(
+                clock_header,
+                (hdr_hw, hdr_y, hdr_z0),
+                (-hdr_hw, hdr_y, hdr_z0),
+                (-hdr_hw, hdr_y, hdr_z1),
+                (hdr_hw, hdr_y, hdr_z1),
+            )
+
+        # Recessed matte-black square clock dial plate (0.354m x 0.354m) inside dark-charcoal chamfer bezel
+        add_box(black, (0.0, fy, dial_cz), (0.372, 0.005, 0.372))
         add_box(dial, (0.0, fy + side * 0.003, dial_cz), (0.354, 0.005, 0.354))
 
-        # ALL 60 crisp radial white minute & hour ticks (ref_rado_clock.jpg: double-bar at 12, bold bars at 3/6/9, zero numerals!)
+        # 12 crisp white radial baton hour ticks (double-bar at 12, bold bars at 3/6/9, clean batons at remaining hours)
         # Right-hand rule around +Y rotates +Z toward +X: (sin(ang), cos(ang)) matches Matrix.Rotation(+ang, 3, "Y")!
-        for tick in range(60):
-            ang = tick * (TAU / 60.0)
+        for hr in range(12):
+            ang = hr * (TAU / 12.0)
             rot_t = Matrix.Rotation(ang, 3, "Y")
-            if tick == 0:
+            if hr == 0:
                 # Iconic bold DOUBLE vertical baton at 12 o'clock
                 for dx in (-0.0085, 0.0085):
-                    add_box(hand, (dx, fy + side * 0.008, dial_cz + 0.136), (0.007, 0.004, 0.034))
-            elif tick % 15 == 0:
+                    add_box(hand, (dx, fy + side * 0.008, dial_cz + 0.136), (0.007, 0.004, 0.036))
+            elif hr % 3 == 0:
                 # Bold cardinal bars at 3, 6, 9 o'clock
                 r = 0.136
-                add_box(hand, (math.sin(ang) * r, fy + side * 0.008, dial_cz + math.cos(ang) * r), (0.009, 0.004, 0.034), rot=rot_t)
-            elif tick % 5 == 0:
-                # Medium hour baton ticks (1, 2, 4, 5, 7, 8, 10, 11)
-                r = 0.138
-                add_box(hand, (math.sin(ang) * r, fy + side * 0.008, dial_cz + math.cos(ang) * r), (0.0065, 0.004, 0.028), rot=rot_t)
+                add_box(hand, (math.sin(ang) * r, fy + side * 0.008, dial_cz + math.cos(ang) * r), (0.0095, 0.004, 0.036), rot=rot_t)
             else:
-                # Crisp slim minute ticks (all 48 intermediate ticks)
-                r = 0.145
-                add_box(hand, (math.sin(ang) * r, fy + side * 0.008, dial_cz + math.cos(ang) * r), (0.0028, 0.004, 0.015), rot=rot_t)
+                # Crisp minimalist white baton hour ticks (1, 2, 4, 5, 7, 8, 10, 11)
+                r = 0.138
+                add_box(hand, (math.sin(ang) * r, fy + side * 0.008, dial_cz + math.cos(ang) * r), (0.007, 0.004, 0.030), rot=rot_t)
 
         # Stark straight white Rado-style baton hour & minute hands pivoted dead-center on boss (10:10 iconic pose on BOTH faces!)
         hr_ang = -side * math.radians(-55.0)
-        hr_len, hr_tail = 0.112, 0.022
+        hr_len, hr_tail = 0.114, 0.022
         hr_mid = hr_len * 0.5 - hr_tail
         add_box(
             hand,
@@ -1334,7 +1361,7 @@ def build_platform_clock():
             rot=Matrix.Rotation(hr_ang, 3, "Y"),
         )
         min_ang = -side * math.radians(60.0)
-        min_len, min_tail = 0.156, 0.026
+        min_len, min_tail = 0.158, 0.026
         min_mid = min_len * 0.5 - min_tail
         add_box(
             hand,
@@ -1731,7 +1758,7 @@ def build_railing_unit():
 
     # 1. Continuous bent-tube outer top frame: left post -> smooth 90° elbow -> top rail -> smooth 90° elbow -> right post
     loop_pts = [(-hx, 0.0, 0.022), (-hx, 0.0, h_cl - bend_r)]
-    n_bend = 12
+    n_bend = 6
     for k in range(1, n_bend + 1):
         ang = math.pi - (k / n_bend) * (math.pi * 0.5)
         loop_pts.append((-hx + bend_r + math.cos(ang) * bend_r, 0.0, h_cl - bend_r + math.sin(ang) * bend_r))
@@ -1739,13 +1766,13 @@ def build_railing_unit():
         ang = math.pi * 0.5 - (k / n_bend) * (math.pi * 0.5)
         loop_pts.append((hx - bend_r + math.cos(ang) * bend_r, 0.0, h_cl - bend_r + math.sin(ang) * bend_r))
     loop_pts.append((hx, 0.0, 0.022))
-    add_curved_tube(chrome, loop_pts, r_main, segs=20, cap_start=True, cap_end=True)
+    add_curved_tube(chrome, loop_pts, r_main, segs=10, cap_start=True, cap_end=True)
 
     # 2. Horizontal stainless rails at Z = 0.22 m and Z = 0.86 m with machined weld sleeve collars at end posts
     z_low = 0.220
     z_high = 0.860
     for rz in (z_low, z_high):
-        add_cylinder(stainless, (-hx + 0.012, 0.0, rz), (hx - 0.012, 0.0, rz), r_sub, segs=16)
+        add_cylinder(stainless, (-hx + 0.012, 0.0, rz), (hx - 0.012, 0.0, rz), r_sub, segs=10)
         for sx in (-1, 1):
             px = sx * hx
             add_beveled_cylinder(
@@ -1753,7 +1780,7 @@ def build_railing_unit():
                 (px - sx * 0.036, 0.0, rz),
                 (px - sx * 0.014, 0.0, rz),
                 r_sub + 0.004,
-                segs=16,
+                segs=10,
                 bevel=0.002,
                 bevel_segs=1,
             )
@@ -1763,22 +1790,22 @@ def build_railing_unit():
     span = 2.0 * hx
     for idx in range(n_pickets):
         px = -hx + (idx + 1) * (span / (n_pickets + 1))
-        add_cylinder(stainless, (px, 0.0, z_low), (px, 0.0, z_high), r_picket, segs=14)
+        add_cylinder(stainless, (px, 0.0, z_low), (px, 0.0, z_high), r_picket, segs=8)
         # Sleek machined stainless weld ferrule collars at both lower & upper rail intersections
-        add_beveled_cylinder(chrome, (px, 0.0, z_low + 0.010), (px, 0.0, z_low + 0.024), r_picket + 0.003, segs=14, bevel=0.0015, bevel_segs=1)
-        add_beveled_cylinder(chrome, (px, 0.0, z_high - 0.024), (px, 0.0, z_high - 0.010), r_picket + 0.003, segs=14, bevel=0.0015, bevel_segs=1)
+        add_cylinder(chrome, (px, 0.0, z_low + 0.010), (px, 0.0, z_low + 0.024), r_picket + 0.003, segs=8)
+        add_cylinder(chrome, (px, 0.0, z_high - 0.024), (px, 0.0, z_high - 0.010), r_picket + 0.003, segs=8)
 
     # 4. Heavy round bolted stainless base flanges (r = 0.065 m) + rubber floor gaskets + tapered collars + 4 hex bolts
     r_flange = 0.065
     for px in (-hx, hx):
-        add_cylinder(rubber, (px, 0.0, 0.000), (px, 0.0, 0.006), r_flange + 0.002, segs=24)
-        add_beveled_cylinder(chrome, (px, 0.0, 0.006), (px, 0.0, 0.022), r_flange, segs=24, bevel=0.004, bevel_segs=2)
-        add_cylinder(chrome, (px, 0.0, 0.020), (px, 0.0, 0.058), 0.036, 0.026, segs=20)
+        add_cylinder(rubber, (px, 0.0, 0.000), (px, 0.0, 0.006), r_flange + 0.002, segs=12)
+        add_beveled_cylinder(chrome, (px, 0.0, 0.006), (px, 0.0, 0.022), r_flange, segs=12, bevel=0.004, bevel_segs=1)
+        add_cylinder(chrome, (px, 0.0, 0.020), (px, 0.0, 0.058), 0.036, 0.026, segs=10)
         for bi in range(4):
             ba = bi * (TAU / 4.0) + math.pi * 0.25
             bx = px + math.cos(ba) * 0.047
             by = math.sin(ba) * 0.047
-            add_cylinder(chrome, (bx, by, 0.022), (bx, by, 0.025), 0.010, segs=12)     # stainless washer
+            add_cylinder(chrome, (bx, by, 0.022), (bx, by, 0.025), 0.010, segs=6)     # stainless washer
             add_cylinder(dark_steel, (bx, by, 0.025), (bx, by, 0.035), 0.0075, segs=6) # hex anchor bolt cap
 
     return ab
@@ -1801,13 +1828,13 @@ def build_cctv_dome():
         (0.075, -0.052),
         (0.073, -0.044),
     ]
-    add_lathe(white, housing_prof, center=(0.0, 0.0, 0.0), segs=24, cap_bottom=False, cap_top=True)
+    add_lathe(white, housing_prof, center=(0.0, 0.0, 0.0), segs=14, cap_bottom=False, cap_top=True)
     # Dark interior gimbal trim collar + lens silhouette inside dome
-    add_cylinder(dark, (0.0, 0.0, -0.036), (0.0, 0.0, -0.056), 0.074, 0.072, segs=20)
+    add_cylinder(dark, (0.0, 0.0, -0.036), (0.0, 0.0, -0.056), 0.074, 0.072, segs=12)
     rot_cam = Matrix.Rotation(math.radians(32), 3, "X")
     add_beveled_box(dark, (0.0, -0.015, -0.072), (0.040, 0.045, 0.040), bevel=0.008, segments=1, rot=rot_cam)
     # Silky-smooth smoked acrylic hemisphere
-    bmesh.ops.create_uvsphere(dome, u_segments=24, v_segments=12, radius=0.074, matrix=Matrix.Translation((0.0, 0.0, -0.050)))
+    bmesh.ops.create_uvsphere(dome, u_segments=14, v_segments=8, radius=0.074, matrix=Matrix.Translation((0.0, 0.0, -0.050)))
 
     return ab
 
@@ -2180,6 +2207,280 @@ def build_ceiling_monitor():
     return ab
 
 
+# --------------------------------------------------------------------- 16. Train Captain Platform CCTV Monitor Hoods
+# Grounded 1:1 in 1080p Mong Kok platform end frames (p_41b, p_42, hd_24, hd_25):
+# - Twin side-by-side angled matte-black trapezoidal OPO CCTV monitor hoods suspended on twin ceiling drop pipes
+# - Origin (0,0,0) at ceiling flange plane (Z = 0.000 m), hanging downward to Z = -0.65 m; screens face -Y (Three.js +Z)
+#   pitched downward 28 deg toward the approaching train cab window
+# - Beveled matte-black trapezoidal anti-glare visors, tapered rear housings, subtle recessed dark-grey CCTV screen glass
+#   (MTR_CCTVScreen, 0..1 UVs), upper junction box, horizontal cross-bar, side tilt trunnions & bolted ceiling flanges
+def build_driver_cctv():
+    ab = AssetBuilder("MTR_Driver_CCTV", smooth_angle_deg=36.0)
+    black = ab.bm("MTR_AnodizedBlack")
+    dark_steel = ab.bm("MTR_SteelDark")
+    screen = ab.bm("MTR_CCTVScreen")
+
+    # 1. Twin bolted matte-black circular ceiling escutcheon flanges & vertical steel drop pipes (Z = +0.05..-0.215 m)
+    for rx in (-0.28, 0.28):
+        # Ceiling plenum anchor stub above Z = 0.000
+        add_cylinder(dark_steel, (rx, 0.0, 0.000), (rx, 0.0, 0.050), 0.022, segs=14)
+        # Circular ceiling flange plate flush at Z = 0.000
+        add_beveled_cylinder(black, (rx, 0.0, -0.016), (rx, 0.0, 0.000), 0.068, segs=20, bevel=0.003, bevel_segs=2)
+        for bi in range(4):
+            ba = bi * (TAU / 4.0) + math.pi * 0.25
+            bx = rx + math.cos(ba) * 0.048
+            by = math.sin(ba) * 0.048
+            add_cylinder(dark_steel, (bx, by, -0.022), (bx, by, -0.014), 0.0065, segs=6)
+        # Upper & lower pipe locking collars + main steel drop pipe
+        add_beveled_cylinder(black, (rx, 0.0, -0.038), (rx, 0.0, -0.014), 0.030, segs=14, bevel=0.002, bevel_segs=1)
+        add_cylinder(dark_steel, (rx, 0.0, -0.215), (rx, 0.0, -0.014), 0.022, segs=14)
+        add_beveled_cylinder(black, (rx, 0.0, -0.195), (rx, 0.0, -0.172), 0.031, segs=14, bevel=0.002, bevel_segs=1)
+
+    # 2. Horizontal steel mounting cross-bar & upper central video/power junction housing (matching hd_25 silhouette)
+    add_beveled_box(dark_steel, (0.0, 0.0, -0.205), (0.88, 0.056, 0.056), bevel=0.005, segments=2)
+    add_beveled_box(black, (0.0, 0.030, -0.125), (0.36, 0.210, 0.140), bevel=0.008, segments=2)
+    # Slim cable conduits running cleanly from junction box into top of cross-bar
+    for cx in (-0.11, 0.11):
+        add_cylinder(dark_steel, (cx, 0.010, -0.200), (cx, 0.010, -0.125), 0.012, segs=10)
+
+    # 3. Twin side-by-side angled matte-black trapezoidal CCTV monitor hoods (pitched 28 deg downward toward -Y)
+    rot_tilt = Matrix.Rotation(math.radians(28.0), 3, "X")
+    for mx in (-0.235, 0.235):
+        pivot = Vector((mx, 0.0, -0.435))
+
+        def to_w(lx, ly, lz):
+            return pivot + rot_tilt @ Vector((lx, ly, lz))
+
+        # Side steel tilt trunnion bracket arms hanging from cross-bar to monitor pivot cheeks
+        for sx in (-1, 1):
+            arm_x = mx + sx * 0.216
+            add_beveled_box(dark_steel, (arm_x, 0.0, -0.320), (0.014, 0.044, 0.240), bevel=0.002, segments=1)
+            # Heavy hex tilt-lock pivot boss on outer monitor cheeks
+            add_beveled_cylinder(
+                dark_steel,
+                (mx + sx * 0.205, 0.0, -0.435),
+                (mx + sx * 0.230, 0.0, -0.435),
+                0.022,
+                segs=14,
+                bevel=0.003,
+                bevel_segs=1,
+            )
+            add_cylinder(black, (mx + sx * 0.228, 0.0, -0.435), (mx + sx * 0.238, 0.0, -0.435), 0.012, segs=6)
+
+        # 3A. Tapered matte-black industrial rear monitor chassis (lofted smoothly from front bezel to narrower rear)
+        rear_rings = []
+        for ly, rw, rh in (
+            (-0.095, 0.412, 0.320),  # front cabinet plane
+            (-0.088, 0.416, 0.324),  # crisp front cabinet chamfer
+            (-0.015, 0.416, 0.324),  # mid trunnion body
+            (0.145, 0.326, 0.242),   # tapered rear CRT/LCD enclosure
+            (0.165, 0.300, 0.218),   # beveled rear cover plate
+        ):
+            hrw, hrh = rw * 0.5, rh * 0.5
+            rear_rings.append([
+                to_w(-hrw, ly, -hrh),
+                to_w(hrw, ly, -hrh),
+                to_w(hrw, ly, hrh),
+                to_w(-hrw, ly, hrh),
+            ])
+        add_loft(black, rear_rings, closed_u=True, cap_start=True, cap_end=True)
+
+        # Rear ventilation louver fins (MTR_SteelDark) on tapered back cover
+        for vz in (-0.060, -0.020, 0.020, 0.060):
+            add_box(dark_steel, to_w(0.0, 0.168, vz), (0.210, 0.008, 0.014), rot=rot_tilt)
+
+        # 3B. Deep beveled trapezoidal anti-glare visor hood (iconic sharp angled silhouette in p_41b, p_42, hd_25!)
+        # Top overhanging sun-visor roof plate (extends 0.19m forward past screen!)
+        add_beveled_box(black, to_w(0.0, -0.188, 0.154), (0.416, 0.194, 0.016), bevel=0.003, segments=1, rot=rot_tilt)
+        # Bottom chin lip strictly between side cheeks
+        add_beveled_box(black, to_w(0.0, -0.124, -0.153), (0.384, 0.064, 0.014), bevel=0.003, segments=1, rot=rot_tilt)
+        # Left & right trapezoidal angled side visor cheeks (deep at top -0.285, slanting back to -0.156 at bottom)
+        cheek_poly_yz = [
+            (-0.092, -0.160),
+            (-0.156, -0.160),
+            (-0.285, 0.148),
+            (-0.092, 0.148),
+        ]
+        for sx in (-1, 1):
+            x_in = sx * 0.192
+            x_out = sx * 0.208
+            r_in = [to_w(x_in, py, pz) for (py, pz) in cheek_poly_yz]
+            r_out = [to_w(x_out, py, pz) for (py, pz) in cheek_poly_yz]
+            add_loft(black, [r_in, r_out], closed_u=True, cap_start=True, cap_end=True)
+
+        # 3C. Recessed dark-steel inner display bezel framing the 4:3 CCTV monitor glass
+        add_box(dark_steel, to_w(0.0, -0.099, 0.137), (0.382, 0.010, 0.018), rot=rot_tilt)
+        add_box(dark_steel, to_w(0.0, -0.099, -0.137), (0.382, 0.010, 0.018), rot=rot_tilt)
+        for sx in (-1, 1):
+            add_box(dark_steel, to_w(sx * 0.182, -0.099, 0.0), (0.018, 0.010, 0.256), rot=rot_tilt)
+
+        # 3D. Recessed dark-grey reflective CCTV screen glass (0..1 UV-mapped MTR_CCTVScreen facing forward & 28 deg down!)
+        sw_h, sh_h = 0.172, 0.128
+        sy_scr = -0.104
+        add_uv_quad(
+            screen,
+            to_w(-sw_h, sy_scr, -sh_h),
+            to_w(sw_h, sy_scr, -sh_h),
+            to_w(sw_h, sy_scr, sh_h),
+            to_w(-sw_h, sy_scr, sh_h),
+        )
+
+    return ab
+
+
+# --------------------------------------------------------------------- 17. Wall-Hugging 3-Stream Brushed-Stainless MTR Recycling Bin
+# Grounded 1:1 in 1080p Mong Kok platform frames (p_32, p_44):
+# - Rectangular wall-hugging brushed-stainless steel cabinet (1.04m W x 0.38m D x 0.86m H)
+# - Slanted anti-litter top hood sloping cleanly from 0.785m (front -Y) to 0.860m (back +Y)
+# - 3 recessed dark chute openings on slanted hood (Paper slot, Plastics bottle hole, Metals can hole)
+# - Recessed matte-black base toe-kick plinth + front horizontal panel seam + cam lock
+# - 3 crisp front white sorting plaques with color-coded circular HK EPD sorting badges
+#   (Blue Paper, Amber Plastics, Brown Metals/Aluminum) and raised white recycling pictograms!
+def build_recycling_bin():
+    ab = AssetBuilder("MTR_Recycling_Bin", smooth_angle_deg=42.0)
+    steel = ab.bm("MTR_Steel")
+    dark_steel = ab.bm("MTR_SteelDark")
+    black = ab.bm("MTR_AnodizedBlack")
+    rubber = ab.bm("MTR_RubberBlack")
+    white = ab.bm("MTR_FasciaWhite")
+    blue = ab.bm("MTR_RecycleBlue")
+    amber = ab.bm("MTR_RecycleAmber")
+    brown = ab.bm("MTR_RecycleBrown")
+
+    w, d = 1.04, 0.38
+    z_front_top = 0.785
+    z_back_top = 0.860
+    slope = math.atan2(z_back_top - z_front_top, d)
+    rot_hood = Matrix.Rotation(slope, 3, "X")  # tilts local +Z forward toward -Y to match hood normal!
+
+    def z_top(py):
+        return z_front_top + ((py + d * 0.5) / d) * (z_back_top - z_front_top)
+
+    # 1. Recessed matte-black base toe-kick plinth & floor rubber bumper strip (Z = 0.000..0.070 m)
+    add_beveled_box(rubber, (0.0, 0.0, 0.006), (w - 0.036, d - 0.036, 0.012), bevel=0.003, segments=1)
+    add_beveled_box(black, (0.0, 0.0, 0.040), (w - 0.044, d - 0.044, 0.060), bevel=0.005, segments=2)
+
+    # 2. Monolithic brushed-stainless rectangular body with rounded vertical corners & recessed slanted top hood well
+    body_rings = []
+    # (width, depth, corner_r, z_fn)
+    body_specs = [
+        (w - 0.012, d - 0.012, 0.018, lambda py: 0.066),
+        (w, d, 0.020, lambda py: 0.076),
+        (w, d, 0.020, lambda py: z_top(py) - 0.010),
+        (w - 0.016, d - 0.016, 0.016, lambda py: z_top(py)),          # crisp beveled top hood rim (front 0.785, back 0.860)
+        (w - 0.056, d - 0.056, 0.012, lambda py: z_top(py) - 0.006),  # inner slanted rim shoulder
+        (w - 0.064, d - 0.064, 0.010, lambda py: z_top(py) - 0.038),  # recessed stainless top tray well
+    ]
+    for bw, bd, br, zfn in body_specs:
+        pts2 = rounded_rect_2d(bw, bd, br, br, segs_corner=4)
+        body_rings.append([(px, py, zfn(py)) for (px, py) in pts2])
+    add_loft(steel, body_rings, closed_u=True, cap_start=True, cap_end=True)
+
+    # Slanted brushed-stainless bay divider ribs across the recessed hood well framing the 3 separate streams
+    hood_y = -0.005
+    hood_z = z_top(hood_y) - 0.016
+    for dx_div in (-0.173, 0.173):
+        add_beveled_box(steel, (dx_div, hood_y, hood_z), (0.022, d - 0.066, 0.032), bevel=0.003, segments=1, rot=rot_hood)
+
+    # 3. 3 Recessed dark chute openings on the slanted top hood (Paper slot, Plastics bottle, Metals can)
+    hood_n = (rot_hood @ Vector((0.0, 0.0, 1.0))).normalized()
+    stream_specs = [
+        (-0.340, "paper", blue),
+        (0.000, "plastics", amber),
+        (0.340, "metals", brown),
+    ]
+    for bx, kind, col_bm in stream_specs:
+        chute_ctr = Vector((bx, -0.010, z_top(-0.010) - 0.012))
+        # Dark anodized perimeter chute bezel plate seated cleanly inside the recessed stainless well
+        add_beveled_box(black, chute_ctr, (0.285, 0.250, 0.024), bevel=0.004, segments=2, rot=rot_hood)
+        # Subtle stream color-coded identification bar along front edge of each slanted top chute bezel
+        front_bar_pos = chute_ctr + rot_hood @ Vector((0.0, -0.106, 0.014))
+        add_beveled_box(col_bm, front_bar_pos, (0.210, 0.016, 0.006), bevel=0.001, segments=1, rot=rot_hood)
+
+        if kind == "paper":
+            # Wide horizontal HK EPD paper slot collar + deep recessed matte-black disposal throat
+            for sy_lip in (-0.044, 0.044):
+                add_beveled_box(dark_steel, chute_ctr + rot_hood @ Vector((0.0, sy_lip, 0.015)), (0.236, 0.016, 0.010), bevel=0.002, segments=1, rot=rot_hood)
+            for sx_lip in (-0.110, 0.110):
+                add_beveled_box(dark_steel, chute_ctr + rot_hood @ Vector((sx_lip, 0.0, 0.015)), (0.016, 0.072, 0.010), bevel=0.002, segments=1, rot=rot_hood)
+            add_box(rubber, chute_ctr + hood_n * 0.014, (0.204, 0.070, 0.006), rot=rot_hood)
+        elif kind == "plastics":
+            # Circular/beveled bottle chute collar + deep matte-black throat (Ø 0.130 m)
+            ring_orig = chute_ctr + hood_n * 0.012
+            collar_prof = [
+                (0.064, 0.000),
+                (0.078, 0.000),
+                (0.078, 0.008),
+                (0.068, 0.012),
+                (0.062, 0.008),
+            ]
+            add_annular_ring(dark_steel, ring_orig, rot_hood, collar_prof, segs=24)
+            add_cylinder(rubber, ring_orig + hood_n * 0.001, ring_orig + hood_n * 0.006, 0.063, segs=22)
+        else:
+            # Circular aluminum can chute collar + deep matte-black throat (Ø 0.114 m)
+            ring_orig = chute_ctr + hood_n * 0.012
+            collar_prof = [
+                (0.056, 0.000),
+                (0.070, 0.000),
+                (0.070, 0.008),
+                (0.060, 0.012),
+                (0.054, 0.008),
+            ]
+            add_annular_ring(dark_steel, ring_orig, rot_hood, collar_prof, segs=24)
+            add_cylinder(rubber, ring_orig + hood_n * 0.001, ring_orig + hood_n * 0.006, 0.055, segs=22)
+
+    # 4. Crisp architectural front panel seams (horizontal door seam + subtle bay grooves + cam lock, p_44!)
+    front_y = -d * 0.5
+    add_box(dark_steel, (0.0, front_y - 0.001, 0.355), (w - 0.036, 0.004, 0.007))
+    for gx in (-0.173, 0.173):
+        add_box(dark_steel, (gx, front_y - 0.001, 0.562), (0.005, 0.004, 0.390))
+    # Brushed-steel quarter-turn service cam lock near upper-right front corner
+    add_beveled_cylinder(dark_steel, (0.468, front_y, 0.728), (0.468, front_y - 0.008, 0.728), 0.011, segs=14, bevel=0.002, bevel_segs=1)
+    add_box(black, (0.468, front_y - 0.009, 0.728), (0.003, 0.003, 0.011))
+
+    # 5. 3 Front White Sorting Plaques with Color-Coded Circular HK EPD Sorting Badges & White Icons (p_32, p_44!)
+    for bx, kind, col_bm in stream_specs:
+        # Rounded white enamel plaque backing cleanly proud of brushed-stainless door
+        add_beveled_box(white, (bx, front_y - 0.003, 0.568), (0.192, 0.006, 0.214), bevel=0.003, segments=1)
+        # Vivid color-coded circular sorting disc (Blue Paper / Amber Plastics / Brown Metals)
+        badge_cz = 0.594
+        add_beveled_cylinder(
+            col_bm,
+            (bx, front_y - 0.005, badge_cz),
+            (bx, front_y - 0.010, badge_cz),
+            0.058,
+            segs=24,
+            bevel=0.002,
+            bevel_segs=1,
+        )
+        # Clean color-coded bilingual label bar below circle + subtle white caption bar
+        add_beveled_box(col_bm, (bx, front_y - 0.007, 0.496), (0.144, 0.004, 0.028), bevel=0.001, segments=1)
+        add_box(white, (bx, front_y - 0.010, 0.496), (0.092, 0.002, 0.008))
+
+        # Crisp raised white sculptural recycling pictogram centered on each circular badge (Y = front_y - 0.012)
+        iy = front_y - 0.012
+        if kind == "paper":
+            # Crisp white sheet of paper with subtle page-fold corner accent
+            add_box(white, (bx - 0.004, iy, badge_cz - 0.002), (0.044, 0.004, 0.058))
+            add_box(col_bm, (bx - 0.004, iy - 0.002, badge_cz + 0.012), (0.028, 0.003, 0.004))
+            add_box(col_bm, (bx - 0.004, iy - 0.002, badge_cz), (0.028, 0.003, 0.004))
+            add_box(col_bm, (bx - 0.004, iy - 0.002, badge_cz - 0.012), (0.022, 0.003, 0.004))
+        elif kind == "plastics":
+            # Crisp white PET plastic bottle silhouette (body + shoulder taper + neck + cap)
+            add_box(white, (bx, iy, badge_cz - 0.011), (0.028, 0.004, 0.044))
+            add_box(white, (bx, iy, badge_cz + 0.015), (0.020, 0.004, 0.012))
+            add_box(white, (bx, iy, badge_cz + 0.024), (0.011, 0.004, 0.010))
+            add_box(white, (bx, iy, badge_cz + 0.031), (0.015, 0.004, 0.006))
+        else:
+            # Crisp white aluminum beverage can silhouette (cylindrical body + rim bands)
+            add_box(white, (bx, iy, badge_cz - 0.002), (0.032, 0.004, 0.052))
+            add_box(white, (bx, iy, badge_cz + 0.027), (0.024, 0.004, 0.006))
+            add_box(white, (bx, iy, badge_cz - 0.030), (0.024, 0.004, 0.005))
+            add_box(col_bm, (bx, iy - 0.002, badge_cz + 0.004), (0.022, 0.003, 0.006))
+
+    return ab
+
+
 def export_hierarchy(root, filepath):
     bpy.ops.object.select_all(action="DESELECT")
     stack = [root]
@@ -2236,7 +2537,13 @@ def main():
         ("mtr-trash-bin.glb", build_trash_bin, (37.0, 0.0, 0.0)),
         ("mtr-starburst-relief.glb", build_starburst_relief, (41.0, 0.0, 1.5)),
         ("mtr-ceiling-monitor.glb", build_ceiling_monitor, (45.0, 0.0, 1.5)),
+        ("mtr-driver-cctv.glb", build_driver_cctv, (48.0, 0.0, 2.2)),
+        ("mtr-recycling-bin.glb", build_recycling_bin, (51.0, 0.0, 0.0)),
     ]
+
+    if args.only:
+        only_set = set(args.only)
+        specs = [s for s in specs if s[0] in only_set]
 
     report = {"assets": []}
     total_bytes = 0

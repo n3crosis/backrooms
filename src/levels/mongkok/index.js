@@ -1,5 +1,5 @@
 import { buildMongKokChunk, createMongKokLightingContext } from './chunk.js';
-import { groundHeightAt } from './layout.js';
+import { Y_L2, groundHeightAt } from './layout.js';
 import { applyStationEnvMap, getMongKokMaterials, getMongKokResources, loadMongKokAssets } from './resources.js';
 import { createStationEnvMap, mongKokUniforms } from './shading.js';
 
@@ -23,13 +23,34 @@ function updateMongKok({ sanity, elapsed }) {
     mongKokUniforms.mkUnease.value = sanity >= 50 ? 0 : 1 - sanity / 50;
 }
 
-function renderMongKokPasses(renderer, _scene, _camera, qualitySettings) {
+function updateFloorPropVisibility(scene, camera) {
+    if (!scene || !camera) return;
+    const camY = camera.position.y;
+    const visibility = {
+        L1: camY >= Y_L2 + 1,
+        L3: camY <= Y_L2 + 2.8,
+        L2_OUTER: camY >= 3 && camY <= 10,
+    };
+    for (const rootChild of scene.children) {
+        if (!rootChild.isGroup || rootChild.children.length === 0) continue;
+        for (const item of rootChild.children) {
+            const cf = item.userData?.cullFloor;
+            if (cf && cf in visibility) item.visible = visibility[cf];
+        }
+    }
+}
+
+let envAppliedMode = null;
+
+function renderMongKokPasses(renderer, scene, camera, qualitySettings) {
+    updateFloorPropVisibility(scene, camera);
     const res = getMongKokResources();
     if (!res) return;
     if (qualitySettings?.bloom === false) {
-        if (envAppliedResources === res) {
+        if (envAppliedResources !== res || envAppliedMode !== 'low') {
             applyStationEnvMap(null);
-            envAppliedResources = null;
+            envAppliedResources = res;
+            envAppliedMode = 'low';
         }
         return;
     }
@@ -38,10 +59,12 @@ function renderMongKokPasses(renderer, _scene, _camera, qualitySettings) {
         envTarget = createStationEnvMap(renderer);
         envRenderer = renderer;
         envAppliedResources = null;
+        envAppliedMode = null;
     }
-    if (envAppliedResources !== res) {
+    if (envAppliedResources !== res || envAppliedMode !== 'high') {
         applyStationEnvMap(envTarget.texture);
         envAppliedResources = res;
+        envAppliedMode = 'high';
     }
 }
 

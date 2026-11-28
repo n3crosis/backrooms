@@ -133,6 +133,9 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
     expect(overlapsAnyBlock3D(argyleBlocks, -1.1, Y_L2, 0)).toBe(false);
     expect(overlapsAnyBlock3D(argyleBlocks, 1.1, Y_L2, 0)).toBe(false);
 
+    // Through-car 3-level lift core (cz = -1): L2 opens South (+Z) / L3 opens North (-Z) with clear vestibules and no invented kiosk.
+    assertThroughCarLiftCoreLayout();
+
     // North and South headwalls seal all three levels at the station ends.
     const southBlocks = getCollisionBlocks(0, STATION_MAX_CZ);
     for (const floorY of [Y_L3, Y_L2, Y_L1]) {
@@ -140,6 +143,50 @@ test('Mong Kok 3-level station spawn point and L3/L2/L1 spine walkability across
         expect(overlapsAnyBlock3D(southBlocks, 0, floorY, 10.8)).toBe(true);
     }
 });
+
+function blocksOverlap3D(a, b) {
+    return (
+        Math.abs(a.x - b.x) < (a.sx + b.sx) / 2 - 1e-6 &&
+        Math.abs(a.y - b.y) < (a.sy + b.sy) / 2 - 1e-6 &&
+        Math.abs(a.z - b.z) < (a.sz + b.sz) / 2 - 1e-6
+    );
+}
+
+function assertThroughCarLiftCoreLayout() {
+    const coreBlocks = getCollisionBlocks(0, -1);
+    const platformBlocks = coreBlocks.filter((b) => b.floor !== 'L1');
+    expect(platformBlocks.some((b) => b.kind === 'station_kiosk')).toBe(false);
+
+    // L2 South vestibule (z = +5.85..+9.5) and L3 North vestibule (z = -9.5..-5.85) stay completely clear & walkable.
+    for (const vx of [-1.8, 0, 1.8]) {
+        for (const vz of [6.35, 7.5, 8.5, 9.5]) {
+            expect(overlapsAnyBlock3D(coreBlocks, vx, Y_L2, vz)).toBe(false);
+            expect(overlapsAnyBlock3D(coreBlocks, vx, Y_L3, -vz)).toBe(false);
+        }
+    }
+
+    // L2 North bulkhead has 1 centered air cooler at (0, Y_L2, -6.32); L3 North hall has 2 column-flanking coolers at (±3.3, Y_L3, -8.88).
+    const l2Coolers = coreBlocks.filter((b) => b.floor === 'L2' && b.kind === 'air_cooler');
+    const l3Coolers = coreBlocks.filter((b) => b.floor === 'L3' && b.kind === 'air_cooler');
+    expect(l2Coolers).toHaveLength(1);
+    expect(l2Coolers[0]).toMatchObject({ x: 0, z: -6.32 });
+    expect(l3Coolers).toHaveLength(2);
+    expect(l3Coolers.map((c) => c.x).sort((a, b) => a - b)).toEqual([-3.3, 3.3]);
+    expect(l3Coolers.every((c) => c.z === -8.88)).toBe(true);
+
+    // None of the cz = -1 L2/L3 air coolers overlap pillars, benches, or the grey lift core.
+    for (const cooler of [...l2Coolers, ...l3Coolers]) {
+        const overlapsOther = platformBlocks.some((other) => other !== cooler && blocksOverlap3D(cooler, other));
+        expect(overlapsOther).toBe(false);
+    }
+
+    // Station core Help Point standing spot stays cleanly unobstructed on both L3 and L2.
+    const corePhone = getPhoneSpot(0, -1);
+    const standX = corePhone.x + corePhone.nx * 1.1;
+    const standZ = corePhone.z + corePhone.nz * 1.1;
+    expect(overlapsAnyBlock3D(coreBlocks, standX, Y_L3, standZ)).toBe(false);
+    expect(overlapsAnyBlock3D(coreBlocks, standX, Y_L2, standZ)).toBe(false);
+}
 
 test('3-level vertical circulation smoothly climbs L3 -> L2 -> L1 (and direct L3 -> L1 express!) and opens all 5 L1 Exit Subways (A-E)', () => {
     expect(VERTICAL_LINKS).toHaveLength(14);

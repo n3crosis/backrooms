@@ -32,6 +32,10 @@ export function applyStationEnvMap(envMap) {
     currentEnvMap = envMap;
     for (const material of pbrMaterials) {
         material.envMap = envMap;
+        if (material.isMeshPhysicalMaterial) {
+            material.userData.baseClearcoat ??= material.clearcoat;
+            material.clearcoat = envMap ? material.userData.baseClearcoat : 0;
+        }
         material.needsUpdate = true;
     }
 }
@@ -650,6 +654,34 @@ function createMaterials() {
             }),
         ),
     );
+    const platformExtraSignsTex = loadPbrTex('platform-signs-extra.webp', { repeat: false });
+    const platformExtraSigns = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                map: platformExtraSignsTex,
+                roughness: 0.26,
+                metalness: 0.04,
+                envMapIntensity: 0.44,
+                emissive: 0xffffff,
+                emissiveMap: platformExtraSignsTex,
+                emissiveIntensity: 0.22,
+            }),
+        ),
+    );
+    const platformHdSignsTex = loadPbrTex('platform-signs-hd.webp', { repeat: false });
+    const platformHdSigns = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                map: platformHdSignsTex,
+                roughness: 0.24,
+                metalness: 0.04,
+                envMapIntensity: 0.44,
+                emissive: 0xffffff,
+                emissiveMap: platformHdSignsTex,
+                emissiveIntensity: 0.24,
+            }),
+        ),
+    );
     // Luminous backlit escalator shaft poster lightbox glass (emissiveIntensity: 0.45)
     const escalatorPosters = registerPbrMaterial(
         applyStationSurfaceShading(
@@ -690,6 +722,8 @@ function createMaterials() {
     const phonePlateTex = loadGltfTex('phone-plate.webp');
     const concourseFasciaGltfTex = loadGltfTex('concourse-fascia.webp');
     const platformMicrosignsGltfTex = loadGltfTex('platform-microsigns.webp');
+    const platformExtraSignsGltfTex = loadGltfTex('platform-signs-extra.webp');
+    const platformHdSignsGltfTex = loadGltfTex('platform-signs-hd.webp');
     const pillarPanelsGltfTex = loadGltfTex('pillar-panels.webp');
     const stationLayoutMapGltfTex = loadGltfTex('station-layout-map.webp');
 
@@ -735,6 +769,8 @@ function createMaterials() {
         ticketCanopySign,
         toiletFascia,
         platformMicrosigns,
+        platformExtraSigns,
+        platformHdSigns,
         escalatorPosters,
         trackAds,
     );
@@ -793,6 +829,8 @@ function createMaterials() {
         adGlow: trackAds,
         concourseFascia,
         platformMicrosigns,
+        platformExtraSigns,
+        platformHdSigns,
         escalatorPosters,
         textures: {
             wayfindingTex,
@@ -810,6 +848,10 @@ function createMaterials() {
             concourseFasciaGltfTex,
             platformMicrosignsTex,
             platformMicrosignsGltfTex,
+            platformExtraSignsTex,
+            platformExtraSignsGltfTex,
+            platformHdSignsTex,
+            platformHdSignsGltfTex,
             pillarPanelsGltfTex,
             stationLayoutMapGltfTex,
         },
@@ -1185,6 +1227,7 @@ function preparePsdVariant(source, headerTex, psdGlass, microsignsGltfTex) {
         }),
     );
     const coveMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 1.12, 1.06), fog: false });
+    const doorLedMat = new THREE.MeshBasicMaterial({ color: 0xff6818, fog: false });
     variant.traverse((child) => {
         if (!child.isMesh) return;
         switch (child.material?.name) {
@@ -1207,6 +1250,10 @@ function preparePsdVariant(source, headerTex, psdGlass, microsignsGltfTex) {
                 child.material = coveMat;
                 break;
             }
+            case 'MTR_DoorCloseLED': {
+                child.material = doorLedMat;
+                break;
+            }
             default: {
                 break;
             }
@@ -1215,8 +1262,65 @@ function preparePsdVariant(source, headerTex, psdGlass, microsignsGltfTex) {
     return enhanceGlbMaterials(variant);
 }
 
-function prepareHangingSignVariants(source, wayfindingTex, cols = WAYFINDING_COLS, rows = WAYFINDING_ROWS) {
+const PLATFORM_SOUTH_BACK_UVS = [
+    [0.5, 0, 1, 0.5], // Slot 0 back (P2 Central): arrow RIGHT when facing South
+    [0, 0, 0.5, 0.5], // Slot 1 back (P4 Whampoa): arrow LEFT when facing South
+    [0.5, 0.5, 1, 1], // Slot 2 back (P1 Tsuen Wan): arrow RIGHT when facing South
+    [0, 0.5, 0.5, 1], // Slot 3 back (P3 Tiu Keng Leng): arrow LEFT when facing South
+];
+
+function remapDualSidedSignFace(mesh, frontRect, backRect, frontMat, backMat) {
+    const src = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+    const pos = src.attributes.position;
+    const norm = src.attributes.normal;
+    const uv = src.attributes.uv;
+    if (!pos || !uv) {
+        remapUvRect(mesh, frontRect);
+        mesh.material = frontMat;
+        return;
+    }
+
+    const frontIdx = [];
+    const backIdx = [];
+    for (let i = 0; i < pos.count; i += 3) {
+        const avgZ = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
+        const target = avgZ >= 0 ? frontIdx : backIdx;
+        target.push(i, i + 1, i + 2);
+    }
+
+    const ordered = [...frontIdx, ...backIdx];
+    const newPos = new Float32Array(ordered.length * 3);
+    const newNorm = norm ? new Float32Array(ordered.length * 3) : null;
+    const newUv = new Float32Array(ordered.length * 2);
+    for (let out = 0; out < ordered.length; out++) {
+        const srcI = ordered[out];
+        const [u0, v0, u1, v1] = out < frontIdx.length ? frontRect : backRect;
+        newPos[out * 3] = pos.getX(srcI);
+        newPos[out * 3 + 1] = pos.getY(srcI);
+        newPos[out * 3 + 2] = pos.getZ(srcI);
+        if (newNorm) {
+            newNorm[out * 3] = norm.getX(srcI);
+            newNorm[out * 3 + 1] = norm.getY(srcI);
+            newNorm[out * 3 + 2] = norm.getZ(srcI);
+        }
+        newUv[out * 2] = u0 + uv.getX(srcI) * (u1 - u0);
+        newUv[out * 2 + 1] = v0 + uv.getY(srcI) * (v1 - v0);
+    }
+
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(newPos, 3));
+    if (newNorm) geom.setAttribute('normal', new THREE.BufferAttribute(newNorm, 3));
+    geom.setAttribute('uv', new THREE.BufferAttribute(newUv, 2));
+    geom.addGroup(0, frontIdx.length, 0);
+    geom.addGroup(frontIdx.length, backIdx.length, 1);
+    mesh.geometry = geom;
+    mesh.material = [frontMat, backMat];
+}
+
+function prepareHangingSignVariants(source, wayfindingTex, cols = WAYFINDING_COLS, rows = WAYFINDING_ROWS, southTex = null) {
     if (!source) return [];
+    const frontMat = new THREE.MeshBasicMaterial({ map: wayfindingTex, color: 0xf6f8fa });
+    const sharedBackMat = southTex ? new THREE.MeshBasicMaterial({ map: southTex, color: 0xf6f8fa }) : null;
     const variants = [];
     for (let slot = 0; slot < cols * rows; slot++) {
         const col = slot % cols;
@@ -1228,13 +1332,15 @@ function prepareHangingSignVariants(source, wayfindingTex, cols = WAYFINDING_COL
             (row + 1) / rows,
         ];
 
-        const signMat = new THREE.MeshBasicMaterial({ map: wayfindingTex, color: 0xf6f8fa });
+        const backMat = sharedBackMat && slot < PLATFORM_SOUTH_BACK_UVS.length ? sharedBackMat : null;
         const clone = source.clone();
         clone.traverse((child) => {
-            if (!child.isMesh) return;
-            if (child.material?.name === 'MTR_SignFace') {
+            if (!child.isMesh || child.material?.name !== 'MTR_SignFace') return;
+            if (backMat) {
+                remapDualSidedSignFace(child, uvRect, PLATFORM_SOUTH_BACK_UVS[slot], frontMat, backMat);
+            } else {
                 remapUvRect(child, uvRect);
-                child.material = signMat;
+                child.material = frontMat;
             }
         });
         variants.push(enhanceGlbMaterials(clone));
@@ -1242,16 +1348,47 @@ function prepareHangingSignVariants(source, wayfindingTex, cols = WAYFINDING_COL
     return variants;
 }
 
-function preparePidMonitor(source, pidScreenTex) {
+const PID_PLATFORM_UVS = {
+    p1: [0, 0, 0.5, 0.5],
+    p2: [0.5, 0, 1, 0.5],
+    p3: [0, 0.5, 0.5, 1],
+    p4: [0.5, 0.5, 1, 1],
+};
+
+function preparePidVariants(source, pidScreenTex) {
+    if (!source) return {};
+    const screenMat = new THREE.MeshBasicMaterial({ map: pidScreenTex, color: 0xf6f9fc });
+    const variants = {};
+    for (const [key, uvRect] of Object.entries(PID_PLATFORM_UVS)) {
+        const clone = source.clone();
+        clone.traverse((child) => {
+            if (child.isMesh && child.material?.name === 'MTR_ScreenSlot') {
+                remapUvRect(child, uvRect);
+                child.material = screenMat;
+            }
+        });
+        enhanceGlbMaterials(clone);
+        variants[key] = stampPropLighting(clone, 1.04);
+    }
+    return variants;
+}
+
+function prepareClock(source, platformHdSignsGltfTex) {
     if (!source) return null;
     const clone = source.clone();
-    const screenMat = new THREE.MeshBasicMaterial({ map: pidScreenTex, color: 0xf4f9ff });
+    const headerMat = new THREE.MeshBasicMaterial({ map: platformHdSignsGltfTex, color: 0xffffff });
+    const handMat = new THREE.MeshBasicMaterial({ color: 0xf6f6f2 });
     clone.traverse((child) => {
-        if (child.isMesh && child.material?.name === 'MTR_ScreenSlot') {
-            child.material = screenMat;
+        if (!child.isMesh) return;
+        if (child.material?.name === 'MTR_ClockHeader') {
+            remapUvRect(child, [0.375, 0.25, 0.5, 0.28125]);
+            child.material = headerMat;
+        } else if (child.material?.name === 'MTR_ClockHand') {
+            child.material = handMat;
         }
     });
-    return enhanceGlbMaterials(clone);
+    enhanceGlbMaterials(clone);
+    return stampPropLighting(clone, 1.04);
 }
 
 function prepareEmergencyPhone(source, phonePlateTex) {
@@ -1506,6 +1643,8 @@ async function loadAllAssets() {
         'mtr-fire-cabinet.glb',
         'mtr-station-kiosk.glb',
         'mtr-lift-panel.glb',
+        'mtr-driver-cctv.glb',
+        'mtr-recycling-bin.glb',
     ];
     const [
         psdRaw,
@@ -1532,6 +1671,8 @@ async function loadAllAssets() {
         fireCabinetRaw,
         stationKioskRaw,
         liftPanelRaw,
+        driverCctvRaw,
+        recyclingBinRaw,
     ] = await Promise.all(modelFiles.map((file) => loadOptionalGltf(file)));
 
     const {
@@ -1547,6 +1688,8 @@ async function loadAllAssets() {
         phonePlateTex,
         concourseFasciaGltfTex,
         platformMicrosignsGltfTex,
+        platformExtraSignsGltfTex,
+        platformHdSignsGltfTex,
         stationLayoutMapGltfTex,
     } = materials.textures;
 
@@ -1555,6 +1698,13 @@ async function loadAllAssets() {
     const microsignsPlateMat = createLitPlateMat(platformMicrosignsGltfTex, 0.26);
     const guideScreenMat = createLitPlateMat(stationLayoutMapGltfTex, 0.45);
     const liftLedMat = new THREE.MeshBasicMaterial({ color: 0xffb830, fog: false });
+    const extraHangingVariants = prepareHangingSignVariants(hangingSignRaw, platformExtraSignsGltfTex, 2, 4).map((s) =>
+        stampPropLighting(s, 1.04),
+    );
+    const hdHangingVariants = prepareHangingSignVariants(hangingSignRaw, platformHdSignsGltfTex, 2, 4).map((s) =>
+        stampPropLighting(s, 1.04),
+    );
+    const pidMonitors = preparePidVariants(pidRaw, pidScreenTex);
 
     const models = {
         psdRed: stampPropLighting(
@@ -1576,19 +1726,35 @@ async function loadAllAssets() {
         bench: prepareSimpleModel(benchRaw, 1.16),
         escalator: prepareSimpleModel(escalatorRaw, 1.06),
         fareGate: prepareFareGate(fareGateRaw, exitSignsGltfTex),
-        hangingSigns: prepareHangingSignVariants(hangingSignRaw, wayfindingTex).map((s) => stampPropLighting(s, 1.04)),
+        hangingSigns: prepareHangingSignVariants(hangingSignRaw, wayfindingTex, WAYFINDING_COLS, WAYFINDING_ROWS, wayfindingSouthTex).map((s) =>
+            stampPropLighting(s, 1.04),
+        ),
         hangingSignsSouth: prepareHangingSignVariants(hangingSignRaw, wayfindingSouthTex, 2, 2).map((s) =>
             stampPropLighting(s, 1.04),
         ),
+        hangingSignsExtra: {
+            lift: extraHangingVariants[2] || null,
+            liftNoArrow: hdHangingVariants[4] || null,
+            liftUturn: hdHangingVariants[5] || null,
+            upperPlatform: extraHangingVariants[4] || null,
+            lowerPlatform: extraHangingVariants[5] || null,
+            expressConcourse: extraHangingVariants[6] || null,
+            expressConcourseMirrored: hdHangingVariants[6] || null,
+            exitEscStair: extraHangingVariants[7] || null,
+            lowerStairCompact: hdHangingVariants[7] || null,
+        },
         exitSigns: prepareExitSignVariants(hangingSignRaw, exitSignsGltfTex),
-        pidMonitor: stampPropLighting(preparePidMonitor(pidRaw, pidScreenTex), 1.04),
-        clock: prepareSimpleModel(clockRaw, 1.04),
+        pidMonitor: pidMonitors.p2 || null,
+        pidMonitors,
+        clock: prepareClock(clockRaw, platformHdSignsGltfTex),
         airCooler: prepareSimpleModel(airCoolerRaw, 1.05),
         phone: stampPropLighting(prepareEmergencyPhone(phoneRaw, phonePlateTex), 1.1),
         ticketMachine: stampPropLighting(prepareTicketMachine(ticketRaw, ticketKioskTex), 1.06),
         railing: prepareSimpleModel(railingRaw, 1.02),
         cctv: prepareSimpleModel(cctvRaw, 1.02),
+        driverCctv: prepareSimpleModel(driverCctvRaw, 1.04),
         trashBin: prepareSimpleModel(trashBinRaw, 1.06),
+        recyclingBin: prepareSimpleModel(recyclingBinRaw, 1.08),
         starburstRelief: prepareSimpleModel(starburstRaw, 1.04),
         ceilingMonitor: prepareSimpleModel(monitorRaw, 0.96),
         trainCar: prepareTrainCar(trainCarRaw),

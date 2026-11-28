@@ -1,0 +1,712 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; }
+      .zh-med { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 600; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+      .en-reg { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
+      .num { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <linearGradient id="boxBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a222b"/>
+      <stop offset="50%" stop-color="#212c36"/>
+      <stop offset="100%" stop-color="#171f27"/>
+    </linearGradient>
+    <linearGradient id="mtrYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe14a"/>
+      <stop offset="100%" stop-color="#eab712"/>
+    </linearGradient>
+    <linearGradient id="helpHeaderBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5379a4"/>
+      <stop offset="100%" stop-color="#426791"/>
+    </linearGradient>
+    <linearGradient id="gapHeaderBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2d5f99"/>
+      <stop offset="100%" stop-color="#4f84b3"/>
+    </linearGradient>
+    <linearGradient id="silverPlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfe4e8"/>
+      <stop offset="50%" stop-color="#c3cacf"/>
+      <stop offset="100%" stop-color="#a2aab0"/>
+    </linearGradient>
+    <linearGradient id="steelDoor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#90989e"/>
+      <stop offset="48%" stop-color="#b4bcc2"/>
+      <stop offset="100%" stop-color="#8b939a"/>
+    </linearGradient>
+
+    <!-- Reusable MTR corporate emblem -->
+    <g id="mtrEmblem">
+      <circle cx="0" cy="0" r="14" fill="#b41c2b"/>
+      <path d="M-7,-5 C-3,-1 3,-1 7,-5 M-7,5 C-3,1 3,1 7,5 M0,-5 L0,5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Reusable MTR Train Front Pictogram (hd_12, hd_17, p_03) -->
+    <g id="trainIcon">
+      <rect x="-74" y="-108" width="148" height="176" rx="34" fill="#ffffff"/>
+      <rect x="-50" y="-82" width="100" height="66" rx="12" fill="#1a222b"/>
+      <rect x="-24" y="-98" width="48" height="10" rx="4" fill="#1a222b"/>
+      <circle cx="-40" cy="24" r="14" fill="#1a222b"/>
+      <circle cx="40" cy="24" r="14" fill="#1a222b"/>
+      <path d="M-42 68 L-68 108 L-44 108 L-24 68 Z M42 68 L68 108 L44 108 L24 68 Z" fill="#ffffff"/>
+      <rect x="-54" y="84" width="108" height="11" rx="3" fill="#ffffff"/>
+    </g>
+    <!-- Reusable MTR Escalator Icon -->
+    <g id="escIcon">
+      <path d="M-56 46 L-18 46 L38 -24 L62 -24 C74 -24 74 -4 62 -4 L46 -4 L-10 66 L-56 66 C-70 66 -70 46 -56 46 Z" fill="none" stroke="#ffffff" stroke-width="11" stroke-linejoin="round"/>
+      <circle cx="8" cy="-42" r="13" fill="#ffffff"/>
+      <path d="M2 -24 L16 -24 L20 12 L-2 12 Z" fill="#ffffff"/>
+    </g>
+    <!-- Reusable Green EXIT Badge -->
+    <g id="exitBadge">
+      <rect x="-86" y="-110" width="172" height="220" rx="14" fill="#009e54"/>
+      <text x="0" y="8" class="zh" font-size="112" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="0" y="76" class="en" font-size="44" fill="#ffffff" text-anchor="middle">EXIT</text>
+    </g>
+    <!-- Reusable MTR Yellow Lift + Wheelchair Badge (centered at 0,0, 236x336) -->
+    <g id="yellowLiftBadge">
+      <rect x="-118" y="-168" width="236" height="336" rx="22" fill="url(#mtrYellow)"/>
+      <polygon points="-28,-142 -12,-118 -44,-118" fill="#181f27"/>
+      <polygon points="28,-118 44,-142 12,-142" fill="#181f27"/>
+      <rect x="-94" y="-102" width="188" height="244" rx="14" fill="none" stroke="#181f27" stroke-width="14"/>
+      <circle cx="-40" cy="-44" r="18" fill="#181f27"/>
+      <rect x="-60" y="-20" width="40" height="84" rx="10" fill="#181f27"/>
+      <rect x="-54" y="56" width="12" height="58" rx="5" fill="#181f27"/>
+      <rect x="-36" y="56" width="12" height="58" rx="5" fill="#181f27"/>
+      <circle cx="36" cy="-38" r="16" fill="#181f27"/>
+      <path d="M24 -10 L24 52 L64 52 L74 98" fill="none" stroke="#181f27" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="78" r="30" fill="none" stroke="#181f27" stroke-width="12"/>
+    </g>
+    <!-- Reusable Blue Wheelchair Glass-Corner Badge (66x66 centered at 0,0) -->
+    <g id="glassWheelchair">
+      <rect x="-32" y="-32" width="64" height="64" rx="7" fill="#1a63b8" stroke="#e4edf8" stroke-width="2.5"/>
+      <circle cx="-2" cy="-16" r="6" fill="#ffffff"/>
+      <path d="M-4 -7 L-4 7 L11 7 L16 20 L21 18 M-4 -1 L9 -1" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-12 5 A13 13 0 1 0 8 18" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/>
+    </g>
+    <!-- Reusable Crimson 4-Circle Priority Strip Glass-Corner Badge (112x64 centered at 0,0) -->
+    <g id="glassPriorityStrip">
+      <rect x="-54" y="-32" width="108" height="64" rx="7" fill="#b41c28" stroke="#f0d8da" stroke-width="2.2"/>
+      <circle cx="-36" cy="-6" r="10.5" fill="#ffffff"/>
+      <circle cx="-12" cy="-6" r="10.5" fill="#ffffff"/>
+      <circle cx="12" cy="-6" r="10.5" fill="#ffffff"/>
+      <circle cx="36" cy="-6" r="10.5" fill="#ffffff"/>
+      <!-- Tiny dark silhouettes inside the 4 white dots -->
+      <circle cx="-36" cy="-6" r="4" fill="#1c2228"/>
+      <circle cx="-12" cy="-6" r="4" fill="#1c2228"/>
+      <circle cx="12" cy="-6" r="4" fill="#1c2228"/>
+      <circle cx="36" cy="-6" r="4" fill="#1c2228"/>
+      <text x="0" y="22" class="zh" font-size="14" fill="#ffffff" text-anchor="middle">優先候車區</text>
+    </g>
+  </defs>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 0 (y = 0..512): 4 x 512x512 Pillar Posters & Vertical Pier Boards  -->
+  <!-- ====================================================================== -->
+
+  <!-- (0,0): Poster — 隨時為你提供協助 We're here to help (2928 4220 + MTR Mascot 鐵仔 — EXACT p_44!) -->
+  <g transform="translate(0,0)">
+    <rect width="512" height="512" fill="#d8dde2"/>
+    <rect x="12" y="12" width="488" height="488" rx="6" fill="#f5f7f9" stroke="#a6aeb6" stroke-width="6"/>
+    <!-- Authentic curved slate-blue header (p_44) -->
+    <path d="M15 15 L497 15 L497 110 Q256 132 15 110 Z" fill="url(#helpHeaderBlue)"/>
+    <text x="256" y="64" class="zh" font-size="38" fill="#ffffff" text-anchor="middle" letter-spacing="2">隨時為你提供協助</text>
+    <text x="256" y="98" class="en-reg" font-size="22" fill="#dceaf8" text-anchor="middle">We're here to help</text>
+
+    <!-- Contact us through sub-heading -->
+    <text x="256" y="144" class="zh" font-size="22" fill="#4e6176" text-anchor="middle">聯絡我們</text>
+    <text x="256" y="164" class="en-reg" font-size="14.5" fill="#6f8092" text-anchor="middle">Contact us through</text>
+
+    <!-- Row 1: 召援專綫 / 月台值班亭 -->
+    <g transform="translate(52,178)">
+      <rect width="46" height="46" rx="8" fill="#4c6b8c"/>
+      <rect x="10" y="8" width="26" height="30" rx="4" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+      <circle cx="23" cy="19" r="4.5" fill="#ffffff"/>
+      <line x1="15" y1="30" x2="31" y2="30" stroke="#ffffff" stroke-width="2.8"/>
+      <text x="62" y="22" class="zh" font-size="22" fill="#32465c">召援專綫 / 月台值班亭</text>
+      <text x="62" y="41" class="en-reg" font-size="13" fill="#64778c">Help Line / Platform Supervision Booth</text>
+    </g>
+
+    <!-- Row 2: 客務中心 -->
+    <g transform="translate(52,236)">
+      <rect width="46" height="46" rx="8" fill="#4c6b8c"/>
+      <circle cx="18" cy="18" r="6.5" fill="#ffffff"/>
+      <path d="M9 37 C9 28 27 28 27 37" fill="#ffffff"/>
+      <text x="35" y="28" class="en" font-size="22" fill="#ffffff" text-anchor="middle">?</text>
+      <text x="62" y="22" class="zh" font-size="22" fill="#32465c">客務中心</text>
+      <text x="62" y="41" class="en-reg" font-size="13.5" fill="#64778c">Customer Service Centre</text>
+    </g>
+
+    <!-- Row 3: 車站控制室 2928 4220 (Real Mong Kok Station Control Room Phone Number!) -->
+    <g transform="translate(52,294)">
+      <rect width="46" height="46" rx="8" fill="#4c6b8c"/>
+      <path d="M15 13 C13 21 24 33 33 31 L35 26 L29 24 L27 27 C22 25 19 22 17 18 L20 16 L18 9 Z" fill="#ffffff"/>
+      <text x="62" y="21" class="zh" font-size="22" fill="#32465c">車站控制室</text>
+      <text x="62" y="39" class="en-reg" font-size="13.5" fill="#64778c">Station Control Room</text>
+      <text x="62" y="72" class="en" font-size="34" fill="#1e354d" letter-spacing="1.2">2928 4220</text>
+    </g>
+
+    <!-- Bottom-left: Authentic MTR Mascot 鐵仔 (T Chai) giving thumbs up (clear gap below 2928 4220!) -->
+    <g transform="translate(106,466) scale(0.80)">
+      <!-- Rounded white body + 3 hair spikes -->
+      <path d="M-76 38 C-74 -24 -44 -60 0 -64 C-4 -78 2 -88 10 -80 C14 -92 22 -88 22 -72 C32 -80 38 -72 30 -60 C56 -48 72 -14 74 38 Z" fill="#ffffff" stroke="#a8b4c0" stroke-width="3.8"/>
+      <!-- Dark navy face oval -->
+      <rect x="-34" y="-42" width="68" height="56" rx="24" fill="#23334c"/>
+      <!-- Cute white eyes + red round nose + smile -->
+      <circle cx="-13" cy="-16" r="5" fill="#ffffff"/>
+      <circle cx="15" cy="-16" r="5" fill="#ffffff"/>
+      <circle cx="2" cy="-5" r="9.5" fill="#c8202c"/>
+      <path d="M-10 4 Q2 12 14 4" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Crimson MTR collar -->
+      <path d="M-36 18 Q0 30 36 18 L32 30 Q0 40 -32 30 Z" fill="#b81d28"/>
+      <circle cx="0" cy="27" r="6" fill="#ffffff"/>
+      <!-- Cute thumbs-up paw -->
+      <circle cx="62" cy="8" r="14" fill="#ffffff" stroke="#a8b4c0" stroke-width="3.2"/>
+      <rect x="57" y="-12" width="10" height="16" rx="5" fill="#ffffff" stroke="#a8b4c0" stroke-width="2.8"/>
+    </g>
+
+    <!-- Bottom-right tagline & MTR logo -->
+    <text x="358" y="428" class="zh-med" font-size="19" fill="#4f647a" text-anchor="middle">我們關心你的旅程</text>
+    <text x="358" y="450" class="en-reg" font-size="13.5" fill="#6f8092" text-anchor="middle">We care about your journey</text>
+    <use href="#mtrEmblem" transform="translate(412,478) scale(0.75)"/>
+    <text x="428" y="484" class="en" font-size="18" fill="#526274">MTR</text>
+  </g>
+
+  <!-- (512,0): Poster — 緊握扶手 左右企穩 安全要緊 (Blue/Gold Escalator Safety Poster — EXACT p_27 & hd_16!) -->
+  <g transform="translate(512,0)">
+    <rect width="512" height="512" fill="#d8dde2"/>
+    <rect x="12" y="12" width="488" height="488" rx="6" fill="#175ba4" stroke="#a6aeb6" stroke-width="6"/>
+    <!-- Authentic diagonal golden-amber lower half (crop_poster_esc_p27.png) -->
+    <polygon points="15,274 497,208 497,497 15,497" fill="#dfa018"/>
+    <polygon points="15,274 497,208 497,220 15,286" fill="#f7c83e"/>
+
+    <!-- Top-right MTR logo -->
+    <use href="#mtrEmblem" transform="translate(414,44) scale(0.8)"/>
+    <text x="432" y="51" class="en" font-size="19" fill="#ffffff">MTR</text>
+
+    <!-- Left smiling safety ambassador in royal-blue suit giving double thumbs-up -->
+    <g transform="translate(118,162)">
+      <!-- Suit shoulders & jacket -->
+      <path d="M-74 96 C-72 28 -44 10 0 10 C44 10 72 28 74 96 Z" fill="#114084"/>
+      <polygon points="0,14 -16,58 0,72 16,58" fill="#ffffff"/>
+      <polygon points="0,16 -6,58 0,68 6,58" fill="#0d2a5c"/>
+      <!-- Head & cheerful expression -->
+      <circle cx="0" cy="-34" r="36" fill="#f4c49c"/>
+      <path d="M-36 -42 C-34 -78 26 -80 34 -44 C20 -58 -14 -58 -36 -42 Z" fill="#1e242b"/>
+      <circle cx="-11" cy="-36" r="3.5" fill="#1e242b"/>
+      <circle cx="11" cy="-36" r="3.5" fill="#1e242b"/>
+      <path d="M-12 -20 Q0 -8 12 -20" fill="none" stroke="#b5443c" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Double thumbs-up hands -->
+      <circle cx="-46" cy="48" r="15" fill="#f4c49c"/>
+      <rect x="-52" y="24" width="11" height="18" rx="5" fill="#f4c49c"/>
+      <circle cx="48" cy="34" r="15" fill="#f4c49c"/>
+      <rect x="43" y="10" width="11" height="18" rx="5" fill="#f4c49c"/>
+    </g>
+
+    <!-- Right bold stacked white Chinese slogan (p_27!) -->
+    <text x="348" y="114" class="zh" font-size="44" fill="#ffffff" text-anchor="middle" letter-spacing="3">緊握扶手</text>
+    <text x="348" y="164" class="zh" font-size="44" fill="#ffffff" text-anchor="middle" letter-spacing="3">左右企穩</text>
+    <text x="348" y="214" class="zh" font-size="44" fill="#ffe55c" text-anchor="middle" letter-spacing="3">安全要緊</text>
+
+    <!-- Lower golden panel: Front-view escalator with 2 passengers standing safely on BOTH sides -->
+    <g transform="translate(256,374)">
+      <!-- Escalator balustrades & chrome decks -->
+      <path d="M-154 96 L-124 -26 C-118 -46 -84 -46 -78 -26 L-58 96 Z" fill="#2c3540" stroke="#7c8792" stroke-width="5"/>
+      <path d="M154 96 L124 -26 C118 -46 84 -46 78 -26 L58 96 Z" fill="#2c3540" stroke="#7c8792" stroke-width="5"/>
+      <!-- Steps center channel -->
+      <rect x="-66" y="-88" width="132" height="184" fill="#46505a"/>
+      <g stroke="#78838e" stroke-width="3">
+        <line x1="-64" y1="-64" x2="64" y2="-64"/>
+        <line x1="-64" y1="-34" x2="64" y2="-34"/>
+        <line x1="-64" y1="-4" x2="64" y2="-4"/>
+        <line x1="-64" y1="26" x2="64" y2="26"/>
+        <line x1="-64" y1="56" x2="64" y2="56"/>
+      </g>
+      <!-- Left passenger standing firmly holding left handrail -->
+      <circle cx="-30" cy="-76" r="16" fill="#f0c29e"/>
+      <rect x="-48" y="-56" width="36" height="62" rx="10" fill="#5e473a"/>
+      <rect x="-46" y="4" width="14" height="58" rx="5" fill="#2c3644"/>
+      <rect x="-28" y="4" width="14" height="58" rx="5" fill="#2c3644"/>
+      <!-- Right passenger standing firmly holding right handrail -->
+      <circle cx="30" cy="-64" r="15" fill="#f0c29e"/>
+      <rect x="14" y="-44" width="32" height="52" rx="10" fill="#224c8c"/>
+      <polygon points="10,4 50,4 56,58 4,58" fill="#4e7bb8"/>
+    </g>
+
+    <!-- Bottom compact English safety subtitle -->
+    <rect x="15" y="460" width="482" height="37" fill="#133d72"/>
+    <text x="256" y="485" class="en" font-size="18" fill="#ffffff" text-anchor="middle">Hold the handrail · Stand firm on both sides</text>
+  </g>
+
+  <!-- (1024,0): Poster — Modern Blue-Header 小心月台空隙 (EXACT p_01 / crop_poster_gap_p01.png!) -->
+  <g transform="translate(1024,0)">
+    <rect width="512" height="512" fill="#d8dde2"/>
+    <rect x="12" y="12" width="488" height="488" rx="6" fill="#e8eef4" stroke="#a6aeb6" stroke-width="6"/>
+    <!-- Modern slate-blue gradient top header -->
+    <polygon points="15,15 497,15 497,128 15,108" fill="url(#gapHeaderBlue)"/>
+    <line x1="15" y1="115" x2="497" y2="135" stroke="#ffffff" stroke-width="5"/>
+    <text x="256" y="84" class="zh" font-size="58" fill="#ffffff" text-anchor="middle" letter-spacing="4">小心月台空隙</text>
+
+    <!-- Perspective illustrated train + dark platform gap + yellow edge -->
+    <polygon points="15,146 497,146 497,366 15,442" fill="#cdd6e0"/>
+    <!-- Train door wall & crimson stripe -->
+    <polygon points="15,146 497,146 497,172 15,172" fill="#8b2834"/>
+    <rect x="34" y="198" width="96" height="236" rx="6" fill="#eef3f8" stroke="#96a4b4" stroke-width="4"/>
+    <rect x="48" y="218" width="68" height="98" rx="6" fill="#6b8f8c"/>
+    <rect x="366" y="182" width="114" height="176" rx="6" fill="#eef3f8" stroke="#96a4b4" stroke-width="4"/>
+    <rect x="380" y="200" width="84" height="78" rx="6" fill="#9fb2c2"/>
+    <!-- Open doorway interior -->
+    <rect x="130" y="184" width="236" height="198" fill="#f7f4ec"/>
+    <!-- Dark platform gap & safety yellow line -->
+    <polygon points="130,382 366,348 366,376 130,432" fill="#3a334e"/>
+    <polygon points="130,432 366,376 366,388 130,448" fill="#f4cb22"/>
+
+    <!-- Commuter stepping carefully over gap -->
+    <g transform="translate(262,318)">
+      <circle cx="-18" cy="-42" r="17" fill="#343b44"/>
+      <path d="M-24 -22 L12 -14 L18 28 L-20 20 Z" fill="#c93e4c"/>
+      <!-- Backpack -->
+      <rect x="4" y="-44" width="46" height="58" rx="10" fill="#2c323a"/>
+      <!-- Stepping legs -->
+      <path d="M-6 22 L-42 64 M12 24 L56 88" stroke="#365470" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="64" cy="96" rx="14" ry="8" fill="#22262c"/>
+    </g>
+
+    <!-- Yellow starburst callout bubble (上落車時 要留神! — exact p_01!) -->
+    <g transform="translate(152,208)">
+      <polygon points="0,-54 16,-40 38,-48 44,-26 68,-24 62,-2 78,14 60,28 66,48 42,46 28,62 10,48 -14,56 -24,38 -48,40 -48,18 -68,6 -52,-12 -60,-32 -38,-34 -26,-52 -8,-42" fill="#f7d74a" stroke="#e4b418" stroke-width="3"/>
+      <text x="6" y="-2" class="zh" font-size="22" fill="#463218" text-anchor="middle">上落車時</text>
+      <text x="6" y="26" class="zh" font-size="24" fill="#c62228" text-anchor="middle">要留神!</text>
+    </g>
+
+    <!-- Bottom footer -->
+    <text x="34" y="466" class="en" font-size="15" fill="#344658">Mind the gap</text>
+    <text x="34" y="485" class="en-reg" font-size="13" fill="#5e7082">Please step carefully</text>
+    <use href="#mtrEmblem" transform="translate(412,474) scale(0.75)"/>
+    <text x="428" y="480" class="en" font-size="18" fill="#526274">MTR</text>
+  </g>
+
+  <!-- (1536,0) LEFT HALF (1536..1792, 256x512): Zone 1 Vertical Pier Transfer Board (EXACT hd_17!) -->
+  <g transform="translate(1536,0)">
+    <rect width="256" height="512" fill="#b4bac0"/>
+    <rect x="8" y="8" width="240" height="496" rx="4" fill="#e5e7e4" stroke="#7d848c" stroke-width="4"/>
+    <!-- Dark navy header: [train] ↑ -->
+    <rect x="10" y="10" width="236" height="92" fill="#182436"/>
+    <use href="#trainIcon" transform="translate(100,56) scale(0.32)"/>
+    <path d="M180 26 L204 52 L190 52 L190 84 L170 84 L170 52 L156 52 Z" fill="#ffffff"/>
+
+    <!-- Row 1: 往荃灣 ① -->
+    <text x="166" y="150" class="zh" font-size="31" fill="#182028" text-anchor="end">往荃灣</text>
+    <text x="166" y="172" class="en-reg" font-size="15" fill="#424c56" text-anchor="end">to Tsuen Wan</text>
+    <circle cx="204" cy="148" r="24" fill="#e2231a"/>
+    <text x="204" y="148" class="num" font-size="32">1</text>
+
+    <line x1="22" y1="192" x2="234" y2="192" stroke="#c2c6ca" stroke-width="2"/>
+
+    <!-- Row 2: 往調景嶺 ③ -->
+    <text x="166" y="236" class="zh" font-size="28" fill="#182028" text-anchor="end">往調景嶺</text>
+    <text x="166" y="258" class="en-reg" font-size="13.5" fill="#424c56" text-anchor="end">to Tiu Keng Leng</text>
+    <circle cx="204" cy="234" r="24" fill="#00a651"/>
+    <text x="204" y="234" class="num" font-size="32">3</text>
+
+    <!-- East Rail Line interchange subtext (EXACT hd_17!) -->
+    <line x1="22" y1="280" x2="234" y2="280" stroke="#c2c6ca" stroke-width="2"/>
+    <text x="128" y="314" class="zh" font-size="18" fill="#202a34" text-anchor="middle">往羅湖 / 落馬洲</text>
+    <text x="128" y="342" class="zh-med" font-size="15.5" fill="#202a34" text-anchor="middle">請在九龍塘站轉乘東鐵綫</text>
+    <rect x="52" y="356" width="152" height="6" rx="3" fill="#5eb7e8"/>
+    <text x="128" y="386" class="en-reg" font-size="12" fill="#424c56" text-anchor="middle">To Lo Wu / Lok Ma Chau,</text>
+    <text x="128" y="404" class="en-reg" font-size="11.5" fill="#424c56" text-anchor="middle">Please change to the</text>
+    <text x="128" y="422" class="en-reg" font-size="11.5" fill="#424c56" text-anchor="middle">East Rail Line at Kowloon Tong</text>
+  </g>
+
+  <!-- (1792,0) RIGHT HALF (1792..2048, 256x512): Zone 3/4 Vertical Pier Transfer Board (EXACT p_03 & p_04!) -->
+  <g transform="translate(1792,0)">
+    <rect width="256" height="512" fill="#b4bac0"/>
+    <rect x="8" y="8" width="240" height="496" rx="4" fill="#e5e7e4" stroke="#7d848c" stroke-width="4"/>
+    <!-- Dark navy header: ↙ [train] -->
+    <rect x="10" y="10" width="236" height="92" fill="#182436"/>
+    <path d="M52 28 L76 52 L62 52 L62 84 L42 84 L42 52 L28 52 Z" fill="#ffffff" transform="rotate(-135 52 56)"/>
+    <use href="#trainIcon" transform="translate(148,56) scale(0.32)"/>
+
+    <!-- Row 1: ② 往中環 -->
+    <circle cx="52" cy="152" r="24" fill="#e2231a"/>
+    <text x="52" y="152" class="num" font-size="32">2</text>
+    <text x="90" y="154" class="zh" font-size="32" fill="#182028">往中環</text>
+    <text x="92" y="176" class="en-reg" font-size="15.5" fill="#424c56">to Central</text>
+
+    <line x1="22" y1="198" x2="234" y2="198" stroke="#c2c6ca" stroke-width="2"/>
+
+    <!-- Row 2: ④ 往黃埔 -->
+    <circle cx="52" cy="242" r="24" fill="#00a651"/>
+    <text x="52" y="242" class="num" font-size="32">4</text>
+    <text x="90" y="244" class="zh" font-size="32" fill="#182028">往黃埔</text>
+    <text x="92" y="266" class="en-reg" font-size="15.5" fill="#424c56">to Whampoa</text>
+
+    <!-- Lower platform instruction (EXACT p_03 & p_04!) -->
+    <line x1="22" y1="292" x2="234" y2="292" stroke="#c2c6ca" stroke-width="2"/>
+    <text x="128" y="334" class="zh" font-size="22" fill="#1c2630" text-anchor="middle">請前行</text>
+    <text x="128" y="366" class="zh" font-size="22" fill="#1c2630" text-anchor="middle">往下一層月台</text>
+    <text x="128" y="400" class="en-reg" font-size="14" fill="#424c56" text-anchor="middle">Please go down to</text>
+    <text x="128" y="420" class="en-reg" font-size="14" fill="#424c56" text-anchor="middle">the lower platform</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 1 (y = 512..1024): 4 x 512x512 Micro-Signage & Decals              -->
+  <!-- ====================================================================== -->
+
+  <!-- (0,512) TOP HALF (0..512, 512..768): Paired Floor Decal [↑] [Lift] 升降機 Lift | 優先候車區 (4 circles) — p_39, p_42! -->
+  <g transform="translate(0,512)">
+    <!-- Left navy Lift direction strip (0..220) -->
+    <rect x="0" y="0" width="220" height="256" fill="#172a4a"/>
+    <rect x="4" y="4" width="212" height="248" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+    <!-- Bold white up-arrow ↑ -->
+    <path d="M40 76 L64 108 L50 108 L50 180 L30 180 L30 108 L16 108 Z" fill="#ffffff"/>
+    <!-- Yellow Lift+Wheelchair square -->
+    <use href="#yellowLiftBadge" transform="translate(136,84) scale(0.36)"/>
+    <text x="136" y="198" class="zh" font-size="34" fill="#ffffff" text-anchor="middle">升降機</text>
+    <text x="136" y="232" class="en" font-size="25" fill="#dce8f8" text-anchor="middle">Lift</text>
+
+    <!-- Right crimson Priority Boarding Zone strip (220..512) -->
+    <rect x="220" y="0" width="292" height="256" fill="#b41c28"/>
+    <rect x="224" y="4" width="284" height="248" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <!-- 4 crisp white circular priority pictograms -->
+    <g transform="translate(264,74)">
+      <circle r="28" fill="#ffffff"/>
+      <circle cx="-1" cy="-12" r="4" fill="#181c22"/>
+      <path d="M-1 -6 L-1 3 L8 3 L12 12 M-6 2 A8 8 0 1 0 6 11" fill="none" stroke="#181c22" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(332,74)">
+      <circle r="28" fill="#ffffff"/>
+      <circle cx="-2" cy="-13" r="4" fill="#181c22"/>
+      <path d="M-2 -7 C-7 -2 -6 5 -5 14 M-4 1 L2 14 M-2 -4 L8 3 L8 15" fill="none" stroke="#181c22" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(400,74)">
+      <circle r="28" fill="#ffffff"/>
+      <circle cx="8" cy="-12" r="3.6" fill="#181c22"/>
+      <path d="M8 -7 L5 4 L10 13 M6 -3 L-2 2 L-10 2" fill="none" stroke="#181c22" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-15 2 L-2 2 L-4 9 L-13 9 Z" fill="#181c22"/>
+      <circle cx="-12" cy="13" r="2.8" fill="#181c22"/><circle cx="-5" cy="13" r="2.8" fill="#181c22"/>
+    </g>
+    <g transform="translate(468,74)">
+      <circle r="28" fill="#ffffff"/>
+      <circle cx="-5" cy="-13" r="3.6" fill="#181c22"/>
+      <path d="M-5 -8 L-5 5 L-9 14 M-5 5 L-1 14" fill="none" stroke="#181c22" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="4" y="-1" width="12" height="15" rx="2" fill="#181c22"/>
+    </g>
+    <text x="366" y="176" class="zh" font-size="48" fill="#ffffff" text-anchor="middle" letter-spacing="3">優先候車區</text>
+    <text x="366" y="222" class="en" font-size="28" fill="#ffe2e5" text-anchor="middle">Priority Boarding</text>
+  </g>
+
+  <!-- (0,768) BOTTOM HALF (0..512, 768..1024): Escalator yellow-on-black floor mat stencil — 緊握扶手 Hold the handrail (p_04!) -->
+  <g transform="translate(0,768)">
+    <rect width="512" height="256" fill="#1a1f24"/>
+    <!-- Ribbed rubber mat grooves -->
+    <g stroke="#293038" stroke-width="4">
+      <line x1="0" y1="16" x2="512" y2="16"/><line x1="0" y1="32" x2="512" y2="32"/>
+      <line x1="0" y1="224" x2="512" y2="224"/><line x1="0" y1="240" x2="512" y2="240"/>
+    </g>
+    <!-- Vivid yellow floor stencil plate (p_04) -->
+    <rect x="24" y="44" width="464" height="168" rx="8" fill="url(#mtrYellow)" stroke="#12161b" stroke-width="4"/>
+    <rect x="34" y="54" width="444" height="148" rx="4" fill="none" stroke="#161b20" stroke-width="4"/>
+    <text x="256" y="128" class="zh" font-size="68" fill="#14181d" text-anchor="middle" letter-spacing="10">緊握扶手</text>
+    <text x="256" y="182" class="en" font-size="36" fill="#14181d" text-anchor="middle" letter-spacing="0.6">Hold the handrail</text>
+  </g>
+
+  <!-- (512,512) TOP-LEFT QUADRANT (512..768, 512..768): Authentic Black-and-White Help Point ? Cube Face (crop_help_p19.png!) -->
+  <g transform="translate(512,512)">
+    <rect width="256" height="256" fill="#12161b"/>
+    <!-- Crisp white rounded-square inner frame -->
+    <rect x="20" y="20" width="216" height="216" rx="18" fill="none" stroke="#ffffff" stroke-width="14"/>
+    <!-- Authentic white side-profile speaking human head (top-left facing right — exact crop_help_p19.png!) -->
+    <path d="M36 36 L108 36 C112 52 118 64 126 76 L112 84 C116 94 114 104 106 108 L112 118 C110 132 98 142 82 142 L68 142 L68 172 L36 172 Z" fill="#ffffff"/>
+    <!-- White circular speaker/microphone dot + sound wave arcs -->
+    <circle cx="146" cy="112" r="24" fill="#d8f0ee" stroke="#ffffff" stroke-width="4"/>
+    <g fill="#12161b">
+      <circle cx="138" cy="104" r="2.6"/><circle cx="146" cy="104" r="2.6"/><circle cx="154" cy="104" r="2.6"/>
+      <circle cx="138" cy="112" r="2.6"/><circle cx="146" cy="112" r="2.6"/><circle cx="154" cy="112" r="2.6"/>
+      <circle cx="138" cy="120" r="2.6"/><circle cx="146" cy="120" r="2.6"/><circle cx="154" cy="120" r="2.6"/>
+    </g>
+    <!-- Bold white question mark bottom-right -->
+    <text x="192" y="212" class="en" font-size="96" fill="#ffffff" text-anchor="middle">?</text>
+  </g>
+
+  <!-- (768,512) TOP-RIGHT QUADRANT (768..1024, 512..768): RADO / SWITZERLAND Clock Bezel Header + Dial Ticks (p_13!) -->
+  <g transform="translate(768,512)">
+    <rect width="256" height="256" fill="#181c22"/>
+    <rect x="4" y="4" width="248" height="248" fill="none" stroke="#3c434c" stroke-width="4"/>
+    <!-- Top RADO SWITZERLAND black header band (y = 0..64) -->
+    <rect x="6" y="6" width="244" height="58" fill="#111419"/>
+    <line x1="6" y1="64" x2="250" y2="64" stroke="#3c434c" stroke-width="2"/>
+    <text x="128" y="40" class="en" font-size="31" fill="#f4f6f8" text-anchor="middle" letter-spacing="5">RADO</text>
+    <text x="128" y="56" class="en-reg" font-size="10.5" fill="#cfd6de" text-anchor="middle" letter-spacing="3.2">SWITZERLAND</text>
+    <!-- Matte charcoal square dial with 12 crisp white Swiss baton indices (centered at 128, 160) -->
+    <g transform="translate(128,160)">
+      <rect x="-86" y="-82" width="172" height="164" rx="4" fill="#1f242b" stroke="#2d333c" stroke-width="2"/>
+      <!-- 12 baton hour ticks -->
+      <rect x="-3.5" y="-74" width="7" height="20" fill="#f4f6f8"/>
+      <rect x="-3.5" y="54" width="7" height="20" fill="#f4f6f8"/>
+      <rect x="-74" y="-3.5" width="20" height="7" fill="#f4f6f8"/>
+      <rect x="54" y="-3.5" width="20" height="7" fill="#f4f6f8"/>
+      <g fill="#e4e8ec">
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(30)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(60)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(120)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(150)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(210)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(240)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(300)"/>
+        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(330)"/>
+      </g>
+      <!-- Minimalist white Rado baton hands (showing 15:40) -->
+      <line x1="0" y1="0" x2="36" y2="12" stroke="#f4f6f8" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="-46" y2="26" stroke="#f4f6f8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="5" fill="#f4f6f8"/>
+    </g>
+  </g>
+
+  <!-- (512,768) BOTTOM-LEFT QUADRANT (512..768, 768..1024): Yellow B.T.M. Circle + 危險 DANGER / UNAUTHORISED ENTRY PROHIBITED (p_06, p_41b!) -->
+  <g transform="translate(512,768)">
+    <rect width="256" height="256" fill="url(#steelDoor)"/>
+    <!-- Yellow B.T.M. circular gas suppression plaque (top) -->
+    <circle cx="128" cy="64" r="54" fill="#ecc614" stroke="#181c22" stroke-width="4"/>
+    <text x="128" y="66" class="en" font-size="34" fill="#14181e" text-anchor="middle">B.T.M.</text>
+    <text x="128" y="88" class="zh" font-size="13" fill="#14181e" text-anchor="middle">溴三氟甲烷氣</text>
+    <!-- White/Red DANGER UNAUTHORISED ENTRY PROHIBITED plaque (bottom) -->
+    <rect x="20" y="130" width="216" height="114" rx="5" fill="#f6f7f8" stroke="#2a3038" stroke-width="3"/>
+    <rect x="26" y="136" width="204" height="36" rx="3" fill="#c81e28"/>
+    <text x="128" y="162" class="zh" font-size="24" fill="#ffffff" text-anchor="middle">危險 DANGER</text>
+    <text x="128" y="196" class="zh" font-size="18" fill="#14181e" text-anchor="middle">未經許可 不得進入</text>
+    <text x="128" y="216" class="en" font-size="11.5" fill="#14181e" text-anchor="middle">UNAUTHORISED ENTRY</text>
+    <text x="128" y="232" class="en" font-size="11.5" fill="#14181e" text-anchor="middle">PROHIBITED</text>
+  </g>
+
+  <!-- (768,768) BOTTOM-RIGHT QUADRANT (768..1024, 768..1024): Standalone Pill-Shaped 緊急停車掣 / 按此掣停車 (EXACT crop_stop_p16.png!) -->
+  <g transform="translate(768,768)">
+    <rect width="256" height="256" fill="#9c1820"/>
+    <!-- Rounded-bottom pill brushed-silver steel wall plate -->
+    <path d="M56 14 L200 14 Q206 14 206 20 L206 172 A78 74 0 0 1 50 172 L50 20 Q50 14 56 14 Z" fill="url(#silverPlate)" stroke="#4c535b" stroke-width="4"/>
+    <!-- Top bilingual title -->
+    <text x="128" y="42" class="zh" font-size="23" fill="#181d24" text-anchor="middle" letter-spacing="1.5">緊急停車掣</text>
+    <text x="128" y="57" class="en-reg" font-size="10.5" fill="#3a424c" text-anchor="middle">Emergency train stop</text>
+    <!-- Guarded white/dark plunger shroud with top red LED & red flip-bar button -->
+    <circle cx="128" cy="112" r="44" fill="#2c3138" stroke="#626a73" stroke-width="3"/>
+    <circle cx="128" cy="112" r="38" fill="#eef1f4"/>
+    <circle cx="128" cy="89" r="7.5" fill="#9e141c" stroke="#22262c" stroke-width="2"/>
+    <circle cx="128" cy="122" r="18" fill="#c81d25" stroke="#181c22" stroke-width="3.5"/>
+    <!-- Red horizontal break/flip guard bar -->
+    <rect x="98" y="117" width="60" height="9" rx="2.5" fill="#d82028" stroke="#7a0e14" stroke-width="1.5"/>
+    <!-- Bottom instructions -->
+    <text x="128" y="184" class="zh" font-size="19" fill="#181d24" text-anchor="middle">按此掣停車</text>
+    <text x="128" y="202" class="en-reg" font-size="10.5" fill="#303842" text-anchor="middle">Push button in emergency</text>
+    <rect x="86" y="216" width="84" height="12" rx="4" fill="#f4f6f8" stroke="#8c949c" stroke-width="1.5"/>
+  </g>
+
+  <!-- (1024,512) TOP-LEFT QUADRANT (1024..1280, 512..768): Headwall Fire Cabinet Labels (EXACT crop_fire_p42.png!) -->
+  <g transform="translate(1024,512)">
+    <rect width="256" height="256" fill="url(#steelDoor)"/>
+    <!-- Top Green Fire Extinguisher Sign -->
+    <rect x="10" y="10" width="236" height="68" rx="4" fill="#007a3d" stroke="#e4ece8" stroke-width="2.5"/>
+    <path d="M30 24 L30 50 L20 50 L36 66 L52 50 L42 50 L42 24 Z" fill="#ffffff"/>
+    <!-- Red extinguisher pictogram -->
+    <rect x="64" y="28" width="16" height="34" rx="4" fill="#d42026" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M72 28 L72 20 L84 20 M72 24 L62 24" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+    <text x="164" y="42" class="zh" font-size="28" fill="#ffffff" text-anchor="middle">滅火筒</text>
+    <text x="164" y="64" class="en" font-size="15" fill="#e6f5ec" text-anchor="middle">Fire Extinguisher</text>
+
+    <!-- Middle Black Plaques: 消防龍頭 Fire Hydrant & 滅火喉 Fire Hose -->
+    <rect x="10" y="92" width="114" height="72" rx="4" fill="#14181e" stroke="#626970" stroke-width="2"/>
+    <text x="67" y="126" class="zh" font-size="22" fill="#ffffff" text-anchor="middle">消防龍頭</text>
+    <text x="67" y="150" class="en" font-size="13.5" fill="#dce2e8" text-anchor="middle">Fire Hydrant</text>
+
+    <rect x="132" y="92" width="114" height="72" rx="4" fill="#14181e" stroke="#626970" stroke-width="2"/>
+    <text x="189" y="126" class="zh" font-size="24" fill="#ffffff" text-anchor="middle">滅火喉</text>
+    <text x="189" y="150" class="en" font-size="14" fill="#dce2e8" text-anchor="middle">Fire Hose</text>
+
+    <!-- Bottom Red Tag: 隧道消防喉截水掣 Tunnel Fire Main Isolating Valve -->
+    <rect x="10" y="178" width="236" height="66" rx="4" fill="#c62028" stroke="#f0d4d6" stroke-width="2"/>
+    <text x="128" y="210" class="zh" font-size="22" fill="#ffffff" text-anchor="middle">隧道消防喉截水掣</text>
+    <text x="128" y="232" class="en" font-size="12.5" fill="#ffe6e8" text-anchor="middle">Tunnel Fire Main Isolating Valve</text>
+  </g>
+
+  <!-- (1280,512) TOP-RIGHT QUADRANT (1280..1536, 512..768): Paired 請勿飲食 / 請勿吸煙 Decals (p_34b!) -->
+  <g transform="translate(1280,512)">
+    <rect width="256" height="256" fill="#9ea4aa"/>
+    <!-- Left White Card: 請勿飲食 No Eating or Drinking -->
+    <rect x="10" y="16" width="112" height="224" rx="6" fill="#ffffff" stroke="#c0c6cc" stroke-width="3"/>
+    <g transform="translate(66,94)">
+      <circle r="40" fill="#ffffff" stroke="#d41c24" stroke-width="8"/>
+      <!-- Cup & snack icon -->
+      <rect x="-18" y="-12" width="14" height="26" rx="2" fill="#1c2228"/>
+      <path d="M-11 -12 L-8 -22 L-2 -22" fill="none" stroke="#1c2228" stroke-width="3"/>
+      <path d="M2 2 C2 -10 22 -10 22 2 Z" fill="#1c2228"/>
+      <rect x="2" y="6" width="20" height="7" rx="2" fill="#1c2228"/>
+      <line x1="-28" y1="-28" x2="28" y2="28" stroke="#d41c24" stroke-width="8"/>
+    </g>
+    <text x="66" y="168" class="zh" font-size="22" fill="#181e24" text-anchor="middle">請勿飲食</text>
+    <text x="66" y="190" class="en" font-size="11" fill="#3a4450" text-anchor="middle">No Eating</text>
+    <text x="66" y="204" class="en" font-size="11" fill="#3a4450" text-anchor="middle">or Drinking</text>
+    <text x="66" y="226" class="en" font-size="12" fill="#c81e28" text-anchor="middle">HK$2,000</text>
+
+    <!-- Right White Card: 請勿吸煙 No Smoking -->
+    <rect x="134" y="16" width="112" height="224" rx="6" fill="#ffffff" stroke="#c0c6cc" stroke-width="3"/>
+    <g transform="translate(190,94)">
+      <circle r="40" fill="#ffffff" stroke="#d41c24" stroke-width="8"/>
+      <!-- Cigarette & smoke -->
+      <rect x="-22" y="2" width="38" height="10" rx="2" fill="#1c2228"/>
+      <rect x="18" y="2" width="6" height="10" fill="#d41c24"/>
+      <path d="M18 -4 C18 -14 26 -14 24 -22" fill="none" stroke="#525a62" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-28" y1="-28" x2="28" y2="28" stroke="#d41c24" stroke-width="8"/>
+    </g>
+    <text x="190" y="168" class="zh" font-size="22" fill="#181e24" text-anchor="middle">請勿吸煙</text>
+    <text x="190" y="196" class="en" font-size="12" fill="#3a4450" text-anchor="middle">No Smoking</text>
+    <text x="190" y="226" class="en" font-size="12" fill="#c81e28" text-anchor="middle">HK$5,000</text>
+  </g>
+
+  <!-- (1024,768) BOTTOM-LEFT QUADRANT (1024..1280, 768..1024): Yellow Circular Stairwell Arrow ↗ (EXACT hd_14!) -->
+  <g transform="translate(1024,768)">
+    <rect width="256" height="256" fill="#7c8288"/>
+    <circle cx="128" cy="128" r="108" fill="url(#mtrYellow)" stroke="#242930" stroke-width="6"/>
+    <circle cx="128" cy="128" r="96" fill="none" stroke="#fff3a8" stroke-opacity="0.55" stroke-width="3"/>
+    <!-- Bold charcoal directional arrow ↗ -->
+    <path d="M128 52 L190 116 L156 116 L156 196 L100 196 L100 116 L66 116 Z" fill="#1d232b" transform="rotate(45 128 128)"/>
+  </g>
+
+  <!-- (1280,768) BOTTOM-RIGHT QUADRANT (1280..1536, 768..1024): L2 (left) & L3 (right) Silver Lift Transom Badges (p_19!) -->
+  <g transform="translate(1280,768)">
+    <!-- Left Half (1280..1408): L2 Badge -->
+    <rect x="0" y="0" width="128" height="256" fill="#9ea4aa"/>
+    <rect x="10" y="54" width="108" height="148" rx="6" fill="url(#silverPlate)" stroke="#4c545c" stroke-width="4"/>
+    <rect x="16" y="60" width="96" height="136" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+    <text x="64" y="148" class="en" font-size="60" fill="#161c22" text-anchor="middle">L2</text>
+
+    <!-- Right Half (1408..1536): L3 Badge -->
+    <rect x="128" y="0" width="128" height="256" fill="#9ea4aa"/>
+    <rect x="138" y="54" width="108" height="148" rx="6" fill="url(#silverPlate)" stroke="#4c545c" stroke-width="4"/>
+    <rect x="144" y="60" width="96" height="136" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+    <text x="192" y="148" class="en" font-size="60" fill="#161c22" text-anchor="middle">L3</text>
+  </g>
+
+  <!-- (1536,512) 512x512 GRID: Sequential Glass-Corner Car-Door Decals (2 cols x 4 rows of crisp 256x128 landscape badges!) -->
+  <!-- Row A: 1-1 0000 | 2-5 ♿  —  Row B: 3-5 | 4-2  —  Row C: 5-3 0000 | 6-1  —  Row D: 7-3 ♿ | 8-3 ♿ -->
+  <g transform="translate(1536,512)">
+    <rect width="512" height="512" fill="#1d2228"/>
+    <!-- Subtle cell borders -->
+    <g stroke="#343c46" stroke-width="2">
+      <line x1="256" y1="0" x2="256" y2="512"/>
+      <line x1="0" y1="128" x2="512" y2="128"/>
+      <line x1="0" y1="256" x2="512" y2="256"/>
+      <line x1="0" y1="384" x2="512" y2="384"/>
+    </g>
+
+    <!-- Cell (0,0): 1-1 0000 (p_42) -->
+    <g transform="translate(0,0)">
+      <rect x="14" y="24" width="104" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="66" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">1-1</text>
+      <use href="#glassPriorityStrip" transform="translate(184,64)"/>
+    </g>
+    <!-- Cell (1,0): 2-5 ♿ (p_23, hd_26) -->
+    <g transform="translate(256,0)">
+      <rect x="26" y="24" width="112" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="82" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">2-5</text>
+      <use href="#glassWheelchair" transform="translate(192,64) scale(1.18)"/>
+    </g>
+
+    <!-- Cell (0,1): 3-5 (p_46) -->
+    <g transform="translate(0,128)">
+      <rect x="54" y="22" width="148" height="84" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="128" y="82" class="en" font-size="54" fill="#181d24" text-anchor="middle">3-5</text>
+    </g>
+    <!-- Cell (1,1): 4-2 (p_35) -->
+    <g transform="translate(256,128)">
+      <rect x="54" y="22" width="148" height="84" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="128" y="82" class="en" font-size="54" fill="#181d24" text-anchor="middle">4-2</text>
+    </g>
+
+    <!-- Cell (0,2): 5-3 0000 (p_01) -->
+    <g transform="translate(0,256)">
+      <rect x="14" y="24" width="104" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="66" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">5-3</text>
+      <use href="#glassPriorityStrip" transform="translate(184,64)"/>
+    </g>
+    <!-- Cell (1,2): 6-1 (hd_04) -->
+    <g transform="translate(256,256)">
+      <rect x="54" y="22" width="148" height="84" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="128" y="82" class="en" font-size="54" fill="#181d24" text-anchor="middle">6-1</text>
+    </g>
+
+    <!-- Cell (0,3): 7-3 ♿ (hd_07) -->
+    <g transform="translate(0,384)">
+      <rect x="26" y="24" width="112" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="82" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">7-3</text>
+      <use href="#glassWheelchair" transform="translate(192,64) scale(1.18)"/>
+    </g>
+    <!-- Cell (1,3): 8-3 ♿ (hd_17) -->
+    <g transform="translate(256,384)">
+      <rect x="26" y="24" width="112" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
+      <text x="82" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">8-3</text>
+      <use href="#glassWheelchair" transform="translate(192,64) scale(1.18)"/>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 2 (y = 1024..1536): 2 x 1024x512 GLTF Hanging Sign Slots 4 & 5     -->
+  <!-- ====================================================================== -->
+
+  <!-- Slot 4 (0,1024): Arrowless 升降機 Lift [yellow icon] (EXACT p_19 — directly at Lift Lobby!) -->
+  <g transform="translate(0,1024)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="116" y="246" class="zh" font-size="146" fill="#ffffff" letter-spacing="10">升降機</text>
+    <text x="126" y="382" class="en" font-size="94" fill="#eff4f8">Lift</text>
+    <use href="#yellowLiftBadge" transform="translate(788,256)"/>
+  </g>
+
+  <!-- Slot 5 (1024,1024): U-turn 升降機 Lift [yellow icon] ↷ (EXACT p_03, p_22, p_34!) -->
+  <g transform="translate(1024,1024)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="58" y="246" class="zh" font-size="136" fill="#ffffff" letter-spacing="8">升降機</text>
+    <text x="66" y="376" class="en" font-size="88" fill="#eff4f8">Lift</text>
+    <use href="#yellowLiftBadge" transform="translate(646,256) scale(0.95)"/>
+    <!-- Crisp bold white clockwise U-turn arrow ↷ (EXACT p_03!) -->
+    <g transform="translate(884,256)">
+      <path d="M-46 86 L-46 -20 A46 46 0 0 1 46 -20 L46 46" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="butt"/>
+      <polygon points="46,96 96,26 -4,26" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 3 (y = 1536..2048): 2 x 1024x512 GLTF Hanging Sign Slots 6 & 7     -->
+  <!-- ====================================================================== -->
+
+  <!-- Slot 6 (0,1536): Mirrored [出 EXIT green] [esc] 直上大堂 To concourse only (EXACT p_46!) -->
+  <g transform="translate(0,1536)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <use href="#exitBadge" transform="translate(150,256)"/>
+    <use href="#escIcon" transform="translate(366,258) scale(1.22)"/>
+    <text x="488" y="236" class="zh" font-size="112" fill="#ffffff" letter-spacing="6">直上大堂</text>
+    <text x="492" y="346" class="en" font-size="52" fill="#dfe8f2">To concourse only</text>
+  </g>
+
+  <!-- Slot 7 (1024,1536): Compact L2->L3 Descending Stair Header [train] ② 中環 Central | ④ 黃埔 Whampoa (EXACT hd_12 & p_09!) -->
+  <g transform="translate(1024,1536)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <!-- Left MTR train front icon -->
+    <use href="#trainIcon" transform="translate(178,256) scale(1.32)"/>
+    <!-- Center column: ② / 中環 / Central -->
+    <circle cx="526" cy="148" r="70" fill="#e2231a"/>
+    <text x="526" y="148" class="num" font-size="96">2</text>
+    <text x="526" y="330" class="zh" font-size="96" fill="#ffffff" text-anchor="middle" letter-spacing="6">中環</text>
+    <text x="526" y="408" class="en" font-size="50" fill="#e2ebf4" text-anchor="middle">Central</text>
+    <!-- Right column: ④ / 黃埔 / Whampoa -->
+    <circle cx="826" cy="148" r="70" fill="#00a651"/>
+    <text x="826" y="148" class="num" font-size="96">4</text>
+    <text x="826" y="330" class="zh" font-size="96" fill="#ffffff" text-anchor="middle" letter-spacing="6">黃埔</text>
+    <text x="826" y="408" class="en" font-size="50" fill="#e2ebf4" text-anchor="middle">Whampoa</text>
+  </g>
+</svg>

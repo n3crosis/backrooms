@@ -24,7 +24,7 @@ const SVG_DECALS = [
     { name: 'psd-header-p3', width: 2048, height: 320 },
     { name: 'pillar-panels', width: 2048, height: 2048 },
     { name: 'pillar-panels-l2', width: 2048, height: 2048 },
-    { name: 'pid-screen', width: 1024, height: 640 },
+    { name: 'pid-screen', width: 2048, height: 1024 },
     { name: 'ticket-kiosk', width: 512, height: 1024 },
     { name: 'ticket-canopy', width: 1024, height: 128 },
     { name: 'station-layout-map', width: 1024, height: 1024 },
@@ -33,8 +33,10 @@ const SVG_DECALS = [
     { name: 'concourse-fascia', width: 2048, height: 1024 },
     { name: 'platform-microsigns', width: 2048, height: 1024 },
     { name: 'exit-signs-atlas', width: 2048, height: 1024 },
-    { name: 'lift-priority-panel', width: 512, height: 1024 },
+    { name: 'lift-priority-panel', width: 1536, height: 1200 },
     { name: 'concourse-exit-mural', width: 2048, height: 768 },
+    { name: 'platform-signs-extra', width: 2048, height: 2048 },
+    { name: 'platform-signs-hd', width: 2048, height: 2048 },
 ];
 
 // Clean up legacy Round 1/2 raster files replaced by pure SVG decals & 3D Blender sculpted relief

@@ -1,124 +1,237 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640" viewBox="0 0 1024 640">
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
   <defs>
-    <linearGradient id="pidsTopBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#192942"/>
-      <stop offset="60%" stop-color="#223654"/>
-      <stop offset="100%" stop-color="#38475c"/>
+    <linearGradient id="royalTopBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1758d6"/>
+      <stop offset="55%" stop-color="#1a62e0"/>
+      <stop offset="100%" stop-color="#134cc2"/>
     </linearGradient>
-    <linearGradient id="pidsMidBlue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b4694"/>
-      <stop offset="52%" stop-color="#1360be"/>
-      <stop offset="100%" stop-color="#0a3b7c"/>
+    <linearGradient id="cyanSkyBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dff4ff"/>
+      <stop offset="65%" stop-color="#f3fbff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
     </linearGradient>
-    <radialGradient id="pidsGlow" cx="0.72" cy="0.34" r="0.58">
-      <stop offset="0%" stop-color="#62c4ff" stop-opacity="0.36"/>
-      <stop offset="100%" stop-color="#0a3b7c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="pidsBottomWhite" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f2f5f9"/>
-      <stop offset="100%" stop-color="#dde4ee"/>
+    <linearGradient id="pastelCyanCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ccf0ff"/>
+      <stop offset="55%" stop-color="#e8f9ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="softWhiteBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f2f9ff"/>
+      <stop offset="100%" stop-color="#e3f3ff"/>
     </linearGradient>
     <style>
       .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; }
+      .zh-med { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 600; }
       .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+      .en-reg { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
     </style>
+
+    <!-- Reusable authentic 1080p Royal-Blue Top Status Bar (14°C left, 15:40 right — p_02, p_11, p_28, p_39) -->
+    <g id="pids-topbar">
+      <rect width="1024" height="58" fill="url(#royalTopBar)"/>
+      <!-- White cloud outline icon -->
+      <path d="M38 38 C31 38 28 30 35 28 C37 21 48 20 53 26 C59 26 63 31 60 38 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+      <!-- White thermometer icon -->
+      <rect x="75" y="16" width="8" height="20" rx="4" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+      <circle cx="79" cy="38" r="6" fill="#ffffff"/>
+      <rect x="77.5" y="23" width="3" height="14" fill="#ffffff"/>
+      <!-- 14°C temperature -->
+      <text x="98" y="40" class="en" font-size="30" fill="#ffffff">14°C</text>
+      <!-- 15:40 digital clock right -->
+      <text x="990" y="40" class="en" font-size="32" fill="#ffffff" text-anchor="end" letter-spacing="1.2">15:40</text>
+    </g>
+
+    <!-- Small authentic MTR corporate corner logo for infotainment slides -->
+    <g id="mtr-small-logo">
+      <circle cx="0" cy="0" r="14" fill="#b81d28"/>
+      <path d="M-7,-5 C-3,-1 3,-1 7,-5 M-7,5 C-3,1 3,1 7,5 M0,-5 L0,5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="20" y="7" class="en" font-size="20" fill="#526274" letter-spacing="0.8">MTR</text>
+    </g>
   </defs>
 
-  <!-- 1. Top Slim Dark-Navy Weather & Digital Clock Bar (ref_pids_display.jpg: y = 0..76) -->
-  <rect width="1024" height="76" fill="url(#pidsTopBar)"/>
-  <!-- Weather Icons: Cloud + Yellow Lightning + Red Thermometer + 26°C -->
-  <g transform="translate(46,38)">
-    <!-- Partly cloudy icon -->
-    <circle cx="8" cy="-8" r="11" fill="#ffd447"/>
-    <path d="M-14 10 C-22 10 -24 -2 -14 -4 C-12 -14 2 -16 8 -7 C16 -8 22 0 18 10 Z" fill="#eaf2fa"/>
-    <!-- Subtle rain drops -->
-    <g stroke="#70c8ff" stroke-width="2.6" stroke-linecap="round">
-      <line x1="-8" y1="15" x2="-11" y2="21"/>
-      <line x1="2" y1="15" x2="-1" y2="21"/>
-      <line x1="12" y1="15" x2="9" y2="21"/>
+  <!-- ====================================================================== -->
+  <!-- CELL (0,0) TOP-LEFT: PLATFORM 1 — Tsuen Wan ① Arriving (p_11)          -->
+  <!-- ====================================================================== -->
+  <g transform="translate(0,0)">
+    <use href="#pids-topbar"/>
+    <!-- Bright pastel sky-cyan infotainment panel (y = 58..412) -->
+    <rect x="0" y="58" width="1024" height="354" fill="url(#cyanSkyBg)"/>
+    <!-- Soft pastel platform floor & clean vector MTR illustration (matching p_11) -->
+    <rect x="0" y="330" width="1024" height="82" fill="#eaf5fc"/>
+    <line x1="0" y1="330" x2="1024" y2="330" stroke="#c3e0f2" stroke-width="2"/>
+    <use href="#mtr-small-logo" transform="translate(918,86)"/>
+
+    <!-- Left crisp passenger etiquette headline -->
+    <rect x="44" y="96" width="444" height="218" rx="18" fill="#ffffff" fill-opacity="0.92" stroke="#bae2f8" stroke-width="2.5"/>
+    <rect x="66" y="118" width="118" height="32" rx="16" fill="#1a62e0"/>
+    <text x="125" y="140" class="zh" font-size="18" fill="#ffffff" text-anchor="middle">乘車禮儀</text>
+    <text x="66" y="200" class="zh" font-size="44" fill="#133d7a">請讓乘客先落車</text>
+    <text x="66" y="244" class="en-reg" font-size="24" fill="#3a638f">Please let passengers exit first</text>
+    <text x="66" y="286" class="zh-med" font-size="22" fill="#5278a0">排隊候車 · 禮讓互助</text>
+
+    <!-- Right friendly pastel vector platform scene (p_11 vibe) -->
+    <g transform="translate(532,102)">
+      <!-- Stylized modern MTR train silhouette -->
+      <rect x="26" y="34" width="416" height="194" rx="18" fill="#ffffff" stroke="#a6d4f0" stroke-width="3"/>
+      <rect x="26" y="156" width="416" height="18" fill="#e2231a"/>
+      <rect x="176" y="56" width="116" height="156" rx="6" fill="#d9eefb" stroke="#85bce0" stroke-width="2.5"/>
+      <rect x="54" y="64" width="96" height="72" rx="10" fill="#bce3fa"/>
+      <rect x="318" y="64" width="96" height="72" rx="10" fill="#bce3fa"/>
+      <!-- Green exit arrows & polite queueing passengers -->
+      <polygon points="234,242 214,218 226,218 226,192 242,192 242,218 254,218" fill="#00a651"/>
+      <!-- Waiting passenger left -->
+      <circle cx="116" cy="148" r="18" fill="#2a5d9c"/>
+      <rect x="98" y="170" width="36" height="62" rx="12" fill="#4aa4e8"/>
+      <!-- Waiting passenger right -->
+      <circle cx="352" cy="148" r="18" fill="#c93644"/>
+      <rect x="334" y="170" width="36" height="62" rx="12" fill="#f07c86"/>
     </g>
-  </g>
-  <!-- Lightning Amber Warning Icon -->
-  <path d="M114 16 L96 42 L110 42 L102 62 L126 34 L112 34 Z" fill="#f7c832"/>
-  <!-- Thermometer Icon -->
-  <g transform="translate(158,38)">
-    <rect x="-5" y="-20" width="10" height="28" rx="5" fill="#d8e4f0"/>
-    <circle cx="0" cy="12" r="9.5" fill="#e63028" stroke="#d8e4f0" stroke-width="2.5"/>
-    <rect x="-2.5" y="-10" width="5" height="20" rx="2" fill="#e63028"/>
-  </g>
-  <text x="190" y="51" class="en" font-size="36" fill="#eef5fc">26°C</text>
 
-  <!-- Right Station Code & Crisp White Clock -->
-  <text x="986" y="51" class="en" font-size="38" fill="#ffffff" text-anchor="end" letter-spacing="1.5">23:47</text>
-  <line x1="0" y1="76" x2="1024" y2="76" stroke="#70b4ff" stroke-opacity="0.35" stroke-width="2"/>
-
-  <!-- 2. Upper 62% Vivid HK MTR Sapphire-Blue Infotainment & Next Train Panel (y = 76..470) -->
-  <rect x="0" y="76" width="1024" height="394" fill="url(#pidsMidBlue)"/>
-  <rect x="0" y="76" width="1024" height="394" fill="url(#pidsGlow)"/>
-
-  <!-- Decorative subtle transit arc & dot accents matching MTR 2021-2025 PIDS -->
-  <g fill="#ffffff" fill-opacity="0.08">
-    <circle cx="860" cy="220" r="145"/>
-    <circle cx="910" cy="360" r="92"/>
-  </g>
-  <path d="M0 390 Q340 315 670 365 T1024 318 L1024 470 L0 470 Z" fill="#083069" fill-opacity="0.45"/>
-
-  <!-- Left: Official MTR Roundel + Station Title + Service Headline -->
-  <g transform="translate(46,110)">
-    <circle cx="34" cy="34" r="34" fill="#c01e26" stroke="#ffffff" stroke-width="3.5"/>
-    <path d="M16,23 C26,31 42,31 52,23 M16,45 C26,37 42,37 52,45 M34,22 L34,46" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
-  </g>
-  <text x="136" y="142" class="zh" font-size="40" fill="#ffffff" letter-spacing="3">旺角站 · 下一班列車</text>
-  <text x="138" y="182" class="en" font-size="25" fill="#b4dcff" letter-spacing="0.6">Mong Kok Station · Next Train Service</text>
-
-  <!-- Central High-Contrast Bilingual Passenger Notice Card -->
-  <text x="46" y="256" class="zh" font-size="52" fill="#ffffff" letter-spacing="2">請先讓乘客落車</text>
-  <text x="48" y="308" class="en" font-size="31" fill="#d8eeff" letter-spacing="0.4">Please let passengers exit first</text>
-
-  <!-- Secondary Opposite-Platform Interchange Preview Pill (Platform 4 Whampoa) -->
-  <rect x="46" y="346" width="590" height="86" rx="12" fill="#062554" fill-opacity="0.72" stroke="#62b4ff" stroke-opacity="0.45" stroke-width="2"/>
-  <rect x="46" y="346" width="12" height="86" rx="6" fill="#00a650"/>
-  <circle cx="96" cy="389" r="24" fill="#00a650" stroke="#ffffff" stroke-width="3"/>
-  <text x="96" y="399" class="en" font-size="30" fill="#ffffff" text-anchor="middle">4</text>
-  <text x="136" y="387" class="zh" font-size="34" fill="#ffffff" letter-spacing="2">黃埔 <tspan class="en" font-size="25" fill="#bce0ff">Whampoa</tspan></text>
-  <text x="136" y="418" class="zh" font-size="20" fill="#88c2f8">觀塘綫對面月台 · Opposite Platform</text>
-  <text x="610" y="402" class="en" font-size="38" fill="#ffe159" text-anchor="end">3 <tspan font-size="24" fill="#d8eeff">min</tspan></text>
-
-  <!-- Right Stylized Modern MTR Q-Train Silhouette Graphic -->
-  <g transform="translate(712,154)">
-    <rect x="0" y="0" width="268" height="278" rx="22" fill="#072858" fill-opacity="0.55" stroke="#76c4ff" stroke-opacity="0.4" stroke-width="2.5"/>
-    <!-- Stylized MTR Train Front -->
-    <rect x="52" y="36" width="164" height="172" rx="28" fill="#eaf1f8"/>
-    <rect x="66" y="54" width="136" height="68" rx="14" fill="#0c203d"/>
-    <rect x="88" y="64" width="92" height="18" rx="4" fill="#e12d20"/>
-    <text x="134" y="79" class="zh" font-size="14" fill="#ffffff" text-anchor="middle">中環 Central</text>
-    <!-- Crimson livery waist stripe -->
-    <rect x="52" y="138" width="164" height="18" fill="#c41d24"/>
-    <!-- Twin LED headlights -->
-    <circle cx="84" cy="178" r="10" fill="#fff2a6"/>
-    <circle cx="184" cy="178" r="10" fill="#fff2a6"/>
-    <rect x="112" y="172" width="44" height="12" rx="5" fill="#2a3a4e"/>
-    <!-- Track rails -->
-    <path d="M84 214 L64 246 M184 214 L204 246" stroke="#88c8ff" stroke-width="7" stroke-linecap="round"/>
-    <line x1="72" y1="234" x2="196" y2="234" stroke="#88c8ff" stroke-width="5" stroke-linecap="round"/>
+    <!-- Pure-white single-row bottom arrival bar (y = 412..512) -->
+    <rect x="0" y="412" width="1024" height="100" fill="#ffffff"/>
+    <line x1="0" y1="412" x2="1024" y2="412" stroke="#d8e4f0" stroke-width="2"/>
+    <text x="36" y="476" class="zh" font-size="46" fill="#16212e">荃灣</text>
+    <text x="148" y="476" class="en-reg" font-size="40" fill="#223040">Tsuen Wan</text>
+    <circle cx="654" cy="462" r="30" fill="#e2231a"/>
+    <text x="654" y="475" class="en" font-size="38" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="988" y="454" class="zh" font-size="30" fill="#16212e" text-anchor="end">即將到達</text>
+    <text x="988" y="490" class="en" font-size="28" fill="#2d445c" text-anchor="end">Arriving</text>
   </g>
 
-  <!-- 3. Iconic 2021-2025 HK MTR CRISP WHITE / LIGHT-GREY Bottom Arrival Bar (y = 470..640, ref_pids_display.jpg!) -->
-  <rect x="0" y="470" width="1024" height="170" fill="url(#pidsBottomWhite)"/>
-  <!-- Red Tsuen Wan Line subtle top accent border -->
-  <rect x="0" y="470" width="1024" height="7" fill="#e12d20"/>
+  <!-- ====================================================================== -->
+  <!-- CELL (1,0) TOP-RIGHT: PLATFORM 2 — Central ② 1 min (p_39)              -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1024,0)">
+    <use href="#pids-topbar"/>
+    <!-- Bright cyan-white MTR campaign panel (matching p_39!) -->
+    <rect x="0" y="58" width="1024" height="354" fill="url(#pastelCyanCard)"/>
+    <circle cx="880" cy="160" r="150" fill="#8cd8ff" fill-opacity="0.22"/>
+    <circle cx="140" cy="360" r="130" fill="#70ceff" fill-opacity="0.18"/>
+    <use href="#mtr-small-logo" transform="translate(918,86)"/>
 
-  <!-- Bold Black/Deep-Navy Destination Text (Left) -->
-  <text x="44" y="546" class="zh" font-size="60" fill="#0c192b" letter-spacing="4">中環</text>
-  <text x="196" y="546" class="en" font-size="56" fill="#0c192b" letter-spacing="0.5">Central</text>
-  <text x="46" y="604" class="zh" font-size="28" fill="#3a4c63" letter-spacing="1.5">荃灣綫 · <tspan class="en" font-size="25">Tsuen Wan Line</tspan></text>
+    <!-- Left blue illustrated icon card (matching p_39 cyan notice aesthetic) -->
+    <g transform="translate(56,110)">
+      <rect x="0" y="0" width="248" height="248" rx="28" fill="#2684dc"/>
+      <rect x="22" y="24" width="204" height="200" rx="18" fill="#e6f6ff"/>
+      <!-- Mind the gap warning boot + yellow edge -->
+      <rect x="44" y="164" width="66" height="28" rx="4" fill="#2c3e52"/>
+      <rect x="138" y="164" width="66" height="28" rx="4" fill="#2c3e52"/>
+      <rect x="98" y="164" width="14" height="28" fill="#f6ca16"/>
+      <path d="M62 72 L106 132 L152 132 L160 152 L92 152 L44 92 Z" fill="#154784"/>
+      <circle cx="124" cy="76" r="24" fill="#f6ca16" stroke="#154784" stroke-width="4"/>
+      <text x="124" y="86" class="en" font-size="30" fill="#154784" text-anchor="middle">!</text>
+    </g>
 
-  <!-- Solid Coloured Circular Platform Badge (Center-Right, matching ref_pids_display.jpg) -->
-  <circle cx="688" cy="556" r="44" fill="#e12d20"/>
-  <text x="688" y="575" class="en" font-size="56" fill="#ffffff" text-anchor="middle">2</text>
+    <!-- Right bold cyan/navy passenger safety notice -->
+    <text x="348" y="166" class="zh" font-size="48" fill="#0d4a96">小心月台空隙</text>
+    <text x="350" y="212" class="en" font-size="30" fill="#1d65b8">Please Mind the Platform Gap</text>
+    <rect x="348" y="242" width="584" height="104" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#9ad6f8" stroke-width="2.5"/>
+    <circle cx="384" cy="278" r="8" fill="#1a62e0"/>
+    <text x="406" y="287" class="zh-med" font-size="25" fill="#1c3554">切勿倚靠車門，上落車請留神</text>
+    <circle cx="384" cy="318" r="8" fill="#1a62e0"/>
+    <text x="406" y="326" class="en-reg" font-size="20" fill="#46688c">Do not lean on doors · Step carefully</text>
 
-  <!-- Bold Black Countdown ("2 min", Right) -->
-  <text x="866" y="582" class="en" font-size="88" fill="#0c192b" text-anchor="end">2</text>
-  <text x="880" y="546" class="zh" font-size="30" fill="#2c3e54">分鐘</text>
-  <text x="880" y="582" class="en" font-size="34" fill="#0c192b">min</text>
+    <!-- Pure-white single-row bottom arrival bar (y = 412..512) -->
+    <rect x="0" y="412" width="1024" height="100" fill="#ffffff"/>
+    <line x1="0" y1="412" x2="1024" y2="412" stroke="#d8e4f0" stroke-width="2"/>
+    <text x="36" y="476" class="zh" font-size="46" fill="#16212e">中環</text>
+    <text x="148" y="476" class="en-reg" font-size="40" fill="#223040">Central</text>
+    <circle cx="688" cy="462" r="30" fill="#e2231a"/>
+    <text x="688" y="475" class="en" font-size="38" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="892" y="480" class="en" font-size="56" fill="#16212e" text-anchor="end">1</text>
+    <text x="906" y="452" class="zh-med" font-size="24" fill="#2c3e52">分鐘</text>
+    <text x="906" y="484" class="en-reg" font-size="25" fill="#2c3e52">min</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- CELL (0,1) BOTTOM-LEFT: PLATFORM 3 — Tiu Keng Leng ③ 2 min (hd_07/p_02)-->
+  <!-- ====================================================================== -->
+  <g transform="translate(0,512)">
+    <use href="#pids-topbar"/>
+    <!-- Bright crisp white infotainment canvas (exact match to hd_07!) -->
+    <rect x="0" y="58" width="1024" height="354" fill="url(#softWhiteBg)"/>
+    <use href="#mtr-small-logo" transform="translate(918,86)"/>
+
+    <!-- Left bold pastel-blue campaign headline (hd_07 layout) -->
+    <text x="48" y="176" class="zh" font-size="46" fill="#1b65b8">照顧長者同行</text>
+    <text x="48" y="232" class="zh" font-size="44" fill="#0f478a">扶手電梯 切勿急跑!</text>
+    <text x="50" y="278" class="en-reg" font-size="23" fill="#4272a6">Stand firm &amp; hold the handrail</text>
+    <rect x="48" y="308" width="332" height="58" rx="29" fill="#e2f3ff" stroke="#8dc8f2" stroke-width="2.5"/>
+    <text x="214" y="346" class="zh" font-size="24" fill="#13529c" text-anchor="middle">左右企穩 · 安全要緊</text>
+
+    <!-- Center-Right clean pastel escalator & passengers graphic (matching hd_07!) -->
+    <g transform="translate(520,104)">
+      <rect x="0" y="0" width="444" height="270" rx="20" fill="#eef7ff" stroke="#c2e0f7" stroke-width="2.5"/>
+      <!-- Escalator steps diagonal -->
+      <path d="M56 234 L172 234 L318 96 L396 96 L396 122 L330 122 L184 256 L56 256 Z" fill="#8fb8de"/>
+      <path d="M56 184 L152 184 L298 46 L396 46" fill="none" stroke="#2c4e78" stroke-width="10" stroke-linecap="round"/>
+      <!-- Two standing passengers holding handrail -->
+      <circle cx="176" cy="116" r="18" fill="#2c5fa8"/>
+      <rect x="158" y="138" width="36" height="66" rx="12" fill="#5da6e8"/>
+      <circle cx="246" cy="82" r="17" fill="#587094"/>
+      <rect x="230" y="103" width="32" height="58" rx="10" fill="#89b8e6"/>
+      <!-- Cheerful cyan slogan badge -->
+      <rect x="292" y="182" width="132" height="66" rx="12" fill="#ffffff" stroke="#85c4f0" stroke-width="2"/>
+      <text x="358" y="212" class="zh" font-size="21" fill="#1a62c4" text-anchor="middle">緊握扶手</text>
+      <text x="358" y="236" class="en-reg" font-size="14" fill="#4e79a8" text-anchor="middle">Hold handrail</text>
+    </g>
+
+    <!-- Pure-white single-row bottom arrival bar (y = 412..512) -->
+    <rect x="0" y="412" width="1024" height="100" fill="#ffffff"/>
+    <line x1="0" y1="412" x2="1024" y2="412" stroke="#d8e4f0" stroke-width="2"/>
+    <text x="34" y="476" class="zh" font-size="42" fill="#16212e">調景嶺</text>
+    <text x="174" y="476" class="en-reg" font-size="35" fill="#223040">Tiu Keng Leng</text>
+    <circle cx="688" cy="462" r="30" fill="#00a651"/>
+    <text x="688" y="475" class="en" font-size="38" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="892" y="480" class="en" font-size="56" fill="#16212e" text-anchor="end">2</text>
+    <text x="906" y="452" class="zh-med" font-size="24" fill="#2c3e52">分鐘</text>
+    <text x="906" y="484" class="en-reg" font-size="25" fill="#2c3e52">min</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- CELL (1,1) BOTTOM-RIGHT: PLATFORM 4 — Whampoa ④ 3 min (p_28)           -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1024,512)">
+    <use href="#pids-topbar"/>
+    <!-- Bright white/sky-blue anti-pickpocket slide (exact match to p_28!) -->
+    <rect x="0" y="58" width="1024" height="354" fill="url(#softWhiteBg)"/>
+    <path d="M0 58 L350 58 L290 412 L0 412 Z" fill="#d8f2ff" fill-opacity="0.72"/>
+    <use href="#mtr-small-logo" transform="translate(918,86)"/>
+
+    <!-- Left bold outlined sky-blue campaign title (matching p_28 時刻警覺 小心扒手!) -->
+    <text x="44" y="168" class="zh" font-size="54" fill="#0f5ec4" stroke="#ffffff" stroke-width="6" paint-order="stroke">時刻警覺</text>
+    <text x="44" y="236" class="zh" font-size="54" fill="#0f5ec4" stroke="#ffffff" stroke-width="6" paint-order="stroke">小心扒手</text>
+    <text x="46" y="278" class="en" font-size="22" fill="#1e72cf">Beware of Pickpockets!</text>
+
+    <!-- Center clean passenger + bag-care illustration -->
+    <g transform="translate(362,102)">
+      <rect x="0" y="0" width="320" height="276" rx="22" fill="#e6f5ff" stroke="#a6daf8" stroke-width="2.5"/>
+      <!-- Commuter holding backpack safely in front -->
+      <circle cx="116" cy="82" r="26" fill="#264b80"/>
+      <rect x="84" y="116" width="64" height="122" rx="18" fill="#529de0"/>
+      <!-- Shield + backpack icon -->
+      <rect x="172" y="114" width="106" height="118" rx="18" fill="#ffffff" stroke="#1e72cf" stroke-width="4"/>
+      <path d="M198 114 L198 94 C198 84 252 84 252 94 L252 114" fill="none" stroke="#1e72cf" stroke-width="5"/>
+      <circle cx="225" cy="172" r="28" fill="#1a62e0"/>
+      <polyline points="212,172 222,182 240,160" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Right concise reminder (matching p_28 小心保管個人財物!) -->
+    <text x="720" y="220" class="zh" font-size="38" fill="#16509c">小心保管</text>
+    <text x="720" y="268" class="zh" font-size="38" fill="#16509c">個人財物!</text>
+    <text x="722" y="314" class="en-reg" font-size="20" fill="#4672a0">Keep your belongings</text>
+    <text x="722" y="340" class="en-reg" font-size="20" fill="#4672a0">safe at all times</text>
+
+    <!-- Pure-white single-row bottom arrival bar (y = 412..512) -->
+    <rect x="0" y="412" width="1024" height="100" fill="#ffffff"/>
+    <line x1="0" y1="412" x2="1024" y2="412" stroke="#d8e4f0" stroke-width="2"/>
+    <text x="36" y="476" class="zh" font-size="46" fill="#16212e">黃埔</text>
+    <text x="148" y="476" class="en-reg" font-size="40" fill="#223040">Whampoa</text>
+    <circle cx="688" cy="462" r="30" fill="#00a651"/>
+    <text x="688" y="475" class="en" font-size="38" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="892" y="480" class="en" font-size="56" fill="#16212e" text-anchor="end">3</text>
+    <text x="906" y="452" class="zh-med" font-size="24" fill="#2c3e52">分鐘</text>
+    <text x="906" y="484" class="en-reg" font-size="25" fill="#2c3e52">min</text>
+  </g>
 </svg>

@@ -495,7 +495,7 @@ def build_platform_fan():
     # 5. Realistic Safety Wire Cage: thin concentric metallic rings (~0.52 m outer diameter)
     cage_r = 0.254
     # Outer rolled perimeter rim ring
-    add_torus_transformed(dark_steel, cage_r, 0.0042, head_xf, major_segs=32, minor_segs=4, z_offset=0.002)
+    add_torus_transformed(dark_steel, cage_r, 0.0042, head_xf, major_segs=18, minor_segs=4, z_offset=0.002)
     # 4 brushed-steel perimeter clasp clips
     for k in range(4):
         ang = k * (TAU / 4.0) + math.radians(45.0)
@@ -503,28 +503,23 @@ def build_platform_fan():
         clip_rot = head_rot.to_3x3() @ Matrix.Rotation(ang, 3, "Z")
         add_box(steel, head_xf @ clip_local, (0.014, 0.022, 0.024), rot=clip_rot)
 
-    # 7 thin concentric domed front metallic wire rings
+    # 4 crisp concentric domed front metallic wire rings
     front_rings = [
-        (0.232, 0.016, 22),
-        (0.204, 0.028, 20),
-        (0.174, 0.039, 18),
-        (0.144, 0.048, 16),
-        (0.114, 0.054, 14),
-        (0.086, 0.058, 14),
-        (0.062, 0.060, 12),
+        (0.220, 0.022, 16),
+        (0.168, 0.040, 14),
+        (0.116, 0.053, 12),
+        (0.068, 0.059, 10),
     ]
     for rr, zz, msegs in front_rings:
-        add_torus_transformed(dark_steel, rr, 0.0018, head_xf, major_segs=msegs, minor_segs=4, z_offset=zz)
+        add_torus_transformed(dark_steel, rr, 0.0020, head_xf, major_segs=msegs, minor_segs=4, z_offset=zz)
 
-    # 4 thin concentric rear metallic wire rings tapering back to motor housing
+    # 2 crisp concentric rear metallic wire rings tapering back to motor housing
     rear_rings = [
-        (0.228, -0.016, 18),
-        (0.188, -0.028, 16),
-        (0.144, -0.038, 14),
-        (0.100, -0.044, 12),
+        (0.210, -0.020, 14),
+        (0.130, -0.038, 12),
     ]
     for rr, zz, msegs in rear_rings:
-        add_torus_transformed(dark_steel, rr, 0.0018, head_xf, major_segs=msegs, minor_segs=4, z_offset=zz)
+        add_torus_transformed(dark_steel, rr, 0.0020, head_xf, major_segs=msegs, minor_segs=4, z_offset=zz)
 
     # 8 arched radial wire guard ribs spanning rear motor collar -> outer rim -> front center medallion
     rib_profile = [
