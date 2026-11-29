@@ -29,6 +29,7 @@ import * as THREE from 'three';
 export const mongKokUniforms = {
     mkTime: { value: 0 },
     mkUnease: { value: 0 },
+    mkReflections: { value: 1 },
 };
 
 function addEnvPlane(scene, geometries, materials, width, height, position, rotation, hexColor, intensity = 1) {
@@ -67,7 +68,13 @@ export function createStationEnvMap(renderer) {
         addEnvPlane(envScene, geometries, materials, 22, 3.16, [side * 6.28, 0, 0], [0, rotY, 0], 0x0c0e12, 0.95);
     }
     for (const ez of [-10.8, 10.8]) {
-        addEnvPlane(envScene, geometries, materials, 12.6, 3.16, [0, 0, ez], [0, ez > 0 ? Math.PI : 0, 0], 0x0c0e12, 0.95);
+        const rotY = ez > 0 ? Math.PI : 0;
+        const inset = ez > 0 ? ez - 0.12 : ez + 0.12;
+        addEnvPlane(envScene, geometries, materials, 12.6, 3.16, [0, 0, ez], [0, rotY, 0], 0x16181e, 0.95);
+        // Upper fluorescent reflection bands + warm terrazzo bounce strip so -Z/+Z brushed stainless bulkheads & headwall doors gleam (p_20b, p_26)
+        addEnvPlane(envScene, geometries, materials, 11.4, 0.28, [0, 1.08, inset], [0, rotY, 0], 0xf4f6fa, 1.48);
+        addEnvPlane(envScene, geometries, materials, 11.4, 0.2, [0, 0.56, inset], [0, rotY, 0], 0xd8dce4, 0.72);
+        addEnvPlane(envScene, geometries, materials, 11.4, 0.9, [0, -0.98, inset], [0, rotY, 0], 0x8e7454, 0.42);
     }
 
     // 3. Floor shell: bright warm cream-champagne terrazzo bounce grounding downward-facing chrome & brushed steel curves
@@ -114,139 +121,149 @@ function attachDarknessUniforms(material) {
 
 function buildMosaicGlazeGlsl() {
     return `
-    vec3 mkMosView = normalize(cameraPosition - vMkWorldPos);
-    vec3 mkMosNorm = normalize(vec3(
-        dot(viewMatrix[0].xyz, normal),
-        dot(viewMatrix[1].xyz, normal),
-        dot(viewMatrix[2].xyz, normal)
-    ));
-    vec3 mkMosRefl = reflect(-mkMosView, mkMosNorm);
-    // Mask wet-glaze highlights strictly to 22mm convex glass tile faces (0.16-0.22) while keeping grout (0.78) matte
-    float mkTileGlaze = smoothstep(0.6, 0.23, roughnessFactor);
-    float mkMosNdotV = max(dot(mkMosView, mkMosNorm), 0.0);
-    float mkMosFresnel = pow(max(1.0 - mkMosNdotV, 0.0001), 3.0);
-    // Broad luminous ceiling-wash sheen across upper mosaic zones without washing out cherry-crimson or olive-pewter albedo
-    float mkWashBand = smoothstep(1.45, 2.08, mkLocalY) * (1.0 - smoothstep(2.8, 3.04, mkLocalY) * 0.28);
-    float mkBroadCeil = pow(clamp(mkMosRefl.y * 0.85 + 0.4, 0.0001, 1.0), 3.0);
-    // Crisp wet-glaze vertical fluorescent reflections aligned to the 8.0m station lighting rhythm
-    float mkDyU = (mkLocalY - 2.34) * 1.75;
-    float mkUpperBand = exp(-(mkDyU * mkDyU));
-    float mkVertFluor = pow(clamp(mkMosRefl.y * 0.9 + 0.32, 0.0001, 1.0), 7.5);
-    float mkVertRibbon = pow(max(1.0 - abs(mkMosRefl.x) * 0.55, 0.0001), 3.5);
-    float mkSpineMod = 0.62 + 0.38 * cos(vMkWorldPos.z * 0.7854);
-    float mkCeilSpec = (mkUpperBand * (0.2 + mkVertFluor * 1.45) + mkWashBand * (0.24 + mkBroadCeil * 0.68) * mkVertRibbon) * mkSpineMod;
-    // Continuous white PSD cove reflection catching outward/angled convex mosaic tiles
-    float mkDyC = (mkLocalY - 2.16) * 1.35;
-    float mkCoveHeight = exp(-(mkDyC * mkDyC));
-    float mkCoveAlign = pow(clamp(abs(mkMosRefl.x) * 0.92 + max(mkMosRefl.y, 0.0) * 0.44, 0.0001, 1.0), 8.5);
-    float mkCoveSpec = mkCoveHeight * mkCoveAlign * 0.72;
-    // Dual-lobe micro-tile specular sparkle driven by individual 22mm convex tile normal tilt
-    vec3 mkSparkleDirA = normalize(vec3(sign(mkMosNorm.x + 0.001) * 0.44, 0.78, sign(mkMosNorm.z + 0.001) * 0.36));
-    vec3 mkSparkleDirB = normalize(vec3(-sign(mkMosNorm.x + 0.001) * 0.32, 0.86, -sign(mkMosNorm.z + 0.001) * 0.28));
-    float mkMicroSparkle = (
-        pow(max(dot(mkMosRefl, mkSparkleDirA), 0.0001), 46.0) * 1.15 +
-        pow(max(dot(mkMosRefl, mkSparkleDirB), 0.0001), 30.0) * 0.55
-    ) * (0.48 + mkUpperBand * 0.95);
-    // Balanced neutral fill preserving both vibrant cherry-crimson & true cool silver-grey ceramic mosaic
-    gl_FragColor.rgb += diffuseColor.rgb * vec3(0.14, 0.14, 0.14) * (0.55 + mkWashBand * 0.78);
-    vec3 mkGlazeSpec = vec3(1.0, 0.985, 0.965) * (mkCeilSpec * 0.19 + mkCoveSpec * 0.12 + mkMicroSparkle * 0.22 + mkMosFresnel * 0.075);
-    gl_FragColor.rgb += mkGlazeSpec * mkTileGlaze;
+    if (mkReflections > 0.5) {
+        vec3 mkMosView = normalize(cameraPosition - vMkWorldPos);
+        vec3 mkMosNorm = normalize(vec3(
+            dot(viewMatrix[0].xyz, normal),
+            dot(viewMatrix[1].xyz, normal),
+            dot(viewMatrix[2].xyz, normal)
+        ));
+        vec3 mkMosRefl = reflect(-mkMosView, mkMosNorm);
+        // Mask wet-glaze highlights strictly to 22mm convex glass tile faces (0.16-0.22) while keeping grout (0.78) matte
+        float mkTileGlaze = smoothstep(0.6, 0.23, roughnessFactor);
+        float mkMosNdotV = max(dot(mkMosView, mkMosNorm), 0.0);
+        float mkMosFresnel = pow(max(1.0 - mkMosNdotV, 0.0001), 3.0);
+        // Broad luminous ceiling-wash sheen across upper mosaic zones without washing out cherry-crimson or olive-pewter albedo
+        float mkWashBand = smoothstep(1.45, 2.08, mkLocalY) * (1.0 - smoothstep(2.8, 3.04, mkLocalY) * 0.28);
+        float mkBroadCeil = pow(clamp(mkMosRefl.y * 0.85 + 0.4, 0.0001, 1.0), 3.0);
+        // Crisp wet-glaze vertical fluorescent reflections aligned to the 8.0m station lighting rhythm
+        float mkDyU = (mkLocalY - 2.34) * 1.75;
+        float mkUpperBand = exp(-(mkDyU * mkDyU));
+        float mkVertFluor = pow(clamp(mkMosRefl.y * 0.9 + 0.32, 0.0001, 1.0), 7.5);
+        float mkVertRibbon = pow(max(1.0 - abs(mkMosRefl.x) * 0.55, 0.0001), 3.5);
+        float mkSpineMod = 0.62 + 0.38 * cos(vMkWorldPos.z * 0.7854);
+        float mkCeilSpec = (mkUpperBand * (0.2 + mkVertFluor * 1.45) + mkWashBand * (0.24 + mkBroadCeil * 0.68) * mkVertRibbon) * mkSpineMod;
+        // Continuous white PSD cove reflection catching outward/angled convex mosaic tiles
+        float mkDyC = (mkLocalY - 2.16) * 1.35;
+        float mkCoveHeight = exp(-(mkDyC * mkDyC));
+        float mkCoveAlign = pow(clamp(abs(mkMosRefl.x) * 0.92 + max(mkMosRefl.y, 0.0) * 0.44, 0.0001, 1.0), 8.5);
+        float mkCoveSpec = mkCoveHeight * mkCoveAlign * 0.72;
+        // Dual-lobe micro-tile specular sparkle driven by individual 22mm convex tile normal tilt
+        vec3 mkSparkleDirA = normalize(vec3(sign(mkMosNorm.x + 0.001) * 0.44, 0.78, sign(mkMosNorm.z + 0.001) * 0.36));
+        vec3 mkSparkleDirB = normalize(vec3(-sign(mkMosNorm.x + 0.001) * 0.32, 0.86, -sign(mkMosNorm.z + 0.001) * 0.28));
+        float mkMicroSparkle = (
+            pow(max(dot(mkMosRefl, mkSparkleDirA), 0.0001), 46.0) * 1.15 +
+            pow(max(dot(mkMosRefl, mkSparkleDirB), 0.0001), 30.0) * 0.55
+        ) * (0.48 + mkUpperBand * 0.95);
+        // Balanced neutral fill preserving both vibrant cherry-crimson & true cool silver-grey ceramic mosaic
+        gl_FragColor.rgb += diffuseColor.rgb * vec3(0.14, 0.14, 0.14) * (0.55 + mkWashBand * 0.78);
+        vec3 mkGlazeSpec = vec3(1.0, 0.985, 0.965) * (mkCeilSpec * 0.19 + mkCoveSpec * 0.12 + mkMicroSparkle * 0.22 + mkMosFresnel * 0.075);
+        gl_FragColor.rgb += mkGlazeSpec * mkTileGlaze;
+    } else {
+        gl_FragColor.rgb += diffuseColor.rgb * 0.12;
+    }
     `;
 }
 
 function buildEnamelGlareGlsl() {
     return `
-    vec3 mkEnView = normalize(cameraPosition - vMkWorldPos);
-    vec3 mkEnNorm = normalize(vec3(
-        dot(viewMatrix[0].xyz, normal),
-        dot(viewMatrix[1].xyz, normal),
-        dot(viewMatrix[2].xyz, normal)
-    ));
-    vec3 mkEnRefl = reflect(-mkEnView, mkEnNorm);
-    float mkEnNdotV = max(dot(mkEnView, mkEnNorm), 0.0);
-    float mkEnFresnel = pow(max(1.0 - mkEnNdotV, 0.0001), 2.6);
-    float mkEnGloss = 1.0 - smoothstep(0.22, 0.55, roughnessFactor);
-    float mkEnUpperWash = smoothstep(1.2, 2.25, mkLocalY);
-    // Vibrant vitreous crimson ambient fill keeps Ticket Hall walls fire-engine red instead of dark maroon
-    gl_FragColor.rgb += diffuseColor.rgb * vec3(0.16, 0.14, 0.13) * (0.58 + mkEnUpperWash * 0.62);
-    // Sharp elongated mirror-like horizontal fluorescent tube reflection bands (local y ~ 2.15-2.45m)
-    float mkDyTube = (mkLocalY - 2.3) * 8.2;
-    float mkDyHalo = (mkLocalY - 2.26) * 3.3;
-    float mkTubeCore = exp(-(mkDyTube * mkDyTube));
-    float mkTubeHalo = exp(-(mkDyHalo * mkDyHalo));
-    // Concourse 8.0m fixture rhythm + subtle 1.20m vertical enamel panel modulation on both side & end walls
-    float mkEnCoord = mix(vMkWorldPos.z, vMkWorldPos.x, step(0.5, abs(mkEnNorm.z)));
-    float mkEnFixtureMod = 0.64 + 0.36 * pow(max(0.5 + 0.5 * cos(mkEnCoord * 0.7854), 0.0001), 1.3);
-    float mkEnPanelMod = 0.92 + 0.08 * sin(mkEnCoord * 5.236);
-    float mkTubeSpec = (mkTubeCore * 0.42 + mkTubeHalo * 0.08) * mkEnFixtureMod * mkEnPanelMod * (0.48 + mkEnFresnel * 0.96);
-    // Crisp Fresnel grazing lacquer glare catching overhead fluorescent reflections across vitreous enamel panels
-    float mkGrazingGlare = mkEnFresnel * (0.05 + 0.14 * pow(clamp(mkEnRefl.y * 0.85 + 0.48, 0.0001, 1.0), 2.6))
-        * (0.42 + 0.58 * smoothstep(0.5, 2.35, mkLocalY));
-    gl_FragColor.rgb += vec3(1.0, 0.98, 0.95) * (mkTubeSpec + mkGrazingGlare) * mkEnGloss;
+    if (mkReflections > 0.5) {
+        vec3 mkEnView = normalize(cameraPosition - vMkWorldPos);
+        vec3 mkEnNorm = normalize(vec3(
+            dot(viewMatrix[0].xyz, normal),
+            dot(viewMatrix[1].xyz, normal),
+            dot(viewMatrix[2].xyz, normal)
+        ));
+        vec3 mkEnRefl = reflect(-mkEnView, mkEnNorm);
+        float mkEnNdotV = max(dot(mkEnView, mkEnNorm), 0.0);
+        float mkEnFresnel = pow(max(1.0 - mkEnNdotV, 0.0001), 2.6);
+        float mkEnGloss = 1.0 - smoothstep(0.22, 0.55, roughnessFactor);
+        float mkEnUpperWash = smoothstep(1.2, 2.25, mkLocalY);
+        // Vibrant vitreous crimson ambient fill keeps Ticket Hall walls fire-engine red instead of dark maroon
+        gl_FragColor.rgb += diffuseColor.rgb * vec3(0.16, 0.14, 0.13) * (0.58 + mkEnUpperWash * 0.62);
+        // Sharp elongated mirror-like horizontal fluorescent tube reflection bands (local y ~ 2.15-2.45m)
+        float mkDyTube = (mkLocalY - 2.3) * 8.2;
+        float mkDyHalo = (mkLocalY - 2.26) * 3.3;
+        float mkTubeCore = exp(-(mkDyTube * mkDyTube));
+        float mkTubeHalo = exp(-(mkDyHalo * mkDyHalo));
+        // Concourse 8.0m fixture rhythm + subtle 1.20m vertical enamel panel modulation on both side & end walls
+        float mkEnCoord = mix(vMkWorldPos.z, vMkWorldPos.x, step(0.5, abs(mkEnNorm.z)));
+        float mkEnFixtureMod = 0.64 + 0.36 * pow(max(0.5 + 0.5 * cos(mkEnCoord * 0.7854), 0.0001), 1.3);
+        float mkEnPanelMod = 0.92 + 0.08 * sin(mkEnCoord * 5.236);
+        float mkTubeSpec = (mkTubeCore * 0.42 + mkTubeHalo * 0.08) * mkEnFixtureMod * mkEnPanelMod * (0.48 + mkEnFresnel * 0.96);
+        // Crisp Fresnel grazing lacquer glare catching overhead fluorescent reflections across vitreous enamel panels
+        float mkGrazingGlare = mkEnFresnel * (0.05 + 0.14 * pow(clamp(mkEnRefl.y * 0.85 + 0.48, 0.0001, 1.0), 2.6))
+            * (0.42 + 0.58 * smoothstep(0.5, 2.35, mkLocalY));
+        gl_FragColor.rgb += vec3(1.0, 0.98, 0.95) * (mkTubeSpec + mkGrazingGlare) * mkEnGloss;
+    } else {
+        gl_FragColor.rgb += diffuseColor.rgb * 0.14;
+    }
     `;
 }
 
 function buildFloorHighlightGlsl() {
     return `
-    vec3 mkViewDir = normalize(cameraPosition - vMkWorldPos);
-    vec3 mkFloorNorm = normalize(vec3(
-        dot(viewMatrix[0].xyz, normal),
-        dot(viewMatrix[1].xyz, normal),
-        dot(viewMatrix[2].xyz, normal)
-    ));
-    vec3 mkFlatRefl = reflect(-mkViewDir, vec3(0.0, 1.0, 0.0));
-    vec3 mkFloorRefl = reflect(-mkViewDir, mkFloorNorm);
-    vec3 mkTraceRefl = normalize(mix(mkFlatRefl, mkFloorRefl, 0.38));
-    float mkPolish = smoothstep(0.76, 0.16, roughnessFactor);
-    float mkFloorNdotV = max(dot(mkViewDir, mkFloorNorm), 0.0);
-    float mkGrazing = pow(max(1.0 - mkFloorNdotV, 0.0001), 2.3);
-    // Distinguish L1 Concourse (y >= 8.5m) from L2/L3 Platforms (y < 8.5m) in the 3-story vertical stack
-    float mkIsConcourse = step(8.5, vMkWorldPos.y);
-    float mkIsPlatform = 1.0 - mkIsConcourse;
-    float mkLocalX = vMkWorldPos.x;
-    // Planar ceiling-height ray projection creates authentic elongated light streaks down the aisles
-    float mkCeilT = min(2.95 / max(mkTraceRefl.y, 0.09), 16.0);
-    float mkHitX = mkLocalX + mkTraceRefl.x * mkCeilT;
-    float mkHitZ = vMkWorldPos.z + mkTraceRefl.z * mkCeilT;
-    // Platform continuous crisp white PSD cove reflections (x = ±5.95) + restrained near-edge cove sheen
-    float mkDxCL = (mkHitX + 5.95) * 1.65;
-    float mkDxCR = (mkHitX - 5.95) * 1.65;
-    float mkCoveCore = exp(-(mkDxCL * mkDxCL)) + exp(-(mkDxCR * mkDxCR));
-    float mkDxCLSoft = (mkHitX + 5.95) * 0.68;
-    float mkDxCRSoft = (mkHitX - 5.95) * 0.68;
-    float mkCoveHalo = exp(-(mkDxCLSoft * mkDxCLSoft)) + exp(-(mkDxCRSoft * mkDxCRSoft));
-    float mkEdgeDx = (abs(mkLocalX) - 5.9) * 1.1;
-    float mkEdgeBounce = exp(-(mkEdgeDx * mkEdgeDx)) * 0.042;
-    // Platform center-aisle transverse recessed fluorescent light bars (2.67m Z pitch: 2*PI / 2.667 = 2.3562)
-    float mkBarWave = max(0.5 + 0.5 * cos(mkHitZ * 2.3562), 0.0001);
-    float mkBarCore = pow(mkBarWave, 4.8);
-    float mkBarHalo = pow(mkBarWave, 1.6);
-    float mkBarSpanX = 1.0 - smoothstep(1.95, 2.8, abs(mkHitX));
-    float mkBarSpanHalo = 1.0 - smoothstep(2.25, 3.35, abs(mkHitX));
-    float mkTransverseBars = mkBarCore * 0.12 * mkBarSpanX + mkBarHalo * 0.022 * mkBarSpanHalo;
-    float mkPlatStrip = ((mkCoveCore * 0.145 + mkCoveHalo * 0.024 + mkEdgeBounce) + mkTransverseBars) * mkIsPlatform;
-    // Concourse ceiling fluorescent strip rows at x = ±2.8, ±8.4 (8.0m Z rhythm)
-    float mkConcRowDist = min(abs(abs(mkHitX) - 2.8), abs(abs(mkHitX) - 8.4));
-    float mkConcCore = exp(-(mkConcRowDist * mkConcRowDist * 1.55));
-    float mkConcHalo = exp(-(mkConcRowDist * mkConcRowDist * 0.48));
-    float mkConcPulse = 0.6 + 0.4 * pow(max(0.5 + 0.5 * cos(mkHitZ * 0.7854), 0.0001), 1.3);
-    float mkConcStrip = (mkConcCore * 0.115 + mkConcHalo * 0.022) * mkConcPulse * mkIsConcourse;
-    float mkWaxBoost = (0.18 + mkGrazing * 0.82) * (0.36 + 0.64 * mkPolish);
-    gl_FragColor.rgb += vec3(1.0, 0.97, 0.92) * (mkPlatStrip + mkConcStrip) * mkWaxBoost;
-    // Subtle cool-grey ceiling reflection on concourse floor + restrained warm soffit sheen on platform floor
-    vec3 mkCeilTint = mix(vec3(0.018, 0.016, 0.013), vec3(0.032, 0.035, 0.04), mkIsConcourse);
-    gl_FragColor.rgb += mkCeilTint * mkGrazing * (0.35 + 0.65 * mkPolish);
-    // Vibrant cherry-crimson bounce reflections around red pillar bases (PILLAR_X = 3.3, Z spacing = 8.0m)
-    float mkPillarZ = abs(mod(vMkWorldPos.z + 4.0, 8.0) - 4.0);
-    float mkPlatPillarX = min(abs(mkLocalX - 3.3), abs(mkLocalX + 3.3));
-    float mkNearPlatPillar = exp(-((mkPlatPillarX * mkPlatPillarX + mkPillarZ * mkPillarZ) * 0.46)) * mkIsPlatform;
-    float mkConcPillarX = min(abs(mkLocalX - 5.4), abs(mkLocalX + 5.4));
-    float mkConcWallDist = abs(10.8 - abs(mkLocalX));
-    float mkNearConcRed = (
-        exp(-((mkConcPillarX * mkConcPillarX + mkPillarZ * mkPillarZ) * 0.42)) +
-        exp(-(mkConcWallDist * mkConcWallDist * 0.34)) * 0.52
-    ) * mkIsConcourse;
-    gl_FragColor.rgb += vec3(0.056, 0.008, 0.006) * (mkNearPlatPillar + mkNearConcRed) * (0.55 + mkGrazing * 0.55);
+    if (mkReflections > 0.5) {
+        vec3 mkViewDir = normalize(cameraPosition - vMkWorldPos);
+        vec3 mkFloorNorm = normalize(vec3(
+            dot(viewMatrix[0].xyz, normal),
+            dot(viewMatrix[1].xyz, normal),
+            dot(viewMatrix[2].xyz, normal)
+        ));
+        vec3 mkFlatRefl = reflect(-mkViewDir, vec3(0.0, 1.0, 0.0));
+        vec3 mkFloorRefl = reflect(-mkViewDir, mkFloorNorm);
+        vec3 mkTraceRefl = normalize(mix(mkFlatRefl, mkFloorRefl, 0.38));
+        float mkPolish = smoothstep(0.76, 0.16, roughnessFactor);
+        float mkFloorNdotV = max(dot(mkViewDir, mkFloorNorm), 0.0);
+        float mkGrazing = pow(max(1.0 - mkFloorNdotV, 0.0001), 2.3);
+        // Distinguish L1 Concourse (y >= 8.5m) from L2/L3 Platforms (y < 8.5m) in the 3-story vertical stack
+        float mkIsConcourse = step(8.5, vMkWorldPos.y);
+        float mkIsPlatform = 1.0 - mkIsConcourse;
+        float mkLocalX = vMkWorldPos.x;
+        // Planar ceiling-height ray projection creates authentic elongated light streaks down the aisles
+        float mkCeilT = min(2.95 / max(mkTraceRefl.y, 0.09), 16.0);
+        float mkHitX = mkLocalX + mkTraceRefl.x * mkCeilT;
+        float mkHitZ = vMkWorldPos.z + mkTraceRefl.z * mkCeilT;
+        // Platform continuous crisp white PSD cove reflections (x = ±5.95) + restrained near-edge cove sheen
+        float mkDxCL = (mkHitX + 5.95) * 1.65;
+        float mkDxCR = (mkHitX - 5.95) * 1.65;
+        float mkCoveCore = exp(-(mkDxCL * mkDxCL)) + exp(-(mkDxCR * mkDxCR));
+        float mkDxCLSoft = (mkHitX + 5.95) * 0.68;
+        float mkDxCRSoft = (mkHitX - 5.95) * 0.68;
+        float mkCoveHalo = exp(-(mkDxCLSoft * mkDxCLSoft)) + exp(-(mkDxCRSoft * mkDxCRSoft));
+        float mkEdgeDx = (abs(mkLocalX) - 5.9) * 1.1;
+        float mkEdgeBounce = exp(-(mkEdgeDx * mkEdgeDx)) * 0.042;
+        // Platform center-aisle transverse recessed fluorescent light bars (2.67m Z pitch: 2*PI / 2.667 = 2.3562)
+        float mkBarWave = max(0.5 + 0.5 * cos(mkHitZ * 2.3562), 0.0001);
+        float mkBarCore = pow(mkBarWave, 4.8);
+        float mkBarHalo = pow(mkBarWave, 1.6);
+        float mkBarSpanX = 1.0 - smoothstep(1.95, 2.8, abs(mkHitX));
+        float mkBarSpanHalo = 1.0 - smoothstep(2.25, 3.35, abs(mkHitX));
+        float mkTransverseBars = mkBarCore * 0.20 * mkBarSpanX + mkBarHalo * 0.036 * mkBarSpanHalo;
+        float mkPlatStrip = ((mkCoveCore * 0.24 + mkCoveHalo * 0.042 + mkEdgeBounce) + mkTransverseBars) * mkIsPlatform;
+        // Concourse ceiling fluorescent strip rows at x = ±2.8, ±8.4 (8.0m Z rhythm)
+        float mkConcRowDist = min(abs(abs(mkHitX) - 2.8), abs(abs(mkHitX) - 8.4));
+        float mkConcCore = exp(-(mkConcRowDist * mkConcRowDist * 1.55));
+        float mkConcHalo = exp(-(mkConcRowDist * mkConcRowDist * 0.48));
+        float mkConcPulse = 0.6 + 0.4 * pow(max(0.5 + 0.5 * cos(mkHitZ * 0.7854), 0.0001), 1.3);
+        float mkConcStrip = (mkConcCore * 0.13 + mkConcHalo * 0.028) * mkConcPulse * mkIsConcourse;
+        float mkWaxBoost = (0.26 + mkGrazing * 0.88) * (0.42 + 0.58 * mkPolish);
+        gl_FragColor.rgb += vec3(1.0, 0.975, 0.93) * (mkPlatStrip + mkConcStrip) * mkWaxBoost;
+        // Subtle cool-grey ceiling reflection on concourse floor + warm waxed soffit sheen on platform floor
+        vec3 mkCeilTint = mix(vec3(0.028, 0.025, 0.02), vec3(0.035, 0.038, 0.044), mkIsConcourse);
+        gl_FragColor.rgb += mkCeilTint * mkGrazing * (0.42 + 0.58 * mkPolish);
+        // Vibrant cherry-crimson bounce reflections around red pillar bases (PILLAR_X = 3.3, Z spacing = 8.0m)
+        float mkPillarZ = abs(mod(vMkWorldPos.z + 4.0, 8.0) - 4.0);
+        float mkPlatPillarX = min(abs(mkLocalX - 3.3), abs(mkLocalX + 3.3));
+        float mkNearPlatPillar = exp(-((mkPlatPillarX * mkPlatPillarX + mkPillarZ * mkPillarZ) * 0.44)) * mkIsPlatform;
+        float mkConcPillarX = min(abs(mkLocalX - 5.4), abs(mkLocalX + 5.4));
+        float mkConcWallDist = abs(10.8 - abs(mkLocalX));
+        float mkNearConcRed = (
+            exp(-((mkConcPillarX * mkConcPillarX + mkPillarZ * mkPillarZ) * 0.42)) +
+            exp(-(mkConcWallDist * mkConcWallDist * 0.34)) * 0.52
+        ) * mkIsConcourse;
+        gl_FragColor.rgb += vec3(0.084, 0.012, 0.009) * (mkNearPlatPillar + mkNearConcRed) * (0.62 + mkGrazing * 0.62);
+    }
     `;
 }
 
@@ -269,7 +286,7 @@ export function applyStationSurfaceShading(
 ) {
     const dark = attachDarknessUniforms(material);
     const cacheTag = [
-        'mongkok-surface-v13',
+        'mongkok-surface-v15',
         warmBounce ? 'b' : 'n',
         glossyFloor ? 'f' : 'w',
         glossyEnamel ? 'e' : 'm',
@@ -286,6 +303,7 @@ export function applyStationSurfaceShading(
         shader.uniforms.darknessIntensity = dark.darknessIntensity;
         shader.uniforms.mkTime = mongKokUniforms.mkTime;
         shader.uniforms.mkUnease = mongKokUniforms.mkUnease;
+        shader.uniforms.mkReflections = mongKokUniforms.mkReflections;
 
         shader.vertexShader = shader.vertexShader
             .replace(
@@ -327,6 +345,7 @@ export function applyStationSurfaceShading(
                 uniform float darknessIntensity;
                 uniform float mkTime;
                 uniform float mkUnease;
+                uniform float mkReflections;
                 varying vec3 vMkWorldPos;`,
             )
             .replace(
@@ -363,6 +382,7 @@ export function applyPsdGlassShading(material) {
         shader.uniforms.entityVisible = dark.entityVisible;
         shader.uniforms.darknessRadius = dark.darknessRadius;
         shader.uniforms.darknessIntensity = dark.darknessIntensity;
+        shader.uniforms.mkReflections = mongKokUniforms.mkReflections;
 
         shader.vertexShader = shader.vertexShader
             .replace(
@@ -374,8 +394,14 @@ export function applyPsdGlassShading(material) {
             .replace(
                 '#include <begin_vertex>',
                 `#include <begin_vertex>
-                vGlassWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-                vGlassWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`,
+                vec4 mkGlassPos = vec4(transformed, 1.0);
+                vec3 mkGlassNorm = objectNormal;
+                #ifdef USE_INSTANCING
+                    mkGlassPos = instanceMatrix * mkGlassPos;
+                    mkGlassNorm = mat3(instanceMatrix) * mkGlassNorm;
+                #endif
+                vGlassWorldPos = (modelMatrix * mkGlassPos).xyz;
+                vGlassWorldNormal = normalize(mat3(modelMatrix) * mkGlassNorm);`,
             );
 
         shader.fragmentShader = shader.fragmentShader
@@ -386,64 +412,69 @@ export function applyPsdGlassShading(material) {
                 uniform float entityVisible;
                 uniform float darknessRadius;
                 uniform float darknessIntensity;
+                uniform float mkReflections;
                 varying vec3 vGlassWorldPos;
                 varying vec3 vGlassWorldNormal;`,
             )
             .replace(
                 '#include <opaque_fragment>',
                 `#include <opaque_fragment>
-                vec3 gView = normalize(cameraPosition - vGlassWorldPos);
-                vec3 gNorm = normalize(vGlassWorldNormal);
-                float gNdotV = clamp(abs(dot(gView, gNorm)), 0.0, 1.0);
-                // Physical glass Fresnel keeps straight-on transmittance crystal clear while oblique angles gleam
-                float gFresnel = pow(max(1.0 - gNdotV, 0.0001), 2.7);
-                vec3 gRefl = reflect(-gView, gNorm);
-                float gLocalY = mod(max(vGlassWorldPos.y + 0.25, 0.0), 4.6) - 0.25;
-                // Ray projection from PSD plane (±6.75m) to crimson pillar row (±3.30m, d = 3.45m) and ceiling (y = 3.0m)
-                float gRayDist = min(3.45 / max(abs(gRefl.x), 0.16), 16.0);
-                float gHitZ = vGlassWorldPos.z + gRefl.z * gRayDist;
-                float gHitY = gLocalY + gRefl.y * gRayDist;
-                float gCeilRayT = clamp((3.0 - gLocalY) / max(gRefl.y, 0.07), 0.0, 18.0);
-                float gCeilHitX = vGlassWorldPos.x + gRefl.x * gCeilRayT;
-                float gCeilHitZ = vGlassWorldPos.z + gRefl.z * gCeilRayT;
+                if (mkReflections > 0.5) {
+                    vec3 gView = normalize(cameraPosition - vGlassWorldPos);
+                    vec3 gNorm = normalize(vGlassWorldNormal);
+                    float gNdotV = clamp(abs(dot(gView, gNorm)), 0.0, 1.0);
+                    // Physical glass Fresnel keeps straight-on transmittance crystal clear while oblique angles gleam
+                    float gFresnel = pow(max(1.0 - gNdotV, 0.0001), 2.7);
+                    vec3 gRefl = reflect(-gView, gNorm);
+                    float gLocalY = mod(max(vGlassWorldPos.y + 0.25, 0.0), 4.6) - 0.25;
+                    // Ray projection from PSD plane (±6.75m) to crimson pillar row (±3.30m, d = 3.45m) and ceiling (y = 3.0m)
+                    float gRayDist = min(3.45 / max(abs(gRefl.x), 0.16), 16.0);
+                    float gHitZ = vGlassWorldPos.z + gRefl.z * gRayDist;
+                    float gHitY = gLocalY + gRefl.y * gRayDist;
+                    float gCeilRayT = clamp((3.0 - gLocalY) / max(gRefl.y, 0.07), 0.0, 18.0);
+                    float gCeilHitX = vGlassWorldPos.x + gRefl.x * gCeilRayT;
+                    float gCeilHitZ = vGlassWorldPos.z + gRefl.z * gCeilRayT;
 
-                // Crisp vertical/diagonal architectural reflections: champagne floor + 8m crimson pillars + cove & ceiling bars
-                float gFloorMask = 1.0 - smoothstep(-0.22, 0.05, gRefl.y);
-                float gPillarBand = smoothstep(0.78, 0.91, cos(gHitZ * 0.7854))
-                    * smoothstep(0.06, 0.26, gHitY)
-                    * (1.0 - smoothstep(2.75, 3.0, gHitY));
-                float gDyCove = (gLocalY - 2.04) * 5.2;
-                float gCoveBand = exp(-(gDyCove * gDyCove));
-                float gOppCoveDx = (abs(gCeilHitX) - 5.95) * 1.45;
-                float gOppCove = exp(-(gOppCoveDx * gOppCoveDx)) * smoothstep(0.05, 0.22, gRefl.y);
-                float gBarWave = max(0.5 + 0.5 * cos(gCeilHitZ * 2.3562), 0.0001);
-                float gCeilBars = pow(gBarWave, 5.0)
-                    * smoothstep(0.06, 0.24, gRefl.y)
-                    * (1.0 - smoothstep(2.4, 4.0, abs(gCeilHitX)));
-                float gCoveMask = clamp(
-                    gCoveBand * 0.95 + gOppCove * 0.65 + gCeilBars * 0.78 + smoothstep(0.2, 0.48, gRefl.y) * 0.28,
-                    0.0,
-                    1.0
-                );
-                // Subtle glass-pane specular modulation across 1.6m PSD door leaves
-                float gPaneMod = 0.88 + 0.12 * cos(vGlassWorldPos.z * 3.927);
+                    // Crisp vertical/diagonal architectural reflections: champagne floor + 8m crimson pillars + cove & ceiling bars
+                    float gFloorMask = 1.0 - smoothstep(-0.22, 0.05, gRefl.y);
+                    float gPillarBand = smoothstep(0.78, 0.91, cos(gHitZ * 0.7854))
+                        * smoothstep(0.06, 0.26, gHitY)
+                        * (1.0 - smoothstep(2.75, 3.0, gHitY));
+                    float gDyCove = (gLocalY - 2.04) * 5.2;
+                    float gCoveBand = exp(-(gDyCove * gDyCove));
+                    float gOppCoveDx = (abs(gCeilHitX) - 5.95) * 1.45;
+                    float gOppCove = exp(-(gOppCoveDx * gOppCoveDx)) * smoothstep(0.05, 0.22, gRefl.y);
+                    float gBarWave = max(0.5 + 0.5 * cos(gCeilHitZ * 2.3562), 0.0001);
+                    float gCeilBars = pow(gBarWave, 5.0)
+                        * smoothstep(0.06, 0.24, gRefl.y)
+                        * (1.0 - smoothstep(2.4, 4.0, abs(gCeilHitX)));
+                    float gCoveMask = clamp(
+                        gCoveBand * 0.95 + gOppCove * 0.65 + gCeilBars * 0.78 + smoothstep(0.2, 0.48, gRefl.y) * 0.28,
+                        0.0,
+                        1.0
+                    );
+                    // Subtle glass-pane specular modulation across 1.6m PSD door leaves
+                    float gPaneMod = 0.88 + 0.12 * cos(vGlassWorldPos.z * 3.927);
 
-                // Dark crystal base eliminates milky grey haze straight-on while letting bright architectural reflections gleam
-                vec3 gStationRefl = vec3(0.014, 0.02, 0.026);
-                gStationRefl = mix(gStationRefl, vec3(0.68, 0.55, 0.37), gFloorMask * 0.68);
-                gStationRefl = mix(gStationRefl, vec3(0.72, 0.1, 0.09), gPillarBand * 0.66);
-                gStationRefl = mix(gStationRefl, vec3(1.12, 1.1, 1.06), gCoveMask * 0.86);
+                    // Dark crystal base eliminates milky grey haze straight-on while letting bright architectural reflections gleam
+                    vec3 gStationRefl = vec3(0.014, 0.02, 0.026);
+                    gStationRefl = mix(gStationRefl, vec3(0.68, 0.55, 0.37), gFloorMask * 0.68);
+                    gStationRefl = mix(gStationRefl, vec3(0.72, 0.1, 0.09), gPillarBand * 0.66);
+                    gStationRefl = mix(gStationRefl, vec3(1.12, 1.1, 1.06), gCoveMask * 0.86);
 
-                float gReflGain = (0.06 + gFresnel * 1.05) * gPaneMod;
-                gl_FragColor.rgb += gStationRefl * gReflGain;
-                gl_FragColor.a = clamp(0.14 + gFresnel * 0.46, 0.14, 0.6);
+                    float gReflGain = (0.045 + gFresnel * 0.94) * gPaneMod;
+                    gl_FragColor.rgb += gStationRefl * gReflGain;
+                    gl_FragColor.a = clamp(0.09 + gFresnel * 0.42, 0.09, 0.51);
+                } else {
+                    gl_FragColor.a = 0.18;
+                }
                 if (entityVisible > 0.5) {
                     float gDist = distance(vGlassWorldPos, entityWorldPos);
                     gl_FragColor.rgb *= mix(1.0 - darknessIntensity, 1.0, smoothstep(0.0, darknessRadius, gDist));
                 }`,
             );
     };
-    material.customProgramCacheKey = () => 'mongkok-psd-glass-v10';
+    material.customProgramCacheKey = () => 'mongkok-psd-glass-v13';
     material.needsUpdate = true;
     return material;
 }

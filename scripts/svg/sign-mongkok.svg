@@ -1,11 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
   <defs>
-    <filter id="reliefShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.52"/>
+    <!-- Crisp soft drop shadow: rgba(8,10,14,0.82) offset +7px, +9px -->
+    <filter id="acrylicDropShadow" x="-16%" y="-16%" width="132%" height="136%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.0" result="blur"/>
+      <feFlood flood-color="#080a0e" flood-opacity="0.82" result="shadowColor"/>
+      <feComposite in="shadowColor" in2="blur" operator="in"/>
     </filter>
+    <!-- Subtle tight ambient contact shadow so upper/left white letter edges also separate cleanly from grey 22mm mosaic -->
+    <filter id="acrylicContactAo" x="-12%" y="-12%" width="124%" height="128%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="aoBlur"/>
+      <feFlood flood-color="#080a0e" flood-opacity="0.44" result="aoColor"/>
+      <feComposite in="aoColor" in2="aoBlur" operator="in"/>
+    </filter>
+    <!-- ~22% bolder/thicker HK MTR raised acrylic calligraphy + bold English face -->
+    <g id="mongKokGlyphs" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">
+      <text x="530" y="256" font-family="'Noto Serif CJK HK', 'Noto Serif CJK TC', 'Songti TC', serif" font-weight="700" font-size="252" letter-spacing="44" stroke-width="6.5">旺角</text>
+      <text x="512" y="408" font-family="'Myriad Pro', 'Noto Sans CJK HK', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="94" letter-spacing="3.5" stroke-width="3.0">Mong Kok</text>
+    </g>
   </defs>
-  <g filter="url(#reliefShadow)" fill="#fafafa" text-anchor="middle">
-    <text x="512" y="256" font-family="'Noto Serif CJK HK', 'Noto Serif CJK TC', 'Songti TC', serif" font-weight="700" font-size="252" letter-spacing="44">旺角</text>
-    <text x="512" y="408" font-family="'Myriad Pro', 'Noto Sans CJK HK', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="94" letter-spacing="2">Mong Kok</text>
+  <!-- Layer 1: Crisp soft drop shadow rgba(8,10,14,0.82) at +7px, +9px -->
+  <g transform="translate(7, 9)" filter="url(#acrylicDropShadow)">
+    <use href="#mongKokGlyphs" fill="#080a0e" stroke="#080a0e"/>
   </g>
+  <!-- Layer 2: Tight ambient contact AO around acrylic perimeter -->
+  <g transform="translate(0.5, 1)" filter="url(#acrylicContactAo)">
+    <use href="#mongKokGlyphs" fill="#080a0e" stroke="#080a0e"/>
+  </g>
+  <!-- Layer 3: Continuous extruded crisp dark 3D acrylic return edge (#181b20 offset +4px, +5px) -->
+  <g transform="translate(4, 5)">
+    <use href="#mongKokGlyphs" fill="#181b20" stroke="#181b20"/>
+  </g>
+  <g transform="translate(2.7, 3.4)">
+    <use href="#mongKokGlyphs" fill="#1b1f25" stroke="#1b1f25"/>
+  </g>
+  <g transform="translate(1.4, 1.8)">
+    <use href="#mongKokGlyphs" fill="#20252c" stroke="#20252c"/>
+  </g>
+  <!-- Layer 4: Pure-white (#FFFFFF) raised 3D acrylic calligraphy face -->
+  <use href="#mongKokGlyphs" fill="#ffffff" stroke="#ffffff"/>
 </svg>

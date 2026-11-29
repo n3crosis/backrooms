@@ -5,6 +5,7 @@ Owned assets exported to public/models/mongkok/:
 2. mtr-fire-cabinet.glb    - Sleek flush-recessed brushed-stainless HK MTR Fire Hose Reel cabinet (0.78 x 1.38 x 0.075m)
 3. mtr-station-kiosk.glb   - Ultra-sleek curved brushed-stainless & dark-glass MTR Digital Totem (0.76 x 1.88 x 0.32m)
 4. mtr-lift-panel.glb      - Brushed-stainless Lift portal trim, smoked-glass amber L3↑ LED display, Braille call box & sign
+5. mtr-cctv-aisle.glb      - Compact hanging matte-black platform aisle CCTV camera/dome housing (<400 tris, p_18/p_32/p_33)
 
 Coordinate contract (Blender Z-up -> glTF/Three.js Y-up via export_yup=True):
   gltf_x =  blender_x
@@ -39,6 +40,7 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("out_dir", nargs="?", default="public/models/mongkok")
     parser.add_argument("--blend-out", default="")
+    parser.add_argument("--only", nargs="+", default=None, help="Optional list of GLB filenames to build/export")
     return parser.parse_args(argv)
 
 
@@ -51,6 +53,7 @@ MAT_SPECS = {
     "MTR_DarkAlum": ((0.12, 0.135, 0.155), 0.84, 0.26, 1.0, None, 0.0),
     "MTR_AnodizedBlack": ((0.055, 0.060, 0.068), 0.48, 0.34, 1.0, None, 0.0),
     "MTR_DarkGlassFace": ((0.025, 0.030, 0.038), 0.14, 0.08, 1.0, None, 0.0),
+    "MTR_CCTVDome": ((0.028, 0.032, 0.040), 0.18, 0.05, 0.84, None, 0.0),
     "MTR_RubberBlack": ((0.024, 0.025, 0.028), 0.0, 0.78, 1.0, None, 0.0),
     "MTR_FasciaWhite": ((0.92, 0.92, 0.90), 0.04, 0.22, 1.0, None, 0.0),
     "MTR_Crimson": ((0.64, 0.052, 0.045), 0.04, 0.18, 1.0, None, 0.0),
@@ -964,6 +967,48 @@ def build_lift_panel():
     return ab
 
 
+# --------------------------------------------------------------------- 5. Hanging Platform Aisle CCTV Assembly
+# Grounded 1:1 in 1080p Mong Kok platform frames (p_18, p_32, p_33):
+# - Origin (0, 0, 0) at ceiling soffit attachment plane (Z = 0.000 m), hanging downward to Z = -0.345 m
+# - Circular ceiling mounting collar + vertical suspension drop rod + lower coupling collar
+# - Sleek chamfered matte-black camera housing (~0.156m W x 0.146m D x 0.114m H) with recessed front bezel
+# - Glossy smoked translucent dark glass dome / optical lens assembly (MTR_CCTVDome)
+# - Strictly < 400 triangles for ultra-lean platform aisle instancing
+def build_cctv_aisle():
+    ab = AssetBuilder("MTR_CCTV_Aisle", smooth_angle_deg=48.0)
+    black = ab.bm("MTR_AnodizedBlack")
+    dark_steel = ab.bm("MTR_SteelDark")
+    dome = ab.bm("MTR_CCTVDome")
+
+    # 1. Ceiling mounting flange plate & locking collar at Z = 0.000..-0.030 m
+    add_cylinder(black, (0.0, 0.0, -0.014), (0.0, 0.0, 0.000), 0.048, 0.050, segs=12)
+    add_cylinder(dark_steel, (0.0, 0.0, -0.030), (0.0, 0.0, -0.014), 0.020, 0.022, segs=10)
+
+    # 2. Vertical ceiling suspension rod & lower camera-body swivel mounting collar (Z = -0.016..-0.194 m)
+    add_cylinder(dark_steel, (0.0, 0.0, -0.190), (0.0, 0.0, -0.016), 0.012, 0.012, segs=8)
+    add_cylinder(black, (0.0, 0.0, -0.196), (0.0, 0.0, -0.178), 0.023, 0.021, segs=10)
+
+    # 3. Sleek chamfered matte-black hanging camera housing (Z = -0.196..-0.310 m, matching p_18/p_32/p_33)
+    add_beveled_box(black, (0.0, 0.0, -0.253), (0.156, 0.146, 0.114), bevel=0.010, segments=1)
+    # Recessed dark-steel front optical bezel plate & sleek side mounting bosses
+    add_box(dark_steel, (0.0, -0.072, -0.255), (0.116, 0.008, 0.078))
+    for sx in (-1, 1):
+        add_cylinder(dark_steel, (sx * 0.076, 0.0, -0.248), (sx * 0.084, 0.0, -0.248), 0.011, segs=6)
+
+    # 4. Smoked glass optical dome lens protruding smoothly beneath housing + recessed front aisle lens aperture
+    add_cylinder(dark_steel, (0.0, -0.074, -0.255), (0.0, -0.083, -0.255), 0.025, 0.022, segs=10)
+    add_cylinder(dome, (0.0, -0.081, -0.255), (0.0, -0.086, -0.255), 0.019, 0.017, segs=10)
+    bmesh.ops.create_uvsphere(
+        dome,
+        u_segments=10,
+        v_segments=5,
+        radius=0.048,
+        matrix=Matrix.Translation((0.0, -0.008, -0.298)),
+    )
+
+    return ab
+
+
 def export_hierarchy(root, filepath):
     bpy.ops.object.select_all(action="DESELECT")
     stack = [root]
@@ -1007,7 +1052,12 @@ def main():
         ("mtr-fire-cabinet.glb", build_fire_cabinet, (2.0, 0.0, 0.0)),
         ("mtr-station-kiosk.glb", build_station_kiosk, (4.0, 0.0, 0.0)),
         ("mtr-lift-panel.glb", build_lift_panel, (6.5, 0.0, 0.0)),
+        ("mtr-cctv-aisle.glb", build_cctv_aisle, (9.0, 0.0, 2.0)),
     ]
+
+    if args.only:
+        only_set = set(args.only)
+        specs = [s for s in specs if s[0] in only_set]
 
     report = {"assets": []}
     total_bytes = 0

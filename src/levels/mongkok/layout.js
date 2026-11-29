@@ -551,6 +551,18 @@ function addPlatformDeckBlocks(blocks, cz, floorY) {
             makeBlock(-PILLAR_X - PILLAR_SIZE_X / 2 + 0.14, floorY, 1.5, 0.14, 1, 1.85, 'railing', floor),
         );
     }
+    // L2 open-top 1.10 m grey-mosaic half-wall twin-bench alcove in wide-open central spine bay (cz = +3, z = 0, hd_06)
+    if (cz === 3 && floorY === Y_L2) {
+        blocks.push(
+            makeBlock(0, floorY, 0, 0.86, h, 4.38, 'half_wall_alcove', floor),
+            makeBlock(0.44, floorY, -0.62, 0.44, 0.45, 1, 'bench', floor),
+            makeBlock(0.44, floorY, 0.62, 0.44, 0.45, 1, 'bench', floor),
+        );
+    }
+    // L2 North-Mid recessed B.C.F. machine-room bulkhead beside Express Esc #3 (cz = -2, hd_11)
+    if (cz === -2 && floorY === Y_L2) {
+        blocks.push(makeBlock(1.66, floorY, -3.3, 1.64, h, 3.8, 'utility_bulkhead', floor));
+    }
 
     // Standard platform benches on inward column faces clear of any vertical link Z span
     const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;

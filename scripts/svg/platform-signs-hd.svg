@@ -34,6 +34,25 @@
       <stop offset="48%" stop-color="#b4bcc2"/>
       <stop offset="100%" stop-color="#8b939a"/>
     </linearGradient>
+    <linearGradient id="brushedCab" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#afb6bc"/>
+      <stop offset="32%" stop-color="#d2d8dd"/>
+      <stop offset="68%" stop-color="#bcc3c9"/>
+      <stop offset="100%" stop-color="#a2a9b0"/>
+    </linearGradient>
+    <linearGradient id="smokeBadge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c313a" stop-opacity="0.94"/>
+      <stop offset="48%" stop-color="#22262c" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#1a1e24" stop-opacity="0.94"/>
+    </linearGradient>
+    <pattern id="hazardStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="#f5cb18"/>
+      <rect x="8" width="8" height="16" fill="#14181e"/>
+    </pattern>
+    <pattern id="cabHairline" width="64" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="64" y2="1" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.7"/>
+      <line x1="0" y1="3" x2="64" y2="3" stroke="#283038" stroke-opacity="0.10" stroke-width="0.7"/>
+    </pattern>
 
     <!-- Reusable MTR corporate emblem -->
     <g id="mtrEmblem">
@@ -353,47 +372,54 @@
   <!-- ROW 1 (y = 512..1024): 4 x 512x512 Micro-Signage & Decals              -->
   <!-- ====================================================================== -->
 
-  <!-- (0,512) TOP HALF (0..512, 512..768): Paired Floor Decal [↑] [Lift] 升降機 Lift | 優先候車區 (4 circles) — p_39, p_42! -->
-  <g transform="translate(0,512)">
-    <!-- Left navy Lift direction strip (0..220) -->
-    <rect x="0" y="0" width="220" height="256" fill="#172a4a"/>
-    <rect x="4" y="4" width="212" height="248" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
-    <!-- Bold white up-arrow ↑ -->
-    <path d="M40 76 L64 108 L50 108 L50 180 L30 180 L30 108 L16 108 Z" fill="#ffffff"/>
-    <!-- Yellow Lift+Wheelchair square -->
-    <use href="#yellowLiftBadge" transform="translate(136,84) scale(0.36)"/>
-    <text x="136" y="198" class="zh" font-size="34" fill="#ffffff" text-anchor="middle">升降機</text>
-    <text x="136" y="232" class="en" font-size="25" fill="#dce8f8" text-anchor="middle">Lift</text>
+  <!-- (0,512) TOP HALF (0..512, 512..768): Crisp Ultra-Slim 1-Row Priority + Lift Navy-Border Floor Strip (mapped to 0.13m x 0.96m, UV [0, 0.625, 0.25, 0.75]) -->
+  <!-- Designed at exact 0.96/0.13 = 7.3846:1 world aspect (1890 x 256) scaled by 0.2708995 horizontally into 512 x 256 so all icons & typography render 1:1 on the floor! -->
+  <g transform="translate(0,512) scale(0.2708995,1)">
+    <!-- Left Dark Navy Lift Direction Half (0..836) -->
+    <rect x="0" y="0" width="836" height="256" fill="#182438"/>
+    <rect x="8" y="8" width="820" height="240" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="5"/>
+    <!-- Bold white directional arrow ↑ -->
+    <path d="M98 38 L158 110 L122 110 L122 218 L74 218 L74 110 L38 110 Z" fill="#ffffff"/>
+    <!-- Yellow Lift + Wheelchair square icon filling full height cleanly -->
+    <use href="#yellowLiftBadge" transform="translate(274,128) scale(0.61)"/>
+    <!-- Crisp bold bilingual Lift text -->
+    <text x="386" y="128" class="zh" font-size="112" fill="#ffffff" letter-spacing="8">升降機</text>
+    <text x="394" y="218" class="en" font-size="80" fill="#e2eefc" letter-spacing="2">Lift</text>
 
-    <!-- Right crimson Priority Boarding Zone strip (220..512) -->
-    <rect x="220" y="0" width="292" height="256" fill="#b41c28"/>
-    <rect x="224" y="4" width="284" height="248" fill="none" stroke="#ffffff" stroke-width="4"/>
-    <!-- 4 crisp white circular priority pictograms -->
-    <g transform="translate(264,74)">
-      <circle r="28" fill="#ffffff"/>
-      <circle cx="-1" cy="-12" r="4" fill="#181c22"/>
-      <path d="M-1 -6 L-1 3 L8 3 L12 12 M-6 2 A8 8 0 1 0 6 11" fill="none" stroke="#181c22" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Crisp white vertical divider -->
+    <rect x="836" y="0" width="12" height="256" fill="#ffffff"/>
+
+    <!-- Right Crimson Priority Boarding Zone Half (848..1890) -->
+    <rect x="848" y="0" width="1042" height="256" fill="#b41c28"/>
+    <rect x="856" y="8" width="1026" height="240" fill="none" stroke="#ffffff" stroke-width="6"/>
+    <!-- Crisp bilingual Priority Boarding label -->
+    <text x="892" y="130" class="zh" font-size="88" fill="#ffffff" letter-spacing="4">優先候車區</text>
+    <text x="896" y="210" class="en" font-size="47" fill="#ffe6e8" letter-spacing="0.5">Priority Boarding</text>
+    <!-- 4 crisp white circular priority pictograms aligned in a single sharp row -->
+    <g transform="translate(1432,128)">
+      <circle r="54" fill="#ffffff"/>
+      <circle cx="-2" cy="-23" r="8" fill="#14181e"/>
+      <path d="M-2 -12 L-2 6 L16 6 L24 23 M-12 4 A16 16 0 1 0 12 22" fill="none" stroke="#14181e" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <g transform="translate(332,74)">
-      <circle r="28" fill="#ffffff"/>
-      <circle cx="-2" cy="-13" r="4" fill="#181c22"/>
-      <path d="M-2 -7 C-7 -2 -6 5 -5 14 M-4 1 L2 14 M-2 -4 L8 3 L8 15" fill="none" stroke="#181c22" stroke-width="3.2" stroke-linecap="round"/>
+    <g transform="translate(1556,128)">
+      <circle r="54" fill="#ffffff"/>
+      <circle cx="-4" cy="-25" r="8" fill="#14181e"/>
+      <path d="M-4 -14 C-14 -4 -12 10 -10 28 M-8 2 L4 28 M-4 -8 L16 6 L16 29" fill="none" stroke="#14181e" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <g transform="translate(400,74)">
-      <circle r="28" fill="#ffffff"/>
-      <circle cx="8" cy="-12" r="3.6" fill="#181c22"/>
-      <path d="M8 -7 L5 4 L10 13 M6 -3 L-2 2 L-10 2" fill="none" stroke="#181c22" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-15 2 L-2 2 L-4 9 L-13 9 Z" fill="#181c22"/>
-      <circle cx="-12" cy="13" r="2.8" fill="#181c22"/><circle cx="-5" cy="13" r="2.8" fill="#181c22"/>
+    <g transform="translate(1680,128)">
+      <circle r="54" fill="#ffffff"/>
+      <circle cx="15" cy="-24" r="7.4" fill="#14181e"/>
+      <path d="M15 -14 L10 8 L20 26 M12 -6 L-4 4 L-20 4" fill="none" stroke="#14181e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-30 4 L-4 4 L-8 18 L-26 18 Z" fill="#14181e"/>
+      <circle cx="-24" cy="26" r="5.5" fill="#14181e"/>
+      <circle cx="-10" cy="26" r="5.5" fill="#14181e"/>
     </g>
-    <g transform="translate(468,74)">
-      <circle r="28" fill="#ffffff"/>
-      <circle cx="-5" cy="-13" r="3.6" fill="#181c22"/>
-      <path d="M-5 -8 L-5 5 L-9 14 M-5 5 L-1 14" fill="none" stroke="#181c22" stroke-width="3.2" stroke-linecap="round"/>
-      <rect x="4" y="-1" width="12" height="15" rx="2" fill="#181c22"/>
+    <g transform="translate(1804,128)">
+      <circle r="54" fill="#ffffff"/>
+      <circle cx="-10" cy="-25" r="7.5" fill="#14181e"/>
+      <path d="M-10 -15 L-10 10 L-18 28 M-10 10 L-2 28" fill="none" stroke="#14181e" stroke-width="6.4" stroke-linecap="round"/>
+      <rect x="8" y="-2" width="24" height="30" rx="4" fill="#14181e"/>
     </g>
-    <text x="366" y="176" class="zh" font-size="48" fill="#ffffff" text-anchor="middle" letter-spacing="3">優先候車區</text>
-    <text x="366" y="222" class="en" font-size="28" fill="#ffe2e5" text-anchor="middle">Priority Boarding</text>
   </g>
 
   <!-- (0,768) BOTTOM HALF (0..512, 768..1024): Escalator yellow-on-black floor mat stencil — 緊握扶手 Hold the handrail (p_04!) -->
@@ -429,37 +455,111 @@
     <text x="192" y="212" class="en" font-size="96" fill="#ffffff" text-anchor="middle">?</text>
   </g>
 
-  <!-- (768,512) TOP-RIGHT QUADRANT (768..1024, 512..768): RADO / SWITZERLAND Clock Bezel Header + Dial Ticks (p_13!) -->
+  <!-- (768,512) TOP-RIGHT QUADRANT (768..1024, 512..768):
+       y = 512..576 (GLTF [0.375, 0.25, 0.5, 0.28125]): RADO / SWITZERLAND Clock Bezel Header (100% preserved!)
+       y = 576..768 (WebGL flipY=true [0.375..0.5, 0.625..0.71875]): 5 Wave-1 Platform Decals packed cleanly -->
   <g transform="translate(768,512)">
-    <rect width="256" height="256" fill="#181c22"/>
-    <rect x="4" y="4" width="248" height="248" fill="none" stroke="#3c434c" stroke-width="4"/>
-    <!-- Top RADO SWITZERLAND black header band (y = 0..64) -->
-    <rect x="6" y="6" width="244" height="58" fill="#111419"/>
-    <line x1="6" y1="64" x2="250" y2="64" stroke="#3c434c" stroke-width="2"/>
-    <text x="128" y="40" class="en" font-size="31" fill="#f4f6f8" text-anchor="middle" letter-spacing="5">RADO</text>
-    <text x="128" y="56" class="en-reg" font-size="10.5" fill="#cfd6de" text-anchor="middle" letter-spacing="3.2">SWITZERLAND</text>
-    <!-- Matte charcoal square dial with 12 crisp white Swiss baton indices (centered at 128, 160) -->
-    <g transform="translate(128,160)">
-      <rect x="-86" y="-82" width="172" height="164" rx="4" fill="#1f242b" stroke="#2d333c" stroke-width="2"/>
-      <!-- 12 baton hour ticks -->
-      <rect x="-3.5" y="-74" width="7" height="20" fill="#f4f6f8"/>
-      <rect x="-3.5" y="54" width="7" height="20" fill="#f4f6f8"/>
-      <rect x="-74" y="-3.5" width="20" height="7" fill="#f4f6f8"/>
-      <rect x="54" y="-3.5" width="20" height="7" fill="#f4f6f8"/>
-      <g fill="#e4e8ec">
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(30)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(60)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(120)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(150)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(210)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(240)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(300)"/>
-        <rect x="-2.2" y="-72" width="4.4" height="15" transform="rotate(330)"/>
+    <!-- 0. Preserved RADO SWITZERLAND black header band (local y = 0..64 -> atlas y = 512..576) -->
+    <rect x="0" y="0" width="256" height="64" fill="#111419"/>
+    <rect x="2" y="2" width="252" height="60" fill="none" stroke="#3c434c" stroke-width="2.5"/>
+    <text x="128" y="39" class="en" font-size="31" fill="#f4f6f8" text-anchor="middle" letter-spacing="5">RADO</text>
+    <text x="128" y="55" class="en-reg" font-size="10.5" fill="#cfd6de" text-anchor="middle" letter-spacing="3.2">SWITZERLAND</text>
+
+    <!-- 1. Flush Brushed-Stainless Double-Bay Fire Cabinet Front Plate (atlas x=768..896, y=576..768 -> flipY UV [0.375, 0.625, 0.4375, 0.71875]) -->
+    <g transform="translate(0,64)">
+      <rect x="0" y="0" width="128" height="192" fill="url(#brushedCab)"/>
+      <rect x="0" y="0" width="128" height="192" fill="url(#cabHairline)"/>
+      <!-- Outer flush stainless trim bezel -->
+      <rect x="1.5" y="1.5" width="125" height="189" fill="none" stroke="#5c636b" stroke-width="3"/>
+      <rect x="4" y="4" width="120" height="184" fill="none" stroke="#eef2f6" stroke-opacity="0.45" stroke-width="1"/>
+      <!-- Vertical center parting shadow between left narrow call-point bay (x=0..42) & right wide hose/extinguisher door (x=42..128) -->
+      <rect x="41" y="3" width="2.4" height="186" fill="#2e343c"/>
+      <rect x="43.4" y="3" width="1.2" height="186" fill="#eef2f6" fill-opacity="0.5"/>
+
+      <!-- Left narrow bay: Red break-glass box + tag 4103 + green fire extinguisher icon (p_06, p_17, p_39) -->
+      <rect x="8" y="22" width="26" height="26" rx="2" fill="#c81e28" stroke="#7c1016" stroke-width="1.4"/>
+      <rect x="13" y="27" width="16" height="14" rx="1" fill="#f8fafc" stroke="#181c22" stroke-width="1"/>
+      <circle cx="21" cy="34" r="3" fill="#181c22"/>
+      <text x="21" y="46.5" class="en" font-size="4.4" fill="#ffffff" text-anchor="middle">ALARM</text>
+
+      <!-- Station fire cabinet ID tag "4103" -->
+      <rect x="7" y="57" width="28" height="15" rx="1.5" fill="#f4f6f8" stroke="#4c545c" stroke-width="1.2"/>
+      <text x="21" y="68" class="en" font-size="10.2" fill="#14181e" text-anchor="middle">4103</text>
+
+      <!-- Green Fire Extinguisher safety icon -->
+      <rect x="8" y="81" width="26" height="26" rx="2.5" fill="#008242" stroke="#dcece4" stroke-width="1.2"/>
+      <rect x="17" y="89" width="8" height="14" rx="2" fill="#ffffff"/>
+      <path d="M21 89 L21 85 L26 85 M21 87 L15 88" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Subtle recessed inspection louvre / lock plate on lower left bay -->
+      <rect x="13" y="138" width="16" height="26" rx="1.5" fill="#8c949c" stroke="#4c535a" stroke-width="1.2"/>
+      <circle cx="21" cy="151" r="3.5" fill="#2c3238"/>
+
+      <!-- Right wide brushed-stainless cabinet door: flush recessed latch handle + bold black vertical bilingual fire text -->
+      <rect x="45.5" y="88" width="5" height="28" rx="1.2" fill="#323840" stroke="#788088" stroke-width="0.9"/>
+      <rect x="47" y="93" width="2" height="18" rx="0.8" fill="#181c20"/>
+
+      <g text-anchor="middle" fill="#14181e">
+        <text x="90" y="42" class="zh" font-size="14.5" letter-spacing="1.0">滅火筒</text>
+        <text x="90" y="54" class="en" font-size="7.3">Fire Extinguisher</text>
+        <line x1="56" y1="64" x2="122" y2="64" stroke="#6c747c" stroke-opacity="0.55" stroke-width="1"/>
+
+        <text x="90" y="92" class="zh" font-size="14.2" letter-spacing="0.6">消防喉轆</text>
+        <text x="90" y="104" class="en" font-size="7.3">Fire Hose Reel</text>
+        <line x1="56" y1="114" x2="122" y2="114" stroke="#6c747c" stroke-opacity="0.55" stroke-width="1"/>
+
+        <text x="90" y="142" class="zh" font-size="14.2" letter-spacing="0.6">消防龍頭</text>
+        <text x="90" y="154" class="en" font-size="7.3">Fire Hydrant</text>
       </g>
-      <!-- Minimalist white Rado baton hands (showing 15:40) -->
-      <line x1="0" y1="0" x2="36" y2="12" stroke="#f4f6f8" stroke-width="5.5" stroke-linecap="round"/>
-      <line x1="0" y1="0" x2="-46" y2="26" stroke="#f4f6f8" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="0" cy="0" r="5" fill="#f4f6f8"/>
+    </g>
+
+    <!-- 2. Wide Dark Box with Green 出 EXIT Square on Left Half (atlas x=896..1024, y=576..640 -> flipY UV [0.4375, 0.6875, 0.5, 0.71875]) -->
+    <g transform="translate(128,64)">
+      <rect x="0" y="0" width="128" height="64" fill="url(#boxBg)"/>
+      <rect x="2" y="2" width="124" height="60" rx="2" fill="none" stroke="#d8dfe6" stroke-width="2.2"/>
+      <!-- Vibrant green 出 EXIT square filling left half cleanly (hd_16 / hd_27) -->
+      <rect x="6" y="6" width="54" height="52" rx="4" fill="#009e54"/>
+      <text x="33" y="34" class="zh" font-size="27" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="33" y="51" class="en" font-size="12" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">EXIT</text>
+      <!-- Clean subtle dark anodized fascia right half -->
+      <line x1="65" y1="6" x2="65" y2="58" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    </g>
+
+    <!-- 3. Compact Square Green 出 EXIT Cube Face (atlas x=896..960, y=640..704 -> flipY UV [0.4375, 0.65625, 0.46875, 0.6875]) -->
+    <g transform="translate(128,128)">
+      <rect x="0" y="0" width="64" height="64" fill="#182028"/>
+      <rect x="3" y="3" width="58" height="58" rx="4" fill="#009e54" stroke="#e4ece8" stroke-width="1.6"/>
+      <text x="32" y="36" class="zh" font-size="31" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="32" y="54" class="en" font-size="13.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.8">EXIT</text>
+    </g>
+
+    <!-- 4. Diagonal Yellow/Black Hazard-Striped Emergency Alarm Box Face (atlas x=960..1024, y=640..704 -> flipY UV [0.46875, 0.65625, 0.5, 0.6875]) -->
+    <g transform="translate(192,128)">
+      <rect x="0" y="0" width="64" height="64" fill="url(#hazardStripes)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" fill="none" stroke="#14181e" stroke-width="3"/>
+      <!-- Recessed center crimson fire/emergency alarm indicator housing (p_26, p_41b) -->
+      <rect x="12" y="12" width="40" height="40" rx="3" fill="#1e242c" stroke="#f5cb18" stroke-width="2"/>
+      <circle cx="32" cy="28" r="11" fill="#c81e28" stroke="#eef2f6" stroke-width="1.8"/>
+      <circle cx="29" cy="25" r="3.2" fill="#ff9ca2" fill-opacity="0.72"/>
+      <text x="32" y="47.5" class="en" font-size="6.4" fill="#f5cb18" text-anchor="middle" letter-spacing="0.4">ALARM</text>
+    </g>
+
+    <!-- 5. Mid-Height PSD Glass White/Red Hand-Warning Sticker: 請勿靠近車門 Do not lean on doors (atlas x=896..1024, y=704..768 -> flipY UV [0.4375, 0.625, 0.5, 0.65625]) -->
+    <g transform="translate(128,192)">
+      <rect x="0" y="0" width="128" height="64" fill="#f8fafc"/>
+      <rect x="2" y="2" width="124" height="60" rx="3" fill="none" stroke="#c81e28" stroke-width="2.6"/>
+      <rect x="2" y="2" width="124" height="7" fill="#c81e28"/>
+      <!-- Left red prohibition circle with hand near sliding door edge (p_10, p_33) -->
+      <g transform="translate(27,36)">
+        <circle r="17" fill="#ffffff" stroke="#d41e26" stroke-width="3.6"/>
+        <!-- Door edge bar + hand icon -->
+        <rect x="-10" y="-11" width="3.5" height="22" fill="#181d24"/>
+        <path d="M-4 -4 L-4 -10 C-4 -11.5 -2 -11.5 -2 -10 L-2 -3 L0 -11 C0 -12.5 2 -12.5 2 -11 L2 -2 L4 -10 C4 -11.5 6 -11.5 6 -10 L6 0 L8 -5 C9 -6 10.5 -5 10 -3 L7 7 C6 10 3 11 0 11 L-3 11 C-5 11 -6 9 -6 7 L-6 -4 Z" fill="#181d24" transform="scale(0.82) translate(2,0)"/>
+        <line x1="-12" y1="-12" x2="12" y2="12" stroke="#d41e26" stroke-width="3.5"/>
+      </g>
+      <!-- Right crisp bilingual warning text -->
+      <text x="86" y="34" class="zh" font-size="12.2" fill="#14181e" text-anchor="middle" letter-spacing="0.4">請勿靠近車門</text>
+      <text x="86" y="48" class="en" font-size="7.4" fill="#c81e28" text-anchor="middle">Do not lean on doors</text>
     </g>
   </g>
 
@@ -585,65 +685,69 @@
     <text x="192" y="148" class="en" font-size="60" fill="#161c22" text-anchor="middle">L3</text>
   </g>
 
-  <!-- (1536,512) 512x512 GRID: Sequential Glass-Corner Car-Door Decals (2 cols x 4 rows of crisp 256x128 landscape badges!) -->
+  <!-- (1536,512) 512x512 GRID: Compact Dark-Smoke Translucent Glass-Corner Car-Door Decals (#22262cee, subtle light border, crisp white 1-1..8-3 + compact ♿ / 0000) -->
   <!-- Row A: 1-1 0000 | 2-5 ♿  —  Row B: 3-5 | 4-2  —  Row C: 5-3 0000 | 6-1  —  Row D: 7-3 ♿ | 8-3 ♿ -->
   <g transform="translate(1536,512)">
-    <rect width="512" height="512" fill="#1d2228"/>
-    <!-- Subtle cell borders -->
-    <g stroke="#343c46" stroke-width="2">
-      <line x1="256" y1="0" x2="256" y2="512"/>
-      <line x1="0" y1="128" x2="512" y2="128"/>
-      <line x1="0" y1="256" x2="512" y2="256"/>
-      <line x1="0" y1="384" x2="512" y2="384"/>
-    </g>
-
-    <!-- Cell (0,0): 1-1 0000 (p_42) -->
+    <!-- Cell (0,0): 1-1 0000 (p_42) — UV [0.75, 0.6875, 0.875, 0.75] -->
     <g transform="translate(0,0)">
-      <rect x="14" y="24" width="104" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="66" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">1-1</text>
-      <use href="#glassPriorityStrip" transform="translate(184,64)"/>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="68" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">1-1</text>
+      <line x1="126" y1="24" x2="126" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <use href="#glassPriorityStrip" transform="translate(188,64) scale(0.94)"/>
     </g>
-    <!-- Cell (1,0): 2-5 ♿ (p_23, hd_26) -->
+    <!-- Cell (1,0): 2-5 ♿ (p_23, hd_26) — UV [0.875, 0.6875, 1, 0.75] -->
     <g transform="translate(256,0)">
-      <rect x="26" y="24" width="112" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="82" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">2-5</text>
-      <use href="#glassWheelchair" transform="translate(192,64) scale(1.18)"/>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="86" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">2-5</text>
+      <line x1="154" y1="24" x2="154" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <use href="#glassWheelchair" transform="translate(202,64) scale(1.12)"/>
     </g>
 
-    <!-- Cell (0,1): 3-5 (p_46) -->
+    <!-- Cell (0,1): 3-5 (p_46) — UV [0.75, 0.625, 0.875, 0.6875] -->
     <g transform="translate(0,128)">
-      <rect x="54" y="22" width="148" height="84" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="128" y="82" class="en" font-size="54" fill="#181d24" text-anchor="middle">3-5</text>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="128" y="86" class="en" font-size="64" fill="#ffffff" text-anchor="middle" letter-spacing="2">3-5</text>
     </g>
-    <!-- Cell (1,1): 4-2 (p_35) -->
+    <!-- Cell (1,1): 4-2 (p_35) — UV [0.875, 0.625, 1, 0.6875] -->
     <g transform="translate(256,128)">
-      <rect x="54" y="22" width="148" height="84" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="128" y="82" class="en" font-size="54" fill="#181d24" text-anchor="middle">4-2</text>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="128" y="86" class="en" font-size="64" fill="#ffffff" text-anchor="middle" letter-spacing="2">4-2</text>
     </g>
 
-    <!-- Cell (0,2): 5-3 0000 (p_01) -->
+    <!-- Cell (0,2): 5-3 0000 (p_01) — UV [0.75, 0.5625, 0.875, 0.625] -->
     <g transform="translate(0,256)">
-      <rect x="14" y="24" width="104" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="66" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">5-3</text>
-      <use href="#glassPriorityStrip" transform="translate(184,64)"/>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="68" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">5-3</text>
+      <line x1="126" y1="24" x2="126" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <use href="#glassPriorityStrip" transform="translate(188,64) scale(0.94)"/>
     </g>
-    <!-- Cell (1,2): 6-1 (hd_04) -->
+    <!-- Cell (1,2): 6-1 (hd_04) — UV [0.875, 0.5625, 1, 0.625] -->
     <g transform="translate(256,256)">
-      <rect x="54" y="22" width="148" height="84" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="128" y="82" class="en" font-size="54" fill="#181d24" text-anchor="middle">6-1</text>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="128" y="86" class="en" font-size="64" fill="#ffffff" text-anchor="middle" letter-spacing="2">6-1</text>
     </g>
 
-    <!-- Cell (0,3): 7-3 ♿ (hd_07) -->
+    <!-- Cell (0,3): 7-3 ♿ (hd_07) — UV [0.75, 0.5, 0.875, 0.5625] -->
     <g transform="translate(0,384)">
-      <rect x="26" y="24" width="112" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="82" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">7-3</text>
-      <use href="#glassWheelchair" transform="translate(192,64) scale(1.18)"/>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="86" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">7-3</text>
+      <line x1="154" y1="24" x2="154" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <use href="#glassWheelchair" transform="translate(202,64) scale(1.12)"/>
     </g>
-    <!-- Cell (1,3): 8-3 ♿ (hd_17) -->
+    <!-- Cell (1,3): 8-3 ♿ (hd_17) — UV [0.875, 0.5, 1, 0.5625] -->
     <g transform="translate(256,384)">
-      <rect x="26" y="24" width="112" height="80" rx="8" fill="#d8dde2" fill-opacity="0.90" stroke="#7c848c" stroke-width="3"/>
-      <text x="82" y="80" class="en" font-size="48" fill="#181d24" text-anchor="middle">8-3</text>
-      <use href="#glassWheelchair" transform="translate(192,64) scale(1.18)"/>
+      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <text x="86" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">8-3</text>
+      <line x1="154" y1="24" x2="154" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+      <use href="#glassWheelchair" transform="translate(202,64) scale(1.12)"/>
     </g>
   </g>
 

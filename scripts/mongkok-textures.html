@@ -860,145 +860,446 @@ function drawTactileMicroGrain(ctx, x0, y0, w, h, seed, density) {
   }
 }
 
-// 5. Platform Edge Strip (4.80m x 0.90m: HK speckled granite coping + terracotta queue lines + SVG boarding mat + 16x silver BFA 2008 tactile tiles + deep navy car-marker border)
+// Helper: Draw crisp MTR red-ringed circular stepping-foot mind-the-gap warning icon on 2D canvas
+function drawGapFootIcon(ctx, cx, cy, scaleX, scaleY) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scaleX, scaleY);
+
+  // Crisp white circular badge with bold crimson prohibition/warning ring
+  ctx.beginPath();
+  ctx.arc(0, 0, 18, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 3.8;
+  ctx.strokeStyle = '#d41e26';
+  ctx.stroke();
+
+  // Platform & train sill edges with gap between
+  ctx.fillStyle = '#14181e';
+  ctx.fillRect(-12, 7.2, 8.2, 4.4);
+  ctx.fillRect(3.8, 7.2, 8.2, 4.4);
+
+  // Stepping leg & shoe crossing safely over the gap
+  ctx.beginPath();
+  ctx.moveTo(-8.5, -9.2);
+  ctx.lineTo(-1.2, -1.2);
+  ctx.lineTo(-4.2, 5.2);
+  ctx.lineTo(4.6, 5.2);
+  ctx.lineTo(7.4, 1.0);
+  ctx.lineTo(0.4, -8.2);
+  ctx.closePath();
+  ctx.fillStyle = '#14181e';
+  ctx.fill();
+
+  // Crimson motion arc arrow over the gap
+  ctx.beginPath();
+  ctx.moveTo(-2, -11.2);
+  ctx.quadraticCurveTo(6.2, -11.2, 9.2, -3.2);
+  ctx.strokeStyle = '#d41e26';
+  ctx.lineWidth = 2.3;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(10.2, -0.8);
+  ctx.lineTo(11.4, -6.2);
+  ctx.lineTo(6.0, -4.0);
+  ctx.closePath();
+  ctx.fillStyle = '#d41e26';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+// Helper: Draw dark charcoal-slate (#282B30) HK BFA 2008 Fig. 6C directional or hazard tactile tile
+function drawDarkCharcoalBfaTile(ctx, x0, y0, tw, th, isHazard) {
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.scale(tw / 300, th / 300);
+
+  // Recessed tile mortar perimeter joint
+  ctx.strokeStyle = '#181a1e';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(2, 2, 296, 296);
+  ctx.strokeStyle = 'rgba(92, 98, 108, 0.34)';
+  ctx.lineWidth = 1.6;
+  ctx.strokeRect(5, 5, 290, 290);
+
+  if (isHazard) {
+    for (let row = 0; row < 6; row++) {
+      const cy = 25 + row * 50;
+      for (let col = 0; col < 6; col++) {
+        const cx = 25 + col * 50;
+        ctx.fillStyle = 'rgba(10, 12, 16, 0.68)';
+        ctx.beginPath();
+        ctx.arc(cx + 2.4, cy + 2.8, 17.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dg = ctx.createRadialGradient(cx - 4.4, cy - 4.6, 2.0, cx, cy, 17.6);
+        dg.addColorStop(0, '#4c525c');
+        dg.addColorStop(0.56, '#363b43');
+        dg.addColorStop(1, '#181a1e');
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 17.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#383d46';
+        ctx.beginPath();
+        ctx.arc(cx - 0.5, cy - 0.5, 12.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(156, 164, 176, 0.32)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cx - 0.5, cy - 0.5, 11.4, Math.PI * 1.05, Math.PI * 1.9);
+        ctx.stroke();
+      }
+    }
+  } else {
+    const barCentersY = [37.5, 112.5, 187.5, 262.5];
+    for (const cy of barCentersY) {
+      ctx.fillStyle = 'rgba(10, 12, 16, 0.68)';
+      ctx.beginPath();
+      ctx.roundRect(9.2, cy - 15.2, 285, 34.8, 17);
+      ctx.fill();
+
+      const barGrad = ctx.createLinearGradient(0, cy - 17, 0, cy + 17);
+      barGrad.addColorStop(0, '#4d535d');
+      barGrad.addColorStop(0.24, '#393e46');
+      barGrad.addColorStop(0.76, '#262930');
+      barGrad.addColorStop(1, '#181a1e');
+      ctx.fillStyle = barGrad;
+      ctx.beginPath();
+      ctx.roundRect(7.5, cy - 17, 285, 34, 17);
+      ctx.fill();
+
+      ctx.fillStyle = '#363b43';
+      ctx.beginPath();
+      ctx.roundRect(13.5, cy - 11, 273, 22, 11);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(152, 160, 172, 0.30)';
+      ctx.beginPath();
+      ctx.roundRect(16.0, cy - 10.2, 268, 4.0, 2.0);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// 5. Platform Edge Strip (4.50m x 1.72m -> 2048x1024, track edge at y=0 inward to platform interior at y=1024):
+//    Zone 1 (0.00-0.28m, y=0..167):   Light grey speckled HK granite coping slab
+//    Zone 2 (0.28-0.36m, y=167..214): Bold safety-yellow "請小心月台空隙 Please mind the gap" strip + circular foot icons
+//    Zone 3 (0.36-0.68m, y=214..405): Black anti-slip boarding mat (5 crisp diagonally angled arrows) flanked by granite coping
+//    Zone 4 (0.68-1.30m, y=405..774): Warm golden-ochre Mong Kok terrazzo tiles (matching terrazzo-albedo + 600mm grout seams)
+//    Zone 5 (1.30-1.58m, y=774..941): Dark charcoal slate BFA-2008 tactile corduroy strip (#282B30)
+//    Zone 6 (1.58-1.72m, y=941..1024): Glossy dark navy/charcoal stone border band (#1c2330)
 async function buildPlatformEdgeSet(boardingMatSvg) {
   const w = 2048;
-  const h = 512;
+  const h = 1024;
   const albedo = makeCanvas(w, h);
   const ctx = albedo.getContext('2d');
   const rand = seededRandom(8844);
 
-  // Authentic Mong Kok bright speckled light-grey HK granite coping (#b0aea8, y = 0..274, ref_mok_2024_1.jpg)
-  drawHongKongGranite(ctx, 0, 0, w, 274, 8845, '#b0aea8');
+  const yGraniteEnd = 167;   // 0.28 / 1.72 * 1024 = 166.7
+  const yYellowEnd = 214;    // 0.36 / 1.72 * 1024 = 214.3
+  const yMatEnd = 405;       // 0.68 / 1.72 * 1024 = 404.8
+  const yTerrazzoEnd = 774;  // 1.30 / 1.72 * 1024 = 774.0
+  const yTactileEnd = 941;   // 1.58 / 1.72 * 1024 = 940.7
+  const matX = 464;
+  const matW = 1120;
+  const matH = yMatEnd - yYellowEnd; // 191px
 
-  // Subtle per-slab granite tone shifts + crisp mortar expansion joints every 256px (0.60m exact)
+  // ---- ZONE 1 & ZONE 3 WINGS (0.00-0.68m, y=0..405): Light grey speckled HK granite coping slab ----
+  drawHongKongGranite(ctx, 0, 0, w, yMatEnd, 8845, '#b4b2ac');
   for (let sx = 0; sx < w; sx += 256) {
     ctx.fillStyle = ((sx / 256) % 2 === 0) ? 'rgba(255,254,250,0.03)' : 'rgba(58,56,52,0.035)';
-    ctx.fillRect(sx, 0, 256, 274);
-    ctx.fillStyle = 'rgba(72, 70, 66, 0.58)';
-    ctx.fillRect(sx, 0, 2.5, 274);
-    ctx.fillStyle = 'rgba(222, 220, 214, 0.26)';
-    ctx.fillRect(sx + 2.5, 0, 1.4, 274);
+    ctx.fillRect(sx, 0, 256, yMatEnd);
+    ctx.fillStyle = 'rgba(72, 70, 66, 0.56)';
+    ctx.fillRect(sx, 0, 2.4, yMatEnd);
+    ctx.fillStyle = 'rgba(226, 224, 218, 0.28)';
+    ctx.fillRect(sx + 2.4, 0, 1.4, yMatEnd);
   }
-  // Subtle PSD threshold ambient shadow along top edge (y=0)
+  // Subtle PSD sill threshold shadow along track edge (y = 0..16)
   const topShadow = ctx.createLinearGradient(0, 0, 0, 16);
-  topShadow.addColorStop(0, 'rgba(34, 38, 44, 0.22)');
-  topShadow.addColorStop(1, 'rgba(34, 38, 44, 0)');
+  topShadow.addColorStop(0, 'rgba(30, 34, 40, 0.24)');
+  topShadow.addColorStop(1, 'rgba(30, 34, 40, 0)');
   ctx.fillStyle = topShadow;
   ctx.fillRect(0, 0, w, 16);
 
-  // Composite crisp pure-SVG Mong Kok charcoal-navy boarding arrow mat flush at the sliding door PSD edge (ref_mok_2024_1.jpg!)
+  // ---- ZONE 2 (0.28-0.36m, y=167..214): Bold safety-yellow Mind-The-Gap bilingual warning strip ----
+  const yStripH = yYellowEnd - yGraniteEnd;
+  const yellowGrad = ctx.createLinearGradient(0, yGraniteEnd, 0, yYellowEnd);
+  yellowGrad.addColorStop(0, '#fbd624');
+  yellowGrad.addColorStop(0.55, '#f2c40e');
+  yellowGrad.addColorStop(1, '#e2b108');
+  ctx.fillStyle = yellowGrad;
+  ctx.fillRect(0, yGraniteEnd, w, yStripH);
+  // Crisp outer black pinstripe borders framing the yellow warning tape
+  ctx.fillStyle = '#15191f';
+  ctx.fillRect(0, yGraniteEnd, w, 2);
+  ctx.fillRect(0, yYellowEnd - 2, w, 2);
+  ctx.fillStyle = 'rgba(255, 245, 178, 0.55)';
+  ctx.fillRect(0, yGraniteEnd + 2, w, 1.8);
+
+  // Seamlessly repeating bilingual warning blocks (centered at doorway x=1024 + wrapped at x=0/2048, period=1024px=2.25m)
+  const drawMindTheGapBlock = (centerX) => {
+    const midY = yGraniteEnd + yStripH * 0.5;
+    // Aspect-ratio-compensated circular stepping-foot icons (world-space round on 4.50m x 1.72m)
+    drawGapFootIcon(ctx, centerX - 332, midY, 0.78, 1.02);
+    drawGapFootIcon(ctx, centerX + 332, midY, 0.78, 1.02);
+
+    ctx.fillStyle = '#12161c';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.font = '700 28px "Noto Sans CJK HK", "Noto Sans CJK TC", sans-serif';
+    ctx.fillText('請 小 心 月 台 空 隙', centerX - 284, midY + 1.5);
+    ctx.font = '700 26px "Liberation Sans", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillText('Please mind the gap', centerX + 46, midY + 1.5);
+  };
+  drawMindTheGapBlock(1024);
+  drawMindTheGapBlock(0);
+  drawMindTheGapBlock(2048);
+
+  // ---- ZONE 3 CENTER (0.36-0.68m, y=214..405): Pure-SVG Black Anti-Slip Boarding Mat ----
   const matImg = await loadSvgImage(boardingMatSvg);
-  ctx.drawImage(matImg, 474, 6, 1100, 196);
+  ctx.drawImage(matImg, matX, yYellowEnd, matW, matH);
 
-  // Sleek brushed silver-pewter divider trim between granite coping and dark charcoal tactile tiles (y = 274..286)
-  ctx.fillStyle = '#80868e';
-  ctx.fillRect(0, 274, w, 12);
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.36)';
-  ctx.fillRect(0, 276, w, 2.2);
-  ctx.fillStyle = 'rgba(54, 58, 64, 0.62)';
-  ctx.fillRect(0, 274, w, 1.5);
-  ctx.fillRect(0, 284.5, w, 1.5);
+  // Crisp transition joint separating granite/mat zone from golden-ochre terrazzo (y = 403..407)
+  ctx.fillStyle = 'rgba(78, 70, 58, 0.72)';
+  ctx.fillRect(0, yMatEnd - 2, w, 3.5);
+  ctx.fillStyle = 'rgba(244, 232, 210, 0.34)';
+  ctx.fillRect(0, yMatEnd + 1.5, w, 1.4);
 
-  // Authentic 2024 Mong Kok dark charcoal-slate BFA 2008 tactile paving (y = 286..452 = 166px, ref_mok_2024_1.jpg & ref_mok_2024_2.jpg!)
-  ctx.fillStyle = '#b8bcc2';
-  ctx.fillRect(0, 286, w, 166);
-  drawTactileMicroGrain(ctx, 0, 286, w, 166, 8846, 6400);
-
-  // 16 exact 300x300mm HK BFA 2008 Fig. 6C tactile tiles (128px x 166px each):
-  const tileW = w / 16;
-  const tileH = 166;
-  for (let t = 0; t < 16; t++) {
-    const tx = t * tileW;
-    if (t === 7 || t === 8) {
-      drawBfaHazardTile(ctx, tx, 286, tileW, tileH);
-    } else {
-      drawBfaDirectionalTile(ctx, tx, 286, tileW, tileH);
+  // ---- ZONE 4 (0.68-1.30m, y=405..774): Warm Golden-Ochre Mong Kok Terrazzo Tiles ----
+  // Exact match to buildTerrazzoSet() cream-champagne/golden-ochre precast terrazzo + 600mm grout seams
+  const terrazzoH = yTerrazzoEnd - yMatEnd;
+  const tRand = seededRandom(197942);
+  const slabBases = ['#ddbd92', '#d9b98d', '#e1c196', '#e4c59b'];
+  const weightedPalette = [
+    '#f3e7d2', '#f7ecda', '#ede0c9', '#f5e9d5', '#f9efe0', '#efe2cc',
+    '#f2e6d1', '#e9dcc5', '#f6ebd8', '#eee1cb', '#f1e5cf',
+    '#c39f72', '#cca87b', '#ba9669', '#d4b083', '#c7a376',
+    '#bf9b6e', '#d0ac7f', '#b59164', '#caa679', '#c19d70',
+    '#686056', '#776f64', '#5e564d', '#847b6f', '#70685d',
+    '#ae805e', '#b98b68', '#a27555', '#b48664',
+  ];
+  const largeChipPalette = weightedPalette.filter((hex) => hex !== '#686056' && hex !== '#5e564d');
+  const drawTerrazzoChip = (cx, cy, rx, ry, sides, color, rot) => {
+    ctx.beginPath();
+    for (let s = 0; s < sides; s++) {
+      const a = rot + (s / sides) * Math.PI * 2 + (tRand() - 0.5) * 0.42;
+      const rr = 0.58 + tRand() * 0.56;
+      const px = cx + Math.cos(a) * rx * rr;
+      const py = cy + Math.sin(a) * ry * rr;
+      if (s === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
     }
-  }
-  // Tint platform tactile band cleanly to dark charcoal-slate stainless matching ref_mok_2024_1.jpg & ref_mok_2024_2.jpg
-  ctx.save();
-  ctx.globalCompositeOperation = 'multiply';
-  ctx.fillStyle = '#565c66';
-  ctx.fillRect(0, 286, w, 166);
-  ctx.restore();
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  };
 
-  // Signature Mong Kok deep MTR navy-blue inner platform border stripe along terrazzo side (y = 452..506, ref_mok_2024_1.jpg & ref_mok_2024_2.jpg!)
-  const navyGrad = ctx.createLinearGradient(0, 452, 0, 506);
-  navyGrad.addColorStop(0, '#1e355a');
-  navyGrad.addColorStop(0.5, '#192d4e');
-  navyGrad.addColorStop(1, '#142542');
+  // 8 seamless ~562.5mm precast terrazzo slabs across the 4.50m bay (256px each x 369px tall)
+  for (let sIdx = 0; sIdx < 8; sIdx++) {
+    const ox = sIdx * 256;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(ox, yMatEnd, 256, terrazzoH);
+    ctx.clip();
+
+    ctx.fillStyle = slabBases[sIdx % slabBases.length];
+    ctx.fillRect(ox, yMatEnd, 256, terrazzoH);
+
+    // Subtle natural mineral clouding inside each slab
+    for (let c = 0; c < 6; c++) {
+      const cx = ox + tRand() * 256;
+      const cy = yMatEnd + tRand() * terrazzoH;
+      const cr = 34 + tRand() * 68;
+      const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr);
+      cg.addColorStop(0, tRand() > 0.5 ? 'rgba(248,232,204,0.055)' : 'rgba(178,148,110,0.058)');
+      cg.addColorStop(1, 'rgba(221,189,146,0)');
+      ctx.fillStyle = cg;
+      ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+    }
+    // Pass 1: Angular ground marble chips (aspect-matched 1 : 1.308 to world meters)
+    for (let i = 0; i < 210; i++) {
+      const x = ox + tRand() * 256;
+      const y = yMatEnd + tRand() * terrazzoH;
+      const r = 1.8 + Math.pow(tRand(), 1.85) * 1.9;
+      drawTerrazzoChip(x, y, r, r * 1.3, 4 + Math.floor(tRand() * 4), largeChipPalette[Math.floor(tRand() * largeChipPalette.length)], tRand() * Math.PI * 2);
+    }
+    // Pass 2: Medium aggregate chips
+    for (let i = 0; i < 620; i++) {
+      const x = ox + tRand() * 256;
+      const y = yMatEnd + tRand() * terrazzoH;
+      const r = 0.95 + Math.pow(tRand(), 1.65) * 1.15;
+      drawTerrazzoChip(x, y, r, r * 1.3, 4 + Math.floor(tRand() * 3), weightedPalette[Math.floor(tRand() * weightedPalette.length)], tRand() * Math.PI * 2);
+    }
+    // Pass 3: Fine quartz & marble micro-flecks
+    for (let i = 0; i < 950; i++) {
+      const x = ox + tRand() * 256;
+      const y = yMatEnd + tRand() * terrazzoH;
+      const r = 0.65 + tRand() * 0.95;
+      ctx.fillStyle = weightedPalette[Math.floor(tRand() * weightedPalette.length)];
+      ctx.fillRect(x, y, r, r * 1.25);
+    }
+    ctx.strokeStyle = 'rgba(114, 98, 76, 0.10)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(ox + 1.5, yMatEnd + 1.5, 253, terrazzoH - 3);
+    ctx.restore();
+  }
+  // Crisp hairline 2mm warm-grey/brass 600mm terrazzo divider joints
+  for (let sx = 0; sx < w; sx += 256) {
+    ctx.fillStyle = 'rgba(85, 75, 62, 0.78)';
+    ctx.fillRect(sx - 0.9, yMatEnd, 1.9, terrazzoH);
+    ctx.fillStyle = 'rgba(132, 118, 98, 0.88)';
+    ctx.fillRect(sx - 0.35, yMatEnd, 0.8, terrazzoH);
+    ctx.fillStyle = 'rgba(248, 234, 208, 0.24)';
+    ctx.fillRect((sx + 1.1) % w, yMatEnd, 0.9, terrazzoH);
+  }
+  ctx.fillStyle = 'rgba(85, 75, 62, 0.78)';
+  ctx.fillRect(w - 0.9, yMatEnd, 0.9, terrazzoH);
+
+  // ---- ZONE 5 (1.30-1.58m, y=774..941): Dark Charcoal Slate BFA-2008 Tactile Corduroy Strip (#282B30) ----
+  const tactileTopTrim = 4;
+  const tactileBotTrim = 4;
+  const tactileInnerY = yTerrazzoEnd + tactileTopTrim;
+  const tactileInnerH = (yTactileEnd - yTerrazzoEnd) - tactileTopTrim - tactileBotTrim; // 159px
+
+  // Sleek dark slate perimeter trims separating terrazzo from tactile paving and tactile from navy border
+  ctx.fillStyle = '#1c1f24';
+  ctx.fillRect(0, yTerrazzoEnd, w, tactileTopTrim);
+  ctx.fillRect(0, yTactileEnd - tactileBotTrim, w, tactileBotTrim);
+  ctx.fillStyle = 'rgba(128, 136, 148, 0.34)';
+  ctx.fillRect(0, yTerrazzoEnd + tactileTopTrim - 1.2, w, 1.2);
+
+  // Base dark charcoal-slate #282B30 + matte mineral micro-grain
+  ctx.fillStyle = '#282b30';
+  ctx.fillRect(0, tactileInnerY, w, tactileInnerH);
+  for (let i = 0; i < 6400; i++) {
+    const v = 32 + Math.floor(rand() * 24);
+    ctx.fillStyle = `rgba(${v},${v + 2},${v + 5},0.22)`;
+    ctx.fillRect(rand() * w, tactileInnerY + rand() * tactileInnerH, 1.8, 1.5);
+  }
+  // 16 exact HK BFA 2008 Fig. 6C dark charcoal-slate tactile tiles (tiles 7 & 8 = blister decision tiles, rest = 4-bar directional corduroy)
+  const tileW = w / 16;
+  for (let t = 0; t < 16; t++) {
+    drawDarkCharcoalBfaTile(ctx, t * tileW, tactileInnerY, tileW, tactileInnerH, t === 7 || t === 8);
+  }
+
+  // ---- ZONE 6 (1.58-1.72m, y=941..1024): Glossy Dark Navy/Charcoal Stone Border Band (#1c2330) ----
+  const borderH = h - yTactileEnd; // 83px
+  const navyGrad = ctx.createLinearGradient(0, yTactileEnd, 0, h);
+  navyGrad.addColorStop(0, '#222b3b');
+  navyGrad.addColorStop(0.45, '#1c2330');
+  navyGrad.addColorStop(1, '#161c27');
   ctx.fillStyle = navyGrad;
-  ctx.fillRect(0, 452, w, 54);
-  ctx.fillStyle = 'rgba(218, 228, 240, 0.34)';
-  ctx.fillRect(0, 452, w, 2);
-  ctx.fillStyle = '#787d84';
-  ctx.fillRect(0, 506, w, 6);
+  ctx.fillRect(0, yTactileEnd, w, borderH);
 
-  // Crisp red/yellow car-position floor markers ("← 車頭 1 2 3 4") inset inside the deep navy stripe (ref_mok_2024_2.jpg!)
-  for (const mx of [210, 1460]) {
-    ctx.fillStyle = '#f2c624';
-    ctx.fillRect(mx, 462, 130, 34);
-    ctx.fillStyle = '#142034';
-    ctx.font = '700 21px "Noto Sans CJK HK", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('← 車頭', mx + 65, 487);
-
-    ctx.fillStyle = '#c81f28';
-    ctx.fillRect(mx + 134, 462, 220, 34);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 22px "Liberation Sans", Arial, sans-serif';
-    ctx.fillText('1  ·  2  ·  3  ·  4', mx + 244, 487);
+  // Subtle polished dark stone mineral grain + hairline 600mm honed stone slab joints
+  for (let i = 0; i < 3600; i++) {
+    const bright = rand() > 0.5;
+    ctx.fillStyle = bright
+      ? `rgba(110, 128, 156, ${0.04 + rand() * 0.08})`
+      : `rgba(8, 11, 18, ${0.08 + rand() * 0.12})`;
+    ctx.fillRect(rand() * w, yTactileEnd + rand() * borderH, 1.4, 1.6);
   }
+  for (let sx = 0; sx < w; sx += 256) {
+    ctx.fillStyle = ((sx / 256) % 2 === 0) ? 'rgba(200,216,240,0.025)' : 'rgba(6,8,14,0.03)';
+    ctx.fillRect(sx, yTactileEnd, 256, borderH);
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.58)';
+    ctx.fillRect(sx, yTactileEnd, 2, borderH);
+    ctx.fillStyle = 'rgba(148, 166, 194, 0.16)';
+    ctx.fillRect(sx + 2, yTactileEnd, 1.1, borderH);
+  }
+  // Crisp stone specular bevel at top & subtle brass/grey divider at bottom edge (y=1021..1024)
+  ctx.fillStyle = 'rgba(196, 212, 236, 0.28)';
+  ctx.fillRect(0, yTactileEnd, w, 2);
+  ctx.fillStyle = '#5c6066';
+  ctx.fillRect(0, h - 3, w, 3);
 
-  // Physically calibrated normal & roughness maps (granite coping + pewter divider + BFA 2008 tactile + waxed navy border)
-  const heights = new Float32Array(w * h);
-  const roughField = new Float32Array(w * h);
+  // ---- Physically Calibrated Normal & Roughness Maps across all 6 Zones (1024x512 — saves 12 MB VRAM with zero visual loss) ----
+  const mw = 1024;
+  const mh = 512;
+  const heights = new Float32Array(mw * mh);
+  const roughField = new Float32Array(mw * mh);
 
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const idx = y * w + x;
+  for (let y = 0; y < mh; y++) {
+    const ay = (y + 0.5) * 2;
+    for (let x = 0; x < mw; x++) {
+      const ax = (x + 0.5) * 2;
+      const idx = y * mw + x;
       const grain = (rand() - 0.5) * 2;
-      if (y < 274) {
-        const modX = x % 256;
+      if (ay < yGraniteEnd) {
+        // Zone 1: Light grey speckled granite coping
+        const modX = ax % 256;
         const nearJoint = modX < 2.2 || modX > 253.8;
-        if (nearJoint) {
-          heights[idx] = 0.25;
-          roughField[idx] = 0.68;
+        heights[idx] = nearJoint ? 0.25 : (0.88 + grain * 0.015);
+        roughField[idx] = nearJoint ? 0.68 : (0.44 + grain * 0.04);
+      } else if (ay < yYellowEnd) {
+        // Zone 2: Safety-yellow thermoplastic mind-the-gap warning strip
+        const border = (ay <= yGraniteEnd + 2.5 || ay >= yYellowEnd - 2.5);
+        heights[idx] = border ? 0.68 : (0.91 + grain * 0.012);
+        roughField[idx] = border ? 0.58 : (0.38 + grain * 0.03);
+      } else if (ay < yMatEnd) {
+        // Zone 3: Black anti-slip vinyl boarding mat (center) vs granite coping (wings)
+        const inMat = ax >= matX && ax < matX + matW;
+        if (inMat) {
+          const edgeDist = Math.min(ax - matX, matX + matW - ax, ay - yYellowEnd, yMatEnd - ay);
+          const dotBump = ((x % 6 < 2 && y % 6 < 2) || ((x + 3) % 6 < 2 && (y + 3) % 6 < 2)) ? 0.05 : 0;
+          heights[idx] = edgeDist < 4 ? (0.72 + (edgeDist / 4) * 0.2) : (0.92 + dotBump + grain * 0.018);
+          roughField[idx] = 0.64 + grain * 0.05;
         } else {
-          heights[idx] = 0.88 + grain * 0.014;
-          roughField[idx] = 0.44 + grain * 0.04;
+          const modX = ax % 256;
+          const nearJoint = modX < 2.2 || modX > 253.8;
+          heights[idx] = nearJoint ? 0.25 : (0.88 + grain * 0.015);
+          roughField[idx] = nearJoint ? 0.68 : (0.44 + grain * 0.04);
         }
-      } else if (y < 286) {
-        const edge = (y === 274 || y === 285);
-        heights[idx] = edge ? 0.35 : 0.78;
-        roughField[idx] = edge ? 0.64 : 0.38;
-      } else if (y < 452) {
-        const t = Math.min(15, Math.floor(x / tileW));
-        const uMm = ((x - t * tileW) / tileW) * 300;
-        const vMm = ((y - 286) / tileH) * 300;
-        const pbr = (t === 7 || t === 8)
-          ? sampleBfaHazardPbr(uMm, vMm, grain)
-          : sampleBfaDirectionalPbr(uMm, vMm, grain);
-        heights[idx] = pbr.h;
-        roughField[idx] = pbr.r;
-      } else if (y < 506) {
-        heights[idx] = 0.90 + grain * 0.006;
-        roughField[idx] = 0.24 + grain * 0.02;
+      } else if (ay < yTerrazzoEnd) {
+        // Zone 4: Polished warm golden-ochre Mong Kok terrazzo (matching terrazzo-rough 0.24-0.34)
+        const modX = ax % 256;
+        const dJoint = Math.min(modX, 256 - modX, ay - yMatEnd, yTerrazzoEnd - ay);
+        if (dJoint < 2.4) {
+          heights[idx] = 0.36 + (dJoint / 2.4) * 0.62;
+          roughField[idx] = 0.55 - (dJoint / 2.4) * 0.26;
+        } else {
+          const wave = 0.5 + 0.5 * Math.sin((ax / w) * Math.PI * 4 + Math.cos((ay / terrazzoH) * Math.PI * 2));
+          heights[idx] = 0.98 + grain * 0.004;
+          roughField[idx] = 0.25 + wave * 0.065 + grain * 0.012;
+        }
+      } else if (ay < yTactileEnd) {
+        // Zone 5: Dark charcoal slate BFA-2008 tactile corduroy strip (#282B30)
+        if (ay < tactileInnerY || ay >= tactileInnerY + tactileInnerH) {
+          heights[idx] = 0.14;
+          roughField[idx] = 0.70;
+        } else {
+          const t = Math.min(15, Math.floor(ax / tileW));
+          const uMm = ((ax - t * tileW) / tileW) * 300;
+          const vMm = ((ay - tactileInnerY) / tactileInnerH) * 300;
+          const pbr = (t === 7 || t === 8)
+            ? sampleBfaHazardPbr(uMm, vMm, grain)
+            : sampleBfaDirectionalPbr(uMm, vMm, grain);
+          heights[idx] = pbr.h;
+          roughField[idx] = Math.min(0.76, pbr.r + 0.06);
+        }
       } else {
-        heights[idx] = 0.14;
-        roughField[idx] = 0.64;
+        // Zone 6: Glossy dark navy/charcoal stone border band (#1c2330)
+        const modX = ax % 256;
+        const nearJoint = modX < 2.2 || modX > 253.8 || ay >= h - 3;
+        heights[idx] = nearJoint ? 0.24 : (0.94 + grain * 0.005);
+        roughField[idx] = nearJoint ? 0.62 : (0.20 + grain * 0.02);
       }
     }
   }
 
   const { normalCanvas, roughCanvas } = heightToMaps(
     heights,
-    w,
-    h,
-    2.45,
-    0.34,
-    0.68,
+    mw,
+    mh,
+    1.60,
+    0.18,
+    0.76,
     null,
     null,
     roughField,
@@ -1338,7 +1639,7 @@ function buildStairTreadTexture() {
   return c;
 }
 
-// 9. Fine Brushed Stainless-Steel Double Elevator Doors + Accurate HK MTR Warning Decal (ref_platform_2022.jpg)
+// 9. Realistic Center-Opening Brushed Stainless Lift Doors + Translucent Warm-Lit Glass Vision Panels & 3 Thin Crimson Safety Stripes (p_19, p_31)
 function buildLiftDoorsTexture() {
   const w = 768;
   const h = 1536;
@@ -1346,138 +1647,287 @@ function buildLiftDoorsTexture() {
   const ctx = c.getContext('2d');
   const rand = seededRandom(7735);
 
-  // Base brushed stainless-steel metallic sheen across left & right door leaves
+  // Base brushed metallic silver-grey stainless-steel door leaves
   const g = ctx.createLinearGradient(0, 0, w, 0);
-  g.addColorStop(0, '#9fa5aa');
-  g.addColorStop(0.14, '#bdc3c8');
-  g.addColorStop(0.32, '#d5dade');
-  g.addColorStop(0.485, '#adb3b8');
-  g.addColorStop(0.515, '#b6bcc1');
-  g.addColorStop(0.68, '#dce1e5');
-  g.addColorStop(0.86, '#c0c6cb');
-  g.addColorStop(1, '#989ea3');
+  g.addColorStop(0, '#a6acb2');
+  g.addColorStop(0.12, '#c6ccd2');
+  g.addColorStop(0.30, '#dee3e8');
+  g.addColorStop(0.485, '#b4bac0');
+  g.addColorStop(0.515, '#bdc3c9');
+  g.addColorStop(0.70, '#e2e6eb');
+  g.addColorStop(0.88, '#c8ced4');
+  g.addColorStop(1, '#a0a6ac');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
 
-  // Authentic fine horizontal hairline stainless steel brushing (high-density micro-streaks)
+  // Fine horizontal hairline brushed stainless micro-grain
   for (let y = 0; y < h; y++) {
-    const a = 0.014 + rand() * 0.042;
-    ctx.fillStyle = rand() > 0.48 ? `rgba(255,255,255,${a})` : `rgba(26,30,35,${a})`;
+    const a = 0.014 + rand() * 0.04;
+    ctx.fillStyle = rand() > 0.48 ? `rgba(255,255,255,${a})` : `rgba(28,32,38,${a})`;
     ctx.fillRect(0, y, w, 1);
   }
-  // Secondary longer directional brushed steel streaks
   for (let i = 0; i < 4200; i++) {
     const sx = rand() * w;
     const sy = rand() * h;
     const sl = 24 + rand() * 140;
-    const a = 0.02 + rand() * 0.035;
-    ctx.fillStyle = rand() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(32,36,42,${a})`;
+    const a = 0.018 + rand() * 0.032;
+    ctx.fillStyle = rand() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(34,38,44,${a})`;
     ctx.fillRect(sx, sy, sl, 1);
   }
 
-  // Subtle vertical brushed sheen variation + soft overhead fluorescent reflection across upper third
-  const sheen = ctx.createLinearGradient(0, 120, 0, 740);
+  // Soft overhead platform light sheen across upper stainless stiles + warm terrazzo bounce on lower kickplate
+  const sheen = ctx.createLinearGradient(0, 80, 0, 720);
   sheen.addColorStop(0, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.32, 'rgba(255,255,255,0.18)');
-  sheen.addColorStop(0.58, 'rgba(255,255,255,0.06)');
+  sheen.addColorStop(0.34, 'rgba(255,255,255,0.20)');
+  sheen.addColorStop(0.65, 'rgba(255,255,255,0.06)');
   sheen.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = sheen;
-  ctx.fillRect(0, 120, w, 620);
+  ctx.fillRect(0, 80, w, 640);
 
-  // Subtle warm floor bounce gradient near lower stainless kick area
-  const floorBounce = ctx.createLinearGradient(0, h - 320, 0, h);
-  floorBounce.addColorStop(0, 'rgba(180,140,105,0)');
-  floorBounce.addColorStop(1, 'rgba(95,78,64,0.16)');
+  const floorBounce = ctx.createLinearGradient(0, h - 260, 0, h);
+  floorBounce.addColorStop(0, 'rgba(186,154,116,0)');
+  floorBounce.addColorStop(1, 'rgba(118,96,72,0.16)');
   ctx.fillStyle = floorBounce;
-  ctx.fillRect(0, h - 320, w, 320);
+  ctx.fillRect(0, h - 260, w, 260);
 
-  // Stainless steel upper transom reveal & recessed portal frame (ref_platform_2022.jpg!)
+  // Outer stainless portal jambs & upper transom reveal
   const frameW = 22;
   const transomH = 62;
   const transomGrad = ctx.createLinearGradient(0, 0, 0, transomH);
-  transomGrad.addColorStop(0, '#c8cdd2');
-  transomGrad.addColorStop(0.75, '#aeb4b9');
-  transomGrad.addColorStop(1, '#858b90');
+  transomGrad.addColorStop(0, '#cfd4d9');
+  transomGrad.addColorStop(0.75, '#b6bcc2');
+  transomGrad.addColorStop(1, '#8d9399');
   ctx.fillStyle = transomGrad;
   ctx.fillRect(0, 0, w, transomH);
-  // Crisp recessed transom reveal shadow line above door tops
-  ctx.fillStyle = '#1b1e22';
+  ctx.fillStyle = '#1d2126';
   ctx.fillRect(frameW - 4, transomH, w - (frameW - 4) * 2, 10);
-  ctx.fillStyle = 'rgba(240,245,250,0.42)';
+  ctx.fillStyle = 'rgba(244,248,252,0.46)';
   ctx.fillRect(frameW, transomH + 10, w - frameW * 2, 2.5);
 
-  // Left & right beveled stainless jambs + inner recess shadow
   for (const side of [0, 1]) {
     const jx = side === 0 ? 0 : w - frameW;
     const jg = ctx.createLinearGradient(jx, 0, jx + frameW, 0);
-    jg.addColorStop(0, side === 0 ? '#aeb4b9' : '#7c8287');
-    jg.addColorStop(0.5, '#d0d5da');
-    jg.addColorStop(1, side === 0 ? '#7c8287' : '#aeb4b9');
+    jg.addColorStop(0, side === 0 ? '#b6bcc2' : '#82888e');
+    jg.addColorStop(0.5, '#d8dde2');
+    jg.addColorStop(1, side === 0 ? '#82888e' : '#b6bcc2');
     ctx.fillStyle = jg;
     ctx.fillRect(jx, 0, frameW, h);
-    ctx.fillStyle = '#1f2327';
+    ctx.fillStyle = '#22262b';
     ctx.fillRect(side === 0 ? frameW : w - frameW - 6, transomH, 6, h - transomH);
   }
-  // Bottom stainless sill groove shadow
   ctx.fillStyle = '#25292e';
   ctx.fillRect(0, h - 18, w, 18);
-  ctx.fillStyle = '#8b9196';
+  ctx.fillStyle = '#92989e';
   ctx.fillRect(0, h - 22, w, 4);
 
-  // Authentic Mong Kok semi-glazed brushed-stainless lift doors (ref_mongkok_lift.jpg!):
-  // Wide twin vertical glass windows framed in stainless stiles: upper smoked reflective glass + lower frosted pale-mint glazing
-  for (const [gx, gw] of [[54, 300], [414, 300]]) {
-    const gyTop = 104;
-    const gyMid = 842;
-    const gyBot = 1436;
-    // Recessed stainless glazing gasket frame
-    ctx.fillStyle = '#24292e';
-    ctx.fillRect(gx - 6, gyTop - 6, gw + 12, gyBot - gyTop + 12);
-    // Upper vision glass: dark reflective lift car interior with overhead cabin light strip glimpse
-    const glassTopGrad = ctx.createLinearGradient(gx, gyTop, gx + gw, gyMid);
-    glassTopGrad.addColorStop(0, '#1e282e');
-    glassTopGrad.addColorStop(0.35, '#2b3840');
-    glassTopGrad.addColorStop(0.65, '#192228');
-    glassTopGrad.addColorStop(1, '#26333a');
-    ctx.fillStyle = glassTopGrad;
-    ctx.fillRect(gx, gyTop, gw, gyMid - gyTop);
-    // Subtle cabin interior fluorescent reflection bars inside upper glass
-    ctx.fillStyle = 'rgba(215, 232, 236, 0.28)';
-    ctx.fillRect(gx + 26, gyTop + 34, gw - 52, 20);
-    ctx.fillStyle = 'rgba(180, 210, 215, 0.14)';
-    ctx.fillRect(gx + 40, gyTop + 132, gw - 80, 12);
-    // Diagonal bright specular reflection sweep across glass
-    const specGrad = ctx.createLinearGradient(gx, gyTop, gx + gw, gyMid);
-    specGrad.addColorStop(0, 'rgba(255,255,255,0.03)');
-    specGrad.addColorStop(0.42, 'rgba(225,240,242,0.16)');
-    specGrad.addColorStop(0.54, 'rgba(255,255,255,0.03)');
-    specGrad.addColorStop(1, 'rgba(200,224,226,0.08)');
-    ctx.fillStyle = specGrad;
-    ctx.fillRect(gx, gyTop, gw, gyMid - gyTop);
+  // Helper: Render unified softly-illuminated brushed-stainless lift cabin interior visible through BOTH translucent glass windows
+  const gyTop = 114;
+  const gyBot = 1406;
+  const glassPanels = [[66, 282], [420, 282]];
+  const cx = w * 0.5;
 
-    // Lower frosted pale-mint architectural safety glass zone (ref_mongkok_lift.jpg)
-    const frostGrad = ctx.createLinearGradient(gx, gyMid, gx, gyBot);
-    frostGrad.addColorStop(0, '#9eb2ad');
-    frostGrad.addColorStop(0.45, '#92a6a2');
-    frostGrad.addColorStop(1, '#7c908c');
-    ctx.fillStyle = frostGrad;
-    ctx.fillRect(gx, gyMid, gw, gyBot - gyMid);
+  for (const [gx, gw] of glassPanels) {
+    const gh = gyBot - gyTop;
+    // Recessed brushed-stainless glazing frame & dark perimeter EPDM rubber gasket
+    ctx.fillStyle = '#8b929a';
+    ctx.fillRect(gx - 10, gyTop - 10, gw + 20, gh + 20);
+    ctx.fillStyle = '#dce2e8';
+    ctx.fillRect(gx - 8, gyTop - 8, gw + 16, 2.5);
+    ctx.fillStyle = '#23282e';
+    ctx.fillRect(gx - 5, gyTop - 5, gw + 10, gh + 10);
 
-    // THREE iconic crisp horizontal ruby-red safety stripes at waist height matching left frosted panel!
-    for (const sy of [718, 756, 794]) {
-      ctx.fillStyle = '#b81c28';
-      ctx.fillRect(gx, sy, gw, 18);
-      ctx.fillStyle = 'rgba(255, 196, 200, 0.22)';
-      ctx.fillRect(gx, sy, gw, 3);
+    // Clip to this glass vision pane and paint the softly-lit brushed-stainless lift cabin interior in true continuous perspective
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(gx, gyTop, gw, gh);
+    ctx.clip();
+
+    // 1. Perspective cabin ceiling (warm softly-lit frosted acrylic light plenum)
+    const ceilGrad = ctx.createLinearGradient(0, gyTop, 0, 278);
+    ceilGrad.addColorStop(0, '#c8c4ba');
+    ceilGrad.addColorStop(0.35, '#ebe4d4');
+    ceilGrad.addColorStop(1, '#d8d2c4');
+    ctx.fillStyle = ceilGrad;
+    ctx.fillRect(60, gyTop, w - 120, 166);
+
+    // Warm recessed overhead cabin fluorescent ceiling diffuser panels
+    const lampGlow = ctx.createRadialGradient(cx, 186, 18, cx, 210, 340);
+    lampGlow.addColorStop(0, 'rgba(255, 250, 236, 0.96)');
+    lampGlow.addColorStop(0.45, 'rgba(248, 238, 214, 0.72)');
+    lampGlow.addColorStop(1, 'rgba(200, 196, 186, 0)');
+    ctx.fillStyle = lampGlow;
+    ctx.fillRect(60, gyTop, w - 120, 260);
+    for (const [lx, lw] of [[156, 188], [424, 188]]) {
+      ctx.fillStyle = '#fff9ec';
+      ctx.fillRect(lx, 152, lw, 54);
+      ctx.strokeStyle = '#9aa0a6';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(lx, 152, lw, 54);
     }
+
+    // 2. Softly warm-illuminated brushed-stainless rear cabin wall (NEVER pitch black!)
+    const rearLeft = 148;
+    const rearRight = w - 148;
+    const rearTop = 264;
+    const rearBot = 1170;
+    const rearGrad = ctx.createLinearGradient(0, rearTop, 0, rearBot);
+    rearGrad.addColorStop(0, '#c6c3ba');
+    rearGrad.addColorStop(0.24, '#bab8b2');
+    rearGrad.addColorStop(0.62, '#a3a5a8');
+    rearGrad.addColorStop(1, '#85888c');
+    ctx.fillStyle = rearGrad;
+    ctx.fillRect(rearLeft, rearTop, rearRight - rearLeft, rearBot - rearTop);
+
+    // Subtle warm spotlight scallops washing down the brushed stainless rear panels
+    for (const sx of [250, 518]) {
+      const wash = ctx.createRadialGradient(sx, rearTop + 40, 16, sx, rearTop + 210, 240);
+      wash.addColorStop(0, 'rgba(255, 246, 224, 0.42)');
+      wash.addColorStop(0.55, 'rgba(242, 234, 214, 0.16)');
+      wash.addColorStop(1, 'rgba(200, 198, 192, 0)');
+      ctx.fillStyle = wash;
+      ctx.fillRect(rearLeft, rearTop, rearRight - rearLeft, 520);
+    }
+
+    // Brushed vertical stainless panel joints on rear cabin wall + subtle half-height tinted cabin mirror panel
+    for (const px of [276, 492]) {
+      ctx.fillStyle = 'rgba(54, 58, 64, 0.42)';
+      ctx.fillRect(px, rearTop, 3, rearBot - rearTop);
+      ctx.fillStyle = 'rgba(244, 246, 248, 0.34)';
+      ctx.fillRect(px + 3, rearTop, 1.5, rearBot - rearTop);
+    }
+    // Upper rear cabin mirror reflecting warm illuminated ceiling strip
+    const mirGrad = ctx.createLinearGradient(rearLeft + 26, 332, rearRight - 26, 620);
+    mirGrad.addColorStop(0, 'rgba(226, 232, 236, 0.42)');
+    mirGrad.addColorStop(0.45, 'rgba(248, 244, 232, 0.56)');
+    mirGrad.addColorStop(1, 'rgba(176, 184, 190, 0.32)');
+    ctx.fillStyle = mirGrad;
+    ctx.fillRect(rearLeft + 24, 332, (rearRight - rearLeft) - 48, 290);
+    ctx.strokeStyle = 'rgba(92, 98, 106, 0.50)';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(rearLeft + 24, 332, (rearRight - rearLeft) - 48, 290);
+
+    // Brushed stainless cylindrical rear handrail at waist height inside the cabin
+    ctx.fillStyle = 'rgba(32, 36, 42, 0.28)';
+    ctx.fillRect(rearLeft + 18, 892, (rearRight - rearLeft) - 36, 12);
+    const railGrad = ctx.createLinearGradient(0, 868, 0, 892);
+    railGrad.addColorStop(0, '#eef2f5');
+    railGrad.addColorStop(0.42, '#cfd5da');
+    railGrad.addColorStop(1, '#7c828a');
+    ctx.fillStyle = railGrad;
+    ctx.fillRect(rearLeft + 18, 868, (rearRight - rearLeft) - 36, 22);
+
+    // 3. Angled perspective brushed-stainless left & right cabin side walls
+    const sideLeftGrad = ctx.createLinearGradient(60, 0, rearLeft, 0);
+    sideLeftGrad.addColorStop(0, '#96999e');
+    sideLeftGrad.addColorStop(0.6, '#b0b1ad');
+    sideLeftGrad.addColorStop(1, '#8c8f94');
+    ctx.fillStyle = sideLeftGrad;
+    ctx.beginPath();
+    ctx.moveTo(60, gyTop);
+    ctx.lineTo(rearLeft, rearTop);
+    ctx.lineTo(rearLeft, rearBot);
+    ctx.lineTo(60, gyBot);
+    ctx.closePath();
+    ctx.fill();
+
+    const sideRightGrad = ctx.createLinearGradient(rearRight, 0, w - 60, 0);
+    sideRightGrad.addColorStop(0, '#8c8f94');
+    sideRightGrad.addColorStop(0.4, '#b0b1ad');
+    sideRightGrad.addColorStop(1, '#96999e');
+    ctx.fillStyle = sideRightGrad;
+    ctx.beginPath();
+    ctx.moveTo(w - 60, gyTop);
+    ctx.lineTo(rearRight, rearTop);
+    ctx.lineTo(rearRight, rearBot);
+    ctx.lineTo(w - 60, gyBot);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle Car Operating Panel (COP) with softly lit amber/white lift floor buttons on right cabin wall
+    ctx.fillStyle = '#5a6068';
+    ctx.fillRect(634, 620, 44, 240);
+    ctx.fillStyle = '#252a30';
+    ctx.fillRect(642, 636, 28, 36);
+    ctx.fillStyle = '#ffbf3f';
+    ctx.fillRect(648, 646, 16, 14);
+    for (const by of [698, 728, 758, 796]) {
+      ctx.fillStyle = '#f8efd6';
+      ctx.beginPath();
+      ctx.arc(656, by, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Subtle perspective corner seams inside cabin
+    ctx.strokeStyle = 'rgba(42, 46, 52, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(rearLeft, rearTop, rearRight - rearLeft, rearBot - rearTop);
+
+    // 4. Warm-lit perspective granite/terrazzo lift cabin floor
+    const floorGrad = ctx.createLinearGradient(0, rearBot, 0, gyBot);
+    floorGrad.addColorStop(0, '#7e7a72');
+    floorGrad.addColorStop(0.5, '#8c877d');
+    floorGrad.addColorStop(1, '#6f6b64');
+    ctx.fillStyle = floorGrad;
+    ctx.beginPath();
+    ctx.moveTo(rearLeft, rearBot);
+    ctx.lineTo(rearRight, rearBot);
+    ctx.lineTo(w - 60, gyBot);
+    ctx.lineTo(60, gyBot);
+    ctx.closePath();
+    ctx.fill();
+
+    // Fine stainless micro-grain inside cabin walls for photoreal realism
+    for (let i = 0; i < 900; i++) {
+      const ix = gx + rand() * gw;
+      const iy = rearTop + rand() * (rearBot - rearTop);
+      ctx.fillStyle = rand() > 0.5 ? 'rgba(255,252,244,0.06)' : 'rgba(30,34,40,0.05)';
+      ctx.fillRect(ix, iy, 12 + rand() * 38, 1);
+    }
+
+    // 5. Translucent architectural safety-glass tint + soft lower translucent privacy mist + crisp diagonal reflection sweep
+    ctx.fillStyle = 'rgba(176, 204, 200, 0.14)';
+    ctx.fillRect(gx, gyTop, gw, gh);
+
+    // Soft translucent lower mist below waist stripes so cabin floor & handrail subtly show through
+    const mistGrad = ctx.createLinearGradient(0, 840, 0, gyBot);
+    mistGrad.addColorStop(0, 'rgba(196, 214, 210, 0.24)');
+    mistGrad.addColorStop(0.5, 'rgba(182, 202, 198, 0.34)');
+    mistGrad.addColorStop(1, 'rgba(164, 184, 180, 0.42)');
+    ctx.fillStyle = mistGrad;
+    ctx.fillRect(gx, 840, gw, gyBot - 840);
+
+    // Crisp diagonal glass specular reflection streak catching overhead platform tubes
+    const specGrad = ctx.createLinearGradient(gx, gyTop, gx + gw, gyTop + gh * 0.78);
+    specGrad.addColorStop(0, 'rgba(255,255,255,0.04)');
+    specGrad.addColorStop(0.32, 'rgba(244,250,252,0.22)');
+    specGrad.addColorStop(0.41, 'rgba(255,255,255,0.03)');
+    specGrad.addColorStop(0.68, 'rgba(232,246,248,0.12)');
+    specGrad.addColorStop(1, 'rgba(255,255,255,0.02)');
+    ctx.fillStyle = specGrad;
+    ctx.fillRect(gx, gyTop, gw, gh);
+
+    // 6. THREE thin crisp horizontal crimson safety stripes across lower-mid vision glass (aligned with 1.02/1.09/1.16m flank stripes, p_19 & p_31!)
+    for (const sy of [705, 755, 805]) {
+      ctx.fillStyle = 'rgba(40, 8, 12, 0.28)';
+      ctx.fillRect(gx, sy + 11, gw, 2.5);
+      ctx.fillStyle = '#c21c28';
+      ctx.fillRect(gx, sy, gw, 11.5);
+      ctx.fillStyle = 'rgba(255, 208, 212, 0.34)';
+      ctx.fillRect(gx, sy, gw, 2.2);
+    }
+
+    // Inner glass edge subtle refraction highlight
+    ctx.strokeStyle = 'rgba(240, 248, 250, 0.32)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(gx + 1, gyTop + 1, gw - 2, gh - 2);
+    ctx.restore();
   }
 
   // Razor-crisp recessed center parting seam with dark rubber bumper & stainless bevel catchlights
-  const cx = w * 0.5;
   ctx.fillStyle = 'rgba(30, 34, 38, 0.35)';
   ctx.fillRect(cx - 10, transomH + 10, 4, h - transomH - 28);
   ctx.fillRect(cx + 6, transomH + 10, 4, h - transomH - 28);
-  ctx.fillStyle = '#e4e8ec';
+  ctx.fillStyle = '#eaedf0';
   ctx.fillRect(cx - 7, transomH + 10, 2, h - transomH - 28);
   ctx.fillRect(cx + 5, transomH + 10, 2, h - transomH - 28);
   ctx.fillStyle = '#16191c';
@@ -1485,8 +1935,8 @@ function buildLiftDoorsTexture() {
   ctx.fillStyle = '#2d3136';
   ctx.fillRect(cx - 1.5, transomH + 10, 3, h - transomH - 28);
 
-  // Subtle recessed stainless lintel plaque centered at top transom (matching ref_mongkok_lift.jpg)
-  ctx.fillStyle = '#dce1e6';
+  // Crisp recessed brushed-stainless LIFT lintel plaque centered at top transom
+  ctx.fillStyle = '#e0e5ea';
   ctx.fillRect(cx - 34, 14, 68, 34);
   ctx.strokeStyle = '#5a6066';
   ctx.lineWidth = 2;
@@ -1497,6 +1947,135 @@ function buildLiftDoorsTexture() {
   ctx.fillText('LIFT', cx, 39);
 
   return c;
+}
+
+// 10. Seamless HK MTR Architectural Vertical-Grain Satin Brushed Stainless Steel (512x512 albedo + matched 0.18-0.32 roughness)
+//     Luminous silver-grey base (#d4dae0 to #eef2f6), fine vertical hairline brush streaks, gentle vertical anisotropic specular sheen ribbons
+//     so flat stainless bulkheads (p_20b) & plant-room/fire-cabinet doors (p_26, p_41b) gleam authentically.
+function buildBrushedStainlessSet() {
+  const w = 512;
+  const h = 512;
+  const rand = seededRandom(30404);
+  const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+
+  // 1. Seamless circular column-coherent vertical brush striations (1px fine hairs + 3px circular belt micro-tracks)
+  const rawCol = new Float32Array(w);
+  for (let x = 0; x < w; x++) {
+    rawCol[x] = (rand() - 0.5) * 2;
+  }
+  const colGrain = new Float32Array(w);
+  for (let x = 0; x < w; x++) {
+    const xm2 = (x - 2 + w) % w;
+    const xm1 = (x - 1 + w) % w;
+    const xp1 = (x + 1) % w;
+    const xp2 = (x + 2) % w;
+    const smooth3 = (rawCol[xm1] + 2 * rawCol[x] + rawCol[xp1]) * 0.25;
+    const smooth5 = (rawCol[xm2] + 2 * rawCol[xm1] + 3 * rawCol[x] + 2 * rawCol[xp1] + rawCol[xp2]) / 9;
+    colGrain[x] = rawCol[x] * 0.52 + smooth3 * 0.30 + smooth5 * 0.18;
+  }
+
+  // 2. Seamless Y-wrapped fine vertical hairline brush scratches + subtle satin-polish wisps
+  const streakField = new Float32Array(w * h);
+  const hairlineCount = 6200;
+  for (let i = 0; i < hairlineCount; i++) {
+    const x = Math.floor(rand() * w);
+    const y0 = Math.floor(rand() * h);
+    const len = 36 + Math.floor(rand() * 184);
+    const sign = rand() > 0.46 ? 1 : -1;
+    const amp = sign * (0.18 + Math.pow(rand(), 1.35) * 0.72);
+    for (let k = 0; k < len; k++) {
+      const env = Math.sin((Math.PI * (k + 0.5)) / len);
+      const yy = (y0 + k) % h;
+      streakField[yy * w + x] += amp * env;
+    }
+  }
+  // Subtle wider vertical belt-sanded satin wisps (2-3px wide, wrapped cleanly in both X and Y)
+  const wispCount = 420;
+  for (let i = 0; i < wispCount; i++) {
+    const x0 = Math.floor(rand() * w);
+    const y0 = Math.floor(rand() * h);
+    const len = 110 + Math.floor(rand() * 210);
+    const sign = rand() > 0.48 ? 1 : -1;
+    const amp = sign * (0.12 + rand() * 0.26);
+    for (let k = 0; k < len; k++) {
+      const env = Math.sin((Math.PI * (k + 0.5)) / len);
+      const yy = (y0 + k) % h;
+      const rowOff = yy * w;
+      streakField[rowOff + ((x0 - 1 + w) % w)] += amp * env * 0.45;
+      streakField[rowOff + x0] += amp * env;
+      streakField[rowOff + ((x0 + 1) % w)] += amp * env * 0.45;
+    }
+  }
+
+  // 3. Synthesize coupled luminous stainless albedo & physically matched 0.18-0.32 roughness maps
+  const albedo = makeCanvas(w, h);
+  const aCtx = albedo.getContext('2d');
+  const aImg = aCtx.createImageData(w, h);
+
+  const roughCanvas = makeCanvas(w, h);
+  const rCtx = roughCanvas.getContext('2d');
+  const rImg = rCtx.createImageData(w, h);
+
+  for (let y = 0; y < h; y++) {
+    const v = y / h;
+    const ay = v * Math.PI * 2;
+    // Delicate seamless vertical contour breathing so wide bulkheads & doors show soft overhead light roll-off
+    const warp = 0.08 * Math.sin(ay + 0.65) + 0.035 * Math.cos(ay * 2 - 0.9);
+    const vertBreath = 0.045 * Math.cos(ay - 0.85) + 0.02 * Math.sin(ay * 2 + 0.5);
+
+    for (let x = 0; x < w; x++) {
+      const u = x / w;
+      const ax = u * Math.PI * 2;
+      const idx = y * w + x;
+      const off = idx * 4;
+
+      // Gentle vertical anisotropic specular sheen ribbons (100% periodic mod 512)
+      const rawSheen = 0.50
+        + 0.26 * Math.cos(ax - 1.15 + warp)
+        + 0.15 * Math.cos(ax * 2 + 0.92 - warp * 0.6)
+        + 0.075 * Math.cos(ax * 3 - 0.48)
+        + vertBreath;
+      const sheen = Math.max(0, Math.min(1, rawSheen));
+      // Sharpen bright highlight ribbon crest subtly for crisp satin metallic gleam
+      const ribbonHighlight = Math.pow(sheen, 1.55);
+
+      // Softly compress accumulated brush streaks so micro-grain stays natural and refined
+      const streak = Math.tanh(streakField[idx] * 0.52);
+      const micro = (rand() - 0.5) * 2;
+      const grainDelta = colGrain[x] * 6.4 + streak * 8.2 + micro * 1.1;
+
+      // Luminous architectural stainless steel palette:
+      // Cooler satin silver trough (~#cfd6de / #d4dae0) -> bright specular highlight ribbon (~#eef2f6 / #f4f7fa)
+      const r = clamp(208 + sheen * 25 + ribbonHighlight * 9 + grainDelta);
+      const g = clamp(214 + sheen * 23 + ribbonHighlight * 8 + grainDelta);
+      const b = clamp(222 + sheen * 19 + ribbonHighlight * 7 + grainDelta * 0.95);
+
+      aImg.data[off] = r;
+      aImg.data[off + 1] = g;
+      aImg.data[off + 2] = b;
+      aImg.data[off + 3] = 255;
+
+      // Matched physical roughness (0.18-0.32): smoother burnished ribbons/hairlines (~0.18-0.22),
+      // satin brushed troughs & fine abrasive micro-grooves (~0.26-0.32).
+      // Encoded as crisp grayscale so Three.js (.g) + WebP luma preserve 1px vertical grain losslessly.
+      const rough = Math.max(
+        0.18,
+        Math.min(
+          0.32,
+          0.282 - sheen * 0.068 - ribbonHighlight * 0.014 - colGrain[x] * 0.024 - streak * 0.028 + micro * 0.005,
+        ),
+      );
+      const rByte = clamp(rough * 255);
+      rImg.data[off] = rByte;
+      rImg.data[off + 1] = rByte;
+      rImg.data[off + 2] = rByte;
+      rImg.data[off + 3] = 255;
+    }
+  }
+
+  aCtx.putImageData(aImg, 0, 0);
+  rCtx.putImageData(rImg, 0, 0);
+  return { albedo, roughCanvas };
 }
 
 globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(boardingMatSvg) {
@@ -1540,6 +2119,7 @@ globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(bo
   const soffitPanel = buildSoffitPanelTexture();
   const stairTread = buildStairTreadTexture();
   const liftDoors = buildLiftDoorsTexture();
+  const brushedStainless = buildBrushedStainlessSet();
 
   return {
     'red-mosaic-albedo': toWebp(redMosaic.albedo, 0.92),
@@ -1566,6 +2146,8 @@ globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(bo
     'soffit-panel': toWebp(soffitPanel, 0.90),
     'stair-tread': toWebp(stairTread, 0.90),
     'lift-doors': toWebp(liftDoors, 0.90),
+    'brushed-stainless': toWebp(brushedStainless.albedo, 0.92),
+    'brushed-stainless-rough': toWebp(brushedStainless.roughCanvas, 0.92),
   };
 };
 </script>

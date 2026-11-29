@@ -47,6 +47,7 @@ function renderMongKokPasses(renderer, scene, camera, qualitySettings) {
     const res = getMongKokResources();
     if (!res) return;
     if (qualitySettings?.bloom === false) {
+        mongKokUniforms.mkReflections.value = 0;
         if (envAppliedResources !== res || envAppliedMode !== 'low') {
             applyStationEnvMap(null);
             envAppliedResources = res;
@@ -54,6 +55,7 @@ function renderMongKokPasses(renderer, scene, camera, qualitySettings) {
         }
         return;
     }
+    mongKokUniforms.mkReflections.value = 1;
     if (envRenderer !== renderer || !envTarget) {
         envTarget?.dispose();
         envTarget = createStationEnvMap(renderer);

@@ -161,6 +161,7 @@ const QUALITY_PRESETS = {
         reflections: true,
         renderDist: 2,
         renderScale: 1,
+        shadows: true,
     },
     mobile: {
         audioProximityInterval: 200,
@@ -170,6 +171,7 @@ const QUALITY_PRESETS = {
         reflections: false,
         renderDist: 2,
         renderScale: 0.85,
+        shadows: true,
     },
     low: {
         audioProximityInterval: 250,
@@ -179,6 +181,7 @@ const QUALITY_PRESETS = {
         reflections: false,
         renderDist: 1,
         renderScale: 0.75,
+        shadows: false,
     },
 };
 
@@ -535,6 +538,8 @@ function applySettings() {
     setAudioVolume(settings.volume);
     qualitySettings = getQualitySettings(isMobileDevice());
     applyRendererSize();
+    if (renderer) renderer.shadowMap.enabled = qualitySettings.shadows !== false;
+    if (flashlight) flashlight.castShadow = qualitySettings.shadows !== false;
     if (bloomPass) bloomPass.enabled = qualitySettings.bloom;
     if (postPass) postPass.enabled = qualitySettings.postEffects && settings.motion;
     resetChunkTracker();
@@ -597,6 +602,8 @@ export async function initGame(level = currentLevel, controller = null) {
     if (isRestart) {
         applyLevelEnvironment(activeLevel);
         applyRendererSize();
+        renderer.shadowMap.enabled = qualitySettings.shadows !== false;
+        if (flashlight) flashlight.castShadow = qualitySettings.shadows !== false;
         if (bloomPass) {
             bloomPass.enabled = qualitySettings.bloom;
         }
@@ -634,7 +641,7 @@ export async function initGame(level = currentLevel, controller = null) {
     renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
     applyRendererSize();
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = qualitySettings.shadows !== false;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     document.body.append(renderer.domElement);
 
@@ -676,6 +683,7 @@ export async function initGame(level = currentLevel, controller = null) {
 
     scene.add(camera);
     flashlight = createTorch(camera);
+    flashlight.castShadow = qualitySettings.shadows !== false;
     flashlight.color.setHex(activeLevel.environment.torchColor ?? TORCH_COLOR);
 
     createHUD();

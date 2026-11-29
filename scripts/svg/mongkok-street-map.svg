@@ -1,0 +1,504 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="hdrNavy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#112747"/>
+      <stop offset="65%" stop-color="#18345c"/>
+      <stop offset="100%" stop-color="#122848"/>
+    </linearGradient>
+    <linearGradient id="landmarkWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe4ce"/>
+      <stop offset="100%" stop-color="#f2cfa9"/>
+    </linearGradient>
+    <linearGradient id="landmarkCoral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbd9d4"/>
+      <stop offset="100%" stop-color="#f1bab2"/>
+    </linearGradient>
+    <linearGradient id="landmarkSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcebfa"/>
+      <stop offset="100%" stop-color="#c3def5"/>
+    </linearGradient>
+    <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.5" flood-color="#0b1828" flood-opacity="0.34"/>
+    </filter>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; }
+      .zh-med { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 600; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+      .en-reg { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
+      .st-zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; font-size: 14.5px; fill: #3c4654; }
+      .st-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 600; font-size: 11px; fill: #586474; }
+      .art-zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; font-size: 17px; fill: #5a4218; }
+      .art-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 12px; fill: #745622; }
+      .lm-zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; fill: #1b2838; text-anchor: middle; }
+      .lm-en { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; fill: #3e4e60; text-anchor: middle; }
+      .lm-tag { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; fill: #007a3d; text-anchor: middle; }
+      .exit-txt { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+
+    <!-- Reusable MTR corporate emblem -->
+    <g id="mtrEmblem">
+      <circle cx="0" cy="0" r="24" fill="#b81d2b" stroke="#ffffff" stroke-width="2.5"/>
+      <path d="M-12,-8 C-5,-2 5,-2 12,-8 M-12,8 C-5,2 5,2 12,8 M0,-8 L0,8" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Reusable bold green MTR Exit callout pill (42x26 centered at 0,0) -->
+    <g id="exitPill" filter="url(#badgeShadow)">
+      <rect x="-21" y="-13" width="42" height="26" rx="5" fill="#008c45" stroke="#ffffff" stroke-width="2.2"/>
+    </g>
+  </defs>
+
+  <!-- Outer Pale Frame -->
+  <rect width="1536" height="1024" fill="#f3f0e6"/>
+
+  <!-- ====================================================================== -->
+  <!-- TOP DARK-NAVY MTR HEADER BAR (y = 0..88)                               -->
+  <!-- ====================================================================== -->
+  <rect x="0" y="0" width="1536" height="86" fill="url(#hdrNavy)"/>
+  <rect x="0" y="86" width="1536" height="4" fill="#c81e28"/>
+
+  <use href="#mtrEmblem" transform="translate(52,43)"/>
+  <text x="94" y="46" class="zh" font-size="36" fill="#ffffff" letter-spacing="3">旺角站街道圖</text>
+  <text x="96" y="72" class="en-reg" font-size="19" fill="#cadbf0" letter-spacing="0.6">Mong Kok Station Street Map</text>
+
+  <!-- Interchange line badges + scale bar + North compass on right of header -->
+  <g transform="translate(996,24)">
+    <rect x="0" y="4" width="112" height="30" rx="15" fill="#e2231a"/>
+    <text x="56" y="25" class="zh" font-size="15.5" fill="#ffffff" text-anchor="middle">荃灣綫</text>
+    <rect x="122" y="4" width="112" height="30" rx="15" fill="#00a651"/>
+    <text x="178" y="25" class="zh" font-size="15.5" fill="#ffffff" text-anchor="middle">觀塘綫</text>
+  </g>
+  <!-- Scale bar -->
+  <g transform="translate(1264,34)">
+    <rect x="0" y="18" width="60" height="7" fill="#ffffff"/>
+    <rect x="60" y="18" width="60" height="7" fill="#7da0c4"/>
+    <rect x="0" y="18" width="120" height="7" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="0" y="12" class="en" font-size="12" fill="#dbe7f4">0</text>
+    <text x="60" y="12" class="en" font-size="12" fill="#dbe7f4" text-anchor="middle">50</text>
+    <text x="120" y="12" class="en" font-size="12" fill="#dbe7f4" text-anchor="end">100 m</text>
+  </g>
+  <!-- Crisp North Compass Rose -->
+  <g transform="translate(1462,45)">
+    <circle r="24" fill="#0e203a" stroke="#7aa2cc" stroke-width="2"/>
+    <text x="0" y="-10" class="en" font-size="11" fill="#ffffff" text-anchor="middle">N</text>
+    <polygon points="0,-6 5.5,7 0,3.5 -5.5,7" fill="#ff5454"/>
+    <polygon points="0,17 5.5,7 0,10.5 -5.5,7" fill="#cfdbe8"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN MONG KOK NEIGHBORHOOD STREET GRID (y = 90..822)                   -->
+  <!-- ====================================================================== -->
+  <rect x="0" y="90" width="1536" height="732" fill="#f5f2e8"/>
+
+  <!-- Subtle background urban city building footprints (pale warm-grey Hong Kong street blocks) -->
+  <g fill="#e7e3d6" stroke="#d5d0c2" stroke-width="1.5">
+    <!-- Far-west blocks (left of Shanghai St, x = 18..134) -->
+    <rect x="18" y="102" width="114" height="72" rx="4"/>
+    <rect x="18" y="224" width="114" height="84" rx="4"/>
+    <rect x="18" y="348" width="114" height="94" rx="4"/>
+    <rect x="18" y="494" width="114" height="92" rx="4"/>
+    <rect x="18" y="624" width="114" height="88" rx="4"/>
+    <rect x="18" y="750" width="114" height="60" rx="4"/>
+
+    <!-- Shanghai St - Portland St blocks (x = 172..324) -->
+    <rect x="172" y="102" width="152" height="72" rx="4"/>
+    <rect x="172" y="224" width="152" height="84" rx="4"/>
+    <rect x="172" y="348" width="152" height="94" rx="4"/>
+    <rect x="172" y="750" width="152" height="60" rx="4"/>
+
+    <!-- Portland St - Nathan Rd blocks (x = 362..534) -->
+    <rect x="362" y="102" width="172" height="72" rx="4"/>
+    <rect x="362" y="224" width="172" height="84" rx="4"/>
+    <rect x="362" y="348" width="172" height="94" rx="4"/>
+    <rect x="362" y="494" width="172" height="92" rx="4"/>
+    <rect x="362" y="750" width="172" height="60" rx="4"/>
+
+    <!-- Nathan Rd - Sai Yeung Choi St S lower block (x = 614..806) -->
+    <rect x="614" y="624" width="192" height="88" rx="4"/>
+    <rect x="614" y="750" width="192" height="60" rx="4"/>
+
+    <!-- Sai Yeung Choi St S - Tung Choi St blocks (x = 856..1022) -->
+    <rect x="856" y="102" width="166" height="72" rx="4"/>
+    <rect x="856" y="224" width="166" height="84" rx="4"/>
+    <rect x="856" y="494" width="166" height="92" rx="4"/>
+    <rect x="856" y="624" width="166" height="88" rx="4"/>
+    <rect x="856" y="750" width="166" height="60" rx="4"/>
+
+    <!-- Tung Choi St - Fa Yuen St blocks (x = 1068..1238) -->
+    <rect x="1068" y="102" width="170" height="72" rx="4"/>
+    <rect x="1068" y="224" width="170" height="84" rx="4"/>
+    <rect x="1068" y="348" width="170" height="94" rx="4"/>
+    <rect x="1068" y="494" width="170" height="92" rx="4"/>
+    <rect x="1068" y="624" width="170" height="88" rx="4"/>
+    <rect x="1068" y="750" width="170" height="60" rx="4"/>
+
+    <!-- East of Fa Yuen St blocks (x = 1288..1518) -->
+    <rect x="1288" y="102" width="144" height="72" rx="4"/>
+    <rect x="1288" y="224" width="144" height="84" rx="4"/>
+    <rect x="1288" y="348" width="144" height="94" rx="4"/>
+    <rect x="1288" y="494" width="144" height="92" rx="4"/>
+    <rect x="1288" y="624" width="144" height="88" rx="4"/>
+    <rect x="1288" y="750" width="144" height="60" rx="4"/>
+  </g>
+
+  <!-- Secondary Horizontal & Vertical Streets (Crisp White with Subtle Kerb Borders) -->
+  <g stroke="#cbc6b8" stroke-width="2">
+    <!-- Secondary Vertical Streets -->
+    <rect x="136" y="90" width="32" height="732" fill="#ffffff"/>   <!-- 上海街 Shanghai St -->
+    <rect x="326" y="90" width="32" height="732" fill="#ffffff"/>   <!-- 鉢蘭街 Portland St -->
+    <rect x="814" y="90" width="36" height="732" fill="#ffffff"/>   <!-- 西洋菜南街 Sai Yeung Choi St S -->
+    <rect x="1026" y="90" width="36" height="732" fill="#ffffff"/>  <!-- 通菜街 Tung Choi St -->
+    <rect x="1244" y="90" width="38" height="732" fill="#ffffff"/>  <!-- 花園街 Fa Yuen St -->
+    <rect x="1440" y="90" width="30" height="732" fill="#faf8f2"/>  <!-- 洗衣街 Sai Yee St -->
+
+    <!-- Secondary Horizontal Streets -->
+    <rect x="0" y="312" width="1536" height="30" fill="#ffffff"/>   <!-- 快富街 Fife St -->
+    <rect x="0" y="590" width="1536" height="30" fill="#ffffff"/>   <!-- 奶路臣街 Nelson St -->
+    <rect x="0" y="716" width="1536" height="30" fill="#ffffff"/>   <!-- 山東街 Shantung St -->
+  </g>
+
+  <!-- Major Arterial Roads (MTR Pale-Amber Cream #fce7ae with #d4b56a borders): Nathan Rd, Argyle St, Mong Kok Rd -->
+  <g stroke="#d4b56a" stroke-width="2.2">
+    <rect x="0" y="178" width="1536" height="42" fill="#fce7ae"/>   <!-- 旺角道 Mong Kok Rd -->
+    <rect x="0" y="446" width="1536" height="44" fill="#fce7ae"/>   <!-- 亞皆老街 Argyle St -->
+    <rect x="540" y="90" width="68" height="732" fill="#fce7ae"/>   <!-- 彌敦道 Nathan Road -->
+  </g>
+  <!-- Clean Intersection Bridges (Seamless Road Crossings Without Kerb Cuts) -->
+  <g fill="#fce7ae">
+    <rect x="542" y="176" width="64" height="46"/>
+    <rect x="542" y="444" width="64" height="48"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="138" y="314" width="28" height="26"/><rect x="328" y="314" width="28" height="26"/>
+    <rect x="816" y="314" width="32" height="26"/><rect x="1028" y="314" width="32" height="26"/><rect x="1246" y="314" width="34" height="26"/>
+    <rect x="138" y="592" width="28" height="26"/><rect x="328" y="592" width="28" height="26"/>
+    <rect x="816" y="592" width="32" height="26"/><rect x="1028" y="592" width="32" height="26"/><rect x="1246" y="592" width="34" height="26"/>
+    <rect x="138" y="718" width="28" height="26"/><rect x="328" y="718" width="28" height="26"/>
+    <rect x="816" y="718" width="32" height="26"/><rect x="1028" y="718" width="32" height="26"/><rect x="1246" y="718" width="34" height="26"/>
+  </g>
+
+  <!-- Central Nathan Road Dual-Carriageway Dashed Centerline + Elevated Mong Kok Rd Footbridge -->
+  <line x1="574" y1="92" x2="574" y2="820" stroke="#c89e46" stroke-width="1.8" stroke-dasharray="10 8"/>
+  <rect x="786" y="190" width="664" height="18" rx="4" fill="#d8e6f4" fill-opacity="0.78" stroke="#5c84b0" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="1156" y="203" class="zh-med" font-size="11.5" fill="#2c517a" text-anchor="middle">旺角道行人天橋 Mong Kok Rd Footbridge → 旺角東站</text>
+
+  <!-- Highlighted Pedestrian Shopping Zones: 波鞋街 Sneakers St (Fa Yuen St) & 女人街 Ladies' Market (Tung Choi St) -->
+  <rect x="1246" y="492" width="34" height="222" rx="4" fill="#ffe1a8" fill-opacity="0.72" stroke="#df8a1e" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="1028" y="492" width="32" height="222" rx="4" fill="#f7dce8" fill-opacity="0.62" stroke="#c45c8a" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- ====================================================================== -->
+  <!-- UNDERGROUND MONG KOK MTR STATION CONCOURSE & SUBWAY ARMS               -->
+  <!-- ====================================================================== -->
+  <g>
+    <!-- Underground pedestrian subway connectors to Exits A, B, C, D, E -->
+    <g stroke="#2a5286" stroke-width="14" stroke-linecap="round" stroke-opacity="0.28">
+      <line x1="556" y1="224" x2="510" y2="218"/>
+      <line x1="556" y1="326" x2="510" y2="326"/>
+      <line x1="592" y1="210" x2="626" y2="188"/>
+      <line x1="592" y1="296" x2="642" y2="296"/>
+      <line x1="592" y1="326" x2="804" y2="326"/>
+      <line x1="556" y1="454" x2="368" y2="454"/>
+      <line x1="556" y1="504" x2="342" y2="548"/>
+      <line x1="592" y1="454" x2="816" y2="454"/>
+      <line x1="592" y1="494" x2="854" y2="498"/>
+      <line x1="556" y1="606" x2="508" y2="606"/>
+      <line x1="592" y1="604" x2="640" y2="604"/>
+    </g>
+
+    <!-- Main Mong Kok Station underground box footprint under Nathan Road -->
+    <rect x="546" y="214" width="56" height="412" rx="10" fill="#18345c" fill-opacity="0.16" stroke="#18345c" stroke-width="2.6" stroke-dasharray="8 4"/>
+    <!-- Parallel Red (Tsuen Wan Line) & Green (Kwun Tong Line) underground rail lines -->
+    <line x1="566" y1="90" x2="566" y2="822" stroke="#e2231a" stroke-width="5" stroke-opacity="0.78"/>
+    <line x1="582" y1="90" x2="582" y2="822" stroke="#00a651" stroke-width="5" stroke-opacity="0.78"/>
+
+    <!-- Prominent "You Are Here / 旺角站" Central Station Pin -->
+    <circle cx="574" cy="396" r="24" fill="#c81e28" fill-opacity="0.22" stroke="#c81e28" stroke-width="2.2"/>
+    <circle cx="574" cy="396" r="14" fill="#c81e28" stroke="#ffffff" stroke-width="3"/>
+    <path d="M567,392 C571,395 577,395 581,392 M567,400 C571,397 577,397 581,400 M574,392 L574,400" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="444" y="376" width="106" height="40" rx="6" fill="#c81e28" stroke="#ffffff" stroke-width="2" filter="url(#badgeShadow)"/>
+    <text x="497" y="394" class="zh" font-size="14" fill="#ffffff" text-anchor="middle">旺角站 (你在這)</text>
+    <text x="497" y="409" class="en" font-size="10.5" fill="#ffe4e6" text-anchor="middle">You Are Here</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- HIGHLIGHTED LANDMARK BLOCKS (8 Iconic Mong Kok Destinations!)          -->
+  <!-- ====================================================================== -->
+
+  <!-- 1. 始創中心 Pioneer Centre (B1) -->
+  <g>
+    <rect x="616" y="102" width="188" height="68" rx="6" fill="url(#landmarkSky)" stroke="#4c82b4" stroke-width="2.2"/>
+    <text x="710" y="128" class="lm-zh" font-size="19">始創中心</text>
+    <text x="710" y="147" class="lm-en" font-size="12.5">Pioneer Centre</text>
+    <text x="710" y="163" class="lm-tag" font-size="11.5">Exit B1</text>
+  </g>
+
+  <!-- 2. T.O.P (700 Nathan Rd — B4) -->
+  <g>
+    <rect x="616" y="224" width="188" height="82" rx="6" fill="url(#landmarkWarm)" stroke="#c8863c" stroke-width="2.2"/>
+    <text x="710" y="254" class="lm-zh" font-size="20">T.O.P</text>
+    <text x="710" y="274" class="lm-en" font-size="12">700 Nathan Road</text>
+    <text x="710" y="293" class="lm-tag" font-size="12">Exit B4</text>
+  </g>
+
+  <!-- 3. 旺角中心 Argyle Centre (D2) -->
+  <g>
+    <rect x="616" y="348" width="188" height="90" rx="6" fill="url(#landmarkCoral)" stroke="#c45c52" stroke-width="2.2"/>
+    <text x="710" y="380" class="lm-zh" font-size="20">旺角中心</text>
+    <text x="710" y="401" class="lm-en" font-size="13">Argyle Centre</text>
+    <text x="710" y="421" class="lm-tag" font-size="12">Exit D2</text>
+  </g>
+
+  <!-- 4. 先達廣場 Sincere Podium (D2) -->
+  <g>
+    <rect x="858" y="348" width="162" height="90" rx="6" fill="url(#landmarkWarm)" stroke="#c8863c" stroke-width="2.2"/>
+    <text x="939" y="380" class="lm-zh" font-size="19">先達廣場</text>
+    <text x="939" y="401" class="lm-en" font-size="12.5">Sincere Podium</text>
+    <text x="939" y="421" class="lm-tag" font-size="12">Exit D2</text>
+  </g>
+
+  <!-- 5. 朗豪坊 Langham Place (C3/C4/E1) — Major Western Superblock -->
+  <g>
+    <rect x="174" y="496" width="148" height="214" rx="8" fill="url(#landmarkCoral)" stroke="#c24844" stroke-width="2.6"/>
+    <!-- Internal atrium skylight accent -->
+    <rect x="188" y="510" width="120" height="186" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="248" y="576" class="lm-zh" font-size="24">朗豪坊</text>
+    <text x="248" y="602" class="lm-en" font-size="14.5">Langham Place</text>
+    <text x="248" y="621" class="lm-en" font-size="10.2" style="fill:#645050">Cordis Hotel · Atrium</text>
+    <rect x="198" y="636" width="100" height="24" rx="12" fill="#008c45"/>
+    <text x="248" y="653" class="en" font-size="12.5" fill="#ffffff" text-anchor="middle">C3 / C4 / E1</text>
+  </g>
+
+  <!-- 6. 銀行中心 Bank Centre (E2) -->
+  <g>
+    <rect x="616" y="496" width="188" height="88" rx="6" fill="url(#landmarkSky)" stroke="#4c82b4" stroke-width="2.2"/>
+    <text x="710" y="528" class="lm-zh" font-size="20">銀行中心</text>
+    <text x="710" y="549" class="lm-en" font-size="13">Bank Centre</text>
+    <text x="710" y="569" class="lm-tag" font-size="12">Exit E2</text>
+  </g>
+
+  <!-- 7. 雅蘭中心 Grand Plaza (E1) -->
+  <g>
+    <rect x="364" y="624" width="170" height="86" rx="6" fill="url(#landmarkWarm)" stroke="#c8863c" stroke-width="2.2"/>
+    <text x="449" y="655" class="lm-zh" font-size="19.5">雅蘭中心</text>
+    <text x="449" y="676" class="lm-en" font-size="13">Grand Plaza</text>
+    <text x="449" y="695" class="lm-tag" font-size="12">Exit E1</text>
+  </g>
+
+  <!-- 8. 波鞋街 Sneakers St (E2) Callout Block along Fa Yuen Street (cleanly above Nelson St!) -->
+  <g>
+    <rect x="1294" y="500" width="136" height="84" rx="8" fill="#fff0cc" stroke="#df8a1e" stroke-width="2.4" filter="url(#badgeShadow)"/>
+    <polygon points="1294,534 1280,542 1294,550" fill="#df8a1e"/>
+    <text x="1362" y="528" class="lm-zh" font-size="20" style="fill:#8a4604">波鞋街</text>
+    <text x="1362" y="550" class="lm-en" font-size="13" style="fill:#94520c">Sneakers St</text>
+    <text x="1362" y="571" class="lm-tag" font-size="12">Exit E2</text>
+  </g>
+  <!-- Bonus authentic Mong Kok pedestrian zone label: 女人街 Ladies' Market (cleanly above Nelson St!) -->
+  <g>
+    <rect x="1076" y="514" width="152" height="58" rx="6" fill="#fff4f8" stroke="#c45c8a" stroke-width="1.8"/>
+    <text x="1152" y="539" class="lm-zh" font-size="16" style="fill:#8a2856">女人街 (通菜街)</text>
+    <text x="1152" y="559" class="lm-en" font-size="11.5" style="fill:#983c68">Ladies' Market · D3/E2</text>
+  </g>
+  <!-- Bonus northern civic reference: 花園街市政大廈 -->
+  <g>
+    <rect x="1072" y="232" width="162" height="68" rx="5" fill="#e2ecf5" stroke="#6f90b0" stroke-width="1.6"/>
+    <text x="1153" y="259" class="lm-zh" font-size="14.5">花園街市政大廈</text>
+    <text x="1153" y="278" class="lm-en" font-size="10.5">Fa Yuen St Municipal Bldg</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- STREET NAME LABELS (All 6 Vertical + All 5 Horizontal Bilingual!)      -->
+  <!-- ====================================================================== -->
+
+  <!-- Horizontal Street Labels -->
+  <g>
+    <!-- 旺角道 Mong Kok Rd (y = 199) -->
+    <text x="248" y="204" class="art-zh" text-anchor="middle">旺角道</text>
+    <text x="448" y="204" class="art-en" text-anchor="middle">MONG KOK ROAD</text>
+    <text x="712" y="204" class="art-zh" text-anchor="middle">旺角道</text>
+
+    <!-- 快富街 Fife St (y = 327) -->
+    <text x="248" y="332" class="st-zh" text-anchor="middle">快富街</text>
+    <text x="406" y="331" class="st-en" text-anchor="middle">FIFE STREET</text>
+    <text x="942" y="332" class="st-zh" text-anchor="middle">快富街</text>
+    <text x="1154" y="331" class="st-en" text-anchor="middle">FIFE STREET</text>
+
+    <!-- 亞皆老街 Argyle St (y = 468) -->
+    <text x="248" y="474" class="art-zh" text-anchor="middle">亞皆老街</text>
+    <text x="442" y="473" class="art-en" text-anchor="middle">ARGYLE STREET</text>
+    <text x="716" y="474" class="art-zh" text-anchor="middle">亞皆老街</text>
+    <text x="1152" y="473" class="art-en" text-anchor="middle">ARGYLE STREET</text>
+    <text x="1364" y="474" class="art-zh" text-anchor="middle">亞皆老街 →</text>
+
+    <!-- 奶路臣街 Nelson St (y = 605) -->
+    <text x="76" y="610" class="st-zh" text-anchor="middle">奶路臣街</text>
+    <text x="442" y="609" class="st-en" text-anchor="middle">NELSON STREET</text>
+    <text x="726" y="610" class="st-zh" text-anchor="middle">奶路臣街</text>
+    <text x="942" y="609" class="st-en" text-anchor="middle">NELSON STREET</text>
+    <text x="1154" y="610" class="st-zh" text-anchor="middle">奶路臣街</text>
+
+    <!-- 山東街 Shantung St (y = 731) -->
+    <text x="248" y="736" class="st-zh" text-anchor="middle">山東街</text>
+    <text x="448" y="735" class="st-en" text-anchor="middle">SHANTUNG STREET</text>
+    <text x="714" y="736" class="st-zh" text-anchor="middle">山東街</text>
+    <text x="942" y="735" class="st-en" text-anchor="middle">SHANTUNG STREET</text>
+    <text x="1154" y="736" class="st-zh" text-anchor="middle">山東街</text>
+    <text x="1362" y="735" class="st-en" text-anchor="middle">SHANTUNG ST</text>
+  </g>
+
+  <!-- Vertical Street Labels (Rotated cleanly along road centerlines) -->
+  <g>
+    <!-- 上海街 Shanghai St (x = 152) -->
+    <text transform="translate(157,266) rotate(-90)" class="st-zh" text-anchor="middle">上海街</text>
+    <text transform="translate(156,668) rotate(-90)" class="st-en" text-anchor="middle">SHANGHAI STREET</text>
+
+    <!-- 鉢蘭街 Portland St (x = 342) -->
+    <text transform="translate(347,266) rotate(-90)" class="st-zh" text-anchor="middle">鉢蘭街</text>
+    <text transform="translate(346,668) rotate(-90)" class="st-en" text-anchor="middle">PORTLAND STREET</text>
+
+    <!-- 彌敦道 Nathan Road (x = 574) -->
+    <text transform="translate(558,136) rotate(-90)" class="art-zh" font-size="16" text-anchor="middle">彌敦道</text>
+    <text transform="translate(594,136) rotate(-90)" class="art-en" font-size="11.5" text-anchor="middle">NATHAN RD</text>
+    <text transform="translate(558,766) rotate(-90)" class="art-zh" font-size="16" text-anchor="middle">彌敦道</text>
+    <text transform="translate(594,766) rotate(-90)" class="art-en" font-size="11.5" text-anchor="middle">NATHAN RD</text>
+
+    <!-- 西洋菜南街 Sai Yeung Choi St S (x = 832) -->
+    <text transform="translate(837,260) rotate(-90)" class="st-zh" text-anchor="middle">西洋菜南街</text>
+    <text transform="translate(836,664) rotate(-90)" class="st-en" text-anchor="middle">SAI YEUNG CHOI ST S</text>
+
+    <!-- 通菜街 Tung Choi St (x = 1044) -->
+    <text transform="translate(1049,264) rotate(-90)" class="st-zh" text-anchor="middle">通菜街</text>
+    <text transform="translate(1048,664) rotate(-90)" class="st-en" text-anchor="middle">TUNG CHOI STREET</text>
+
+    <!-- 花園街 Fa Yuen St (x = 1263) -->
+    <text transform="translate(1268,264) rotate(-90)" class="st-zh" text-anchor="middle">花園街</text>
+    <text transform="translate(1267,664) rotate(-90)" class="st-en" text-anchor="middle">FA YUEN STREET</text>
+
+    <!-- 洗衣街 Sai Yee St (x = 1455) -->
+    <text transform="translate(1459,392) rotate(-90)" class="st-zh" font-size="13" text-anchor="middle">洗衣街</text>
+    <text transform="translate(1458,664) rotate(-90)" class="st-en" font-size="10" text-anchor="middle">SAI YEE ST</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- BOLD GREEN MTR EXIT CALLOUTS: A1, A2, B1-B4, C1-C4, D1-D3, E1, E2      -->
+  <!-- ====================================================================== -->
+  <g>
+    <!-- Exits A1 (with Street Lift icon) & A2 -->
+    <g transform="translate(510,326)"><use href="#exitPill"/><text class="exit-txt">A1</text></g>
+    <rect x="454" y="314" width="32" height="24" rx="4" fill="#f4c818" stroke="#182028" stroke-width="1.6"/>
+    <text x="470" y="330" class="en" font-size="11.5" fill="#14181e" text-anchor="middle">LIFT</text>
+    <g transform="translate(510,218)"><use href="#exitPill"/><text class="exit-txt">A2</text></g>
+
+    <!-- Exits B1, B2, B3, B4 -->
+    <g transform="translate(634,186)"><use href="#exitPill"/><text class="exit-txt">B1</text></g>
+    <g transform="translate(804,326)"><use href="#exitPill"/><text class="exit-txt">B2</text></g>
+    <g transform="translate(926,216)"><use href="#exitPill"/><text class="exit-txt">B3</text></g>
+    <g transform="translate(642,294)"><use href="#exitPill"/><text class="exit-txt">B4</text></g>
+
+    <!-- Exits C1, C2, C3, C4 -->
+    <g transform="translate(510,446)"><use href="#exitPill"/><text class="exit-txt">C1</text></g>
+    <g transform="translate(368,446)"><use href="#exitPill"/><text class="exit-txt">C2</text></g>
+    <g transform="translate(510,502)"><use href="#exitPill"/><text class="exit-txt">C3</text></g>
+    <g transform="translate(342,548)"><use href="#exitPill"/><text class="exit-txt">C4</text></g>
+
+    <!-- Exits D1, D2, D3 -->
+    <g transform="translate(636,446)"><use href="#exitPill"/><text class="exit-txt">D1</text></g>
+    <g transform="translate(816,446)"><use href="#exitPill"/><text class="exit-txt">D2</text></g>
+    <g transform="translate(856,500)"><use href="#exitPill"/><text class="exit-txt">D3</text></g>
+
+    <!-- Exits E1, E2 -->
+    <g transform="translate(510,606)"><use href="#exitPill"/><text class="exit-txt">E1</text></g>
+    <g transform="translate(642,604)"><use href="#exitPill"/><text class="exit-txt">E2</text></g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- BOTTOM BILINGUAL EXIT DIRECTORY LEGEND (y = 822..1024)                 -->
+  <!-- ====================================================================== -->
+  <rect x="0" y="822" width="1536" height="202" fill="#ffffff"/>
+  <rect x="0" y="822" width="1536" height="36" fill="#142d50"/>
+  <rect x="18" y="828" width="24" height="24" rx="4" fill="#009e54"/>
+  <text x="30" y="845" class="zh" font-size="16" fill="#ffffff" text-anchor="middle">出</text>
+  <text x="52" y="846" class="zh" font-size="18.5" fill="#ffffff" letter-spacing="1.5">出口指南 · Mong Kok Station Exit Directory</text>
+  <text x="1514" y="845" class="en-reg" font-size="14" fill="#bed2e8" text-anchor="end">A1–A2 · B1–B4 · C1–C4 · D1–D3 · E1–E2</text>
+
+  <!-- 5 Clean Bilingual Exit Directory Columns (y = 864..986) -->
+  <g transform="translate(18,866)">
+    <!-- Column A -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="288" height="114" rx="6" fill="#f7f9fb" stroke="#d4dce6" stroke-width="1.5"/>
+      <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
+      <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">A1–A2</text>
+      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">快富街 · 旺角道</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">彌敦道西 · 鉢蘭街 · 上海街</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">A1 路面升降機 (往大堂)</text>
+      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Fife St · Mong Kok Rd · A1 Street Lift</text>
+    </g>
+
+    <!-- Column B -->
+    <g transform="translate(303,0)">
+      <rect x="0" y="0" width="288" height="114" rx="6" fill="#f7f9fb" stroke="#d4dce6" stroke-width="1.5"/>
+      <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
+      <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">B1–B4</text>
+      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">始創中心 · T.O.P</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">B1 始創中心 · B4 彌敦道700號 T.O.P</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">B3 旺角道天橋 · 花園街市政大廈</text>
+      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Pioneer Centre (B1) · T.O.P (B4) · MOKO</text>
+    </g>
+
+    <!-- Column C -->
+    <g transform="translate(606,0)">
+      <rect x="0" y="0" width="288" height="114" rx="6" fill="#f7f9fb" stroke="#d4dce6" stroke-width="1.5"/>
+      <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
+      <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">C1–C4</text>
+      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">朗豪坊 · 亞皆老街</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">C3/C4 朗豪坊 · 康得思酒店</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">C1/C2 鉢蘭街 · 上海街 · 恒生大廈</text>
+      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Langham Place (C3/C4) · Portland St</text>
+    </g>
+
+    <!-- Column D -->
+    <g transform="translate(909,0)">
+      <rect x="0" y="0" width="288" height="114" rx="6" fill="#f7f9fb" stroke="#d4dce6" stroke-width="1.5"/>
+      <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
+      <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">D1–D3</text>
+      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">旺角中心 · 先達廣場</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">D2 旺角中心 · 先達廣場 · 西洋菜南街</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">D3 亞皆老街 · 通菜街 (女人街)</text>
+      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Argyle Ctr · Sincere Podium (D2) · Ladies' Mkt</text>
+    </g>
+
+    <!-- Column E -->
+    <g transform="translate(1212,0)">
+      <rect x="0" y="0" width="288" height="114" rx="6" fill="#f7f9fb" stroke="#d4dce6" stroke-width="1.5"/>
+      <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
+      <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">E1–E2</text>
+      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">銀行中心 · 雅蘭中心</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">E1 雅蘭中心 · 朗豪坊 · 山東街</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">E2 銀行中心 · 奶路臣街 · 波鞋街</text>
+      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Grand Plaza (E1) · Bank Ctr · Sneakers St (E2)</text>
+    </g>
+  </g>
+
+  <!-- Compact Bottom Map Key Bar (y = 988..1024) -->
+  <rect x="0" y="988" width="1536" height="36" fill="#edf1f6"/>
+  <line x1="0" y1="988" x2="1536" y2="988" stroke="#cfd8e2" stroke-width="1.5"/>
+  <g transform="translate(24,1006)" font-size="13" fill="#2b3a4a">
+    <circle cx="8" cy="0" r="7" fill="#c81e28" stroke="#ffffff" stroke-width="1.8"/>
+    <text x="22" y="4.5" class="zh-med">你在這裡 You Are Here</text>
+
+    <rect x="218" y="-8" width="26" height="16" rx="3" fill="#008c45"/>
+    <text x="231" y="4" class="en" font-size="10.5" fill="#ffffff" text-anchor="middle">A1</text>
+    <text x="252" y="4.5" class="zh-med">港鐵出口 MTR Exit</text>
+
+    <rect x="424" y="-8" width="28" height="16" rx="3" fill="#f4c818" stroke="#182028" stroke-width="1.2"/>
+    <text x="438" y="3.5" class="en" font-size="9" fill="#14181e" text-anchor="middle">LIFT</text>
+    <text x="460" y="4.5" class="zh-med">路面升降機 Street Lift</text>
+
+    <rect x="654" y="-7" width="28" height="14" rx="2" fill="#fbd9d4" stroke="#c24844" stroke-width="1.4"/>
+    <text x="690" y="4.5" class="zh-med">主要地標 Landmarks</text>
+
+    <rect x="874" y="-6" width="32" height="12" rx="2" fill="#d8e6f4" stroke="#5c84b0" stroke-width="1.4" stroke-dasharray="4 2"/>
+    <text x="914" y="4.5" class="zh-med">行人天橋 Footbridge</text>
+
+    <rect x="1104" y="-6" width="28" height="12" rx="2" fill="#ffe1a8" stroke="#df8a1e" stroke-width="1.4"/>
+    <text x="1140" y="4.5" class="zh-med">特色購物街 Shopping Street</text>
+  </g>
+</svg>

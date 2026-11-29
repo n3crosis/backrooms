@@ -9,6 +9,10 @@
       <stop offset="0%" stop-color="#df5b26"/>
       <stop offset="100%" stop-color="#c44418"/>
     </linearGradient>
+    <linearGradient id="gapHeaderBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#285892"/>
+      <stop offset="100%" stop-color="#4e84b4"/>
+    </linearGradient>
     <style>
       .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 600; fill: #20262c; }
       .zh-past { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 500; fill: #69717a; }
@@ -76,15 +80,12 @@
       <use href="#xcap-h" transform="translate(134,318)"/>
       <text x="184" y="316" class="zh-past" font-size="32">油麻地</text><text x="184" y="346" class="en-past" font-size="20">Yau Ma Tei</text>
 
-      <!-- Current Station Highlight: Mong Kok -->
-      <rect x="40" y="416" width="432" height="100" rx="12" fill="#e2231a" fill-opacity="0.12" stroke="#e2231a" stroke-width="3"/>
-      <line x1="72" y1="466" x2="118" y2="466" stroke="#00a651" stroke-width="11" stroke-linecap="round"/>
-      <rect x="109" y="451" width="46" height="30" rx="15" fill="#e2231a" stroke="#1a2025" stroke-width="4.5"/>
-      <circle cx="123" cy="466" r="5" fill="#ffffff"/><circle cx="141" cy="466" r="5" fill="#ffffff"/>
-      <text x="184" y="464" class="zh" style="fill:#c41c18" font-size="40" font-weight="700">旺角</text>
-      <text x="184" y="498" class="en" style="fill:#a81c18" font-size="24" font-weight="700">Mong Kok</text>
-      <rect x="372" y="447" width="80" height="36" rx="18" fill="#e2231a"/>
-      <text x="412" y="472" class="hzh" font-size="21" text-anchor="middle">此站</text>
+      <!-- Current Station Highlight: Mong Kok (authentic MTR solid black rectangle + pure white text, p_08b, p_13, p_45) -->
+      <line x1="76" y1="466" x2="120" y2="466" stroke="#00a651" stroke-width="11" stroke-linecap="round"/>
+      <use href="#xcap-h" transform="translate(134,466)"/>
+      <rect x="168" y="422" width="302" height="88" rx="4" fill="#111316"/>
+      <text x="188" y="464" class="zh" style="fill:#ffffff" font-size="40" font-weight="700">旺角</text>
+      <text x="188" y="496" class="en" style="fill:#ffffff" font-size="24" font-weight="600">Mong Kok</text>
 
       <line x1="76" y1="614" x2="120" y2="614" stroke="#00a651" stroke-width="11" stroke-linecap="round"/>
       <use href="#xcap-h" transform="translate(134,614)"/>
@@ -167,15 +168,12 @@
       <use href="#xcap-h" transform="translate(134,316)"/>
       <text x="182" y="314" class="zh-past" font-size="29">油麻地</text><text x="182" y="341" class="en-past" font-size="18.5">Yau Ma Tei</text>
 
-      <!-- Current Station Highlight: Mong Kok -->
-      <rect x="40" y="396" width="432" height="92" rx="11" fill="#00a651" fill-opacity="0.13" stroke="#00a651" stroke-width="3"/>
-      <line x1="72" y1="442" x2="118" y2="442" stroke="#e2231a" stroke-width="10" stroke-linecap="round"/>
-      <rect x="110" y="428" width="44" height="28" rx="14" fill="#00a651" stroke="#1a2025" stroke-width="4.2"/>
-      <circle cx="123" cy="442" r="4.8" fill="#ffffff"/><circle cx="141" cy="442" r="4.8" fill="#ffffff"/>
-      <text x="182" y="440" class="zh" style="fill:#007d3c" font-size="38" font-weight="700">旺角</text>
-      <text x="182" y="472" class="en" style="fill:#006e34" font-size="22" font-weight="700">Mong Kok</text>
-      <rect x="376" y="424" width="78" height="34" rx="17" fill="#00a651"/>
-      <text x="415" y="448" class="hzh" font-size="20" text-anchor="middle">此站</text>
+      <!-- Current Station Highlight: Mong Kok (authentic MTR solid black rectangle + pure white text, p_08b, p_13, p_45) -->
+      <line x1="76" y1="442" x2="120" y2="442" stroke="#e2231a" stroke-width="10" stroke-linecap="round"/>
+      <use href="#xcap-h" transform="translate(134,442)"/>
+      <rect x="168" y="402" width="302" height="82" rx="4" fill="#111316"/>
+      <text x="188" y="440" class="zh" style="fill:#ffffff" font-size="38" font-weight="700">旺角</text>
+      <text x="188" y="470" class="en" style="fill:#ffffff" font-size="22" font-weight="600">Mong Kok</text>
 
       <line x1="76" y1="568" x2="120" y2="568" stroke="#e2231a" stroke-width="10" stroke-linecap="round"/>
       <use href="#xcap-h" transform="translate(134,568)"/>
@@ -225,29 +223,62 @@
   </g>
 
   <!-- ====================================================================== -->
-  <!-- Panel 2 (1024..1536): Top = Mind the Gap Poster, Bottom = Free Wi-Fi   -->
+  <!-- Panel 2 (1024..1536): Top = Modern Blue-Header 小心月台空隙 (p_01), Bottom = Free Wi-Fi -->
   <!-- ====================================================================== -->
   <g transform="translate(1024,0)">
-    <rect width="512" height="1024" fill="#1e3552"/>
-    <rect x="12" y="12" width="488" height="1000" fill="none" stroke="#d8dde4" stroke-width="12"/>
-    <text x="256" y="110" class="hzh" font-size="54" text-anchor="middle">請小心月台空隙</text>
-    <text x="256" y="168" class="hen" font-size="32" text-anchor="middle">Please mind the gap</text>
+    <rect width="512" height="1024" fill="#d8dde2"/>
+    <rect x="14" y="14" width="484" height="996" rx="8" fill="#ebf1f7" stroke="#a6aeb6" stroke-width="6"/>
+    <!-- Modern slate-blue gradient top header (p_01) -->
+    <polygon points="17,17 495,17 495,244 17,212" fill="url(#gapHeaderBlue)"/>
+    <line x1="17" y1="224" x2="495" y2="256" stroke="#ffffff" stroke-width="8"/>
+    <text x="256" y="128" class="hzh" font-size="64" text-anchor="middle" letter-spacing="4">小心月台空隙</text>
+    <text x="256" y="186" class="hen" font-size="30" text-anchor="middle" letter-spacing="1">Please mind the gap</text>
 
-    <rect x="44" y="210" width="424" height="712" rx="10" fill="#f4cb22"/>
-    <rect x="44" y="692" width="166" height="230" fill="#28313d"/>
-    <rect x="44" y="692" width="166" height="24" fill="#e67e22"/>
-    <rect x="314" y="692" width="154" height="230" fill="#46515e"/>
-    <rect x="314" y="692" width="154" height="24" fill="#ffd94a"/>
-    <rect x="210" y="692" width="104" height="230" fill="#151a20"/>
-    <path d="M222 762 L302 762 M234 748 L220 762 L234 776 M290 748 L304 762 L290 776" fill="none" stroke="#f4cb22" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="262" y="846" class="en" style="fill:#f4cb22" font-weight="700" font-size="32" text-anchor="middle">GAP</text>
+    <!-- Bright perspective illustration: modern MTR train doors, dark platform gap & yellow safety edge -->
+    <polygon points="17,276 495,276 495,730 17,848" fill="#cdd7e2"/>
+    <!-- Train upper livery crimson stripe & side panels -->
+    <rect x="17" y="276" width="478" height="44" fill="#9c2432"/>
+    <rect x="17" y="320" width="478" height="10" fill="#dfe6ee"/>
+    <!-- Left & right open train sliding door leaves with modern rounded windows -->
+    <rect x="34" y="346" width="96" height="440" rx="8" fill="#f2f6fa" stroke="#8f9faf" stroke-width="5"/>
+    <rect x="48" y="378" width="68" height="184" rx="8" fill="#6f9493" stroke="#b6c6d4" stroke-width="3"/>
+    <rect x="382" y="330" width="98" height="352" rx="8" fill="#f2f6fa" stroke="#8f9faf" stroke-width="5"/>
+    <rect x="396" y="362" width="70" height="150" rx="8" fill="#9ab0c2" stroke="#b6c6d4" stroke-width="3"/>
+    <!-- Bright lit train cabin interior doorway -->
+    <rect x="130" y="334" width="252" height="394" fill="#fbf8f0"/>
+    <rect x="130" y="334" width="252" height="34" fill="#e5edf4"/>
+    <line x1="192" y1="368" x2="192" y2="660" stroke="#c8d2dc" stroke-width="6"/>
+    <line x1="320" y1="368" x2="320" y2="640" stroke="#c8d2dc" stroke-width="6"/>
 
-    <path d="M126 322 L212 322 L248 532 L162 544 Z" fill="#233b5c"/>
-    <path d="M158 536 L252 522 C286 522 330 554 366 574 C384 584 384 614 356 620 L162 620 C142 620 138 588 158 536 Z" fill="#18202a"/>
-    <path d="M162 612 L364 612 L364 624 L162 624 Z" fill="#c41e1a"/>
-    <path d="M262 478 Q318 486 356 524" fill="none" stroke="#c41e1a" stroke-width="10" stroke-linecap="round"/>
-    <polygon points="366,536 338,530 358,508" fill="#c41e1a"/>
-    <use href="#mtr-emblem" transform="translate(416,942)"/>
+    <!-- Platform edge gap & vivid safety-yellow mind-the-gap threshold line -->
+    <polygon points="130,728 382,664 382,718 130,806" fill="#322d44"/>
+    <polygon points="130,806 382,718 382,744 130,842" fill="#f4cb22"/>
+    <polygon points="17,848 495,730 495,890 17,890" fill="#d9c098"/>
+
+    <!-- Commuter stepping safely across platform gap -->
+    <g transform="translate(264,598)">
+      <circle cx="-18" cy="-76" r="24" fill="#2d343e"/>
+      <path d="M-28 -44 L16 -30 L24 46 L-26 32 Z" fill="#c83846"/>
+      <rect x="6" y="-74" width="54" height="96" rx="12" fill="#282f38"/>
+      <path d="M-8 36 L-52 124 M14 40 L68 156" stroke="#314f6c" stroke-width="24" stroke-linecap="round"/>
+      <ellipse cx="76" cy="168" rx="19" ry="11" fill="#1d2228"/>
+      <ellipse cx="-58" cy="134" rx="18" ry="10" fill="#1d2228"/>
+    </g>
+
+    <!-- Yellow starburst safety callout bubble (上落車時 要留神! — p_01) -->
+    <g transform="translate(154,432)">
+      <polygon points="0,-78 20,-56 48,-68 54,-36 84,-32 74,-2 94,20 72,40 78,68 48,64 32,88 12,68 -18,78 -30,52 -60,56 -58,24 -84,8 -64,-18 -74,-46 -46,-48 -32,-74 -10,-58" fill="#f8da4e" stroke="#e4b214" stroke-width="4"/>
+      <text x="6" y="-4" class="zh" font-size="28" fill="#3f2d14" text-anchor="middle">上落車時</text>
+      <text x="6" y="34" class="zh" font-size="31" fill="#c81e28" text-anchor="middle">要留神!</text>
+    </g>
+
+    <!-- Clean white MTR bilingual footer bar -->
+    <rect x="17" y="886" width="478" height="121" fill="#ffffff"/>
+    <line x1="17" y1="886" x2="495" y2="886" stroke="#c8d2dc" stroke-width="3"/>
+    <text x="38" y="936" class="zh" font-size="27" fill="#1a3456">請小心月台空隙</text>
+    <text x="38" y="974" class="en" font-size="21" fill="#4f6478">Please step carefully</text>
+    <use href="#mtr-emblem" transform="translate(364,926) scale(1.05)"/>
+    <text x="418" y="958" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="28" fill="#3c4c5c">MTR</text>
 
     <g transform="translate(0,1024)">
       <rect width="512" height="1024" fill="url(#wifiBg)"/>

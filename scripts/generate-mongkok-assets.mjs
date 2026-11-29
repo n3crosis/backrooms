@@ -39,6 +39,7 @@ const SVG_DECALS = [
     { name: 'concourse-floor-decals', width: 1024, height: 1024 },
     { name: 'platform-signs-extra', width: 2048, height: 2048 },
     { name: 'platform-signs-hd', width: 2048, height: 2048 },
+    { name: 'mongkok-street-map', width: 1536, height: 1024 },
 ];
 
 // Optional `--only=name1,name2` filter to regenerate specific textures without touching unrelated assets
@@ -64,7 +65,7 @@ async function buildTextures() {
     }
 
     const boardingMatSvg = await readFile(join(svgDirectory, 'boarding-mat.svg'), 'utf8');
-    const browser = await chromium.launch({ args: ['--no-sandbox'] });
+    const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
     try {
         const page = await browser.newPage();
         await page.goto(new URL('mongkok-textures.html', import.meta.url).href);
