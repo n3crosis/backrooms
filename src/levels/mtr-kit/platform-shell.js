@@ -339,7 +339,8 @@ function addTransverseLightCoffer(parts, barX, barW, barZ, yFace, barD = 0.24) {
 
 // 1.60 m vertical 22 mm grey-mosaic throat lining sealing the structural slab between lower ceiling and upper floor
 function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = {}) {
-    const h = upperFloorY - lowerCeilY;
+    const topY = upperFloorY - 0.014;
+    const h = topY - lowerCeilY;
     if (h < 0.1 || !openings || openings.length === 0) return;
     const midY = lowerCeilY + h / 2;
     const thick = 0.14;
@@ -348,19 +349,21 @@ function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = 
         const l = o.zMax - o.zMin;
         const mx = (o.xMin + o.xMax) / 2;
         const mz = (o.zMin + o.zMax) / 2;
-        if (o.pairedSide !== 'east') {
-            parts.greyMosaic.push(createMosaicBox(o.xMin - thick / 2, midY, mz, thick, h, l + thick * 2, MOSAIC_TILE));
-            parts.steel.push(new THREE.BoxGeometry(0.04, 0.04, l + 0.08).translate(o.xMin, lowerCeilY + 0.02, mz));
+        const hasWestMate = openings.some((other) => other !== o && Math.abs(other.xMax - o.xMin) < 0.25 && other.zMax > o.zMin && other.zMin < o.zMax);
+        const hasEastMate = openings.some((other) => other !== o && Math.abs(other.xMin - o.xMax) < 0.25 && other.zMax > o.zMin && other.zMin < o.zMax);
+        if (!hasWestMate) {
+            parts.greyMosaic.push(createMosaicBox(o.xMin - thick / 2, midY, mz, thick, h, l, MOSAIC_TILE));
+            parts.steel.push(new THREE.BoxGeometry(0.04, 0.04, l + 0.04).translate(o.xMin, lowerCeilY + 0.02, mz));
         }
-        if (o.pairedSide !== 'west') {
-            parts.greyMosaic.push(createMosaicBox(o.xMax + thick / 2, midY, mz, thick, h, l + thick * 2, MOSAIC_TILE));
-            parts.steel.push(new THREE.BoxGeometry(0.04, 0.04, l + 0.08).translate(o.xMax, lowerCeilY + 0.02, mz));
+        if (!hasEastMate) {
+            parts.greyMosaic.push(createMosaicBox(o.xMax + thick / 2, midY, mz, thick, h, l, MOSAIC_TILE));
+            parts.steel.push(new THREE.BoxGeometry(0.04, 0.04, l + 0.04).translate(o.xMax, lowerCeilY + 0.02, mz));
         }
         const isLikeWaterWell = hooks.omitSouthWellThroat ? hooks.omitSouthWellThroat(o) : false;
-        parts.greyMosaic.push(createMosaicBox(mx, midY, o.zMin - thick / 2, w, h, thick, MOSAIC_TILE));
+        parts.greyMosaic.push(createMosaicBox(mx, midY, o.zMin - thick / 2, w + thick * 2, h, thick, MOSAIC_TILE));
         parts.steel.push(new THREE.BoxGeometry(w + 0.04, 0.04, 0.04).translate(mx, lowerCeilY + 0.02, o.zMin));
         if (!isLikeWaterWell) {
-            parts.greyMosaic.push(createMosaicBox(mx, midY, o.zMax + thick / 2, w, h, thick, MOSAIC_TILE));
+            parts.greyMosaic.push(createMosaicBox(mx, midY, o.zMax + thick / 2, w + thick * 2, h, thick, MOSAIC_TILE));
             parts.steel.push(new THREE.BoxGeometry(w + 0.04, 0.04, 0.04).translate(mx, lowerCeilY + 0.02, o.zMax));
         }
     }

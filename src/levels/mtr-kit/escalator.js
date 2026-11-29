@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {
     CEILING_HEIGHT,
+    CONCOURSE_CEILING_OFFSET,
     ESCALATOR_POSTER_UVS,
     FLOOR_PITCH,
     MOSAIC_TILE,
@@ -65,7 +66,7 @@ export function addSolidParapetSegment(parts, x, z, len, toY, alongZ, outerDir =
             }
         }
         if (outerDir !== 0) {
-            addContactShadow(parts, x + outerDir * (wallW / 2 + 0.14), z, 0.24, len + 0.12, 0.06, toY);
+            addContactShadow(parts, x + outerDir * (wallW / 2 + 0.14), z, 0.24, Math.max(0.2, len - 0.1), 0.04, toY);
         }
         return;
     }
@@ -94,7 +95,7 @@ export function addSolidParapetSegment(parts, x, z, len, toY, alongZ, outerDir =
         }
     }
     if (outerDir !== 0) {
-        addContactShadow(parts, x, z + outerDir * (wallW / 2 + 0.14), len + 0.12, 0.24, 0.06, toY);
+        addContactShadow(parts, x, z + outerDir * (wallW / 2 + 0.14), Math.max(0.2, len - 0.1), 0.24, 0.04, toY);
     }
 }
 
@@ -166,29 +167,26 @@ function pushArcPoints(pts, cs, ch, radius, a0, a1, segs, skipFirst = false) {
     }
 }
 
-function sampleEscalatorDeckCurve(run, rise, slopeAngle, railHeight) {
+function sampleEscalatorDeckCurve(run, rise, slopeAngle, railHeight, sNoseStart = 0.68, sNoseEnd = 0.68) {
     const rElbow = 0.9;
     const tElbow = rElbow * Math.tan(slopeAngle / 2);
-    const sNose = 0.68;
-    const pts = [[-sNose, railHeight]];
+    const pts = [[-sNoseStart, railHeight]];
     pushArcPoints(pts, -tElbow, railHeight + rElbow, rElbow, -Math.PI / 2, -Math.PI / 2 + slopeAngle, 6, false);
     pushArcPoints(pts, run + tElbow, rise + railHeight - rElbow, rElbow, Math.PI / 2 + slopeAngle, Math.PI / 2, 6, false);
-    pts.push([run + sNose, rise + railHeight]);
+    pts.push([run + sNoseEnd, rise + railHeight]);
     return pts;
 }
 
-function sampleEscalatorHandrailPath(run, rise, slopeAngle) {
+function sampleEscalatorHandrailPath(run, rise, slopeAngle, sNoseStart = 0.68, sNoseEnd = 0.68, rNose = 0.24) {
     const railH = 0.9;
-    const rNose = 0.24;
-    const sNose = 0.68;
-    const pts = [[-0.46, railH - rNose * 2]];
+    const pts = [[-Math.max(0.22, sNoseStart - 0.22), railH - rNose * 2]];
     // Smooth 180° rounded front newel nose curving around lower entry up onto landing deck
-    pushArcPoints(pts, -sNose, railH - rNose, rNose, -Math.PI / 2, -1.5 * Math.PI, 8, false);
-    const deckPts = sampleEscalatorDeckCurve(run, rise, slopeAngle, railH);
+    pushArcPoints(pts, -sNoseStart, railH - rNose, rNose, -Math.PI / 2, -1.5 * Math.PI, 8, false);
+    const deckPts = sampleEscalatorDeckCurve(run, rise, slopeAngle, railH, sNoseStart, sNoseEnd);
     for (let i = 1; i < deckPts.length; i++) pts.push(deckPts[i]);
     // Smooth 180° rounded upper newel nose curving back underneath into upper entry guard
-    pushArcPoints(pts, run + sNose, rise + railH - rNose, rNose, Math.PI / 2, -Math.PI / 2, 8, true);
-    pts.push([run + 0.46, rise + railH - rNose * 2]);
+    pushArcPoints(pts, run + sNoseEnd, rise + railH - rNose, rNose, Math.PI / 2, -Math.PI / 2, 8, true);
+    pts.push([run + Math.max(0.14, sNoseEnd - 0.14), rise + railH - rNose * 2]);
     return pts;
 }
 
@@ -390,6 +388,49 @@ export function addEscalatorBalustradeLine(parts, bx, fromY, toY, zStart, zEnd, 
     }
 }
 
+// Reusable OTIS/Schindler curved 180° handrail & brushed-stainless balustrade oriented along +/-X for L1 Exit Subways (c14, c20)
+export function addEscalatorBalustradeLineAlongX(parts, bz, fromY, toY, xStart, dirX, run, slopeAngle, slopeLen) {
+    const rise = toY - fromY;
+    const sNoseStart = 0.62;
+    const sNoseEnd = 0.26;
+    const rNose = 0.22;
+    const rotY = dirX > 0 ? Math.PI / 2 : -Math.PI / 2;
+    const place = (geom) => geom.rotateY(rotY).translate(xStart, fromY, bz);
+
+    const handrailPts = sampleEscalatorHandrailPath(run, rise, slopeAngle, sNoseStart, sNoseEnd, rNose);
+    parts.handrailBlack.push(place(createIndexedSweptHandrail(0, 0, 0, 1, handrailPts, 0.044, 0.026)));
+
+    const deckTopPts = sampleEscalatorDeckCurve(run, rise, slopeAngle, 0.872, sNoseStart, sNoseEnd);
+    const tanSlope = Math.tan(slopeAngle);
+    const deckBotPts = deckTopPts.map(([s]) => [s, Math.max(0.08, Math.min(rise + 0.08, s * tanSlope + 0.04))]);
+    parts.brushedStainless.push(
+        place(createIndexedBalustradeBody(0, 0, 0, 1, deckTopPts, deckBotPts, 0.086)),
+        place(new THREE.CylinderGeometry(rNose - 0.024, rNose - 0.024, 0.172, 12).rotateZ(Math.PI / 2).translate(0, 0.68, -sNoseStart)),
+        place(new THREE.CylinderGeometry(rNose - 0.024, rNose - 0.024, 0.172, 12).rotateZ(Math.PI / 2).translate(0, rise + 0.68, run + sNoseEnd)),
+        place(new THREE.BoxGeometry(0.18, 0.46, 0.52).translate(0, 0.31, -0.46)),
+        place(new THREE.BoxGeometry(0.18, 0.46, 0.34).translate(0, rise + 0.31, run + 0.18)),
+    );
+    parts.plinth.push(
+        place(new THREE.BoxGeometry(0.19, 0.18, slopeLen + 0.16).rotateX(-slopeAngle).translate(0, rise / 2 + 0.08, run / 2)),
+        place(new THREE.BoxGeometry(0.188, 0.08, 0.58).translate(0, 0.04, -0.45)),
+        place(new THREE.BoxGeometry(0.188, 0.08, 0.36).translate(0, rise + 0.04, run + 0.18)),
+        place(new THREE.BoxGeometry(0.105, 0.085, 0.058).translate(0, 0.46, -sNoseStart)),
+        place(new THREE.BoxGeometry(0.105, 0.085, 0.058).translate(0, rise + 0.46, run + sNoseEnd)),
+    );
+    parts.escalatorGreenLed.push(
+        place(new THREE.BoxGeometry(0.06, 0.06, 0.02).translate(0, 0.34, -0.73)),
+    );
+    parts.escalatorAmberLed.push(
+        place(new THREE.BoxGeometry(0.19, 0.016, slopeLen).rotateX(-slopeAngle).translate(0, rise / 2 + 0.06, run / 2)),
+    );
+    parts.stairYellow.push(
+        place(new THREE.BoxGeometry(0.052, 0.008, 0.28).translate(0, 0.878, -0.42)),
+    );
+    parts.concourseEnamel.push(
+        place(new THREE.BoxGeometry(0.052, 0.044, 0.052).translate(0, 0.896, -0.22)),
+    );
+}
+
 export function addSingleEscalatorStatusBox(parts, cx, ceilingY, boxZ, isAllow, dropY = 0.42) {
     const boxY = ceilingY - dropY;
     // Sleek brushed-stainless casing + recessed matte-black dual-sided indicator face + twin ceiling suspension rods
@@ -429,13 +470,15 @@ export function addEscalatorOverheadStatusBoxes(parts, link, dir, hooks = {}) {
     const hasOverheadLintel = hooks.hasOverheadLintel ? hooks.hasOverheadLintel(link) : (cz === 2 || (cz === 1 && Math.abs(fromY - Y_L2) < 0.1));
     const lowerOffset = hasOverheadLintel ? 0.65 : 0.22;
     const lowerDrop = hasOverheadLintel ? 0.66 : 0.42;
+    const upperCeilH = toY >= Y_L1 - 0.1 ? CONCOURSE_CEILING_OFFSET : CEILING_HEIGHT;
+    const skipUpperStatus = (cz === 2 && Math.abs(toY - Y_L2) < 0.1) || link.id === 'esc_central_west_l2_l1';
     for (const [laneX, isAllow] of lanes) {
         if (link.id !== 'esc_central_express_l3_l1' && !link.openOuterBalustrade) {
             addSingleEscalatorStatusBox(parts, laneX, fromY + CEILING_HEIGHT, zStart - dir * lowerOffset, isAllow, lowerDrop);
         }
-        // On Zone 4 L2 East downwards lane (toY === Y_L2), the [train | ② 中環 | ④ 黃埔] sign takes the header instead of a status box (p_09)
-        if (!(cz === 2 && Math.abs(toY - Y_L2) < 0.1)) {
-            addSingleEscalatorStatusBox(parts, laneX, toY + CEILING_HEIGHT, zEnd + dir * 0.12, !isAllow);
+        // Central West L1 mouth (c58) displays the [3 Tiu Keng Leng / 1 Tsuen Wan] DOWN header instead of red X; Zone 4 L2 East displays [2/4]
+        if (!skipUpperStatus) {
+            addSingleEscalatorStatusBox(parts, laneX, toY + upperCeilH, zEnd + dir * 0.12, !isAllow);
         }
     }
 }
@@ -552,7 +595,7 @@ export function addEscalatorOuterWallDetails(parts, wx, outerFacing, baseY, wall
 }
 
 export function addEscalatorWallSegmentWithPosters(parts, wx, innerX, facing, baseY, zA, dir, segRun, segRise, withAed = false, withLowerTransferBoard = false) {
-    const wallH = FLOOR_PITCH;
+    const wallH = FLOOR_PITCH - 0.015;
     const wallInset = 0.55;
     const wallLen = Math.max(1, segRun - wallInset + 0.2);
     const wallMidZ = zA + dir * (wallInset + (segRun - wallInset) / 2);
@@ -604,25 +647,25 @@ export function addExpressPassThroughParapet(parts, link, dir, halfRun) {
     }
 }
 
-function addExpressRearBulkheadDetails(parts, capX, rearZ, dir) {
+function addExpressRearBulkheadDetails(parts, capX, rearZ, dir, baseY = Y_L2) {
     const faceZ = rearZ + dir * 0.125;
     const facing = dir > 0 ? '+z' : '-z';
     // Recessed double-leaf brushed-steel equipment cabinet + Hard Hats / Mind Your Head / B.C.F. caution cluster + 3014 tag + HVAC (hd_11, p_13)
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(1.06, 1.94, 0.04).translate(capX - 0.14, Y_L2 + 1.06, faceZ + dir * 0.015),
+        new THREE.BoxGeometry(1.06, 1.94, 0.04).translate(capX - 0.14, baseY + 1.06, faceZ + dir * 0.015),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(0.032, 0.16, 0.052).translate(capX - 0.22, Y_L2 + 1.06, faceZ + dir * 0.028),
-        new THREE.BoxGeometry(0.032, 0.16, 0.052).translate(capX - 0.06, Y_L2 + 1.06, faceZ + dir * 0.028),
+        new THREE.BoxGeometry(0.032, 0.16, 0.052).translate(capX - 0.22, baseY + 1.06, faceZ + dir * 0.028),
+        new THREE.BoxGeometry(0.032, 0.16, 0.052).translate(capX - 0.06, baseY + 1.06, faceZ + dir * 0.028),
     );
-    parts.plinth.push(new THREE.BoxGeometry(0.018, 1.9, 0.046).translate(capX - 0.14, Y_L2 + 1.06, faceZ + dir * 0.022));
+    parts.plinth.push(new THREE.BoxGeometry(0.018, 1.9, 0.046).translate(capX - 0.14, baseY + 1.06, faceZ + dir * 0.022));
     parts.platformExtraSigns.push(
-        createVerticalQuad(capX - 0.14, Y_L2 + 1.48, faceZ + dir * 0.042, 0.64, 0.64, facing, [0.25, 0.75, 0.5, 1]),
+        createVerticalQuad(capX - 0.14, baseY + 1.48, faceZ + dir * 0.042, 0.64, 0.64, facing, [0.25, 0.75, 0.5, 1]),
     );
     parts.escalatorRedLed.push(
-        new THREE.BoxGeometry(0.14, 0.055, 0.024).translate(capX + 0.56, Y_L2 + 1.72, faceZ + dir * 0.016),
+        new THREE.BoxGeometry(0.14, 0.055, 0.024).translate(capX + 0.56, baseY + 1.72, faceZ + dir * 0.016),
     );
-    addHvacLouvreGrille(parts, capX, Y_L2 + 2.48, faceZ, 0.58, 0.34, facing);
+    addHvacLouvreGrille(parts, capX, baseY + 2.48, faceZ, 0.58, 0.34, facing);
 }
 
 function addExpressEscalatorEnclosure(ctx, link, dir, run) {
@@ -639,6 +682,14 @@ function addExpressEscalatorEnclosure(ctx, link, dir, run) {
     // 1. L3 lower ascending half: both sides enclosed in 22 mm grey-mosaic walls + posters & outer signage
     addEscalatorWallSegmentWithPosters(parts, leftX, leftX + 0.12, '+x', Y_L3, zStart, dir, halfRun, FLOOR_PITCH, false);
     addEscalatorWallSegmentWithPosters(parts, rightX, rightX - 0.12, '-x', Y_L3, zStart, dir, halfRun, FLOOR_PITCH, isCentralHero);
+    // Seal L3 rear under-belly bulkhead behind ascending truss on non-hero express escalators (prevents open hollow pocket at N18!)
+    if (!isCentralHero) {
+        const l3RearZ = zMid - dir * 0.12;
+        parts.greyMosaic.push(createMosaicBox(capX, Y_L3 + SOFFIT_BOTTOM / 2, l3RearZ, capW, SOFFIT_BOTTOM, 0.24, MOSAIC_TILE));
+        parts.plinth.push(new THREE.BoxGeometry(capW, 0.14, 0.025).translate(capX, Y_L3 + 0.07, l3RearZ + dir * 0.125));
+        addExpressRearBulkheadDetails(parts, capX, l3RearZ, dir, Y_L3);
+        addContactShadow(parts, capX, l3RearZ + dir * 0.22, capW, 0.28, 0.08, Y_L3);
+    }
 
     // 2. L2 pass-through bullnose U-shaped parapet wrapping the floor cutout (s ∈ [1.4 .. 8.8 m])
     addExpressPassThroughParapet(parts, link, dir, halfRun);
@@ -653,7 +704,7 @@ function addExpressEscalatorEnclosure(ctx, link, dir, run) {
     const rearZ = zEnd - dir * 0.2;
     parts.greyMosaic.push(createMosaicBox(capX, Y_L2 + SOFFIT_BOTTOM / 2, rearZ, capW, SOFFIT_BOTTOM, 0.24, MOSAIC_TILE));
     parts.plinth.push(new THREE.BoxGeometry(capW, 0.14, 0.025).translate(capX, Y_L2 + 0.07, rearZ + dir * 0.125));
-    addExpressRearBulkheadDetails(parts, capX, rearZ, dir);
+    addExpressRearBulkheadDetails(parts, capX, rearZ, dir, Y_L2);
 
     // 4. L1 arrival parapet wrapping only the upper half [zMid .. zEnd] (Like Water keeps solid grey shaft + stainless top rails on all 3 sides!)
     addUpperOpeningBalustrade(parts, xMin, xMax, zMid, zEnd, Y_L1, pairedSide, {
@@ -717,12 +768,13 @@ function addEscalatorHangingSigns(ctx, link, midX, dir) {
     const { fromY, toY, zStart, zEnd, pairedSide = null, stackedBelow = false, openOuterBalustrade = false, cz = 0 } = link;
     const upperRot = dir > 0 ? Math.PI : 0;
     const lowerRot = dir > 0 ? 0 : Math.PI;
+    const upperSignY = toY >= Y_L1 - 0.1 ? toY + 2.66 : toY + 2.58;
     // Zone 4 L3->L2 East downwards lane arriving at L2 (zEnd = +9.5 or -1.5): place [train | ② 中環 | ④ 黃埔] cleanly in front of grey lintel + center CCTV dome (p_09!)
     if (cz === 2 && Math.abs(toY - Y_L2) < 0.1 && Math.abs(zEnd) > 5 && extra.lowerStairCompact) {
         addClonedModel(group, extra.lowerStairCompact, midX, toY + 2.5, zEnd + dir * 0.65, upperRot);
         if (models.cctv) addClonedModel(group, models.cctv, 0, toY + SOFFIT_BOTTOM, zEnd + dir * 0.58, 0);
     } else if (!stackedBelow && pairedSide !== 'east') {
-        addClonedModel(group, resolveUpperEscalatorSign(models, link), midX, toY + 2.58, zEnd + dir * 1.65, upperRot);
+        addClonedModel(group, resolveUpperEscalatorSign(models, link), midX, upperSignY, zEnd + dir * 1.65, upperRot);
     }
     if (ctx.station?.hooks?.onEscalatorCustomSigns?.(ctx, link, midX, dir)) {
         return;
@@ -766,7 +818,8 @@ export function buildEscalatorLink(ctx, link) {
         addEscalatorSideWallsAndPosters(parts, link, dir, run, rise);
         if (!stackedBelow) {
             const isCentralWest = link.id === 'esc_central_west_l2_l1';
-            addUpperOpeningBalustrade(parts, xMin, xMax, zStart, zEnd, toY, pairedSide, {
+            const upperPairedSide = link.cz === 2 && arrivesL1 ? null : pairedSide;
+            addUpperOpeningBalustrade(parts, xMin, xMax, zStart, zEnd, toY, upperPairedSide, {
                 keepAllRails: isCentralWest,
                 withBlackPrivacyGlass: false,
             });

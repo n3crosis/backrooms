@@ -95,8 +95,8 @@ function addConcourseLuminaireRowSlats(parts, fz, ceilY) {
         const spanX = x1 - x0;
         const xMid = (x0 + x1) / 2;
         parts.concourseCeiling.push(
-            new THREE.BoxGeometry(spanX, 0.024, 0.18).translate(xMid, ceilY + 0.018, fz - 0.105),
-            new THREE.BoxGeometry(spanX, 0.024, 0.18).translate(xMid, ceilY + 0.018, fz + 0.105),
+            new THREE.BoxGeometry(spanX, 0.024, 0.194).translate(xMid, ceilY + 0.018, fz - 0.105),
+            new THREE.BoxGeometry(spanX, 0.024, 0.194).translate(xMid, ceilY + 0.018, fz + 0.105),
         );
     }
 }
@@ -159,8 +159,16 @@ function addConcourseExitStub(group, parts, side, ex, h, models) {
     const emz = (ex.zMin + ex.zMax) / 2;
     const stubSpan = HALF_CHUNK - CONCOURSE_HALF_WIDTH;
     const stubX = side * (CONCOURSE_HALF_WIDTH + stubSpan / 2);
+    const stubXMin = side < 0 ? -HALF_CHUNK : CONCOURSE_HALF_WIDTH;
+    const stubXMax = side < 0 ? -CONCOURSE_HALF_WIDTH : HALF_CHUNK;
     parts.terrazzo.push(createSubdividedPlane(stubX, Y_L1, emz, stubSpan, ew, true, TERRAZZO_TILE));
+    // Seamless continuation of rose-terracotta floor border bands & red ceiling accent strips across cx=0 <-> cx=±1 portal seam (N33, N40)
+    addTerrazzoBorderBand(parts, stubXMin, stubXMax, ex.zMin + 0.24, ex.zMin + 0.62, Y_L1, [], 'terrazzoRoseBorder');
+    addTerrazzoBorderBand(parts, stubXMin, stubXMax, ex.zMax - 0.62, ex.zMax - 0.24, Y_L1, [], 'terrazzoRoseBorder');
     parts.pewterBeam.push(createSubdividedPlane(stubX, Y_L1 + h, emz, stubSpan, ew, false, 2));
+    for (const redZ of [-1.52, 1.52]) {
+        parts.concourseEnamel.push(new THREE.BoxGeometry(stubSpan, 0.026, 0.14).translate(stubX, Y_L1 + h - 0.012, emz + redZ));
+    }
     for (const endZ of [ex.zMin, ex.zMax]) {
         const zSign = endZ === ex.zMin ? -1 : 1;
         // Authentic 22 mm ruby-crimson glass mosaic exit subway portal walls + rounded bullnose portal piers
@@ -187,7 +195,7 @@ function addConcourseExitStub(group, parts, side, ex, h, models) {
     const exitLetter = ex.exitLetter || ex.id[0];
     const exitSign = models.exitSigns?.[exitLetter] || models.hangingSigns?.[5];
     if (exitSign) {
-        addClonedModel(group, exitSign, side * (CONCOURSE_HALF_WIDTH - 0.75), Y_L1 + 2.58, emz, side > 0 ? -Math.PI / 2 : Math.PI / 2);
+        addClonedModel(group, exitSign, side * (CONCOURSE_HALF_WIDTH - 0.75), Y_L1 + 2.66, emz, side > 0 ? -Math.PI / 2 : Math.PI / 2);
     }
 }
 
@@ -449,10 +457,11 @@ function addL1FareGateBanks(ctx) {
             } else {
                 addContactShadow(parts, bank.axisCoord, seg.mid, bank.depth, seg.len, 0.24, Y_L1);
             }
-            if (seg.len >= 1.5 && l1Signs.gateEntry) {
+            const clearOfWide = bank.wideLanes.every((wl) => Math.abs(seg.mid - wl) >= 1.95);
+            if (seg.len >= 1.5 && clearOfWide && l1Signs.gateEntry) {
                 const sx = bank.orientation === 'ew' ? seg.mid : bank.axisCoord;
                 const sz = bank.orientation === 'ew' ? bank.axisCoord : seg.mid;
-                addClonedModel(group, l1Signs.gateEntry, sx, Y_L1 + 2.58, sz, signRot);
+                addClonedModel(group, l1Signs.gateEntry, sx, Y_L1 + 2.66, sz, signRot);
             }
         });
 
@@ -460,7 +469,7 @@ function addL1FareGateBanks(ctx) {
             if (!l1Signs.gateWide) continue;
             const wx = bank.orientation === 'ew' ? laneCenter : bank.axisCoord;
             const wz = bank.orientation === 'ew' ? bank.axisCoord : laneCenter;
-            addClonedModel(group, l1Signs.gateWide, wx, Y_L1 + 2.58, wz, signRot);
+            addClonedModel(group, l1Signs.gateWide, wx, Y_L1 + 2.66, wz, signRot);
         }
     }
 
@@ -498,7 +507,7 @@ function addL1TicketAndAvmBanks(ctx) {
     addInstancedModelGroup(group, models.avmMachine, avmPlacements, 'L1');
 }
 
-// Unpaid-Only Retail & Banking Clusters (ZERO shops in Paid Area; flush into concourse wall cutouts).
+// Unpaid-Only Retail & Banking Clusters (ZERO shops in Paid Area; prototypes pre-scaled flush to CONCOURSE_CEILING_OFFSET = 3.05 m).
 function addL1ShopsAndBanks(ctx) {
     const { group, parts, cz, resources, station } = ctx;
     const { models } = resources;
@@ -518,12 +527,13 @@ function addL1CscBooths(ctx) {
     const { group, parts, cz, resources, station } = ctx;
     const { models } = resources;
     const l1Signs = models.concourseSignsL1 || {};
+    const ceilScaleY = CONCOURSE_CEILING_OFFSET / 3;
 
     for (const csc of station.l1.cscBooths) {
         if (csc.cz !== cz) continue;
         const booth = addClonedModel(group, models.customerService, csc.x, Y_L1, csc.z, Math.PI / 2, true);
         if (booth) {
-            booth.scale.set(csc.shape === 'circular' ? 0.66 : 0.84, 1, 0.96);
+            booth.scale.set(csc.shape === 'circular' ? 0.66 : 0.84, ceilScaleY, 0.96);
         }
         addContactShadow(parts, csc.x, csc.z, csc.sx + 0.35, csc.sz + 0.35, 0.4, Y_L1);
 
@@ -532,34 +542,48 @@ function addL1CscBooths(ctx) {
             addContactShadow(parts, csc.totemPos.x, csc.totemPos.z, 0.34, 0.72, 0.22, Y_L1);
         }
         if (csc.hasAed && csc.aedPos) {
-            parts.steel.push(new THREE.BoxGeometry(0.18, 2.15, 0.68).translate(csc.aedPos.x, Y_L1 + 1.075, csc.aedPos.z));
-            addWallAedCabinet(parts, csc.aedPos.x - 0.09, Y_L1 + 1.48, csc.aedPos.z, '-x');
-            addWallAedCabinet(parts, csc.aedPos.x + 0.09, Y_L1 + 1.48, csc.aedPos.z, '+x');
+            parts.plinth.push(new THREE.BoxGeometry(0.18, 0.14, 0.6).translate(csc.aedPos.x, Y_L1 + 0.07, csc.aedPos.z));
+            parts.brushedStainless.push(new THREE.BoxGeometry(0.14, 1.9, 0.56).translate(csc.aedPos.x, Y_L1 + 1.09, csc.aedPos.z));
+            parts.steel.push(new THREE.BoxGeometry(0.16, 0.036, 0.58).translate(csc.aedPos.x, Y_L1 + 2.05, csc.aedPos.z));
+            addWallAedCabinet(parts, csc.aedPos.x - 0.072, Y_L1 + 1.46, csc.aedPos.z, '-x');
+            addWallAedCabinet(parts, csc.aedPos.x + 0.072, Y_L1 + 1.46, csc.aedPos.z, '+x');
+            addContactShadow(parts, csc.aedPos.x, csc.aedPos.z, 0.24, 0.66, 0.16, Y_L1);
         }
         if (l1Signs.cscDir) {
-            addClonedModel(group, l1Signs.cscDir, csc.x - 2.2, Y_L1 + 2.58, csc.z, 0);
+            addClonedModel(group, l1Signs.cscDir, csc.x - 2.2, Y_L1 + 2.66, csc.z, 0);
         }
     }
 }
 
-// Authentic Paid-Area Public Toilets tucked inside NW Paid corner (cz = -4, x ∈ [-5.90, -3.80], z ∈ [-4.05, -0.55], opening +X).
+// Authentic Paid-Area Public Toilets tucked inside NW Paid corner (cz = -4, flush to 3.05 m ceiling, recessed privacy vestibule baffles).
 function addL1PaidToilets(ctx) {
     const { group, parts, resources } = ctx;
     const { models } = resources;
     const t = ctx.station.l1.paidToiletBox;
+    const h = CONCOURSE_CEILING_OFFSET;
     const frontX = t.x + t.sx / 2; // -3.80
     const backX = t.x - t.sx / 2; // -5.90
     const zMin = t.z - t.sz / 2; // -4.05
     const zMax = t.z + t.sz / 2; // -0.55
 
     parts.greyMosaic.push(
-        createMosaicBox(backX + 0.12, Y_L1 + 1.5, t.z, 0.24, 3, t.sz, MOSAIC_TILE),
-        createMosaicBox(t.x, Y_L1 + 1.5, zMin + 0.1, t.sx, 3, 0.2, MOSAIC_TILE),
-        createMosaicBox(t.x, Y_L1 + 1.5, zMax - 0.1, t.sx, 3, 0.2, MOSAIC_TILE),
-        createMosaicBox(frontX - 0.12, Y_L1 + 2.58, t.z, 0.24, 0.84, t.sz, MOSAIC_TILE),
+        createMosaicBox(backX + 0.12, Y_L1 + h / 2, t.z, 0.24, h, t.sz, MOSAIC_TILE),
+        createMosaicBox(t.x, Y_L1 + h / 2, zMin + 0.1, t.sx, h, 0.2, MOSAIC_TILE),
+        createMosaicBox(t.x, Y_L1 + h / 2, zMax - 0.1, t.sx, h, 0.2, MOSAIC_TILE),
+        createMosaicBox(frontX - 0.12, Y_L1 + 2.16 + (h - 2.16) / 2, t.z, 0.24, h - 2.16, t.sz, MOSAIC_TILE),
     );
     parts.soffitPlain.push(createSubdividedPlane(t.x + 0.1, Y_L1 + 2.52, t.z, t.sx - 0.4, t.sz - 0.4, false, 2));
-    parts.lightPanel.push(new THREE.PlaneGeometry(0.24, t.sz - 0.7).rotateX(Math.PI / 2).translate(t.x + 0.12, Y_L1 + 2.5, t.z));
+    parts.lightPanel.push(
+        new THREE.PlaneGeometry(0.28, t.sz - 0.56).rotateX(Math.PI / 2).translate(t.x + 0.18, Y_L1 + 2.5, t.z),
+        new THREE.PlaneGeometry(0.18, t.sz - 0.56).rotateX(Math.PI / 2).translate(t.x - 0.55, Y_L1 + 2.5, t.z),
+    );
+    // Internal privacy vestibule baffle screen & brushed-steel doorway headers so doorways feel inhabited, not empty concrete closets (N22)
+    parts.smoothConcreteGrey.push(
+        new THREE.BoxGeometry(0.08, 2.38, t.sz - 0.64).translate(t.x - 0.26, Y_L1 + 1.19, t.z),
+    );
+    parts.plinth.push(
+        new THREE.BoxGeometry(0.1, 0.14, t.sz - 0.62).translate(t.x - 0.26, Y_L1 + 0.07, t.z),
+    );
 
     const piers = [
         [zMin + 0.24, 0.48],
@@ -571,77 +595,99 @@ function addL1PaidToilets(ctx) {
         parts.greyMosaic.push(createMosaicBox(frontX - 0.12, Y_L1 + 1.08, pz, 0.24, 2.16, pw, MOSAIC_TILE));
         parts.plinth.push(new THREE.BoxGeometry(0.28, 0.14, pw + 0.02).translate(frontX - 0.12, Y_L1 + 0.07, pz));
     }
-    for (const doorZ of [t.z - 1.08, t.z, t.z + 1.08]) {
+    const doorSpecs = [
+        [t.z - 1.08, 'mtrNavy'],
+        [t.z, 'ktlLineGreen'],
+        [t.z + 1.08, 'concourseEnamel'],
+    ];
+    for (const [doorZ, accentKey] of doorSpecs) {
         parts.steel.push(
-            new THREE.BoxGeometry(0.26, 2.16, 0.04).translate(frontX - 0.12, Y_L1 + 1.08, doorZ - 0.38),
-            new THREE.BoxGeometry(0.26, 2.16, 0.04).translate(frontX - 0.12, Y_L1 + 1.08, doorZ + 0.38),
-            new THREE.BoxGeometry(0.28, 0.055, 0.82).translate(frontX - 0.12, Y_L1 + 2.16, doorZ),
+            new THREE.BoxGeometry(0.265, 2.16, 0.036).translate(frontX - 0.12, Y_L1 + 1.08, doorZ - 0.39),
+            new THREE.BoxGeometry(0.265, 2.16, 0.036).translate(frontX - 0.12, Y_L1 + 1.08, doorZ + 0.39),
+            new THREE.BoxGeometry(0.275, 0.055, 0.82).translate(frontX - 0.12, Y_L1 + 2.16, doorZ),
         );
+        // Color-coded HK MTR doorway lintel plaque (Male navy / Accessible green / Female crimson)
+        parts[accentKey].push(new THREE.BoxGeometry(0.026, 0.085, 0.52).translate(frontX + 0.015, Y_L1 + 2.25, doorZ));
+        // Subtle recessed inner stainless door silhouette behind privacy baffle
+        parts.brushedStainless.push(new THREE.BoxGeometry(0.03, 2.08, 0.62).translate(t.x - 0.21, Y_L1 + 1.04, doorZ));
     }
 
     // Authentic dark charcoal MTR backlit `洗手間 Toilets` fascia (exit-signs-atlas Row 2 Col 1, flipY=true: [0.5, 0.25, 1, 0.5])
-    parts.plinth.push(new THREE.BoxGeometry(0.1, 0.44, 2.26).translate(frontX + 0.05, Y_L1 + 2.56, t.z));
+    parts.plinth.push(new THREE.BoxGeometry(0.1, 0.44, 2.26).translate(frontX + 0.05, Y_L1 + 2.6, t.z));
     parts.steel.push(
-        new THREE.BoxGeometry(0.12, 0.022, 2.3).translate(frontX + 0.055, Y_L1 + 2.79, t.z),
-        new THREE.BoxGeometry(0.12, 0.022, 2.3).translate(frontX + 0.055, Y_L1 + 2.33, t.z),
+        new THREE.BoxGeometry(0.12, 0.022, 2.3).translate(frontX + 0.055, Y_L1 + 2.83, t.z),
+        new THREE.BoxGeometry(0.12, 0.022, 2.3).translate(frontX + 0.055, Y_L1 + 2.37, t.z),
     );
-    parts.toiletFascia.push(createVerticalQuad(frontX + 0.106, Y_L1 + 2.56, t.z, 2.16, 0.38, '+x', [0.5, 0.25, 1, 0.5]));
+    parts.toiletFascia.push(createVerticalQuad(frontX + 0.106, Y_L1 + 2.6, t.z, 2.16, 0.38, '+x', [0.5, 0.25, 1, 0.5]));
     addTactileRunClipped(parts, t.z, frontX + 0.1, -0.6, Y_L1, false, [], 'tactileCharcoal');
     addContactShadow(parts, t.x, t.z, t.sx, t.sz, 0.32, Y_L1);
 
     if (models.exitSigns?.toilets) {
-        addClonedModel(group, models.exitSigns.toilets, -1.6, Y_L1 + 2.58, t.z, Math.PI / 2);
+        addClonedModel(group, models.exitSigns.toilets, -1.6, Y_L1 + 2.66, t.z, Math.PI / 2);
     }
 }
 
-// Exit A1 Street Lift Alcove + HK Post Box in NW Unpaid Corridor (cz = -4, -X, matching mok_layout_official.png).
+// Exit A1 Street Lift Alcove + Authentic Hongkong Post Emerald Green Post Box in NW Unpaid Corridor (cz = -4, -X).
 function addL1StreetLiftAlcove(ctx) {
     const { group, parts, resources } = ctx;
     const { models } = resources;
     const s = ctx.station.l1.streetLiftAlcove;
+    const h = CONCOURSE_CEILING_OFFSET;
     const frontX = s.x + s.sx / 2; // -9.90
 
-    parts.greyMosaic.push(createMosaicBox(s.x, Y_L1 + 1.5, s.z, s.sx, 3, s.sz, MOSAIC_TILE));
+    parts.greyMosaic.push(createMosaicBox(s.x, Y_L1 + h / 2, s.z, s.sx, h, s.sz, MOSAIC_TILE));
     parts.plinth.push(new THREE.BoxGeometry(s.sx + 0.04, 0.14, s.sz + 0.04).translate(s.x, Y_L1 + 0.07, s.z));
     parts.liftDoors.push(createVerticalQuad(frontX + 0.02, Y_L1 + 1.08, s.z, 1.38, 2.16, '+x'));
     parts.liftFrostedMint.push(
-        createVerticalQuad(frontX + 0.018, Y_L1 + 1.38, s.z - 1.12, 0.78, 2.58, '+x'),
-        createVerticalQuad(frontX + 0.018, Y_L1 + 1.38, s.z + 1.12, 0.78, 2.58, '+x'),
-        createVerticalQuad(frontX + 0.018, Y_L1 + 2.8, s.z, 3.08, 0.26, '+x'),
+        createVerticalQuad(frontX + 0.018, Y_L1 + 1.56, s.z - 1.12, 0.78, h - 0.16, '+x'),
+        createVerticalQuad(frontX + 0.018, Y_L1 + 1.56, s.z + 1.12, 0.78, h - 0.16, '+x'),
+        createVerticalQuad(frontX + 0.018, Y_L1 + 2.18 + (h - 2.18) / 2, s.z, 3.08, h - 2.18, '+x'),
     );
+    // 3 Horizontal crimson safety stripes & vertical brushed-stainless mullions matching L1 Lift glazing (N21)
+    for (const flankZ of [s.z - 1.12, s.z + 1.12]) {
+        for (const stripeY of [1.03, 1.09, 1.15]) {
+            parts.redMosaic.push(new THREE.BoxGeometry(0.014, 0.026, 0.74).translate(frontX + 0.026, Y_L1 + stripeY, flankZ));
+        }
+    }
+    for (const mz of [s.z - s.sz / 2, s.z + s.sz / 2]) {
+        parts.steel.push(new THREE.BoxGeometry(0.045, h, 0.045).translate(frontX + 0.01, Y_L1 + h / 2, mz));
+    }
+    parts.steel.push(new THREE.BoxGeometry(0.045, 0.045, s.sz + 0.04).translate(frontX + 0.01, Y_L1 + h - 0.022, s.z));
     addClonedModel(group, models.liftPanel, frontX + 0.005, Y_L1, s.z, Math.PI / 2);
     addContactShadow(parts, s.x, s.z, s.sx + 0.12, s.sz + 0.12, 0.3, Y_L1);
 
-    // Cylindrical HK green/silver street-concourse Post Box at Exit A1 alcove shoulder
+    // Cylindrical Hongkong Post emerald-green street-concourse Post Box at Exit A1 alcove shoulder (N21)
     if (s.postBoxPos) {
         const { x: px, z: pz } = s.postBoxPos;
         parts.plinth.push(new THREE.CylinderGeometry(0.24, 0.26, 0.18, 12).translate(px, Y_L1 + 0.09, pz));
-        parts.steel.push(
+        parts.ktlLineGreen.push(
             new THREE.CylinderGeometry(0.22, 0.22, 1.18, 12).translate(px, Y_L1 + 0.77, pz),
             new THREE.CylinderGeometry(0.25, 0.23, 0.12, 12).translate(px, Y_L1 + 1.4, pz),
         );
-        parts.mtrNavy.push(new THREE.BoxGeometry(0.04, 0.06, 0.22).translate(px + 0.21, Y_L1 + 1.16, pz));
+        parts.whiteEnamel.push(new THREE.BoxGeometry(0.03, 0.22, 0.26).translate(px + 0.21, Y_L1 + 1.14, pz));
+        parts.plinth.push(new THREE.BoxGeometry(0.04, 0.055, 0.2).translate(px + 0.215, Y_L1 + 1.19, pz));
         addContactShadow(parts, px, pz, 0.56, 0.56, 0.2, Y_L1);
     }
 
     if (models.concourseSignsL1?.exitLift) {
-        addClonedModel(group, models.concourseSignsL1.exitLift, -8.35, Y_L1 + 2.58, s.z, Math.PI / 2);
+        addClonedModel(group, models.concourseSignsL1.exitLift, -8.35, Y_L1 + 2.66, s.z, Math.PI / 2);
     }
 }
 
-// 90°-Corrected Translucent Frosted-Mint Glass 3-Level L1 Lift Shaft (cz = -1, sx = 4.1, sz = 3.5):
+// 90°-Corrected Translucent Frosted-Mint Glass 3-Level L1 Lift Shaft (cz = -1, flush to CONCOURSE_CEILING_OFFSET = 3.05 m):
 // Doors face SOUTH (+Z) & NORTH (-Z) matching L2/L3; full frosted pale-mint glass & 3 red safety stripes on ±X flanks (c48, ref_mongkok_lift.jpg).
 function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
     const l = liftShaft;
+    const h = CONCOURSE_CEILING_OFFSET;
     const hx = l.sx / 2; // 2.05
     const hz = l.sz / 2; // 1.75
 
-    // Inner core structural frame recessed slightly behind translucent mint-glass curtain walls
-    parts.greyMosaic.push(createMosaicBox(0, Y_L1 + 1.5, 0, l.sx - 0.14, 2.94, l.sz - 0.14, MOSAIC_TILE));
+    // Inner core structural frame recessed slightly behind translucent mint-glass curtain walls, flush to 3.05 m ceiling
+    parts.greyMosaic.push(createMosaicBox(0, Y_L1 + h / 2, 0, l.sx - 0.14, h, l.sz - 0.14, MOSAIC_TILE));
     parts.plinth.push(new THREE.BoxGeometry(l.sx + 0.04, 0.14, l.sz + 0.04).translate(0, Y_L1 + 0.07, 0));
     parts.steel.push(
-        new THREE.BoxGeometry(l.sx + 0.04, 0.06, l.sz + 0.04).translate(0, Y_L1 + 2.97, 0),
-        new THREE.BoxGeometry(l.sx + 0.02, 0.055, l.sz + 0.02).translate(0, Y_L1 + 2.68, 0),
+        new THREE.BoxGeometry(l.sx + 0.04, 0.06, l.sz + 0.04).translate(0, Y_L1 + h - 0.03, 0),
+        new THREE.BoxGeometry(l.sx + 0.02, 0.05, l.sz + 0.02).translate(0, Y_L1 + 2.72, 0),
     );
     addContactShadow(parts, 0, 0, l.sx, l.sz, 0.4, Y_L1);
 
@@ -649,12 +695,12 @@ function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
     for (const sideX of [-1, 1]) {
         const fx = sideX * hx;
         const facingX = sideX > 0 ? '+x' : '-x';
-        parts.liftFrostedMint.push(createVerticalQuad(fx, Y_L1 + 1.54, 0, l.sz - 0.08, 2.8, facingX));
+        parts.liftFrostedMint.push(createVerticalQuad(fx, Y_L1 + 1.58, 0, l.sz - 0.08, h - 0.16, facingX));
         for (const stripeY of [1.03, 1.09, 1.15]) {
             parts.redMosaic.push(new THREE.BoxGeometry(0.014, 0.028, l.sz - 0.12).translate(fx + sideX * 0.008, Y_L1 + stripeY, 0));
         }
         for (const mz of [-hz, -0.58, 0.58, hz]) {
-            parts.steel.push(new THREE.BoxGeometry(0.048, 2.96, 0.048).translate(fx, Y_L1 + 1.5, mz));
+            parts.steel.push(new THREE.BoxGeometry(0.048, h, 0.048).translate(fx, Y_L1 + h / 2, mz));
         }
         parts.steel.push(
             new THREE.CylinderGeometry(0.02, 0.02, l.sz - 0.18, 8).rotateX(Math.PI / 2).translate(fx + sideX * 0.06, Y_L1 + 0.14, 0),
@@ -672,19 +718,21 @@ function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
         parts.liftDoors.push(createVerticalQuad(0, Y_L1 + 1.08, fz + sideZ * 0.018, 1.44, 2.16, facingZ));
         addClonedModel(group, models.liftPanel, 0, Y_L1, fz + sideZ * 0.005, rotY);
 
+        // Full frosted-mint transom from door top (2.16 m) cleanly to 3.05 m ceiling so zero grey mosaic core leaks behind liftPanel (N29)
         parts.liftFrostedMint.push(
-            createVerticalQuad(leftX, Y_L1 + 1.38, fz + sideZ * 0.014, 1.14, 2.58, facingZ),
-            createVerticalQuad(0, Y_L1 + 2.82, fz + sideZ * 0.014, l.sx - 0.08, 0.28, facingZ),
+            createVerticalQuad(leftX, Y_L1 + 1.43, fz + sideZ * 0.014, 1.14, 2.58, facingZ),
+            createVerticalQuad(0, Y_L1 + 2.16 + (h - 2.16) / 2, fz + sideZ * 0.014, 1.72, h - 2.16, facingZ),
+            createVerticalQuad(0, Y_L1 + 2.88, fz + sideZ * 0.014, l.sx - 0.08, 0.34, facingZ),
         );
         for (const stripeY of [1.03, 1.09, 1.15]) {
             parts.redMosaic.push(new THREE.BoxGeometry(1.1, 0.028, 0.014).translate(leftX, Y_L1 + stripeY, fz + sideZ * 0.022));
         }
         // Right flank: Crimson "優先使用 Priority" + L1 directory panel (Col 0 = L1)
-        parts.liftPriorityPanel.push(createVerticalQuad(rightX, Y_L1 + 1.38, fz + sideZ * 0.014, 1.14, 2.58, facingZ, [0, 0, 1 / 3, 1]));
+        parts.liftPriorityPanel.push(createVerticalQuad(rightX, Y_L1 + 1.43, fz + sideZ * 0.014, 1.14, 2.58, facingZ, [0, 0, 1 / 3, 1]));
 
         parts.steel.push(
-            new THREE.BoxGeometry(0.044, 2.68, 0.042).translate(-0.84, Y_L1 + 1.38, fz + sideZ * 0.018),
-            new THREE.BoxGeometry(0.044, 2.68, 0.042).translate(0.84, Y_L1 + 1.38, fz + sideZ * 0.018),
+            new THREE.BoxGeometry(0.044, 2.72, 0.042).translate(-0.84, Y_L1 + 1.38, fz + sideZ * 0.018),
+            new THREE.BoxGeometry(0.044, 2.72, 0.042).translate(0.84, Y_L1 + 1.38, fz + sideZ * 0.018),
             new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(leftX, Y_L1 + 0.14, fz + sideZ * 0.065),
             new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(rightX, Y_L1 + 0.14, fz + sideZ * 0.065),
         );
@@ -698,8 +746,8 @@ function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
     }
 
     if (models.concourseSignsL1?.liftTrain) {
-        addClonedModel(group, models.concourseSignsL1.liftTrain, 0, Y_L1 + 2.58, 4.2, 0);
-        addClonedModel(group, models.concourseSignsL1.liftTrain, 0, Y_L1 + 2.58, -4.2, Math.PI);
+        addClonedModel(group, models.concourseSignsL1.liftTrain, 0, Y_L1 + 2.66, 4.2, 0);
+        addClonedModel(group, models.concourseSignsL1.liftTrain, 0, Y_L1 + 2.66, -4.2, Math.PI);
     }
 }
 
@@ -725,17 +773,18 @@ function addConcourseColumnPropsL1(ctx, zMin, zMax, floorOpenings, beamSoffitH) 
             addClonedModel(group, models.cctv, cxPos, Y_L1 + beamSoffitH, czPos, 0);
         }
     }
+    const l1Bin = models.trashBinStainless || models.trashBin;
     for (const [tx, tz] of [[-4.5, -8], [4.5, -8], [-4.5, 8], [4.5, 8]]) {
         if (tz > zMin + 1 && tz < zMax - 1 && !overlapsAnyOpening(tx - 0.4, tx + 0.4, tz - 0.4, tz + 0.4, floorOpenings)) {
-            addClonedModel(group, models.trashBin, tx, Y_L1, tz, 0);
+            addClonedModel(group, l1Bin, tx, Y_L1, tz, 0);
             addContactShadow(parts, tx, tz, 0.46, 0.46, 0.22, Y_L1);
         }
     }
 
-    // Blue-bar 14°C 15:29 Concourse Weather/Service Info LCDs (NOT platform train-arrival PIDs!)
+    // Blue-bar 14°C 15:29 Concourse Weather/Service Info LCDs (flush into 3.05 m ceiling!)
     const infoLcd = models.concourseInfoLcd || models.pidMonitor;
-    addClonedModel(group, infoLcd, -4.15, Y_L1 + 2.56, -6.2, 0);
-    addClonedModel(group, infoLcd, 4.15, Y_L1 + 2.56, 6.2, 0);
+    addClonedModel(group, infoLcd, -4.15, Y_L1 + 2.64, -6.2, 0);
+    addClonedModel(group, infoLcd, 4.15, Y_L1 + 2.64, 6.2, 0);
 }
 
 function addSingleConcourseColumnL1(parts, px, pz, beamSoffitH, useTwoTone, boardUvs) {
@@ -830,24 +879,24 @@ function addConcourseCorridorWayfinding(group, cz, models) {
     const fallback = models.hangingSigns?.[5];
     switch (cz) {
         case -4: {
-            addClonedModel(group, exitSigns.A || fallback, -8.4, Y_L1 + 2.58, 3.8, 0);
-            addClonedModel(group, exitSigns.B || fallback, 8.4, Y_L1 + 2.58, 3.8, 0);
+            addClonedModel(group, exitSigns.A || fallback, -8.4, Y_L1 + 2.66, 3.8, 0);
+            addClonedModel(group, exitSigns.B || fallback, 8.4, Y_L1 + 2.66, 3.8, 0);
             break;
         }
         case -3: {
-            addClonedModel(group, exitSigns.B || fallback, 8.4, Y_L1 + 2.58, -5.5, 0);
-            addClonedModel(group, exitSigns.A || fallback, -8.4, Y_L1 + 2.58, -5.5, 0);
-            addClonedModel(group, exitSigns.toilets || fallback, -3.6, Y_L1 + 2.58, -7.8, 0);
+            addClonedModel(group, exitSigns.B || fallback, 8.4, Y_L1 + 2.66, -5.5, 0);
+            addClonedModel(group, exitSigns.A || fallback, -8.4, Y_L1 + 2.66, -5.5, 0);
+            addClonedModel(group, exitSigns.toilets || fallback, -3.6, Y_L1 + 2.66, -7.8, 0);
             break;
         }
         case 2: {
-            addClonedModel(group, exitSigns.C || fallback, -8.4, Y_L1 + 2.58, 0, Math.PI / 2);
-            addClonedModel(group, exitSigns.D || fallback, 8.4, Y_L1 + 2.58, 0, -Math.PI / 2);
+            addClonedModel(group, exitSigns.C || fallback, -8.4, Y_L1 + 2.66, 0, Math.PI / 2);
+            addClonedModel(group, exitSigns.D || fallback, 8.4, Y_L1 + 2.66, 0, -Math.PI / 2);
             break;
         }
         case 3:
         case 4: {
-            addClonedModel(group, exitSigns.E || fallback, 0, Y_L1 + 2.58, cz === 3 ? 2.5 : -2.5, 0);
+            addClonedModel(group, exitSigns.E || fallback, 0, Y_L1 + 2.66, cz === 3 ? 2.5 : -2.5, 0);
             break;
         }
         default: {
@@ -861,7 +910,7 @@ function addConcourseWallExtrasAndWayfinding(ctx, exitOpenings) {
     addConcourseCorridorWayfinding(ctx.group, ctx.cz, ctx.resources.models);
 }
 
-function addL1FloorMarkingsAndHatches(parts, cz, zMin, zMax, tactileBlocked) {
+function addL1FloorMarkingsAndHatches(parts, cz, zMin, zMax, tactileBlocked, stationMinCz, stationMaxCz) {
     // Warm Mong Kok rose-terracotta inlaid terrazzo border bands framing Paid/Unpaid boundaries & column axes
     addTerrazzoBorderBand(parts, -6.24, -5.76, zMin, zMax, Y_L1, tactileBlocked, 'terrazzoRoseBorder');
     addTerrazzoBorderBand(parts, 5.76, 6.24, zMin, zMax, Y_L1, tactileBlocked, 'terrazzoRoseBorder');
@@ -871,12 +920,16 @@ function addL1FloorMarkingsAndHatches(parts, cz, zMin, zMax, tactileBlocked) {
         }
     }
 
-    // Dark-charcoal BFA-2008 tactile guide strips along East/West unpaid corridors & central paid spines
-    addTactileRunClipped(parts, -8.4, zMin + 0.6, zMax - 0.6, Y_L1, true, tactileBlocked, 'tactileCharcoal');
-    addTactileRunClipped(parts, 8.4, zMin + 0.6, zMax - 0.6, Y_L1, true, tactileBlocked, 'tactileCharcoal');
+    // Continuous dark-charcoal BFA-2008 tactile guide strips (flush edge-to-edge across interior chunk borders — ZERO 1.2 m seam gaps!)
+    const tacStart = cz === stationMinCz ? zMin + 0.6 : zMin;
+    const tacEnd = cz === stationMaxCz ? zMax - 0.6 : zMax;
+    addTactileRunClipped(parts, -8.4, tacStart, tacEnd, Y_L1, true, tactileBlocked, 'tactileCharcoal');
+    addTactileRunClipped(parts, 8.4, tacStart, tacEnd, Y_L1, true, tactileBlocked, 'tactileCharcoal');
     if (cz >= -3 && cz <= 2) {
-        addTactileRunClipped(parts, -3.5, zMin + 0.6, zMax - 0.6, Y_L1, true, tactileBlocked, 'tactileCharcoal');
-        addTactileRunClipped(parts, 3.5, zMin + 0.6, zMax - 0.6, Y_L1, true, tactileBlocked, 'tactileCharcoal');
+        const paidStart = cz === -3 ? zMin + 0.6 : zMin;
+        const paidEnd = cz === 2 ? zMax - 0.6 : zMax;
+        addTactileRunClipped(parts, -3.5, paidStart, paidEnd, Y_L1, true, tactileBlocked, 'tactileCharcoal');
+        addTactileRunClipped(parts, 3.5, paidStart, paidEnd, Y_L1, true, tactileBlocked, 'tactileCharcoal');
     }
 
     // Orange diagonal cross-hatched Keep-Clear floor zones (transparent alpha TR quad [0.5, 0.5, 1, 1], c48-c59)
@@ -916,7 +969,7 @@ export function buildConcourseLevel(ctx) {
         tactileBlocked.push({ xMin: -6, xMax: -3.7, zMin: -4.2, zMax: -0.4 });
     }
 
-    addL1FloorMarkingsAndHatches(parts, cz, zMin, zMax, tactileBlocked);
+    addL1FloorMarkingsAndHatches(parts, cz, zMin, zMax, tactileBlocked, stationMinCz, stationMaxCz);
     addConcourseCeilingL1(ctx, zMin, zMax);
     addConcourseOuterWallsL1(ctx, zMin, zMax, exitOpenings);
     addConcourseColumnsL1(ctx, zMin, zMax, floorOpenings);

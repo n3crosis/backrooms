@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {
+    CONCOURSE_CEILING_OFFSET,
     ESCALATOR_POSTER_UVS,
     FLOOR_PITCH,
     MOSAIC_TILE,
@@ -182,7 +183,7 @@ export function addLikeWaterShaftLandmarks(ctx) {
     );
     // Flanking crimson-mosaic L1 corner piers framing top-left & top-right of the enclosed Like Water shaft (clear of x = ±3.6 L1 paid spines!)
     for (const side of [-1, 1]) {
-        addPillarWithPlinth(parts, side * 2.38, 1.88, Y_L1, 0.62, 0.62, SOFFIT_BOTTOM);
+        addPillarWithPlinth(parts, side * 2.38, 1.88, Y_L1, 0.62, 0.62, CONCOURSE_CEILING_OFFSET);
     }
     if (resources.models.starburstRelief) {
         // Wide ~2:1 liquid-chrome starburst plaque on dark-bronze slate framed by crisp ~25-30 cm grey-mosaic margin on all 4 sides (hd_01)
@@ -303,17 +304,16 @@ export function addCentralExpressLandmarks(ctx, link, dir) {
     addGreyMosaicPierWithPlinth(parts, 2.48, 8.2, Y_L3, 1.05, 1.15);
 }
 
-export function addCentralExpressEscalatorSigns(group, models, link, midX, dir) {
+export function addCentralExpressEscalatorSigns(group, models, link, midX) {
     const signs = models.hangingSigns || [];
     const extra = models.hangingSignsExtra || {};
-    const { fromY, toY, zStart, zEnd } = link;
+    const { fromY, zStart } = link;
     // 1080p-exact hd_27: compact green-left [出 EXIT] box cleanly below baffles over Express Esc #5 throat + flanking 直上大堂 signs (hd_27, p_46!)
+    // At L1 (c58), Express #5 is UP-only and displays ONLY its overhead red ✕ status box (no DOWN platform sign!).
     if (extra.exitWideLeft) {
         const s = addClonedModel(group, extra.exitWideLeft, midX, fromY + 2.5, zStart + 0.35, 0, true);
         if (s) s.scale.set(0.76, 0.76, 0.85);
     }
     addClonedModel(group, extra.expressConcourse || signs[4], 3.72, fromY + 2.58, zStart - 0.6, 0);
     addClonedModel(group, extra.expressConcourseMirrored || extra.expressConcourse || signs[4], -3.72, fromY + 2.58, zStart - 0.6, 0);
-    const l1Down = models.concourseSignsL1?.escDownL3;
-    if (l1Down) addClonedModel(group, l1Down, midX, toY + 2.58, zEnd + dir * 1.65, dir > 0 ? Math.PI : 0);
 }

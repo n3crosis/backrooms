@@ -682,9 +682,13 @@ function addExpressLinkBlocks(blocks, link, cz) {
     const capX = (leftX + rightX) / 2;
     const capW = rightX - leftX + sideThick;
 
-    // L3 lower ascending half (s ∈ [0 .. 8 m]) — both sides enclosed on L3
+    // L3 lower ascending half (s ∈ [0 .. 8 m]) — both sides enclosed on L3 + rear bulkhead sealing hollow under-belly on non-hero express links
     addClippedBlock(blocks, cz, leftX, Y_L3, wzStart, wzMid, sideThick, 1.85, 'escalator_balustrade');
     addClippedBlock(blocks, cz, rightX, Y_L3, wzStart, wzMid, sideThick, 1.85, 'escalator_balustrade');
+    if (link.id !== 'esc_central_express_l3_l1') {
+        const wzL3Rear = wzMid - dir * 0.12;
+        addClippedBlock(blocks, cz, capX, Y_L3, wzL3Rear - 0.14, wzL3Rear + 0.14, capW, SOFFIT_BOTTOM, 'escalator_balustrade');
+    }
 
     // L2 pass-through U-shaped 1.05 m grey-mosaic floor well parapet (s ∈ [1.4 .. 8.8 m])
     const wzNose = wzStart + dir * 1.4;
@@ -746,8 +750,11 @@ function addStandardLinkBlocks(blocks, link, cz) {
             addClippedBlock(blocks, cz, leftX, link.toY, wzStart, wzEnd, sideThick, upperHeight, upperKind);
         }
     }
-    if (link.pairedSide !== 'west') {
-        addClippedBlock(blocks, cz, rightX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
+    const isSoloUpperL1 = link.cz === 2 && Math.abs(link.toY - Y_L1) < 0.1;
+    if (link.pairedSide !== 'west' || isSoloUpperL1) {
+        if (link.pairedSide !== 'west') {
+            addClippedBlock(blocks, cz, rightX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
+        }
         if (!link.stackedBelow) {
             addClippedBlock(blocks, cz, rightX, link.toY, wzStart, wzEnd, sideThick, upperHeight, upperKind);
         }
@@ -863,7 +870,7 @@ export const L1_CSC_BOOTHS = [
         shape: 'oval',
         label: 'Main South-Central Argyle CSC (beside AED & Exits C/D)',
         hasAed: true,
-        aedPos: { x: 6.35, z: 2.3 },
+        aedPos: { x: 6, z: 2.62 },
     },
 ];
 
@@ -1100,9 +1107,9 @@ export const L1_BARRIER_SEGMENTS = [
     { cz: 0, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: -5.8, height: 1.1, style: 'perforated_steel' },
     { cz: 0, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: 1, zMax: 12, height: 1.1, style: 'perforated_steel' },
 
-    // cz = +1: West 3-bar rail + East perforated fence meeting Main Oval Argyle CSC (z ∈ [+2.9, +6.1])
+    // cz = +1: West 3-bar rail + East perforated fence meeting Argyle AED pillar (z = 2.62) & Main Oval CSC (z ∈ [+2.9, +6.1])
     { cz: 1, orientation: 'ns', xMin: -6.09, xMax: -5.91, zMin: -12, zMax: 12, height: 1.1, style: 'three_bar_rail' },
-    { cz: 1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: 2.9, height: 1.1, style: 'perforated_steel' },
+    { cz: 1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: -12, zMax: 2.34, height: 1.1, style: 'perforated_steel' },
     { cz: 1, orientation: 'ns', xMin: 5.91, xMax: 6.09, zMin: 6.1, zMax: 12, height: 1.1, style: 'perforated_steel' },
 
     // cz = +2: West 3-bar rail flanking Bank #7 (Exit C) + East perforated fence flanking Bank #6 (Exit D)
@@ -1181,6 +1188,9 @@ function addL1LandmarkBlocks(blocks, cz) {
     for (const csc of L1_CSC_BOOTHS) {
         if (csc.cz === cz) {
             blocks.push(makeBlock(csc.x, Y_L1, csc.z, csc.sx, csc.sy, csc.sz, 'customer_service', 'L1'));
+            if (csc.hasAed && csc.aedPos) {
+                blocks.push(makeBlock(csc.aedPos.x, Y_L1, csc.aedPos.z, 0.36, 1.9, 0.54, 'paid_barrier', 'L1'));
+            }
         }
     }
     for (const bank of L1_TICKET_BANKS) {

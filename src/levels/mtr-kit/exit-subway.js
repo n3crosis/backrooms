@@ -22,6 +22,7 @@ import {
     createSubdividedPlane,
     createVerticalQuad,
 } from './geometry.js';
+import { addEscalatorBalustradeLineAlongX } from './escalator.js';
 
 /**
  * Reusable Hong Kong MTR Street Exit Subway Tunnel Component:
@@ -114,28 +115,16 @@ function addExitSubwayEscalatorLane(parts, dirX, zEscMin, zEscMax) {
     parts.steel.push(
         new THREE.BoxGeometry(slopeLen + 0.3, 0.38, escW - 0.04).rotateZ(rotZ).translate(midX, midY - 0.24, escMidZ),
         new THREE.BoxGeometry(0.76, 0.018, escW - 0.06).translate(dirX * (EXIT_RAMP_START_X - 0.38), Y_L1 + 0.009, escMidZ),
+        new THREE.BoxGeometry(0.46, 0.018, escW - 0.06).translate(dirX * (EXIT_RAMP_START_X + EXIT_RAMP_RUN + 0.23), Y_L1 + EXIT_RAMP_RISE + 0.009, escMidZ),
     );
     parts.stairYellow.push(
         new THREE.BoxGeometry(0.11, 0.02, escW - 0.32).translate(dirX * (EXIT_RAMP_START_X - 0.05), Y_L1 + 0.012, escMidZ),
     );
 
-    // Authentic solid brushed-stainless opaque balustrades (NO glass, c14 & c20), black rubber handrails & white/green comb LEDs
+    // Authentic OTIS/Schindler curved 180° tubular black handrails & grounded solid brushed-stainless bullnose balustrades (c14 & c20)
+    const xStart = dirX * EXIT_RAMP_START_X;
     for (const bz of [zEscMin + 0.09, zEscMax - 0.09]) {
-        parts.steel.push(
-            new THREE.BoxGeometry(slopeLen + 0.36, 0.32, 0.16).rotateZ(rotZ).translate(midX, midY + 0.14, bz),
-            new THREE.BoxGeometry(slopeLen, 0.54, 0.042).rotateZ(rotZ).translate(midX, midY + 0.56, bz),
-            new THREE.BoxGeometry(0.68, 0.16, 0.18).translate(dirX * (EXIT_RAMP_START_X - 0.3), Y_L1 + 0.44, bz),
-            new THREE.BoxGeometry(0.62, 0.16, 0.18).translate(dirX * (EXIT_RAMP_START_X + EXIT_RAMP_RUN + 0.26), Y_L1 + EXIT_RAMP_RISE + 0.44, bz),
-        );
-        parts.handrailBlack.push(
-            new THREE.BoxGeometry(slopeLen + 0.2, 0.06, 0.075).rotateZ(rotZ).translate(midX, midY + 0.88, bz),
-            new THREE.BoxGeometry(0.72, 0.06, 0.075).translate(dirX * (EXIT_RAMP_START_X - 0.34), Y_L1 + 0.86, bz),
-            new THREE.BoxGeometry(0.66, 0.06, 0.075).translate(dirX * (EXIT_RAMP_START_X + EXIT_RAMP_RUN + 0.3), Y_L1 + EXIT_RAMP_RISE + 0.86, bz),
-            new THREE.CylinderGeometry(0.17, 0.17, 0.072, 10).rotateX(Math.PI / 2).translate(dirX * (EXIT_RAMP_START_X - 0.68), Y_L1 + 0.7, bz),
-        );
-        parts.lightPanel.push(
-            new THREE.BoxGeometry(0.48, 0.026, 0.19).translate(dirX * (EXIT_RAMP_START_X - 0.24), Y_L1 + 0.16, bz),
-        );
+        addEscalatorBalustradeLineAlongX(parts, bz, Y_L1, Y_L1 + EXIT_RAMP_RISE, xStart, dirX, EXIT_RAMP_RUN, slopeAngle, slopeLen);
     }
 
     // Backlit portrait MTR posters ascending along the outer escalator mosaic wall (c15-c18)
@@ -182,7 +171,7 @@ function addExitSubwayStairs(parts, dirX, widthZ, midZ, hasEscalator = false) {
         addExitSubwayRedDivider(parts, dirX, midZ + 0.58);
         addExitSubwayEscalatorLane(parts, dirX, midZ + 0.68, midZ + widthZ / 2 - 0.04);
     }
-    // Upper street-level landing & authentic dark-charcoal tactile warning pad at stair foot (c10, c16, c20)
+    // Upper street-level landing & authentic dark-charcoal textured tactile warning pad at stair foot (c10, c16, c20)
     const landLen = EXIT_SHUTTER_X - (EXIT_RAMP_START_X + EXIT_RAMP_RUN);
     const landX = dirX * (EXIT_RAMP_START_X + EXIT_RAMP_RUN + landLen / 2);
     parts.stairGranite.push(
@@ -191,8 +180,8 @@ function addExitSubwayStairs(parts, dirX, widthZ, midZ, hasEscalator = false) {
     parts.stairTread.push(
         new THREE.PlaneGeometry(landLen + 0.02, widthZ).rotateX(-Math.PI / 2).translate(landX, Y_L1 + EXIT_RAMP_RISE + 0.002, midZ),
     );
-    parts.stairNosingDark.push(
-        new THREE.PlaneGeometry(0.6, stairW - 0.12).rotateX(-Math.PI / 2).translate(dirX * (EXIT_RAMP_START_X - 0.45), Y_L1 + 0.006, stairMidZ),
+    parts.tactileCharcoal.push(
+        new THREE.PlaneGeometry(0.6, stairW - 0.12).rotateX(-Math.PI / 2).translate(dirX * (EXIT_RAMP_START_X - 0.45), Y_L1 + 0.007, stairMidZ),
     );
     addExitSubwayHandrails(parts, dirX, midZ, hasEscalator);
 }
@@ -276,7 +265,10 @@ export function buildExitSubwayChunk(ctx) {
     const stairCeilX = dirX * (EXIT_RAMP_START_X + stairCeilLen / 2);
     addExitSubwayStairCeilingTubes(parts, dirX, stairCeilX, stairCeilLen, widthZ, midZ, wallH, lit);
 
-    addTactileRunClipped(parts, midZ, flatXMin + 0.4, flatXMax - 0.8, Y_L1, false, [], 'tactileCharcoal');
+    // Flush-to-entry charcoal tactile guide path (ZERO gap at cx=0 <-> cx=±1 portal seam!)
+    const tacX0 = dirX > 0 ? flatXMin : flatXMin + 0.75;
+    const tacX1 = dirX > 0 ? flatXMax - 0.75 : flatXMax;
+    addTactileRunClipped(parts, midZ, tacX0, tacX1, Y_L1, false, [], 'tactileCharcoal');
 
     // Authentic Mong Kok 22 mm ruby-crimson glass mosaic exit subway walls + rounded bullnose portal piers (c10-c22)
     const pierX = dirX * (EXIT_RAMP_START_X - 0.18);
@@ -323,8 +315,8 @@ export function buildExitSubwayChunk(ctx) {
     const exitSign = models.exitSigns?.[exitId] || models.hangingSigns?.[5];
     const signRot = dirX > 0 ? -Math.PI / 2 : Math.PI / 2;
     if (exitSign) {
-        addClonedModel(group, exitSign, xEntry + dirX * 2.4, Y_L1 + 2.58, midZ, signRot);
-        addClonedModel(group, exitSign, dirX * (EXIT_RAMP_START_X - 1.4), Y_L1 + 2.58, midZ, signRot);
+        addClonedModel(group, exitSign, xEntry + dirX * 2.4, Y_L1 + 2.66, midZ, signRot);
+        addClonedModel(group, exitSign, dirX * (EXIT_RAMP_START_X - 1.4), Y_L1 + 2.66, midZ, signRot);
     }
     addClonedModel(group, models.exitPortal, dirX * (EXIT_SHUTTER_X - 0.04), Y_L1 + EXIT_RAMP_RISE, midZ, signRot);
 }

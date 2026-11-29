@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { resolveAssetUrl } from '../../asset-url.js';
 import { loadGltfScene, loadTexture } from '../../models.js';
+import { CONCOURSE_CEILING_OFFSET } from '../mtr-kit/constants.js';
 import { normalizeGeometryForMerge } from '../mtr-kit/geometry.js';
 import { applyStationSurfaceShading, createPsdGlassMaterial } from './shading.js';
 
@@ -2057,7 +2058,7 @@ function prepareConcourseModels(raw, textures) {
     const hydrantPlateMat = createLitPlateMat(concourseSignsL1GltfTex, 0.14, 0.35);
     const totemFaceMat = createLitPlateMat(concourseSignsL1GltfTex, 0.36);
 
-    return {
+    const out = {
         avmMachine: prepareAvmMachine(raw.avmRaw, ticketKioskTex),
         customerService: prepareAtlasProp(
             raw.customerServiceRaw,
@@ -2138,6 +2139,14 @@ function prepareConcourseModels(raw, textures) {
             1.06,
         ),
     };
+    const ceilScaleY = CONCOURSE_CEILING_OFFSET / 3;
+    for (const key of ['shop711', 'shopMaxims', 'bankHangSeng', 'shopHungFookTong', 'shopTongRenTang', 'shopPopPop', 'atmBoc', 'shopfrontBank']) {
+        if (out[key]) {
+            out[key].scale.set(1, ceilScaleY, 1);
+            out[key].updateMatrixWorld(true);
+        }
+    }
+    return out;
 }
 
 async function loadAllAssets() {
@@ -2322,6 +2331,18 @@ async function loadAllAssets() {
         cctvAisle: prepareSimpleModel(cctvAisleRaw, 1.04),
         driverCctv: prepareSimpleModel(driverCctvRaw, 1.04),
         trashBin: prepareSimpleModel(trashBinRaw, 1.06),
+        trashBinStainless: (() => {
+            if (!trashBinRaw) return null;
+            const clone = prepareSimpleModel(trashBinRaw, 1.06).clone();
+            clone.traverse((child) => {
+                if (!child.isMesh || !child.material) return;
+                const name = (child.name || child.material.name || '').toLowerCase();
+                if (name.includes('white') || name.includes('body') || (child.material.color && child.material.color.r > 0.72)) {
+                    child.material = materials.brushedStainless;
+                }
+            });
+            return clone;
+        })(),
         recyclingBin: prepareSimpleModel(recyclingBinRaw, 1.08),
         starburstRelief: prepareSimpleModel(starburstRaw, 1.04),
         ceilingMonitor: prepareSimpleModel(monitorRaw, 0.96),
