@@ -1,3 +1,4 @@
+import { resolveAssetUrl } from './asset-url.js';
 import { PHONE_AUDIO_CLOSE_DIST, PHONE_AUDIO_MAX_DIST, DEBUG_SANITY_LEVELS } from './constants.js';
 import { randomBetween, randomFloat } from './random.js';
 
@@ -196,10 +197,10 @@ export function resumeAudioContext() {
 export async function loadAmbientSounds() {
     try {
         const [footstepsResponse, doorResponse, humResponse, phoneRingResponse] = await Promise.all([
-            fetch('/sounds/footsteps.mp3'),
-            fetch('/sounds/door-close.mp3'),
-            fetch('/sounds/light-hum.mp3'),
-            fetch('/sounds/phone-ring.mp3')
+            fetch(resolveAssetUrl('/sounds/footsteps.mp3')),
+            fetch(resolveAssetUrl('/sounds/door-close.mp3')),
+            fetch(resolveAssetUrl('/sounds/light-hum.mp3')),
+            fetch(resolveAssetUrl('/sounds/phone-ring.mp3'))
         ]);
         const [footstepsArrayBuffer, doorArrayBuffer, humArrayBuffer, phoneRingArrayBuffer] = await Promise.all([
             footstepsResponse.arrayBuffer(),
@@ -297,7 +298,7 @@ function restartPhoneRingSound() {
 
 export async function loadKidsLaughSound() {
     try {
-        const response = await fetch('/sounds/kids-laugh.mp3');
+        const response = await fetch(resolveAssetUrl('/sounds/kids-laugh.mp3'));
         const arrayBuffer = await response.arrayBuffer();
         kidsLaughBuffer = await audioCtx.decodeAudioData(arrayBuffer);
     } catch (error) {
@@ -846,7 +847,7 @@ async function loadStepSprite(sprite) {
     if (stepSprites.has(sprite.url)) return;
     stepSprites.set(sprite.url, null);
     try {
-        const response = await fetch(sprite.url);
+        const response = await fetch(resolveAssetUrl(sprite.url));
         const buffer = await audioCtx.decodeAudioData(await response.arrayBuffer());
         stepSprites.set(sprite.url, { buffer, onsets: findStepOnsets(buffer, sprite) });
     } catch (error) {
@@ -1112,7 +1113,7 @@ async function loadMusicBuffer(url) {
     if (musicBuffers.has(url)) return;
     musicBuffers.set(url, null);
     try {
-        const response = await fetch(url);
+        const response = await fetch(resolveAssetUrl(url));
         musicBuffers.set(url, await audioCtx.decodeAudioData(await response.arrayBuffer()));
         startMusic();
     } catch (error) {

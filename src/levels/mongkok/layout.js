@@ -250,56 +250,56 @@ export const VERTICAL_LINKS = [
         kind: 'escalator',
     },
 
-    // Zone 4 — Car 6-7 South Stacked Inverted-V (∧) under Exit C / C4 (cz = +2)
-    // Upper ∧ (L2 -> L1): Esc #8 (/, world +39 -> +47) & Esc #9 (\, world +57 -> +49)
+    // Zone 4 — Car 6-7 South Side-by-Side Scissor Pair under Exit C / C4 (cz = +2, p_09 & p_38):
+    // West lane: L2 -> L1 UP escalators (Esc #8 / & Esc #9 \, arriving at L1 apex z = ±1.5)
+    // East lane: L3 -> L2 escalators (Esc #10 \ & Esc #11 /, arriving at L2 outer mouths z = ±9.5 right beside L2->L1!)
     {
         id: 'esc_south_n_l2_l1',
         cz: 2,
         fromY: Y_L2,
         toY: Y_L1,
-        xMin: -0.95,
-        xMax: 0.95,
-        zStart: -9,
-        zEnd: -1,
+        xMin: -1.75,
+        xMax: -0.1,
+        zStart: -9.5,
+        zEnd: -1.5,
         kind: 'escalator',
-        stackedAbove: true,
+        pairedSide: 'west',
     },
     {
         id: 'esc_south_s_l2_l1',
         cz: 2,
         fromY: Y_L2,
         toY: Y_L1,
-        xMin: -0.95,
-        xMax: 0.95,
-        zStart: 9,
-        zEnd: 1,
+        xMin: -1.75,
+        xMax: -0.1,
+        zStart: 9.5,
+        zEnd: 1.5,
         kind: 'escalator',
-        stackedAbove: true,
+        pairedSide: 'west',
     },
-    // Lower ∧ (L3 -> L2, VERTICALLY STACKED directly below Upper ∧): Esc #10 (/, world +39 -> +47) & Esc #11 (\, world +57 -> +49)
     {
         id: 'esc_south_n_l3_l2',
         cz: 2,
         fromY: Y_L3,
         toY: Y_L2,
-        xMin: -0.95,
-        xMax: 0.95,
-        zStart: -9,
-        zEnd: -1,
+        xMin: 0.1,
+        xMax: 1.75,
+        zStart: -9.5,
+        zEnd: -1.5,
         kind: 'escalator',
-        stackedBelow: true,
+        pairedSide: 'east',
     },
     {
         id: 'esc_south_s_l3_l2',
         cz: 2,
         fromY: Y_L3,
         toY: Y_L2,
-        xMin: -0.95,
-        xMax: 0.95,
-        zStart: 9,
-        zEnd: 1,
+        xMin: 0.1,
+        xMax: 1.75,
+        zStart: 1.5,
+        zEnd: 9.5,
         kind: 'escalator',
-        stackedBelow: true,
+        pairedSide: 'east',
     },
 ];
 
@@ -439,12 +439,29 @@ function makeBlock(x, floorY, z, sx, sy, sz, kind, floor = floorLabelForY(floorY
     return { x, y: floorY + sy / 2, z, sx, sy, sz, kind, floor };
 }
 
+export function isReplacedByStructuralPier(cz, side, pz, floorY) {
+    if (cz === -4 && floorY === Y_L3 && side > 0 && pz === 0) return true;
+    if (cz === -2 && floorY === Y_L2 && side < 0 && pz === -8) return true;
+    if (cz === 0 && floorY === Y_L3 && pz === 8) return true;
+    if (cz === 1 && floorY === Y_L2 && side > 0 && pz === 8) return true;
+    if (cz === 2 && floorY === Y_L2 && pz !== 0) return true;
+    if (cz === 2 && floorY === Y_L3 && side > 0 && pz === -8) return true;
+    return false;
+}
+
 function addPlatformColumnBlocks(blocks, cz, floorY, floor, h) {
-    // Twin rows of rectangular crimson mosaic structural columns at 8.0 m pitch
-    // (Skip East column at (+3.3, 0) on L3 cz = -4 where the widened 0.78 m open-stair grey pier fronts Platform 4, matching f_08_06 / u_098)
+    // Twin rows of rectangular crimson mosaic structural columns at 8.0 m pitch,
+    // replacing columns that merge into massive grey-mosaic vertical-zone structural piers.
     for (const pz of PILLAR_Z_POSITIONS) {
-        blocks.push(makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
-        if (!(cz === -4 && floorY === Y_L3 && pz === 0)) {
+        if (!isReplacedByStructuralPier(cz, -1, pz, floorY)) {
+            if (cz === -4 && floorY === Y_L3 && pz === 0) {
+                // Zone 1 Car 1 North crimson column extends inward flush to 2016 escalator cheek (hd_16)
+                blocks.push(makeBlock(-2.98, floorY, pz, 1.59, h, PILLAR_SIZE_Z, 'pillar', floor));
+            } else {
+                blocks.push(makeBlock(-PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
+            }
+        }
+        if (!isReplacedByStructuralPier(cz, 1, pz, floorY)) {
             blocks.push(makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor));
         }
     }
@@ -508,10 +525,80 @@ function addHeroL3Blocks(blocks, floorY, floor, h) {
     blocks.push(
         makeBlock(-2.65, floorY, -1.25, 0.84, 1.12, 0.52, 'air_cooler', floor),
         makeBlock(PILLAR_X - PILLAR_SIZE_X / 2 - 0.14, floorY, -1.5, 0.14, 1, 1.85, 'railing', floor),
-        // Exact hd_27 L3 grey-mosaic utility bulkhead + portable air cooler beside Express Esc #5
-        makeBlock(-0.98, floorY, 7.82, 1.88, h, 2.65, 'utility_bulkhead', floor),
-        makeBlock(-1.52, floorY, 9.48, 0.84, 1.12, 0.52, 'air_cooler', floor),
+        // Exact hd_27 / p_46 L3 wide smooth-concrete utility bulkhead (x ∈ [-3.05, +0.02]) + cooler + massive East grey pier
+        makeBlock(-1.515, floorY, 7.825, 3.07, h, 2.65, 'utility_bulkhead', floor),
+        makeBlock(-2.35, floorY, 9.48, 0.84, 1.12, 0.52, 'air_cooler', floor),
+        makeBlock(2.48, floorY, 8.2, 1.05, h, 1.15, 'structural_pier', floor),
     );
+}
+
+function addZone4PierBlocks(blocks, floorY, floor, h) {
+    if (floorY === Y_L2) {
+        for (const sx of [-2.48, 2.48]) {
+            for (const sz of [-9.35, 9.35]) {
+                blocks.push(makeBlock(sx, floorY, sz, 1.15, h, 1.15, 'structural_pier', floor));
+            }
+        }
+        return;
+    }
+    blocks.push(
+        makeBlock(2.48, floorY, -9.35, 1.12, h, 1.15, 'structural_pier', floor),
+        makeBlock(2.48, floorY, 1.45, 1.08, h, 1.1, 'structural_pier', floor),
+        makeBlock(-0.95, floorY, -5.5, 1.75, h, 7.4, 'structural_pier', floor),
+        makeBlock(-0.95, floorY, 5.5, 1.75, h, 7.4, 'structural_pier', floor),
+    );
+}
+
+function addPlatformZoneStructuralPierBlocks(blocks, cz, floorY, floor, h) {
+    if (cz === 2) {
+        addZone4PierBlocks(blocks, floorY, floor, h);
+        return;
+    }
+    if (floorY !== Y_L2) return;
+    switch (cz) {
+        case -3: {
+            blocks.push(
+                makeBlock(2.18, floorY, 11.6, 2.14, h, 0.8, 'utility_bulkhead', floor),
+                makeBlock(-2.03, floorY, 11.6, 1.84, h, 0.8, 'structural_pier', floor),
+            );
+            break;
+        }
+        case -2: {
+            blocks.push(
+                makeBlock(2.18, floorY, -10.4, 2.14, h, 3.2, 'utility_bulkhead', floor),
+                makeBlock(-2.03, floorY, -11.6, 1.84, h, 0.8, 'structural_pier', floor),
+                makeBlock(-1.98, floorY, -7.9, 1.74, h, 1.4, 'structural_pier', floor),
+            );
+            break;
+        }
+        case 0: {
+            blocks.push(
+                makeBlock(-2.42, floorY, 2.35, 1, h, 1, 'structural_pier', floor),
+                makeBlock(2.42, floorY, 2.35, 1, h, 1, 'structural_pier', floor),
+                makeBlock(-PILLAR_X - PILLAR_SIZE_X / 2 + 0.14, floorY, 1.5, 0.14, 1, 1.85, 'railing', floor),
+            );
+            break;
+        }
+        case 1: {
+            blocks.push(
+                makeBlock(2.5, floorY, 7.6, 1, h, 1, 'structural_pier', floor),
+                makeBlock(-0.45, floorY, 7.6, 0.8, h, 1, 'structural_pier', floor),
+                makeBlock(-2.5, floorY, -6.6, 1, h, 1, 'structural_pier', floor),
+            );
+            break;
+        }
+        case 3: {
+            blocks.push(
+                makeBlock(0, floorY, 0, 1.02, h, 4.7, 'half_wall_alcove', floor),
+                makeBlock(0.52, floorY, -0.62, 0.44, 0.45, 1, 'bench', floor),
+                makeBlock(0.52, floorY, 0.62, 0.44, 0.45, 1, 'bench', floor),
+            );
+            break;
+        }
+        default: {
+            break;
+        }
+    }
 }
 
 function addPlatformDeckBlocks(blocks, cz, floorY) {
@@ -545,33 +632,19 @@ function addPlatformDeckBlocks(blocks, cz, floorY) {
         return;
     }
 
-    // L2 station_hero West bullnose column chrome crowd-control railing (u_068 @ 05:35)
-    if (cz === 0 && floorY === Y_L2) {
-        blocks.push(
-            makeBlock(-PILLAR_X - PILLAR_SIZE_X / 2 + 0.14, floorY, 1.5, 0.14, 1, 1.85, 'railing', floor),
-        );
-    }
-    // L2 open-top 1.10 m grey-mosaic half-wall twin-bench alcove in wide-open central spine bay (cz = +3, z = 0, hd_06)
-    if (cz === 3 && floorY === Y_L2) {
-        blocks.push(
-            makeBlock(0, floorY, 0, 0.86, h, 4.38, 'half_wall_alcove', floor),
-            makeBlock(0.44, floorY, -0.62, 0.44, 0.45, 1, 'bench', floor),
-            makeBlock(0.44, floorY, 0.62, 0.44, 0.45, 1, 'bench', floor),
-        );
-    }
-    // L2 North-Mid recessed B.C.F. machine-room bulkhead beside Express Esc #3 (cz = -2, hd_11)
-    if (cz === -2 && floorY === Y_L2) {
-        blocks.push(makeBlock(1.66, floorY, -3.3, 1.64, h, 3.8, 'utility_bulkhead', floor));
-    }
+    addPlatformZoneStructuralPierBlocks(blocks, cz, floorY, floor, h);
 
     // Standard platform benches on inward column faces clear of any vertical link Z span
+    // (North headwall pz=-8 stays open per p_26; South headwall cz=+4 pz=+8 carries inward benches per p_41b)
     const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
     for (const bz of [-8, 0, 8]) {
-        if (!isPointNearAnyLinkOnFloor(cz, bz, floorY, 1.5) && (bz === 0 || Math.abs(cz) <= 2)) {
-            blocks.push(
-                makeBlock(-benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
-                makeBlock(benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor),
-            );
+        const allowBenchZ = bz === 0 || Math.abs(cz) <= 2 || (cz === STATION_MAX_CZ && bz === 8);
+        if (!allowBenchZ || isPointNearAnyLinkOnFloor(cz, bz, floorY, 1.5)) continue;
+        if (!isReplacedByStructuralPier(cz, -1, bz, floorY)) {
+            blocks.push(makeBlock(-benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor));
+        }
+        if (!isReplacedByStructuralPier(cz, 1, bz, floorY)) {
+            blocks.push(makeBlock(benchX, floorY, bz, 0.44, 0.45, 1, 'bench', floor));
         }
     }
 }
@@ -627,6 +700,23 @@ function addExpressLinkBlocks(blocks, link, cz) {
     addClippedBlock(blocks, cz, capX, Y_L1, wzL1Back - 0.12, wzL1Back + 0.12, capW, 1.25, 'escalator_parapet');
 }
 
+function addPairedCenterAndPierBlocks(blocks, link, cz, wzStart, wzEnd, lowerEnd, sideThick) {
+    if (link.pairedSide === 'west') {
+        addClippedBlock(blocks, cz, 0, link.fromY, wzStart, lowerEnd, sideThick, 1.85, 'stair_parapet');
+        if (!link.stackedBelow) {
+            addClippedBlock(blocks, cz, 0, link.toY, wzStart, wzEnd, sideThick, 1.15, 'stair_parapet');
+        }
+    } else if (link.pairedSide === 'east' && link.cz === 2) {
+        addClippedBlock(blocks, cz, 0, link.fromY, wzStart, lowerEnd, sideThick, 1.85, 'stair_parapet');
+    }
+    if (link.kind === 'open_stair') {
+        // Massive 1.24 x 1.15 m bullnose grey-mosaic structural pier fronting Platform 4 (hd_16)
+        const pierX = link.pairedSide === 'east' ? 2.68 : -2.68;
+        const pierZ = link.cz * CHUNK_SIZE - 0.35;
+        addClippedBlock(blocks, cz, pierX, link.fromY, pierZ - 0.575, pierZ + 0.575, 1.24, SOFFIT_BOTTOM, 'stair_pier');
+    }
+}
+
 function addStandardLinkBlocks(blocks, link, cz) {
     const sideThick = 0.24;
     const { wzStart, wzEnd, dir } = getLinkWorldZ(link);
@@ -659,17 +749,7 @@ function addStandardLinkBlocks(blocks, link, cz) {
         const backZ = wzStart - dir * 0.16;
         addClippedBlock(blocks, cz, midX, link.toY, backZ - 0.12, backZ + 0.12, width + 0.44, CEILING_HEIGHT, 'stair_wall');
     }
-    if (link.pairedSide === 'west') {
-        addClippedBlock(blocks, cz, 0, link.fromY, wzStart, lowerEnd, sideThick, 1.85, 'stair_parapet');
-        if (!link.stackedBelow) {
-            addClippedBlock(blocks, cz, 0, link.toY, wzStart, wzEnd, sideThick, 1.15, 'stair_parapet');
-        }
-    }
-    if (link.kind === 'open_stair') {
-        const pierX = link.pairedSide === 'east' ? link.xMax + 0.45 : link.xMin - 0.45;
-        const pierZ = wzStart - dir * 0.15;
-        addClippedBlock(blocks, cz, pierX, link.fromY, pierZ - 0.31, pierZ + 0.31, 0.78, SOFFIT_BOTTOM, 'stair_pier');
-    }
+    addPairedCenterAndPierBlocks(blocks, link, cz, wzStart, wzEnd, lowerEnd, sideThick);
 }
 
 function addVerticalLinkSideBlocks(blocks, cz) {

@@ -1,3 +1,5 @@
+import { resolveAssetUrl } from './asset-url.js';
+
 export function createLevelMenu(levels, onLaunch) {
     const startScreen = document.getElementById('start-screen');
     const titleElement = document.getElementById('menu-title');
@@ -62,7 +64,7 @@ export function createLevelMenu(levels, onLaunch) {
             if (!isPlayable) classes.push('locked');
             if (level.preview) classes.push('has-preview');
             const tileStyles = [`--tile-accent: ${level.accent}`];
-            if (level.preview) tileStyles.push(`--tile-preview: url('${level.preview}')`);
+            if (level.preview) tileStyles.push(`--tile-preview: url('${resolveAssetUrl(level.preview)}')`);
 
             return `
             <button
@@ -111,7 +113,7 @@ export function createLevelMenu(levels, onLaunch) {
 
         startScreen.style.setProperty('--level-accent', level.accent);
         if (level.preview) {
-            detailView.style.setProperty('--detail-preview', `url('${level.preview}')`);
+            detailView.style.setProperty('--detail-preview', `url('${resolveAssetUrl(level.preview)}')`);
         } else {
             detailView.style.removeProperty('--detail-preview');
         }

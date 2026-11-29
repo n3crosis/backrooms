@@ -286,7 +286,7 @@ export function applyStationSurfaceShading(
 ) {
     const dark = attachDarknessUniforms(material);
     const cacheTag = [
-        'mongkok-surface-v15',
+        'mongkok-surface-v16',
         warmBounce ? 'b' : 'n',
         glossyFloor ? 'f' : 'w',
         glossyEnamel ? 'e' : 'm',
@@ -325,9 +325,10 @@ export function applyStationSurfaceShading(
         const wallShadeGlsl = warmBounce
             ? `
             vec3 mkWallView = normalize(cameraPosition - vMkWorldPos);
-            float mkBaseAo = smoothstep(0.0, 0.26, mkLocalY);
-            float mkTopAo = 1.0 - smoothstep(2.74, 3.04, mkLocalY) * 0.08;
-            gl_FragColor.rgb *= (0.88 + mkBaseAo * 0.12) * mkTopAo;
+            float mkBaseDip = smoothstep(-0.04, 0.02, mkLocalY) * (1.0 - smoothstep(0.02, 0.28, mkLocalY));
+            float mkTopDip = smoothstep(2.74, 3.00, mkLocalY) * (1.0 - smoothstep(3.04, 3.28, mkLocalY));
+            float mkShaftClear = clamp(smoothstep(1.92, 2.24, abs(vMkWorldPos.x)) + smoothstep(0.45, 0.95, abs(vMkWorldPos.y - 9.2)), 0.0, 1.0);
+            gl_FragColor.rgb *= (1.0 - 0.12 * mkBaseDip * mkShaftClear) * (1.0 - 0.08 * mkTopDip * mkShaftClear);
             float mkDyW = (mkLocalY - 2.18) * 1.5;
             float mkUpperGlint = exp(-(mkDyW * mkDyW)) * (1.0 - abs(mkWallView.y));
             gl_FragColor.rgb += vec3(0.014, 0.013, 0.012) * mkUpperGlint;

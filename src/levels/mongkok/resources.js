@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { resolveAssetUrl } from '../../asset-url.js';
 import { loadGltfScene, loadTexture } from '../../models.js';
 import { applyStationSurfaceShading, createPsdGlassMaterial } from './shading.js';
 
@@ -59,7 +60,7 @@ function loadPbrTex(file, { srgb = true, repeat = true } = {}) {
 
 // Loads a dedicated flipY=false sRGB texture instance for glTF UV mapping without mutating loadTexture's cache.
 function loadGltfTex(file) {
-    const url = `/graphics/mongkok/${file}`;
+    const url = resolveAssetUrl(`/graphics/mongkok/${file}`);
     if (!gltfTexCache.has(url)) {
         gltfTexLoader ??= new THREE.TextureLoader();
         const tex = gltfTexLoader.load(url, undefined, undefined, (error) =>

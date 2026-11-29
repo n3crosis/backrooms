@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { resolveAssetUrl } from './asset-url.js';
 
 /**
  * Shared asset library. Levels load their own textures and models through
@@ -23,26 +24,28 @@ function getGltfLoader() {
 
 // Resolves to the loaded scene, or null (with a warning) so a missing prop never blocks a level.
 export function loadGltfScene(url) {
-    if (!gltfCache.has(url)) {
-        gltfCache.set(url, new Promise((resolve) => {
-            getGltfLoader().load(url, (gltf) => resolve(gltf.scene), undefined, (error) => {
-                console.warn(`Failed to load model ${url}:`, error);
+    const resolved = resolveAssetUrl(url);
+    if (!gltfCache.has(resolved)) {
+        gltfCache.set(resolved, new Promise((resolve) => {
+            getGltfLoader().load(resolved, (gltf) => resolve(gltf.scene), undefined, (error) => {
+                console.warn(`Failed to load model ${resolved}:`, error);
                 resolve(null);
             });
         }));
     }
-    return gltfCache.get(url);
+    return gltfCache.get(resolved);
 }
 
 export function loadTexture(url, { srgb = true, repeat = true } = {}) {
-    if (!textureCache.has(url)) {
+    const resolved = resolveAssetUrl(url);
+    if (!textureCache.has(resolved)) {
         textureLoader ??= new THREE.TextureLoader();
-        const texture = textureLoader.load(url, undefined, undefined, (error) => console.warn(`Failed to load texture ${url}:`, error));
+        const texture = textureLoader.load(resolved, undefined, undefined, (error) => console.warn(`Failed to load texture ${resolved}:`, error));
         if (repeat) texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
         if (srgb) texture.colorSpace = THREE.SRGBColorSpace;
-        textureCache.set(url, texture);
+        textureCache.set(resolved, texture);
     }
-    return textureCache.get(url);
+    return textureCache.get(resolved);
 }
 
 // Adds the entity's local darkness plus wall/floor shading to a level material.
