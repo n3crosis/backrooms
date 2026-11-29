@@ -1,1 +1,0 @@
-import{B as r}from"./models-C4a5lBxV.js";function e(o){return Math.abs(Math.sin(o)*1e4)%1}function h(o,t,a=0){const n=(Math.imul(o,1973)^Math.imul(t,9277)^a)>>>0;return{x:o*r+2+Math.floor(e(n+41)*2),z:t*r+2+Math.floor(e(n+97)*2)}}function u(o,t,a=0){const n=h(Math.floor(o/r),Math.floor(t/r),a);return n.x===o&&n.z===t}export{u as i};
