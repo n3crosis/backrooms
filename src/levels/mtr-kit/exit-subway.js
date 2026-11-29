@@ -132,7 +132,7 @@ function addExitSubwayEscalatorLane(parts, dirX, zEscMin, zEscMax) {
         const frac = 0.22 + p * 0.28;
         const px = dirX * (EXIT_RAMP_START_X + frac * EXIT_RAMP_RUN);
         const py = Y_L1 + frac * EXIT_RAMP_RISE + 1.52;
-        addFramedPanel(parts, px, py, EXIT_HALF_Z - 0.02, 0.78, 1.06, '-z', ESCALATOR_POSTER_UVS[p], 0.022, 0.024, 'escalatorPosters');
+        addFramedPanel(parts, px, py, EXIT_HALF_Z - 0.02, 0.9, 0.9, '-z', ESCALATOR_POSTER_UVS[p], 0.022, 0.024, 'escalatorPosters');
     }
 }
 
@@ -297,12 +297,12 @@ export function buildExitSubwayChunk(ctx) {
         const uvA = adUvs[(i + Math.abs(cz)) % adUvs.length];
         const uvB = adUvs[(i + 2 + Math.abs(cz)) % adUvs.length];
         parts.plinth.push(
-            new THREE.BoxGeometry(2.04, 1.48, 0.08).translate(lx, Y_L1 + 1.54, zMin + 0.04),
-            new THREE.BoxGeometry(2.04, 1.48, 0.08).translate(lx, Y_L1 + 1.54, zMax - 0.04),
+            new THREE.BoxGeometry(2.34, 1.24, 0.08).translate(lx, Y_L1 + 1.54, zMin + 0.04),
+            new THREE.BoxGeometry(2.34, 1.24, 0.08).translate(lx, Y_L1 + 1.54, zMax - 0.04),
         );
         parts.trackAds.push(
-            createVerticalQuad(lx, Y_L1 + 1.54, zMin + 0.09, 1.9, 1.34, '+z', uvA),
-            createVerticalQuad(lx, Y_L1 + 1.54, zMax - 0.09, 1.9, 1.34, '-z', uvB),
+            createVerticalQuad(lx, Y_L1 + 1.54, zMin + 0.09, 2.2, 1.1, '+z', uvA),
+            createVerticalQuad(lx, Y_L1 + 1.54, zMax - 0.09, 2.2, 1.1, '-z', uvB),
         );
     }
 

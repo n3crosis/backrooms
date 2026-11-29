@@ -202,9 +202,9 @@ function addConcourseExitStub(group, parts, side, ex, h, models) {
 function addConcourseHeadwallDecor(parts, wallZ, inwardFacing, adUv) {
     const sign = inwardFacing === '+z' ? 1 : -1;
     parts.signMongKok.push(createVerticalQuad(0, Y_L1 + 1.95, wallZ + sign * 0.03, 2.2, 1.1, inwardFacing));
-    addFramedPanel(parts, -3.4, Y_L1 + 1.55, wallZ + sign * 0.04, 2.1, 1.32, inwardFacing, [0, 0, 1, 1], 0.03, 0.026, 'stationLayoutMap');
-    const adW = 2.1;
-    const adH = 1.36;
+    addFramedPanel(parts, -3.4, Y_L1 + 1.55, wallZ + sign * 0.04, 1.52, 1.52, inwardFacing, [0, 0, 1, 1], 0.03, 0.026, 'stationLayoutMap');
+    const adW = 2.24;
+    const adH = 1.12;
     parts.plinth.push(new THREE.BoxGeometry(adW + 0.14, adH + 0.14, 0.08).translate(3.4, Y_L1 + 1.55, wallZ + sign * 0.04));
     parts.steel.push(
         new THREE.BoxGeometry(adW + 0.16, 0.022, 0.088).translate(3.4, Y_L1 + 1.55 + adH / 2 + 0.07, wallZ + sign * 0.044),
@@ -612,13 +612,13 @@ function addL1PaidToilets(ctx) {
         parts.brushedStainless.push(new THREE.BoxGeometry(0.03, 2.08, 0.62).translate(t.x - 0.21, Y_L1 + 1.04, doorZ));
     }
 
-    // Authentic dark charcoal MTR backlit `洗手間 Toilets` fascia (exit-signs-atlas Row 2 Col 1, flipY=true: [0.5, 0.25, 1, 0.5])
-    parts.plinth.push(new THREE.BoxGeometry(0.1, 0.44, 2.26).translate(frontX + 0.05, Y_L1 + 2.6, t.z));
+    // Authentic dark charcoal MTR backlit `洗手間 Toilets` fascia (exit-signs-atlas Row 2 Col 1, 3.18:1 -> 1.78x0.56m exact 1:1!)
+    parts.plinth.push(new THREE.BoxGeometry(0.1, 0.6, 1.86).translate(frontX + 0.05, Y_L1 + 2.6, t.z));
     parts.steel.push(
-        new THREE.BoxGeometry(0.12, 0.022, 2.3).translate(frontX + 0.055, Y_L1 + 2.83, t.z),
-        new THREE.BoxGeometry(0.12, 0.022, 2.3).translate(frontX + 0.055, Y_L1 + 2.37, t.z),
+        new THREE.BoxGeometry(0.12, 0.022, 1.9).translate(frontX + 0.055, Y_L1 + 2.91, t.z),
+        new THREE.BoxGeometry(0.12, 0.022, 1.9).translate(frontX + 0.055, Y_L1 + 2.29, t.z),
     );
-    parts.toiletFascia.push(createVerticalQuad(frontX + 0.106, Y_L1 + 2.6, t.z, 2.16, 0.38, '+x', [0.5, 0.25, 1, 0.5]));
+    parts.toiletFascia.push(createVerticalQuad(frontX + 0.106, Y_L1 + 2.6, t.z, 1.78, 0.56, '+x', [0.5, 0.25, 1, 0.5]));
     addTactileRunClipped(parts, t.z, frontX + 0.1, -0.6, Y_L1, false, [], 'tactileCharcoal');
     addContactShadow(parts, t.x, t.z, t.sx, t.sz, 0.32, Y_L1);
 
@@ -847,8 +847,8 @@ function addConcourseWallSlot(parts, cz, side, wz, exitOpenings, l1) {
             side * (CONCOURSE_HALF_WIDTH - 0.04),
             Y_L1 + 1.55,
             wz,
-            2,
-            1.28,
+            1.48,
+            1.48,
             side < 0 ? '+x' : '-x',
             [0, 0, 1, 1],
             0.028,
@@ -858,7 +858,7 @@ function addConcourseWallSlot(parts, cz, side, wz, exitOpenings, l1) {
         return;
     }
     const uv = L1_WALL_AD_UVS[Math.abs(cz * 3 + wz + (side > 0 ? 1 : 0)) % L1_WALL_AD_UVS.length];
-    addConcourseWallAd(parts, side, wz, 2, 1.38, uv);
+    addConcourseWallAd(parts, side, wz, 2.4, 1.2, uv);
 }
 
 function addConcourseWallAdsAndMaps(parts, cz, exitOpenings, l1) {

@@ -56,7 +56,7 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
     const leftX = -liftSign * 1.42;
     const rightX = liftSign * 1.42;
     const priorityUv = isUpperL2 ? [1 / 3, 0, 2 / 3, 1] : [2 / 3, 0, 1, 1];
-    const badgeUv = isUpperL2 ? [0.625, 0.5, 0.6875, 0.625] : [0.6875, 0.5, 0.75, 0.625];
+    const badgeUv = isUpperL2 ? [0.625, 0.5625, 0.75, 0.625] : [0.625, 0.5, 0.75, 0.5625];
 
     // Full-width pale milky frosted sage-mint glass upper transom spanning doors & both flanks (exact p_18, p_19, p_31!)
     parts.liftFrostedMint.push(
@@ -79,8 +79,8 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
     }
     // Right flank: Level-specific crimson "優先使用 Priority" + sleek white L1/L2/L3 directory panel flush beneath y=2.46 transom rail (p_18, p_19, p_31)
     parts.liftPriorityPanel.push(createVerticalQuad(rightX, floorY + 1.28, faceZ + liftSign * 0.018, 1.12, 2.36, facing, priorityUv));
-    // Compact brushed-silver square L2 / L3 plaque centered cleanly directly on upper transom lintel above doors (exact p_19!)
-    parts.platformHdSigns.push(createVerticalQuad(0, floorY + 2.54, faceZ + liftSign * 0.036, 0.17, 0.17, facing, badgeUv));
+    // Compact brushed-silver 2:1 L2 / L3 plaque centered cleanly directly on upper transom lintel above doors (exact 1:1 on 256x128 SVG!)
+    parts.platformHdSigns.push(createVerticalQuad(0, floorY + 2.54, faceZ + liftSign * 0.036, 0.24, 0.12, facing, badgeUv));
 
     // Brushed-stainless mullions, flush upper transom rail & cylindrical bottom bumper rails
     parts.steel.push(
@@ -251,10 +251,10 @@ function addHeroPlatformExtras(ctx, floorY) {
     const { models } = resources;
     const faceZ = PILLAR_SIZE_Z / 2;
 
-    parts.steel.push(new THREE.BoxGeometry(0.21, 0.24, 0.008).translate(PILLAR_X, floorY + 2.28, faceZ + 0.004));
+    parts.steel.push(new THREE.BoxGeometry(0.22, 0.24, 0.008).translate(PILLAR_X, floorY + 2.28, faceZ + 0.004));
     parts.plinth.push(new THREE.BoxGeometry(0.195, 0.092, 0.007).translate(PILLAR_X, floorY + 1.82, faceZ + 0.004));
     parts.pillarPanels.push(
-        createVerticalQuad(PILLAR_X, floorY + 2.28, faceZ + 0.011, 0.19, 0.22, '+z', [0.5, 0, 0.75, 0.5]),
+        createVerticalQuad(PILLAR_X, floorY + 2.28, faceZ + 0.011, 0.2, 0.22, '+z', [0.5, 0, 0.75, 0.5]),
     );
     parts.baffle.push(
         new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(PILLAR_X - 0.052, floorY + 1.82, faceZ + 0.012),
@@ -274,10 +274,10 @@ function addHeroPlatformExtras(ctx, floorY) {
 
 function addPillarWifiAndSwitch(parts, px, faceZ, sign, floorY) {
     const facing = sign > 0 ? '+z' : '-z';
-    parts.steel.push(new THREE.BoxGeometry(0.21, 0.24, 0.008).translate(px, floorY + 2.28, faceZ + sign * 0.004));
+    parts.steel.push(new THREE.BoxGeometry(0.22, 0.24, 0.008).translate(px, floorY + 2.28, faceZ + sign * 0.004));
     parts.plinth.push(new THREE.BoxGeometry(0.195, 0.092, 0.007).translate(px, floorY + 1.82, faceZ + sign * 0.004));
     parts.pillarPanels.push(
-        createVerticalQuad(px, floorY + 2.28, faceZ + sign * 0.011, 0.19, 0.22, facing, [0.5, 0, 0.75, 0.5]),
+        createVerticalQuad(px, floorY + 2.28, faceZ + sign * 0.011, 0.2, 0.22, facing, [0.5, 0, 0.75, 0.5]),
     );
     parts.baffle.push(
         new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(px - 0.052, floorY + 1.82, faceZ + sign * 0.012),
@@ -319,13 +319,13 @@ function addCoreColumnPanels(parts, px, pz, side, floorY, isUpperL2, faceZ, pane
     const outSign = pz < 0 ? -1 : 1;
     // L2 South Lift right pillar carries paired side-by-side safety posters (p_19)
     if (isUpperL2 && pz > 0 && side > 0) {
-        addFramedPanel(parts, px - 0.19, floorY + 1.54, pz + faceZ, 0.34, 0.44, '+z', [0.5, 0.75, 0.75, 1], 0.016, 0.016, 'platformExtraSigns');
-        addFramedPanel(parts, px + 0.19, floorY + 1.54, pz + faceZ, 0.34, 0.44, '+z', [0, 0.75, 0.25, 1], 0.016, 0.016, 'platformHdSigns');
+        addFramedPanel(parts, px - 0.21, floorY + 1.54, pz + faceZ, 0.38, 0.38, '+z', [0.5, 0.75, 0.75, 1], 0.016, 0.016, 'platformExtraSigns');
+        addFramedPanel(parts, px + 0.21, floorY + 1.54, pz + faceZ, 0.38, 0.38, '+z', [0, 0.75, 0.25, 1], 0.016, 0.016, 'platformHdSigns');
     } else {
         const [target, uv] = PILLAR_HD_POSTERS[(side > 0 ? 0 : 3)];
         addFramedPanel(parts, px, floorY + 1.56, pz + outSign * faceZ, 0.54, 0.54, outSign < 0 ? '-z' : '+z', uv, 0.02, 0.018, target);
     }
-    addFramedPanel(parts, px, floorY + 1.56, pz - outSign * faceZ, 0.44, 0.54, outSign < 0 ? '+z' : '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, panelTarget);
+    addFramedPanel(parts, px, floorY + 1.56, pz - outSign * faceZ, 0.48, 0.52, outSign < 0 ? '+z' : '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, panelTarget);
     addPillarMicroFixtures(parts, px, pz + outSign * faceZ, outSign, floorY);
 }
 
@@ -335,7 +335,7 @@ function addEndColumnPanels(parts, cz, px, side, floorY, faceZ, panelTarget, sta
         // South headwall flanking crimson columns carry 列車緊急疏散篇 Evacuating from the train (p_41b, NO retro yellow-foot poster!)
         addFramedPanel(parts, px, floorY + 1.56, 8 - faceZ, 0.56, 0.56, '-z', [0.5, 0.75, 0.75, 1], 0.022, 0.02, 'platformExtraSigns');
     } else {
-        addFramedPanel(parts, px, floorY + 1.56, 8 - faceZ, 0.44, 0.54, '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, panelTarget);
+        addFramedPanel(parts, px, floorY + 1.56, 8 - faceZ, 0.48, 0.52, '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, panelTarget);
     }
     if (cz === stationMinCz && side < 0) {
         // Zone 1 Car 1 North crimson column right of 2016 esc carries 緊握扶手 左右企穩 安全要緊 (p_27, hd_16)
@@ -344,7 +344,7 @@ function addEndColumnPanels(parts, cz, px, side, floorY, faceZ, panelTarget, sta
         const [target, uv] = PILLAR_HD_POSTERS[Math.abs(cz + (side > 0 ? 1 : 0)) % PILLAR_HD_POSTERS.length];
         addFramedPanel(parts, px, floorY + 1.58, 8 + faceZ, 0.56, 0.56, '+z', uv, 0.022, 0.02, target);
     } else {
-        addFramedPanel(parts, px, floorY + 1.54, 8 + faceZ, 0.58, 1.12, '+z', [0.75, 0, 1, 1], 0.022, 0.02, panelTarget);
+        addFramedPanel(parts, px, floorY + 1.54, 8 + faceZ, 0.54, 1.15, '+z', [0.75, 0, 1, 1], 0.022, 0.02, panelTarget);
     }
     addPillarMicroFixtures(parts, px, 8 + faceZ, 1, floorY);
 }
@@ -394,9 +394,9 @@ function addColumnTrackSideFixture(ctx, px, pz, side, floorY, isHeroFrontCol) {
     }
     if (cz === -2 || cz === 1) {
         const stopX = px + side * (PILLAR_SIZE_X / 2 + 0.018);
-        parts.steel.push(new THREE.BoxGeometry(0.028, 0.34, 0.2).translate(stopX, floorY + 1.34, pz));
+        parts.steel.push(new THREE.BoxGeometry(0.028, 0.31, 0.22).translate(stopX, floorY + 1.34, pz));
         parts.platformHdSigns.push(
-            createVerticalQuad(stopX + side * 0.018, floorY + 1.34, pz, 0.18, 0.32, side > 0 ? '+x' : '-x', [0.375, 0.5, 0.5, 0.625]),
+            createVerticalQuad(stopX + side * 0.018, floorY + 1.34, pz, 0.2, 0.29, side > 0 ? '+x' : '-x', [0.3975, 0.5039, 0.4775, 0.6201]),
         );
     }
 }
@@ -534,8 +534,8 @@ function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2, zMin, z
         // Compact subtle dark translucent glass-corner car-door codes (exact 1080p p_10, p_17, p_35, p_43!)
         const uv = CAR_DOOR_DECAL_UVS[(carIdxBase + (bay >= 3 ? 1 : 0)) % CAR_DOOR_DECAL_UVS.length];
         parts.platformHdSigns.push(
-            createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.028, floorY + 2.02, bz + 1.52, 0.1, 0.064, '+x', uv),
-            createVerticalQuad(PLATFORM_HALF_WIDTH - 0.028, floorY + 2.02, bz - 1.52, 0.1, 0.064, '-x', uv),
+            createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.028, floorY + 2.02, bz + 1.52, 0.112, 0.056, '+x', uv),
+            createVerticalQuad(PLATFORM_HALF_WIDTH - 0.028, floorY + 2.02, bz - 1.52, 0.112, 0.056, '-x', uv),
         );
     }
     addInstancedModelGroup(group, westPsdModel, westPlacements);

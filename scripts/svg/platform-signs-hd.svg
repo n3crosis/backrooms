@@ -550,22 +550,23 @@
       <text x="32" y="47.5" class="en" font-size="6.4" fill="#f5cb18" text-anchor="middle" letter-spacing="0.4">ALARM</text>
     </g>
 
-    <!-- 5. Mid-Height PSD Glass White/Red Hand-Warning Sticker: 請勿靠近車門 Do not lean on doors (atlas x=896..1024, y=704..768 -> flipY UV [0.4375, 0.625, 0.5, 0.65625]) -->
+    <!-- 5. Mid-Height PSD Glass White/Red Hand-Warning Sticker: 請勿靠近車門 Do not lean on doors (atlas x=896..1024, y=704..768 -> 128x64 mapped to 0.105x0.145m portrait = 0.724:1 -> scale(1, 0.3621) over 128x177 for exact 1.00x!) -->
     <g transform="translate(128,192)">
-      <rect x="0" y="0" width="128" height="64" fill="#f8fafc"/>
-      <rect x="2" y="2" width="124" height="60" rx="3" fill="none" stroke="#c81e28" stroke-width="2.6"/>
-      <rect x="2" y="2" width="124" height="7" fill="#c81e28"/>
-      <!-- Left red prohibition circle with hand near sliding door edge (p_10, p_33) -->
-      <g transform="translate(27,36)">
-        <circle r="17" fill="#ffffff" stroke="#d41e26" stroke-width="3.6"/>
-        <!-- Door edge bar + hand icon -->
-        <rect x="-10" y="-11" width="3.5" height="22" fill="#181d24"/>
-        <path d="M-4 -4 L-4 -10 C-4 -11.5 -2 -11.5 -2 -10 L-2 -3 L0 -11 C0 -12.5 2 -12.5 2 -11 L2 -2 L4 -10 C4 -11.5 6 -11.5 6 -10 L6 0 L8 -5 C9 -6 10.5 -5 10 -3 L7 7 C6 10 3 11 0 11 L-3 11 C-5 11 -6 9 -6 7 L-6 -4 Z" fill="#181d24" transform="scale(0.82) translate(2,0)"/>
-        <line x1="-12" y1="-12" x2="12" y2="12" stroke="#d41e26" stroke-width="3.5"/>
+      <g transform="scale(1, 0.3621)">
+        <rect x="0" y="0" width="128" height="177" fill="#f8fafc"/>
+        <rect x="3" y="3" width="122" height="171" rx="6" fill="none" stroke="#c81e28" stroke-width="5"/>
+        <rect x="3" y="3" width="122" height="18" fill="#c81e28"/>
+        <!-- Centered true 1:1 red prohibition circle with hand near sliding door edge (p_10, p_33) -->
+        <g transform="translate(64,74)">
+          <circle r="38" fill="#ffffff" stroke="#d41e26" stroke-width="7.5"/>
+          <rect x="-20" y="-22" width="7" height="44" fill="#181d24"/>
+          <path d="M-8 -8 L-8 -20 C-8 -23 -4 -23 -4 -20 L-4 -6 L0 -22 C0 -25 4 -25 4 -22 L4 -4 L8 -20 C8 -23 12 -23 12 -20 L12 0 L16 -10 C18 -12 21 -10 20 -6 L14 14 C12 20 6 22 0 22 L-6 22 C-10 22 -12 18 -12 14 L-12 -8 Z" fill="#181d24" transform="scale(0.88) translate(4,0)"/>
+          <line x1="-26" y1="-26" x2="26" y2="26" stroke="#d41e26" stroke-width="7.5"/>
+        </g>
+        <!-- Crisp bilingual warning text below icon -->
+        <text x="64" y="138" class="zh" font-size="18.5" fill="#14181e" text-anchor="middle" letter-spacing="0.4">請勿靠近車門</text>
+        <text x="64" y="158" class="en" font-size="10.2" fill="#c81e28" text-anchor="middle">Do not lean on doors</text>
       </g>
-      <!-- Right crisp bilingual warning text -->
-      <text x="86" y="34" class="zh" font-size="12.2" fill="#14181e" text-anchor="middle" letter-spacing="0.4">請勿靠近車門</text>
-      <text x="86" y="48" class="en" font-size="7.4" fill="#c81e28" text-anchor="middle">Do not lean on doors</text>
     </g>
   </g>
 
@@ -676,19 +677,19 @@
     <path d="M128 52 L190 116 L156 116 L156 196 L100 196 L100 116 L66 116 Z" fill="#1d232b" transform="rotate(45 128 128)"/>
   </g>
 
-  <!-- (1280,768) BOTTOM-RIGHT QUADRANT (1280..1536, 768..1024): L2 (left) & L3 (right) Silver Lift Transom Badges (p_19!) -->
+  <!-- (1280,768) BOTTOM-RIGHT QUADRANT (1280..1536, 768..1024): Stacked 2:1 Silver Lift Transom Badges (exact 1:1 on 0.24x0.12m, p_19 & p_31!) -->
   <g transform="translate(1280,768)">
-    <!-- Left Half (1280..1408): L2 Badge -->
-    <rect x="0" y="0" width="128" height="256" fill="#9ea4aa"/>
-    <rect x="10" y="54" width="108" height="148" rx="6" fill="url(#silverPlate)" stroke="#4c545c" stroke-width="4"/>
-    <rect x="16" y="60" width="96" height="136" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
-    <text x="64" y="148" class="en" font-size="60" fill="#161c22" text-anchor="middle">L2</text>
+    <!-- Top Half (1280..1536, 768..896 -> flipY UV [0.625, 0.5625, 0.75, 0.625]): L2 Badge (256x128 = 2:1!) -->
+    <rect x="0" y="0" width="256" height="128" fill="#9ea4aa"/>
+    <rect x="10" y="10" width="236" height="108" rx="8" fill="url(#silverPlate)" stroke="#4c545c" stroke-width="4"/>
+    <rect x="16" y="16" width="224" height="96" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+    <text x="128" y="88" class="en" font-size="68" fill="#161c22" text-anchor="middle" letter-spacing="4">L2</text>
 
-    <!-- Right Half (1408..1536): L3 Badge -->
-    <rect x="128" y="0" width="128" height="256" fill="#9ea4aa"/>
-    <rect x="138" y="54" width="108" height="148" rx="6" fill="url(#silverPlate)" stroke="#4c545c" stroke-width="4"/>
-    <rect x="144" y="60" width="96" height="136" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
-    <text x="192" y="148" class="en" font-size="60" fill="#161c22" text-anchor="middle">L3</text>
+    <!-- Bottom Half (1280..1536, 896..1024 -> flipY UV [0.625, 0.5, 0.75, 0.5625]): L3 Badge (256x128 = 2:1!) -->
+    <rect x="0" y="128" width="256" height="128" fill="#9ea4aa"/>
+    <rect x="10" y="138" width="236" height="108" rx="8" fill="url(#silverPlate)" stroke="#4c545c" stroke-width="4"/>
+    <rect x="16" y="144" width="224" height="96" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+    <text x="128" y="216" class="en" font-size="68" fill="#161c22" text-anchor="middle" letter-spacing="4">L3</text>
   </g>
 
   <!-- (1536,512) 512x512 GRID: Compact Dark-Smoke Translucent Glass-Corner Car-Door Decals (#22262cee, subtle light border, crisp white 1-1..8-3 + compact ♿ / 0000) -->

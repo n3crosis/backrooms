@@ -195,62 +195,49 @@
 
   <!-- ======================================================================== -->
   <!-- TOP ROW SLOT 0 (0,0 -> 512x512): FIRE HOSE REEL (消防喉轆)               -->
-  <!-- Physical plaque 0.596m x 0.176m (3.386:1) -> virtual 1734x512 scaled X   -->
+  <!-- Physical MTR_FirePlate 0.330m x 0.270m (1.222:1) -> virtual 626x512      -->
   <!-- ======================================================================== -->
   <g transform="translate(0,0)" clip-path="url(#clipS)">
-    <g transform="scale(0.29527, 1)">
+    <g transform="scale(0.8183, 1)">
       <!-- Brushed stainless outer mounting plate -->
-      <rect width="1734" height="512" fill="url(#brushedMetal)"/>
-      <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="2">
-        <line x1="0" y1="22" x2="1734" y2="22"/>
-        <line x1="0" y1="490" x2="1734" y2="490"/>
-      </g>
-      <!-- Four industrial countersunk steel screws -->
-      <g fill="#737d87" stroke="#f0f4f8" stroke-width="3">
-        <circle cx="38" cy="40" r="14"/><circle cx="1696" cy="40" r="14"/>
-        <circle cx="38" cy="472" r="14"/><circle cx="1696" cy="472" r="14"/>
+      <rect width="626" height="512" fill="url(#brushedMetal)"/>
+      <g fill="#737d87" stroke="#f0f4f8" stroke-width="2.5">
+        <circle cx="24" cy="24" r="9"/><circle cx="602" cy="24" r="9"/>
+        <circle cx="24" cy="488" r="9"/><circle cx="602" cy="488" r="9"/>
       </g>
 
       <!-- Recessed Crimson Vitreous Enamel Plate -->
-      <rect x="74" y="28" width="1586" height="456" rx="18" fill="url(#fireEnamel)" stroke="#4c0707" stroke-width="6"/>
-      <rect x="92" y="46" width="1550" height="420" rx="12" fill="none" stroke="#ffffff" stroke-width="6"/>
-      <rect x="104" y="58" width="1526" height="396" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2.5"/>
+      <rect x="38" y="26" width="550" height="460" rx="16" fill="url(#fireEnamel)" stroke="#4c0707" stroke-width="5"/>
+      <rect x="52" y="40" width="522" height="432" rx="10" fill="none" stroke="#ffffff" stroke-width="5"/>
 
-      <!-- Left Coiled Hose Reel & Flame Emblem Box -->
-      <rect x="128" y="84" width="356" height="344" rx="14" fill="#6b0707" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
-      <g transform="translate(262,256)">
-        <circle cx="0" cy="0" r="106" fill="none" stroke="#ffffff" stroke-width="16"/>
-        <circle cx="0" cy="0" r="70" fill="none" stroke="#ffffff" stroke-width="12"/>
-        <circle cx="0" cy="0" r="36" fill="none" stroke="#ffffff" stroke-width="10"/>
-        <circle cx="0" cy="0" r="11" fill="#ffffff"/>
-        <!-- Hose & Brass Nozzle -->
-        <path d="M0 106 L112 106 L138 78" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="132,84 166,52 176,64 142,96" fill="#ffd84a"/>
-        <!-- Spray lines -->
-        <line x1="176" y1="42" x2="196" y2="24" stroke="#ffe570" stroke-width="6" stroke-linecap="round"/>
-        <line x1="184" y1="54" x2="206" y2="48" stroke="#ffe570" stroke-width="6" stroke-linecap="round"/>
-        <!-- Stylized HKFSD flame -->
-        <path d="M164 -26 C168 -58 192 -82 184 -108 C206 -92 216 -66 210 -40 C218 -48 224 -60 224 -70 C240 -52 242 -14 218 4 C208 12 194 14 182 10 C166 4 160 -12 164 -26 Z" fill="#ffffff"/>
-        <path d="M190 -2 C182 -14 188 -30 198 -40 C206 -28 212 -14 204 -2 Z" fill="#b81010"/>
+      <!-- Top Bold Bilingual Title -->
+      <text x="313" y="128" class="zh" font-weight="700" font-size="78" fill="#ffffff" text-anchor="middle" letter-spacing="10">消防喉轆</text>
+      <rect x="86" y="148" width="454" height="4" fill="#ffffff" fill-opacity="0.55"/>
+      <text x="313" y="196" class="en" font-weight="800" font-size="38" fill="#fff2f2" text-anchor="middle" letter-spacing="2.5">FIRE HOSE REEL</text>
+
+      <!-- Lower Left: True 1:1 Coiled Hose Reel & Flame Emblem Box -->
+      <rect x="76" y="226" width="222" height="222" rx="12" fill="#6b0707" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2.5"/>
+      <g transform="translate(168,338) scale(0.68)">
+        <circle cx="0" cy="0" r="100" fill="none" stroke="#ffffff" stroke-width="16"/>
+        <circle cx="0" cy="0" r="64" fill="none" stroke="#ffffff" stroke-width="12"/>
+        <circle cx="0" cy="0" r="32" fill="none" stroke="#ffffff" stroke-width="10"/>
+        <circle cx="0" cy="0" r="10" fill="#ffffff"/>
+        <path d="M0 100 L102 100 L126 74" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="120,80 152,50 162,62 130,92" fill="#ffd84a"/>
+        <path d="M150 -24 C154 -54 176 -76 168 -100 C188 -86 198 -62 192 -38 C200 -46 206 -56 206 -66 C220 -48 222 -14 200 4 C190 12 178 14 166 10 C152 4 146 -12 150 -24 Z" fill="#ffffff"/>
       </g>
 
-      <!-- Center Bold Bilingual Industrial Typography -->
-      <text x="536" y="218" class="zh" font-weight="700" font-size="148" fill="#ffffff" letter-spacing="18">消防喉轆</text>
-      <rect x="536" y="246" width="690" height="5" fill="#ffffff" fill-opacity="0.55"/>
-      <text x="538" y="328" class="en" font-weight="800" font-size="72" fill="#fff2f2" letter-spacing="4">FIRE HOSE REEL</text>
-      <text x="538" y="394" class="en" font-weight="700" font-size="34" fill="#ffd4d4" letter-spacing="2.5">HKFSD · MTR EMERGENCY EQUIPMENT</text>
-
-      <!-- Right Crisp White Break-Glass Instruction Panel -->
-      <rect x="1264" y="84" width="342" height="344" rx="14" fill="#ffffff"/>
-      <rect x="1282" y="102" width="306" height="72" rx="8" fill="#b81010"/>
-      <text x="1435" y="152" class="en" font-weight="800" font-size="40" fill="#ffffff" text-anchor="middle" letter-spacing="3">EMERGENCY</text>
-      <text x="1435" y="256" class="zh" font-weight="700" font-size="46" fill="#a80e0e" text-anchor="middle" letter-spacing="2">遇火警時</text>
-      <text x="1435" y="314" class="zh" font-weight="700" font-size="46" fill="#a80e0e" text-anchor="middle" letter-spacing="2">打破玻璃</text>
-      <text x="1435" y="368" class="en" font-weight="800" font-size="25" fill="#1b2026" text-anchor="middle">BREAK GLASS IN</text>
-      <text x="1435" y="400" class="en" font-weight="800" font-size="25" fill="#1b2026" text-anchor="middle">CASE OF FIRE</text>
+      <!-- Lower Right: Crisp White Break-Glass Instruction Panel -->
+      <rect x="318" y="226" width="232" height="222" rx="12" fill="#ffffff"/>
+      <rect x="330" y="238" width="208" height="46" rx="6" fill="#b81010"/>
+      <text x="434" y="271" class="en" font-weight="800" font-size="25" fill="#ffffff" text-anchor="middle" letter-spacing="2">EMERGENCY</text>
+      <text x="434" y="330" class="zh" font-weight="700" font-size="34" fill="#a80e0e" text-anchor="middle" letter-spacing="2">遇火警時</text>
+      <text x="434" y="374" class="zh" font-weight="700" font-size="34" fill="#a80e0e" text-anchor="middle" letter-spacing="2">打破玻璃</text>
+      <text x="434" y="408" class="en" font-weight="800" font-size="17" fill="#1b2026" text-anchor="middle">BREAK GLASS IN</text>
+      <text x="434" y="432" class="en" font-weight="800" font-size="17" fill="#1b2026" text-anchor="middle">CASE OF FIRE</text>
 
       <!-- Subtle vitreous enamel top gloss -->
-      <rect x="74" y="28" width="1586" height="456" rx="18" fill="url(#enamelGloss)"/>
+      <rect x="38" y="26" width="550" height="460" rx="16" fill="url(#enamelGloss)"/>
     </g>
   </g>
 

@@ -565,7 +565,7 @@ export function addEscalatorOuterWallDetails(parts, wx, outerFacing, baseY, wall
         createVerticalQuad(faceX + outerSign * 0.012, baseY + 2.08, wallMidZ - halfLen + 1.45, 2.05, 1.02, outerFacing),
     );
     const adIdx = Math.abs(Math.round(wallMidZ + baseY)) % ESCALATOR_POSTER_UVS.length;
-    addEscalatorSilverLightbox(parts, faceX, baseY + 1.52, wallMidZ + halfLen - 1.15, 0.86, 1.16, outerFacing, ESCALATOR_POSTER_UVS[adIdx]);
+    addEscalatorSilverLightbox(parts, faceX, baseY + 1.52, wallMidZ + halfLen - 1.15, 0.94, 0.94, outerFacing, ESCALATOR_POSTER_UVS[adIdx]);
 
     if (wallLen >= 4.5) {
         addHvacLouvreGrille(parts, faceX, baseY + 2.48, wallMidZ + halfLen - 1.15, 0.56, 0.34, outerFacing);
@@ -576,9 +576,9 @@ export function addEscalatorOuterWallDetails(parts, wx, outerFacing, baseY, wall
     }
 
     if (wallLen >= 5.6) {
-        addFramedPanel(parts, faceX, baseY + 1.5, wallMidZ + 0.15, 1.44, 0.92, outerFacing, [0, 0, 1, 1], 0.026, 0.022, 'stationLayoutMap');
+        addFramedPanel(parts, faceX, baseY + 1.44, wallMidZ + 0.15, 1.08, 1.08, outerFacing, [0, 0, 1, 1], 0.026, 0.022, 'stationLayoutMap');
         parts.platformMicrosigns.push(
-            createVerticalQuad(faceX + outerSign * 0.015, baseY + 2.26, wallMidZ + 0.15, 0.58, 0.17, outerFacing, [0, 0.5, 0.25, 1]),
+            createVerticalQuad(faceX + outerSign * 0.015, baseY + 2.22, wallMidZ + 0.15, 0.33, 0.27, outerFacing, [0, 0.5, 0.25, 1]),
         );
         if (withAed) {
             addWallAedCabinet(parts, faceX, baseY + 1.46, wallMidZ - halfLen + 0.45, outerFacing);
@@ -598,7 +598,7 @@ export function addEscalatorWallSegmentWithPosters(parts, wx, innerX, facing, ba
         const pz = zA + dir * dist;
         const py = baseY + 1.48 + (dist / segRun) * segRise * 0.72;
         if (py < baseY + wallH - 0.55) {
-            addEscalatorSilverLightbox(parts, innerX, py, pz, 0.68, 0.88, facing, ESCALATOR_POSTER_UVS[i]);
+            addEscalatorSilverLightbox(parts, innerX, py, pz, 0.78, 0.78, facing, ESCALATOR_POSTER_UVS[i]);
         }
     }
     // Dress outer aisle-facing side when this wall faces the open platform (not a shared center divider at x = 0)

@@ -622,9 +622,9 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
     for (const side of [-1, 1]) {
         if (endSign > 0) {
             const boxX = side * 1.48;
-            parts.steel.push(new THREE.BoxGeometry(0.28, 0.22, 0.045).translate(boxX, floorY + 1.56, faceZ - endSign * 0.015));
+            parts.steel.push(new THREE.BoxGeometry(0.26, 0.26, 0.045).translate(boxX, floorY + 1.56, faceZ - endSign * 0.015));
             parts.platformHdSigns.push(
-                createVerticalQuad(boxX, floorY + 1.56, faceZ - endSign * 0.042, 0.24, 0.2, inwardFacing, [0.46875, 0.65625, 0.5, 0.6875]),
+                createVerticalQuad(boxX, floorY + 1.56, faceZ - endSign * 0.042, 0.22, 0.22, inwardFacing, [0.46875, 0.65625, 0.5, 0.6875]),
             );
             parts.concourseEnamel.push(
                 new THREE.BoxGeometry(0.11, 0.11, 0.038).translate(side * 1.78, floorY + 1.68, faceZ - endSign * 0.018),

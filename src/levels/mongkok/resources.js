@@ -2231,7 +2231,7 @@ function prepareConcourseModels(raw, textures) {
             raw.shop711Raw,
             {
                 MTR_ShopFascia: { uvRect: [0, 0.25, 1, 0.375], material: fasciaBacklit },
-                MTR_ShopBlade: { uvRect: [0.28, 0.25, 0.72, 0.375], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.355, 0.255, 0.431, 0.37], material: fasciaBacklit },
             },
             1.08,
         ),
@@ -2239,7 +2239,7 @@ function prepareConcourseModels(raw, textures) {
             raw.shopMaximsRaw,
             {
                 MTR_ShopFascia: { uvRect: [0, 0.375, 1, 0.5], material: fasciaBacklit },
-                MTR_ShopBlade: { uvRect: [0.2, 0.38, 0.32, 0.49], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.279, 0.38, 0.359, 0.49], material: fasciaBacklit },
             },
             1.08,
         ),
@@ -2252,7 +2252,7 @@ function prepareConcourseModels(raw, textures) {
             raw.shopHerbalRaw,
             {
                 MTR_ShopFascia: { uvRect: [0, 0.625, 1, 0.75], material: fasciaBacklit },
-                MTR_ShopBlade: { uvRect: [0.11, 0.635, 0.21, 0.74], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.205, 0.635, 0.285, 0.74], material: fasciaBacklit },
             },
             1.08,
         ),
@@ -2260,7 +2260,7 @@ function prepareConcourseModels(raw, textures) {
             raw.shopHerbalRaw,
             {
                 MTR_ShopFascia: { uvRect: [0, 0.75, 0.5, 0.875], material: fasciaBacklit },
-                MTR_ShopBlade: { uvRect: [0.015, 0.76, 0.1, 0.865], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.158, 0.76, 0.198, 0.865], material: fasciaBacklit },
             },
             1.08,
         ),
@@ -2268,7 +2268,7 @@ function prepareConcourseModels(raw, textures) {
             raw.shopHerbalRaw,
             {
                 MTR_ShopFascia: { uvRect: [0, 0.875, 0.5, 1], material: fasciaBacklit },
-                MTR_ShopBlade: { uvRect: [0.015, 0.885, 0.1, 0.99], material: fasciaBacklit },
+                MTR_ShopBlade: { uvRect: [0.157, 0.885, 0.197, 0.99], material: fasciaBacklit },
             },
             1.08,
         ),

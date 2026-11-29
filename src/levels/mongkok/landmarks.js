@@ -71,7 +71,7 @@ function addNorthMidExpressFramingWalls(parts, cz) {
         );
         parts.plinth.push(new THREE.BoxGeometry(0.018, 1.82, 0.048).translate(doorX, Y_L2 + 0.96, frontZ - 0.02));
         parts.platformExtraSigns.push(
-            createVerticalQuad(doorX, Y_L2 + 1.38, frontZ - 0.044, 1.06, 0.92, '-z', [0.25, 0.75, 0.5, 1]),
+            createVerticalQuad(doorX, Y_L2 + 1.4, frontZ - 0.044, 0.98, 0.98, '-z', [0.25, 0.75, 0.5, 1]),
         );
         // White square 3014 alarm box with red center LED & top red 3014 label (hd_11)
         parts.whiteEnamel.push(new THREE.BoxGeometry(0.15, 0.15, 0.028).translate(doorX + 0.36, Y_L2 + 2.1, frontZ - 0.016));
@@ -114,8 +114,8 @@ function addZone4StructuralPiers(parts, floorY, isUpperL2) {
             // Continuous 22 mm grey-mosaic overhead structural lintel tying both piers across BOTH escalator lanes (p_09)
             parts.greyMosaic.push(createMosaicBox(0, floorY + 2.83, sz, 3.84, 0.34, 0.96, MOSAIC_TILE));
             // Tall vertical Platform 2 Route Diagram (↙ ② 往中環 to Central) mounted on right grey mosaic pier (exact 1080p p_09!)
-            addFramedPanel(parts, outSign * 2.48, floorY + 1.56, sz + outSign * 0.58, 0.58, 1.32, faceDir, [0, 0, 0.25, 1], 0.022, 0.02, 'pillarPanels');
-            addEscalatorSilverLightbox(parts, 1.9, floorY + 1.56, sz, 0.56, 0.82, '-x', ESCALATOR_POSTER_UVS[outSign > 0 ? 1 : 3]);
+            addFramedPanel(parts, outSign * 2.48, floorY + 1.56, sz + outSign * 0.58, 0.6, 1.32, faceDir, [0, 0, 0.25, 1], 0.022, 0.02, 'pillarPanels');
+            addEscalatorSilverLightbox(parts, 1.9, floorY + 1.56, sz, 0.68, 0.68, '-x', ESCALATOR_POSTER_UVS[outSign > 0 ? 1 : 3]);
         }
         return;
     }
@@ -223,8 +223,8 @@ export function addLikeWaterShaftLandmarks(ctx) {
         [0.3, 5.95, 3],
     ];
     for (const [pz, py, idx] of upperWallStops) {
-        addEscalatorSilverLightbox(parts, -1.835, py, pz, 0.54, 0.78, '+x', ESCALATOR_POSTER_UVS[idx]);
-        addEscalatorSilverLightbox(parts, 1.835, py, pz, 0.54, 0.78, '-x', ESCALATOR_POSTER_UVS[(idx + 2) % 4]);
+        addEscalatorSilverLightbox(parts, -1.835, py, pz, 0.64, 0.64, '+x', ESCALATOR_POSTER_UVS[idx]);
+        addEscalatorSilverLightbox(parts, 1.835, py, pz, 0.64, 0.64, '-x', ESCALATOR_POSTER_UVS[(idx + 2) % 4]);
     }
     // Deep Express chute descending wall lightboxes visible on left of P01 (hd_01) & cleanly below L2 parapet lip in P02 (hd_03)
     const deepExpressStops = [
@@ -234,7 +234,7 @@ export function addLikeWaterShaftLandmarks(ctx) {
         [7.7, 2.08, 3],
     ];
     for (const [pz, py, idx] of deepExpressStops) {
-        addEscalatorSilverLightbox(parts, 1.89, py, pz, 0.72, 0.98, '-x', ESCALATOR_POSTER_UVS[idx]);
+        addEscalatorSilverLightbox(parts, 1.89, py, pz, 0.82, 0.82, '-x', ESCALATOR_POSTER_UVS[idx]);
     }
 
     // 4. Swept brushed-stainless outer deck fairing bridging esc_central_west_l2_l1 left balustrade flush into Express parapet (hd_03!)
