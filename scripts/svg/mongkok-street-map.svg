@@ -223,12 +223,12 @@
   <!-- HIGHLIGHTED LANDMARK BLOCKS (8 Iconic Mong Kok Destinations!)          -->
   <!-- ====================================================================== -->
 
-  <!-- 1. 始創中心 Pioneer Centre (B1) -->
+  <!-- 1. 彌敦道726-740號 / 旺角道商廈 (North of Mong Kok Rd — B1/B3) -->
   <g>
     <rect x="616" y="102" width="188" height="68" rx="6" fill="url(#landmarkSky)" stroke="#4c82b4" stroke-width="2.2"/>
-    <text x="710" y="128" class="lm-zh" font-size="19">始創中心</text>
-    <text x="710" y="147" class="lm-en" font-size="12.5">Pioneer Centre</text>
-    <text x="710" y="163" class="lm-tag" font-size="11.5">Exit B1</text>
+    <text x="710" y="128" class="lm-zh" font-size="17">旺角道 · 彌敦道</text>
+    <text x="710" y="147" class="lm-en" font-size="11.5">726–740 Nathan Rd</text>
+    <text x="710" y="163" class="lm-tag" font-size="11.5">Exit B1 / B3</text>
   </g>
 
   <!-- 2. T.O.P (700 Nathan Rd — B4) -->
@@ -239,12 +239,12 @@
     <text x="710" y="293" class="lm-tag" font-size="12">Exit B4</text>
   </g>
 
-  <!-- 3. 旺角中心 Argyle Centre (D2) -->
+  <!-- 3. 旺角中心 Argyle Centre (D1 / D2) -->
   <g>
     <rect x="616" y="348" width="188" height="90" rx="6" fill="url(#landmarkCoral)" stroke="#c45c52" stroke-width="2.2"/>
     <text x="710" y="380" class="lm-zh" font-size="20">旺角中心</text>
     <text x="710" y="401" class="lm-en" font-size="13">Argyle Centre</text>
-    <text x="710" y="421" class="lm-tag" font-size="12">Exit D2</text>
+    <text x="710" y="421" class="lm-tag" font-size="12">Exit D1 / D2</text>
   </g>
 
   <!-- 4. 先達廣場 Sincere Podium (D2) -->
@@ -437,10 +437,10 @@
       <rect x="0" y="0" width="288" height="114" rx="6" fill="#f7f9fb" stroke="#d4dce6" stroke-width="1.5"/>
       <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
       <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">B1–B4</text>
-      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">始創中心 · T.O.P</text>
-      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">B1 始創中心 · B4 彌敦道700號 T.O.P</text>
-      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">B3 旺角道天橋 · 花園街市政大廈</text>
-      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Pioneer Centre (B1) · T.O.P (B4) · MOKO</text>
+      <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">快富街 · T.O.P</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">B1 快富街/彌敦道 · B4 彌敦道700號 T.O.P</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">B3 旺角道天橋 · 花園街市政大廈 · 旺角東</text>
+      <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Fife St (B1/B2) · T.O.P (B4) · MOKO (B3)</text>
     </g>
 
     <!-- Column C -->

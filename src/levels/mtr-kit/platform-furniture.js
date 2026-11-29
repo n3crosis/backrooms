@@ -359,7 +359,7 @@ function addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, faceZ, uv, 
     addPillarMicroFixtures(parts, px, pz + faceZ, 1, floorY);
 }
 
-function addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, uv, panelTarget, station) {
+function addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, northUv, station) {
     // Zone 1 L3 North 2016 escalator right red pillar carries blue 緊握扶手 左右企穩 安全要緊 facing North (-z, p_27, hd_16)
     if (cz === station.stationMinCz && pz === 0 && side < 0) {
         addFramedPanel(parts, px, floorY + 1.56, pz - faceZ, 0.56, 0.56, '-z', [0.25, 0.75, 0.5, 1], 0.022, 0.02, 'platformHdSigns');
@@ -372,7 +372,7 @@ function addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, uv, 
         addPillarMicroFixtures(parts, px, pz - faceZ, -1, floorY);
         return;
     }
-    addFramedPanel(parts, px, floorY + 1.54, pz - faceZ, 0.62, 1.32, '-z', uv, 0.024, 0.022, panelTarget);
+    addFramedPanel(parts, px, floorY + 1.54, pz - faceZ, 0.62, 1.32, '-z', northUv, 0.024, 0.022, 'pillarRoutesNorth');
 }
 
 const EMERGENCY_PHONE_CZS = new Set([-3, 0, 2, 3]);
@@ -393,6 +393,12 @@ function addColumnTrackSideFixture(ctx, px, pz, side, floorY, isHeroFrontCol) {
             createVerticalQuad(stopX + side * 0.018, floorY + 1.34, pz, 0.18, 0.32, side > 0 ? '+x' : '-x', [0.375, 0.5, 0.5, 0.625]),
         );
     }
+}
+
+function getNorthPillarRouteUv(isUpperL2, side) {
+    // -Z North face (viewed looking South +Z): West is RIGHT (→), East is LEFT (←)
+    const northCol = (isUpperL2 ? 2 : 0) + (side < 0 ? 0 : 1);
+    return [northCol * 0.25, 0, (northCol + 1) * 0.25, 1];
 }
 
 function addSinglePlatformColumn(ctx, side, pz, floorY, isUpperL2, benchPlacements) {
@@ -427,7 +433,7 @@ function addSinglePlatformColumn(ctx, side, pz, floorY, isUpperL2, benchPlacemen
     }
 
     const uv = side < 0 ? [0, 0, 0.25, 1] : [0.25, 0, 0.5, 1];
-    addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, uv, panelTarget, station);
+    addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, getNorthPillarRouteUv(isUpperL2, side), station);
     if (!isHeroFrontCol) {
         addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, faceZ, uv, panelTarget, station);
     }
@@ -527,7 +533,7 @@ function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2, zMin, z
 const SIDE_EXIT_SIGN_ARCHETYPES = new Set(['station_core', 'station_north_mid', 'station_south_gates', 'station_argyle_hall']);
 const LIFT_APPROACH_CZS = new Set([-3, -2, 0, 1]);
 
-function addMidPlatformLiftSigns(group, extra, cz, floorY, levelTransferSign) {
+function addMidPlatformLiftSigns(group, extra, cz, floorY, levelTransferEast) {
     // 1080p-exact Lift wayfinding: arrowless at cz = -1 (p_19/p_31), directional ↑ approaching, U-turn ↷ past lift (p_03/p_22)
     if (cz === -1 && extra.liftNoArrow) {
         addClonedModel(group, extra.liftNoArrow, -4.72, floorY + 2.6, -0.8, 0);
@@ -541,7 +547,7 @@ function addMidPlatformLiftSigns(group, extra, cz, floorY, levelTransferSign) {
         return;
     }
     if (extra.exitEscStair) addClonedModel(group, extra.exitEscStair, -4.72, floorY + 2.6, -0.8, 0);
-    if (levelTransferSign) addClonedModel(group, levelTransferSign, 4.72, floorY + 2.6, -0.8, 0);
+    if (levelTransferEast) addClonedModel(group, levelTransferEast, 4.72, floorY + 2.6, -0.8, 0);
 }
 
 function addPlatformHangingSigns(group, models, cz, floorY, isUpperL2, lit, ceilOpenings, archetype, station) {
@@ -563,12 +569,13 @@ function addPlatformHangingSigns(group, models, cz, floorY, isUpperL2, lit, ceil
     addClonedModel(group, eastSign, 4.72, floorY + 2.6, -8, 0);
     addClonedModel(group, westSign, -4.72, floorY + 2.6, -8, 0);
 
-    const levelTransferSign = isUpperL2 ? extra.lowerPlatform : extra.upperPlatform;
-    addMidPlatformLiftSigns(group, extra, cz, floorY, levelTransferSign);
+    const levelTransferWest = isUpperL2 ? (extra.lowerPlatformWest || extra.lowerPlatform) : (extra.upperPlatformWest || extra.upperPlatform);
+    const levelTransferEast = isUpperL2 ? (extra.lowerPlatformEast || extra.lowerPlatform) : (extra.upperPlatformEast || extra.upperPlatform);
+    addMidPlatformLiftSigns(group, extra, cz, floorY, levelTransferEast);
 
     if (SIDE_EXIT_SIGN_ARCHETYPES.has(archetype)) {
         addClonedModel(group, extra.exitEscStair || signs[4], -4.72, floorY + 2.6, 4.4, 0);
-        addClonedModel(group, levelTransferSign || signs[5], 4.72, floorY + 2.6, 4.4, 0);
+        addClonedModel(group, levelTransferEast || signs[5], 4.72, floorY + 2.6, 4.4, 0);
     }
     // Zone 1 Car 1 North (hd_16): flanking aisle sign pairs [出 EXIT][esc][stair] + platform route on BOTH sides facing North
     if (cz === stationMinCz && !isUpperL2) {
@@ -577,12 +584,11 @@ function addPlatformHangingSigns(group, models, cz, floorY, isUpperL2, lit, ceil
         addClonedModel(group, extra.exitEscStair || signs[4], -4.18, floorY + 2.58, -2.7, 0);
         addClonedModel(group, westSign, -5.26, floorY + 2.58, -2.7, 0);
     }
-    // Zone 4 South L2 (p_09): flanking Central ② / Whampoa ④ lower-platform transfer signs cleanly inside outer aisles
-    if (cz === 2 && isUpperL2 && levelTransferSign) {
+    // Zone 4 South L2 (p_09, p_07, p_10): flanking dual-sided Central ② / Whampoa ④ lower-platform transfer signs always pointing INWARD to central escalators!
+    if (cz === 2 && isUpperL2 && levelTransferWest && levelTransferEast) {
         for (const sz of [-10.1, 10.1]) {
-            const rot = sz > 0 ? 0 : Math.PI;
-            addClonedModel(group, levelTransferSign, -4.35, floorY + 2.58, sz, rot);
-            addClonedModel(group, levelTransferSign, 4.35, floorY + 2.58, sz, rot);
+            addClonedModel(group, levelTransferWest, -4.35, floorY + 2.58, sz, 0);
+            addClonedModel(group, levelTransferEast, 4.35, floorY + 2.58, sz, 0);
         }
     }
 }

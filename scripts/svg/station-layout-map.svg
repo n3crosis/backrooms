@@ -143,16 +143,18 @@
     <polygon points="224,392 824,318 834,328 234,402" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
     <line x1="230" y1="397" x2="828" y2="323" stroke="#e2231a" stroke-width="3.5"/>
 
-    <!-- L2 Platform 3 & Platform 1 Callout Labels (Left) -->
-    <circle cx="144" cy="340" r="12" fill="#00a651"/>
-    <text x="144" y="345" class="en" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
-    <text x="162" y="338" class="zh" font-weight="700" font-size="12.5" fill="#007d3c">← 往調景嶺</text>
-    <text x="162" y="351" class="en" font-weight="600" font-size="9" fill="#2d5a42">to Tiu Keng Leng</text>
+    <!-- L2 Platform 3 & Platform 1 Callout Labels (Cleanly Left/Below of Deck — Zero Overlap!) -->
+    <rect x="128" y="314" width="136" height="36" rx="18" fill="#ffffff" fill-opacity="0.92" stroke="#00a651" stroke-width="1.5"/>
+    <circle cx="146" cy="332" r="12" fill="#00a651"/>
+    <text x="146" y="337" class="en" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="164" y="330" class="zh" font-weight="700" font-size="12.5" fill="#007d3c">← 往調景嶺</text>
+    <text x="164" y="343" class="en" font-weight="600" font-size="9" fill="#2d5a42">to Tiu Keng Leng</text>
 
-    <circle cx="144" cy="404" r="12" fill="#e2231a"/>
-    <text x="144" y="409" class="en" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">1</text>
-    <text x="162" y="402" class="zh" font-weight="700" font-size="12.5" fill="#b81b14">← 往荃灣</text>
-    <text x="162" y="415" class="en" font-weight="600" font-size="9" fill="#6e2824">to Tsuen Wan</text>
+    <rect x="34" y="382" width="114" height="44" rx="10" fill="#ffffff" fill-opacity="0.94" stroke="#e2231a" stroke-width="1.5"/>
+    <circle cx="52" cy="404" r="12" fill="#e2231a"/>
+    <text x="52" y="409" class="en" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="69" y="402" class="zh" font-weight="700" font-size="12.5" fill="#b81b14">← 往荃灣</text>
+    <text x="69" y="416" class="en" font-weight="600" font-size="9" fill="#6e2824">to Tsuen Wan</text>
   </g>
 
   <!-- Escalators connecting L1 Concourse <-> L2 Platform (all emerging inside Unified Paid Area!) -->

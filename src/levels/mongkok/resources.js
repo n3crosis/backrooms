@@ -713,6 +713,16 @@ function createMaterials() {
             }),
         ),
     );
+    const pillarRoutesNorth = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                map: loadPbrTex('pillar-routes-north.webp', { repeat: false }),
+                roughness: 0.3,
+                metalness: 0.06,
+                envMapIntensity: 0.4,
+            }),
+        ),
+    );
     const stationLayoutMapTex = loadPbrTex('station-layout-map.webp', { repeat: false });
     const stationLayoutMap = registerPbrMaterial(
         applyStationSurfaceShading(
@@ -905,6 +915,7 @@ function createMaterials() {
     );
     const wayfindingTex = loadGltfTex('wayfinding-atlas.webp');
     const wayfindingSouthTex = loadGltfTex('wayfinding-south.webp');
+    const wayfindingTransferTex = loadGltfTex('wayfinding-transfer.webp');
     const exitSignsGltfTex = loadGltfTex('exit-signs-atlas.webp');
     const concourseSignsL1GltfTex = loadGltfTex('concourse-signs-l1.webp');
     const psdHeaderRedTex = loadGltfTex('psd-header-red.webp');
@@ -968,6 +979,7 @@ function createMaterials() {
         signMongKok,
         pillarPanels,
         pillarPanelsL2,
+        pillarRoutesNorth,
         stationLayoutMap,
         mongkokStreetMap,
         ticketCanopySign,
@@ -1037,6 +1049,7 @@ function createMaterials() {
         signMongKok,
         pillarPanels,
         pillarPanelsL2,
+        pillarRoutesNorth,
         stationLayoutMap,
         mongkokStreetMap,
         ticketCanopySign,
@@ -1053,6 +1066,7 @@ function createMaterials() {
         textures: {
             wayfindingTex,
             wayfindingSouthTex,
+            wayfindingTransferTex,
             exitSignsTex,
             exitSignsGltfTex,
             concourseSignsL1Tex,
@@ -1725,6 +1739,16 @@ function remapDualSidedSignFace(mesh, frontRect, backRect, frontMat, backMat) {
     mesh.material = [frontMat, backMat];
 }
 
+function createDualSidedSign(source, frontRect, backRect, frontMat, backMat) {
+    if (!source) return null;
+    const clone = source.clone();
+    clone.traverse((child) => {
+        if (!child.isMesh || child.material?.name !== 'MTR_SignFace') return;
+        remapDualSidedSignFace(child, frontRect, backRect, frontMat, backMat);
+    });
+    return stampPropLighting(enhanceGlbMaterials(clone), 1.04);
+}
+
 function prepareHangingSignVariants(source, wayfindingTex, cols = WAYFINDING_COLS, rows = WAYFINDING_ROWS, southTex = null) {
     if (!source) return [];
     const frontMat = new THREE.MeshBasicMaterial({ map: wayfindingTex, color: 0xf6f8fa });
@@ -2223,6 +2247,7 @@ async function loadAllAssets() {
     const {
         wayfindingTex,
         wayfindingSouthTex,
+        wayfindingTransferTex,
         exitSignsGltfTex,
         concourseSignsL1GltfTex,
         psdHeaderRedTex,
@@ -2280,17 +2305,14 @@ async function loadAllAssets() {
         }),
     );
 
-    const dualLiftSign = (() => {
-        if (!hangingSignRaw) return null;
-        const clone = hangingSignRaw.clone();
-        const frontMat = new THREE.MeshBasicMaterial({ map: platformExtraSignsGltfTex, color: 0xf6f8fa });
-        const backMat = new THREE.MeshBasicMaterial({ map: platformHdSignsGltfTex, color: 0xf6f8fa });
-        clone.traverse((child) => {
-            if (!child.isMesh || child.material?.name !== 'MTR_SignFace') return;
-            remapDualSidedSignFace(child, [0, 0.25, 0.5, 0.5], [0.5, 0.5, 1, 0.75], frontMat, backMat);
-        });
-        return stampPropLighting(enhanceGlbMaterials(clone), 1.04);
-    })();
+    const liftFrontMat = new THREE.MeshBasicMaterial({ map: platformExtraSignsGltfTex, color: 0xf6f8fa });
+    const liftBackMat = new THREE.MeshBasicMaterial({ map: platformHdSignsGltfTex, color: 0xf6f8fa });
+    const dualLiftSign = createDualSidedSign(hangingSignRaw, [0, 0.25, 0.5, 0.5], [0.5, 0.5, 1, 0.75], liftFrontMat, liftBackMat);
+    const transferMat = new THREE.MeshBasicMaterial({ map: wayfindingTransferTex, color: 0xf6f8fa });
+    const upperPlatformWest = createDualSidedSign(hangingSignRaw, [0, 0, 0.5, 0.5], [0.5, 0, 1, 0.5], transferMat, transferMat);
+    const upperPlatformEast = createDualSidedSign(hangingSignRaw, [0.5, 0, 1, 0.5], [0, 0, 0.5, 0.5], transferMat, transferMat);
+    const lowerPlatformWest = createDualSidedSign(hangingSignRaw, [0, 0.5, 0.5, 1], [0.5, 0.5, 1, 1], transferMat, transferMat);
+    const lowerPlatformEast = createDualSidedSign(hangingSignRaw, [0.5, 0.5, 1, 1], [0, 0.5, 0.5, 1], transferMat, transferMat);
 
     const models = {
         psdRed: stampPropLighting(preparePsdVariant(psdRaw, psdHeaderRedTex, materials.psdGlass, psdDecalMat), 1.12),
@@ -2309,8 +2331,12 @@ async function loadAllAssets() {
             lift: dualLiftSign || extraHangingVariants[2] || null,
             liftNoArrow: hdHangingVariants[4] || null,
             liftUturn: hdHangingVariants[5] || null,
-            upperPlatform: extraHangingVariants[4] || null,
-            lowerPlatform: extraHangingVariants[5] || null,
+            upperPlatform: upperPlatformWest || extraHangingVariants[4] || null,
+            upperPlatformWest: upperPlatformWest || extraHangingVariants[4] || null,
+            upperPlatformEast: upperPlatformEast || extraHangingVariants[4] || null,
+            lowerPlatform: lowerPlatformWest || extraHangingVariants[5] || null,
+            lowerPlatformWest: lowerPlatformWest || extraHangingVariants[5] || null,
+            lowerPlatformEast: lowerPlatformEast || extraHangingVariants[5] || null,
             expressConcourse: extraHangingVariants[6] || null,
             expressConcourseMirrored: hdHangingVariants[6] || null,
             exitEscStair: extraHangingVariants[7] || null,

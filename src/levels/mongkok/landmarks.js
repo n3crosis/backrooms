@@ -114,8 +114,8 @@ function addZone4StructuralPiers(parts, floorY, isUpperL2) {
             addGreyMosaicPierWithPlinth(parts, 2.48, sz, floorY, 1.15, 1.15);
             // Continuous 22 mm grey-mosaic overhead structural lintel tying both piers across BOTH escalator lanes (p_09)
             parts.greyMosaic.push(createMosaicBox(0, floorY + 2.83, sz, 3.84, 0.34, 0.96, MOSAIC_TILE));
-            // Tall white vertical TWL transfer route board (↙ ② 往中環 / ④ 往黃埔) mounted on the East grey pier (p_09)
-            addFramedPanel(parts, 2.48, floorY + 1.56, sz + outSign * 0.58, 0.56, 1.12, faceDir, [0.875, 0.75, 1, 1], 0.022, 0.02, 'platformHdSigns');
+            // Tall white vertical TWL transfer route board (↙ ② 往中環 / ④ 往黃埔) mounted so ↙ ALWAYS points inward to central escalators (p_09)
+            addFramedPanel(parts, outSign * 2.48, floorY + 1.56, sz + outSign * 0.58, 0.56, 1.12, faceDir, [0.875, 0.75, 1, 1], 0.022, 0.02, 'platformHdSigns');
             addEscalatorSilverLightbox(parts, 1.9, floorY + 1.56, sz, 0.56, 0.82, '-x', ESCALATOR_POSTER_UVS[outSign > 0 ? 1 : 3]);
         }
         return;
@@ -314,6 +314,6 @@ export function addCentralExpressEscalatorSigns(group, models, link, midX) {
         const s = addClonedModel(group, extra.exitWideLeft, midX, fromY + 2.5, zStart + 0.35, 0, true);
         if (s) s.scale.set(0.76, 0.76, 0.85);
     }
-    addClonedModel(group, extra.expressConcourse || signs[4], 3.72, fromY + 2.58, zStart - 0.6, 0);
-    addClonedModel(group, extra.expressConcourseMirrored || extra.expressConcourse || signs[4], -3.72, fromY + 2.58, zStart - 0.6, 0);
+    addClonedModel(group, extra.expressConcourseMirrored || extra.expressConcourse || signs[4], 3.72, fromY + 2.58, zStart - 0.6, 0);
+    addClonedModel(group, extra.expressConcourse || signs[4], -3.72, fromY + 2.58, zStart - 0.6, 0);
 }

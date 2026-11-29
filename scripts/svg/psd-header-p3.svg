@@ -19,6 +19,8 @@
       .en-past { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; fill: #a4aab0; text-anchor: middle; }
       .xfer { font-family: 'Noto Sans CJK HK', sans-serif; font-weight: 700; font-size: 10.5px; fill: #ffffff; text-anchor: middle; }
       .xfer-past { font-family: 'Noto Sans CJK HK', sans-serif; font-weight: 600; font-size: 10.5px; fill: #f4f6f8; text-anchor: middle; }
+      .xfer-sm { font-family: 'Noto Sans CJK HK', sans-serif; font-weight: 700; font-size: 9.8px; fill: #ffffff; text-anchor: middle; }
+      .xfer-sm-past { font-family: 'Noto Sans CJK HK', sans-serif; font-weight: 600; font-size: 9.8px; fill: #f4f6f8; text-anchor: middle; }
     </style>
     <g id="interchange-active">
       <rect x="-7.5" y="-12.5" width="15" height="25" rx="7.5" fill="#ffffff" stroke="#181d22" stroke-width="3.5"/>
@@ -30,7 +32,7 @@
       <circle cx="0" cy="-4.8" r="2.4" fill="#b6bcc2"/>
       <circle cx="0" cy="4.8" r="2.4" fill="#b6bcc2"/>
     </g>
-    <!-- Left-pointing white chevron inside active green route bar (travel toward Tiu Keng Leng on LEFT!) -->
+    <polyline id="chev-right" points="-3.5,-3.8 2.5,0 -3.5,3.8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     <polyline id="chev-left" points="3.5,-3.8 -2.5,0 3.5,3.8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </defs>
 
@@ -38,160 +40,137 @@
   <rect width="2048" height="320" fill="url(#fascia)"/>
   <rect width="2048" height="320" fill="url(#enamelSheen)"/>
   <!-- Brushed aluminum hairline panel joints -->
-  <g stroke="#8c939a" stroke-opacity="0.50" stroke-width="2.2">
-    <line x1="408" y1="0" x2="408" y2="296"/>
+  <g stroke="#8c939a" stroke-opacity="0.48" stroke-width="2.2">
+    <line x1="414" y1="0" x2="414" y2="296"/>
     <line x1="1024" y1="0" x2="1024" y2="296"/>
     <line x1="1536" y1="0" x2="1536" y2="296"/>
-    <line x1="1908" y1="0" x2="1908" y2="296"/>
+    <line x1="1918" y1="0" x2="1918" y2="296"/>
   </g>
   <g stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4">
-    <line x1="410" y1="0" x2="410" y2="296"/>
+    <line x1="416" y1="0" x2="416" y2="296"/>
     <line x1="1026" y1="0" x2="1026" y2="296"/>
     <line x1="1538" y1="0" x2="1538" y2="296"/>
-    <line x1="1910" y1="0" x2="1910" y2="296"/>
+    <line x1="1920" y1="0" x2="1920" y2="296"/>
   </g>
 
-  <!-- Authentic continuous thin (~15mm proportional) Kwun Tong Line GREEN bottom pinstripe -->
-  <rect y="295" width="2048" height="12" fill="#00a651"/>
+  <!-- Authentic continuous thin (~15mm proportional) Line Color bottom pinstripe -->
+  <rect y="295" width="2048" height="12" fill="#00A651"/>
   <rect y="295" width="2048" height="1.5" fill="#007a3b"/>
-  <!-- Bottom stainless door-track transom trim -->
   <rect y="307" width="2048" height="13" fill="#9ba2a8"/>
   <rect y="307" width="2048" height="2" fill="#676d73"/>
 
-  <!-- Platform 3 Destination Header: FIXED 180° INVERTED ARROW -> ← ③ 往調景嶺 (Circle hugs arrow!) -->
-  <path d="M30 162 L64 131 L78 131 L56 154 L96 154 L96 170 L56 170 L78 193 L64 193 Z" fill="#161b20"/>
-  <circle cx="144" cy="162" r="37" fill="#00a651"/>
-  <text x="144" y="178" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="50" fill="#ffffff" text-anchor="middle">3</text>
-  <text x="196" y="158" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="50" fill="#161b20">往調景嶺</text>
-  <text x="198" y="198" font-family="'Liberation Sans',Arial,sans-serif" font-weight="600" font-size="22" fill="#3c434b">to Tiu Keng Leng</text>
+  <!-- Platform 3 Destination Header -->
+  <path d="M28 160 L62 129 L76 129 L54 152 L94 152 L94 168 L54 168 L76 191 L62 191 Z" fill="#161b20"/>
+  <circle cx="144" cy="160" r="37" fill="#00A651"/>
+  <text x="144" y="177" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="50" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="196" y="156" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="50" fill="#161b20">往調景嶺</text>
+  <text x="198" y="198" font-family="'Liberation Sans',Arial,sans-serif" font-weight="600" font-size="21" fill="#3c434b">to Tiu Keng Leng</text>
 
-  <!-- Kwun Tong Line Horizontal Route Bar (Active LEFT: vivid green 調景嶺..太子 <- black [旺角] <- faded grey 油麻地..黃埔) -->
-  <line x1="458" y1="158" x2="1602" y2="158" stroke="#00a651" stroke-width="11" stroke-linecap="round"/>
-  <line x1="1602" y1="158" x2="1866" y2="158" stroke="#c8cdd2" stroke-width="11" stroke-linecap="round"/>
+  <!-- Horizontal Route Bar -->
+  <line x1="456.0" y1="158" x2="1609.8" y2="158" stroke="#00A651" stroke-width="11" stroke-linecap="round"/>
+  <line x1="1609.8" y1="158" x2="1876.0" y2="158" stroke="#c8cdd2" stroke-width="11" stroke-linecap="round"/>
 
-  <!-- Left-pointing directional chevrons on active green segment toward Tiu Keng Leng -->
-  <use href="#chev-left" transform="translate(502,158)"/>
-  <use href="#chev-left" transform="translate(590,158)"/>
-  <use href="#chev-left" transform="translate(678,158)"/>
-  <use href="#chev-left" transform="translate(766,158)"/>
-  <use href="#chev-left" transform="translate(854,158)"/>
-  <use href="#chev-left" transform="translate(942,158)"/>
-  <use href="#chev-left" transform="translate(1030,158)"/>
-  <use href="#chev-left" transform="translate(1118,158)"/>
-  <use href="#chev-left" transform="translate(1206,158)"/>
-  <use href="#chev-left" transform="translate(1294,158)"/>
-  <use href="#chev-left" transform="translate(1382,158)"/>
-  <use href="#chev-left" transform="translate(1470,158)"/>
-  <use href="#chev-left" transform="translate(1558,158)"/>
+  <!-- Active Travel Direction Chevrons -->
+  <use href="#chev-left" transform="translate(500.4,158)"/>
+  <use href="#chev-left" transform="translate(589.1,158)"/>
+  <use href="#chev-left" transform="translate(677.9,158)"/>
+  <use href="#chev-left" transform="translate(766.6,158)"/>
+  <use href="#chev-left" transform="translate(855.4,158)"/>
+  <use href="#chev-left" transform="translate(944.1,158)"/>
+  <use href="#chev-left" transform="translate(1032.8,158)"/>
+  <use href="#chev-left" transform="translate(1121.6,158)"/>
+  <use href="#chev-left" transform="translate(1210.4,158)"/>
+  <use href="#chev-left" transform="translate(1299.2,158)"/>
+  <use href="#chev-left" transform="translate(1387.8,158)"/>
+  <use href="#chev-left" transform="translate(1476.6,158)"/>
+  <use href="#chev-left" transform="translate(1565.4,158)"/>
 
-  <!-- Interchange line stubs & compact badges -->
-  <g stroke-width="6" stroke-linecap="round">
-    <!-- Active transfer stubs on LEFT -->
-    <line x1="458" y1="170" x2="458" y2="195" stroke="#7d499d"/>
-    <line x1="546" y1="121" x2="546" y2="146" stroke="#7d499d"/>
-    <line x1="1074" y1="121" x2="1074" y2="146" stroke="#9a3b26"/>
-    <line x1="1338" y1="170" x2="1338" y2="195" stroke="#5eb7e8"/>
-    <line x1="1514" y1="170" x2="1514" y2="195" stroke="#e2231a"/>
-    <line x1="1602" y1="116" x2="1602" y2="143" stroke="#e2231a"/>
-    <!-- Passed (muted) transfer stubs on RIGHT -->
-    <line x1="1690" y1="170" x2="1690" y2="195" stroke="#d89d9a"/>
-    <line x1="1778" y1="121" x2="1778" y2="146" stroke="#c4a69a"/>
+  <!-- Complete 2025 HK MTR Interchange Line Stubs & Badges -->
+  <g stroke-linecap="round">
+    <line x1="456.0" y1="171" x2="456.0" y2="196" stroke="#7D499D" stroke-width="6"/>
+    <line x1="544.8" y1="145" x2="544.8" y2="120" stroke="#7D499D" stroke-width="6"/>
+    <line x1="1077.2" y1="145" x2="1077.2" y2="120" stroke="#9A3B26" stroke-width="6"/>
+    <line x1="1343.5" y1="171" x2="1343.5" y2="196" stroke="#53B7E8" stroke-width="6"/>
+    <line x1="1521.0" y1="171" x2="1521.0" y2="196" stroke="#E2231A" stroke-width="6"/>
+    <line x1="1609.8" y1="145" x2="1609.8" y2="120" stroke="#E2231A" stroke-width="6"/>
+    <line x1="1698.5" y1="171" x2="1698.5" y2="196" stroke="#D89A96" stroke-width="6"/>
+    <line x1="1787.2" y1="145" x2="1787.2" y2="120" stroke="#BE9A90" stroke-width="6"/>
   </g>
   <g>
-    <rect x="431" y="195" width="54" height="19" rx="3" fill="#7d499d"/><text x="458" y="208.5" class="xfer">將軍澳綫</text>
-    <rect x="519" y="102" width="54" height="19" rx="3" fill="#7d499d"/><text x="546" y="115.5" class="xfer">將軍澳綫</text>
-    <rect x="1050" y="102" width="48" height="19" rx="3" fill="#9a3b26"/><text x="1074" y="115.5" class="xfer">屯馬綫</text>
-    <rect x="1314" y="195" width="48" height="19" rx="3" fill="#5eb7e8"/><text x="1338" y="208.5" class="xfer" style="fill:#0b2b40">東鐵綫</text>
-    <rect x="1490" y="195" width="48" height="19" rx="3" fill="#e2231a"/><text x="1514" y="208.5" class="xfer">荃灣綫</text>
-    <rect x="1578" y="96" width="48" height="19" rx="3" fill="#e2231a"/><text x="1602" y="109.5" class="xfer">荃灣綫</text>
-
-    <rect x="1666" y="195" width="48" height="19" rx="3" fill="#d89d9a"/><text x="1690" y="208.5" class="xfer-past">荃灣綫</text>
-    <rect x="1754" y="102" width="48" height="19" rx="3" fill="#c4a69a"/><text x="1778" y="115.5" class="xfer-past">屯馬綫</text>
+    <rect x="429.0" y="196" width="54" height="19" rx="3" fill="#7D499D"/><text x="456.0" y="209.5" class="xfer">將軍澳綫</text>
+    <rect x="517.8" y="101" width="54" height="19" rx="3" fill="#7D499D"/><text x="544.8" y="114.5" class="xfer">將軍澳綫</text>
+    <rect x="1053.2" y="101" width="48" height="19" rx="3" fill="#9A3B26"/><text x="1077.2" y="114.5" class="xfer">屯馬綫</text>
+    <rect x="1319.5" y="196" width="48" height="19" rx="3" fill="#53B7E8"/><text x="1343.5" y="209.5" class="xfer" style="fill:#0b2b40">東鐵綫</text>
+    <rect x="1497.0" y="196" width="48" height="19" rx="3" fill="#E2231A"/><text x="1521.0" y="209.5" class="xfer">荃灣綫</text>
+    <rect x="1585.8" y="101" width="48" height="19" rx="3" fill="#E2231A"/><text x="1609.8" y="114.5" class="xfer">荃灣綫</text>
+    <rect x="1674.5" y="196" width="48" height="19" rx="3" fill="#D89A96"/><text x="1698.5" y="209.5" class="xfer-past">荃灣綫</text>
+    <rect x="1763.2" y="101" width="48" height="19" rx="3" fill="#BE9A90"/><text x="1787.2" y="114.5" class="xfer-past">屯馬綫</text>
   </g>
 
-  <!-- All 17 Real Kwun Tong Line Stations (Active LEFT matching 1080p hd_07 & p_02!) -->
+  <!-- All 17 Canonical Stations -->
   <g>
-    <!-- UPCOMING STATIONS (0..12: 調景嶺 .. 太子 — Vivid Active on LEFT!) -->
-    <use href="#interchange-active" transform="translate(458,158)"/>
-    <text x="458" y="66" class="zh" font-size="19.5">調景嶺</text>
-    <text x="458" y="85" class="en" font-size="11">Tiu Keng Leng</text>
-
-    <use href="#interchange-active" transform="translate(546,158)"/>
-    <text x="546" y="246" class="zh" font-size="19.5">油塘</text>
-    <text x="546" y="265" class="en" font-size="11.5">Yau Tong</text>
-
-    <circle cx="634" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="634" y="66" class="zh" font-size="19.5">藍田</text>
-    <text x="634" y="85" class="en" font-size="11.5">Lam Tin</text>
-
-    <circle cx="722" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="722" y="246" class="zh" font-size="19.5">觀塘</text>
-    <text x="722" y="265" class="en" font-size="11.5">Kwun Tong</text>
-
-    <circle cx="810" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="810" y="66" class="zh" font-size="19.5">牛頭角</text>
-    <text x="810" y="85" class="en" font-size="11">Ngau Tau Kok</text>
-
-    <circle cx="898" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="898" y="246" class="zh" font-size="19.5">九龍灣</text>
-    <text x="898" y="265" class="en" font-size="11">Kowloon Bay</text>
-
-    <circle cx="986" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="986" y="66" class="zh" font-size="19.5">彩虹</text>
-    <text x="986" y="85" class="en" font-size="11.5">Choi Hung</text>
-
-    <use href="#interchange-active" transform="translate(1074,158)"/>
-    <text x="1074" y="246" class="zh" font-size="19.5">鑽石山</text>
-    <text x="1074" y="265" class="en" font-size="11">Diamond Hill</text>
-
-    <circle cx="1162" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="1162" y="66" class="zh" font-size="19.5">黃大仙</text>
-    <text x="1162" y="85" class="en" font-size="11">Wong Tai Sin</text>
-
-    <circle cx="1250" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="1250" y="246" class="zh" font-size="19.5">樂富</text>
-    <text x="1250" y="265" class="en" font-size="11.5">Lok Fu</text>
-
-    <use href="#interchange-active" transform="translate(1338,158)"/>
-    <text x="1338" y="66" class="zh" font-size="19.5">九龍塘</text>
-    <text x="1338" y="85" class="en" font-size="11">Kowloon Tong</text>
-
-    <circle cx="1426" cy="158" r="8.2" fill="#ffffff" stroke="#00a651" stroke-width="4.8"/>
-    <text x="1426" y="246" class="zh" font-size="19.5">石硤尾</text>
-    <text x="1426" y="265" class="en" font-size="11">Shek Kip Mei</text>
-
-    <use href="#interchange-active" transform="translate(1514,158)"/>
-    <text x="1514" y="66" class="zh" font-size="19.5">太子</text>
-    <text x="1514" y="85" class="en" font-size="11">Prince Edward</text>
-
-    <!-- CURRENT STATION: SOLID BLACK RECTANGLE with WHITE 旺角 Mong Kok (Audit #2!) -->
-    <rect x="1592" y="142" width="20" height="32" rx="10" fill="#14181d" stroke="#14181d" stroke-width="3.5"/>
-    <circle cx="1602" cy="152" r="3.6" fill="#ffffff"/>
-    <circle cx="1602" cy="164" r="3.6" fill="#ffffff"/>
-    <rect x="1558" y="206" width="88" height="68" rx="4" fill="#14181d"/>
-    <text x="1602" y="240" class="zh" style="fill:#ffffff" font-size="26">旺角</text>
-    <text x="1602" y="262" class="en" style="fill:#f2f5f8" font-size="13" font-weight="700">Mong Kok</text>
-
-    <!-- PASSED STATIONS (14..16: 油麻地 .. 黃埔 — Faded Grey on RIGHT!) -->
-    <use href="#interchange-past" transform="translate(1690,158)"/>
-    <text x="1690" y="66" class="zh-past" font-size="19.5">油麻地</text>
-    <text x="1690" y="85" class="en-past" font-size="11.5">Yau Ma Tei</text>
-
-    <use href="#interchange-past" transform="translate(1778,158)"/>
-    <text x="1778" y="246" class="zh-past" font-size="19.5">何文田</text>
-    <text x="1778" y="265" class="en-past" font-size="11.5">Ho Man Tin</text>
-
-    <circle cx="1866" cy="158" r="8.5" fill="#f5f6f4" stroke="#b6bcc2" stroke-width="4.5"/>
-    <text x="1866" y="66" class="zh-past" font-size="19.5">黃埔</text>
-    <text x="1866" y="85" class="en-past" font-size="11.5">Whampoa</text>
+    <use href="#interchange-active" transform="translate(456.0,158)"/>
+    <text x="456.0" y="62" class="zh" font-size="19.2">調景嶺</text>
+    <text x="456.0" y="81" class="en" font-size="10.8">Tiu Keng Leng</text>
+    <use href="#interchange-active" transform="translate(544.8,158)"/>
+    <text x="544.8" y="248" class="zh" font-size="19.2">油塘</text>
+    <text x="544.8" y="267" class="en" font-size="10.8">Yau Tong</text>
+    <circle cx="633.5" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="633.5" y="62" class="zh" font-size="19.2">藍田</text>
+    <text x="633.5" y="81" class="en" font-size="10.8">Lam Tin</text>
+    <circle cx="722.2" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="722.2" y="248" class="zh" font-size="19.2">觀塘</text>
+    <text x="722.2" y="267" class="en" font-size="10.8">Kwun Tong</text>
+    <circle cx="811.0" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="811.0" y="62" class="zh" font-size="19.2">牛頭角</text>
+    <text x="811.0" y="81" class="en" font-size="10.8">Ngau Tau Kok</text>
+    <circle cx="899.8" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="899.8" y="248" class="zh" font-size="19.2">九龍灣</text>
+    <text x="899.8" y="267" class="en" font-size="10.8">Kowloon Bay</text>
+    <circle cx="988.5" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="988.5" y="62" class="zh" font-size="19.2">彩虹</text>
+    <text x="988.5" y="81" class="en" font-size="10.8">Choi Hung</text>
+    <use href="#interchange-active" transform="translate(1077.2,158)"/>
+    <text x="1077.2" y="248" class="zh" font-size="19.2">鑽石山</text>
+    <text x="1077.2" y="267" class="en" font-size="10.8">Diamond Hill</text>
+    <circle cx="1166.0" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="1166.0" y="62" class="zh" font-size="19.2">黃大仙</text>
+    <text x="1166.0" y="81" class="en" font-size="10.8">Wong Tai Sin</text>
+    <circle cx="1254.8" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="1254.8" y="248" class="zh" font-size="19.2">樂富</text>
+    <text x="1254.8" y="267" class="en" font-size="10.8">Lok Fu</text>
+    <use href="#interchange-active" transform="translate(1343.5,158)"/>
+    <text x="1343.5" y="62" class="zh" font-size="19.2">九龍塘</text>
+    <text x="1343.5" y="81" class="en" font-size="10.8">Kowloon Tong</text>
+    <circle cx="1432.2" cy="158" r="8.2" fill="#ffffff" stroke="#00A651" stroke-width="4.8"/>
+    <text x="1432.2" y="248" class="zh" font-size="19.2">石硤尾</text>
+    <text x="1432.2" y="267" class="en" font-size="10.8">Shek Kip Mei</text>
+    <use href="#interchange-active" transform="translate(1521.0,158)"/>
+    <text x="1521.0" y="62" class="zh" font-size="19.2">太子</text>
+    <text x="1521.0" y="81" class="en" font-size="10.8">Prince Edward</text>
+    <rect x="1599.8" y="142" width="20" height="32" rx="10" fill="#14181d" stroke="#14181d" stroke-width="3.5"/>
+    <circle cx="1609.8" cy="152" r="3.6" fill="#ffffff"/>
+    <circle cx="1609.8" cy="164" r="3.6" fill="#ffffff"/>
+    <rect x="1564.8" y="206" width="90" height="68" rx="4" fill="#14181d"/>
+    <text x="1609.8" y="240" class="zh" style="fill:#ffffff" font-size="26">旺角</text>
+    <text x="1609.8" y="262" class="en" style="fill:#f2f5f8" font-size="13" font-weight="700">Mong Kok</text>
+    <use href="#interchange-past" transform="translate(1698.5,158)"/>
+    <text x="1698.5" y="62" class="zh-past" font-size="19.2">油麻地</text>
+    <text x="1698.5" y="81" class="en-past" font-size="10.8">Yau Ma Tei</text>
+    <use href="#interchange-past" transform="translate(1787.2,158)"/>
+    <text x="1787.2" y="248" class="zh-past" font-size="19.2">何文田</text>
+    <text x="1787.2" y="267" class="en-past" font-size="10.8">Ho Man Tin</text>
+    <circle cx="1876.0" cy="158" r="8.2" fill="#f5f6f4" stroke="#b6bcc2" stroke-width="4.8"/>
+    <text x="1876.0" y="62" class="zh-past" font-size="19.2">黃埔</text>
+    <text x="1876.0" y="81" class="en-past" font-size="10.8">Whampoa</text>
   </g>
 
-  <!-- Authentic Yellow High-Voltage Lightning Bolt Triangle (Audit #12 — NO static door code!) -->
-  <g transform="translate(1976,144)">
-    <polygon points="0,-54 46,24 -46,24" fill="#f4cb22" stroke="#181c20" stroke-width="4.5" stroke-linejoin="round"/>
-    <polygon points="4,-32 -14,-2 0,-2 -10,17 16,-8 2,-8 12,-32" fill="#181c20"/>
-    <rect x="-44" y="32" width="88" height="32" rx="3" fill="#f4cb22" stroke="#181c20" stroke-width="2.2"/>
-    <text x="0" y="47" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="13" fill="#181c20" text-anchor="middle">高壓電危險</text>
-    <text x="0" y="59" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="8.5" fill="#181c20" text-anchor="middle">HIGH VOLTAGE</text>
+  <!-- Authentic Compact Yellow High-Voltage Lightning Bolt Warning (p_10, p_33) -->
+  <g transform="translate(1983,152)">
+    <polygon points="0,-42 36,20 -36,20" fill="#f4cb22" stroke="#181c20" stroke-width="3.8" stroke-linejoin="round"/>
+    <polygon points="3,-25 -11,-1 0,-1 -8,14 13,-6 2,-6 9,-25" fill="#181c20"/>
+    <rect x="-36" y="27" width="72" height="27" rx="3" fill="#f4cb22" stroke="#181c20" stroke-width="2"/>
+    <text x="0" y="40" font-family="'Noto Sans CJK HK',sans-serif" font-weight="700" font-size="11" fill="#181c20" text-anchor="middle">高壓電危險</text>
+    <text x="0" y="50.5" font-family="'Liberation Sans',Arial,sans-serif" font-weight="700" font-size="7.5" fill="#181c20" text-anchor="middle">HIGH VOLTAGE</text>
   </g>
 </svg>

@@ -111,6 +111,7 @@ export function createMtrParts() {
         signMongKok: [],
         pillarPanels: [],
         pillarPanelsL2: [],
+        pillarRoutesNorth: [],
         stationLayoutMap: [],
         mongkokStreetMap: [],
         ticketCanopySign: [],
@@ -953,6 +954,7 @@ function flushSignageMeshes(group, parts, materials, lit) {
     addStampedPart(group, parts.signMongKok, materials.signMongKok, signVal, { receiveShadow: true });
     addStampedPart(group, parts.pillarPanels, materials.pillarPanels, signVal, { receiveShadow: true });
     addStampedPart(group, parts.pillarPanelsL2, materials.pillarPanelsL2, signVal, { receiveShadow: true });
+    addStampedPart(group, parts.pillarRoutesNorth, materials.pillarRoutesNorth, signVal, { receiveShadow: true });
     addStampedPart(group, parts.stationLayoutMap, materials.stationLayoutMap, lit ? 1 : 0.14);
     addStampedPart(group, parts.mongkokStreetMap, materials.mongkokStreetMap, lit ? 1 : 0.14);
     addStampedPart(group, parts.liftPriorityPanel, materials.liftPriorityPanel, signVal);

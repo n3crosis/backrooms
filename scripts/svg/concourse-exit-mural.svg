@@ -333,10 +333,10 @@
     <g class="zh" font-size="10" fill="#182028" text-anchor="middle">
       <text x="590" y="530" fill="#3A2256">朗豪坊</text>
       <text x="590" y="542" class="en-reg" font-size="8" fill="#4A3466">Langham Pl</text>
-      <text x="740" y="438">T.O.P</text>
-      <text x="738" y="528" font-size="8.8">旺角中心</text>
+      <text x="740" y="362" font-size="9.5">T.O.P</text>
+      <text x="740" y="446" font-size="8.8">旺角中心</text>
+      <text x="740" y="530" font-size="8.8">銀行中心</text>
       <text x="659" y="628" font-size="9">雅蘭中心</text>
-      <text x="740" y="628" font-size="9">銀行中心</text>
       <text x="956" y="628" fill="#184214" font-size="9.5">麥花臣</text>
     </g>
 

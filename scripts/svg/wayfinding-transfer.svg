@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <linearGradient id="boxBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192129"/>
+      <stop offset="50%" stop-color="#202a34"/>
+      <stop offset="100%" stop-color="#171f27"/>
+    </linearGradient>
+    <style>
+      .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; fill: #ffffff; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; fill: #eff4f8; }
+      .num { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <g id="mtr-train">
+      <rect x="-56" y="-76" width="112" height="128" rx="20" fill="#ffffff"/>
+      <rect x="-24" y="-66" width="48" height="8" rx="4" fill="#1b232c"/>
+      <rect x="-42" y="-50" width="84" height="48" rx="8" fill="#1b232c"/>
+      <circle cx="-29" cy="24" r="10.5" fill="#1b232c"/>
+      <circle cx="29" cy="24" r="10.5" fill="#1b232c"/>
+      <path d="M-38 56 L-58 84 L-36 84 L-20 56 Z M38 56 L58 84 L36 84 L20 56 Z" fill="#ffffff"/>
+      <rect x="-38" y="66" width="76" height="6" rx="2" fill="#ffffff"/>
+    </g>
+    <!-- Authentic HK MTR Geometric Chevron Arrow pointing RIGHT -->
+    <path id="mtr-arrow" d="M64 0 L6 -58 L-22 -58 L20 -15 L-64 -15 L-64 15 L20 15 L-22 58 L6 58 Z" fill="#ffffff"/>
+  </defs>
+
+  <!-- Slot (0,0): Upper Platform RIGHT (Tsuen Wan 1 / Tiu Keng Leng 3 [train] ↗) -->
+  <g transform="translate(0,0)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="292" y="182" class="en" font-size="44" text-anchor="end">Tsuen Wan</text>
+    <text x="484" y="188" class="zh" font-size="78" text-anchor="end">荃灣</text>
+    <circle cx="548" cy="164" r="44" fill="#e2231a"/>
+    <text x="548" y="164" class="num" font-size="60">1</text>
+    <text x="292" y="362" class="en" font-size="38" text-anchor="end">Tiu Keng Leng</text>
+    <text x="484" y="368" class="zh" font-size="62" text-anchor="end">調景嶺</text>
+    <circle cx="548" cy="346" r="44" fill="#00a651"/>
+    <text x="548" y="346" class="num" font-size="60">3</text>
+    <use href="#mtr-train" transform="translate(706,256) scale(1.25)"/>
+    <use href="#mtr-arrow" transform="translate(884,256) rotate(-45)"/>
+  </g>
+
+  <!-- Slot (1,0): Upper Platform LEFT (↖ [train] 1 荃灣 Tsuen Wan / 3 調景嶺 Tiu Keng Leng) -->
+  <g transform="translate(1024,0)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <use href="#mtr-arrow" transform="translate(140,256) rotate(-135)"/>
+    <use href="#mtr-train" transform="translate(318,256) scale(1.25)"/>
+    <circle cx="476" cy="164" r="44" fill="#e2231a"/>
+    <text x="476" y="164" class="num" font-size="60">1</text>
+    <text x="540" y="188" class="zh" font-size="78">荃灣</text>
+    <text x="722" y="182" class="en" font-size="44">Tsuen Wan</text>
+    <circle cx="476" cy="346" r="44" fill="#00a651"/>
+    <text x="476" y="346" class="num" font-size="60">3</text>
+    <text x="540" y="368" class="zh" font-size="62">調景嶺</text>
+    <text x="742" y="362" class="en" font-size="36">Tiu Keng Leng</text>
+  </g>
+
+  <!-- Slot (0,1): Lower Platform RIGHT (Central 2 / Whampoa 4 [train] ↘ — p_07, p_10!) -->
+  <g transform="translate(0,512)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="292" y="182" class="en" font-size="46" text-anchor="end">Central</text>
+    <text x="484" y="188" class="zh" font-size="78" text-anchor="end">中環</text>
+    <circle cx="548" cy="164" r="44" fill="#e2231a"/>
+    <text x="548" y="164" class="num" font-size="60">2</text>
+    <text x="292" y="362" class="en" font-size="46" text-anchor="end">Whampoa</text>
+    <text x="484" y="368" class="zh" font-size="78" text-anchor="end">黃埔</text>
+    <circle cx="548" cy="346" r="44" fill="#00a651"/>
+    <text x="548" y="346" class="num" font-size="60">4</text>
+    <use href="#mtr-train" transform="translate(706,256) scale(1.25)"/>
+    <use href="#mtr-arrow" transform="translate(884,256) rotate(45)"/>
+  </g>
+
+  <!-- Slot (1,1): Lower Platform LEFT (↙ [train] 2 中環 Central / 4 黃埔 Whampoa) -->
+  <g transform="translate(1024,512)">
+    <rect width="1024" height="512" fill="url(#boxBg)"/>
+    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
+    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <use href="#mtr-arrow" transform="translate(140,256) rotate(135)"/>
+    <use href="#mtr-train" transform="translate(318,256) scale(1.25)"/>
+    <circle cx="476" cy="164" r="44" fill="#e2231a"/>
+    <text x="476" y="164" class="num" font-size="60">2</text>
+    <text x="540" y="188" class="zh" font-size="78">中環</text>
+    <text x="722" y="182" class="en" font-size="46">Central</text>
+    <circle cx="476" cy="346" r="44" fill="#00a651"/>
+    <text x="476" y="346" class="num" font-size="60">4</text>
+    <text x="540" y="368" class="zh" font-size="78">黃埔</text>
+    <text x="722" y="362" class="en" font-size="46">Whampoa</text>
+  </g>
+</svg>
