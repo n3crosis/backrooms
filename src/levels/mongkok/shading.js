@@ -155,12 +155,12 @@ function buildMosaicGlazeGlsl() {
             pow(max(dot(mkMosRefl, mkSparkleDirA), 0.0001), 46.0) * 1.15 +
             pow(max(dot(mkMosRefl, mkSparkleDirB), 0.0001), 30.0) * 0.55
         ) * (0.48 + mkUpperBand * 0.95);
-        // Balanced neutral fill preserving both vibrant cherry-crimson & true cool silver-grey ceramic mosaic
-        gl_FragColor.rgb += diffuseColor.rgb * vec3(0.14, 0.14, 0.14) * (0.55 + mkWashBand * 0.78);
-        vec3 mkGlazeSpec = vec3(1.0, 0.985, 0.965) * (mkCeilSpec * 0.19 + mkCoveSpec * 0.12 + mkMicroSparkle * 0.22 + mkMosFresnel * 0.075);
+        // Restrained fill preserving deep cherry-crimson & warm olive-pewter ceramic mosaic contrast
+        gl_FragColor.rgb += diffuseColor.rgb * vec3(0.06, 0.06, 0.06) * (0.5 + mkWashBand * 0.65);
+        vec3 mkGlazeSpec = vec3(1.0, 0.985, 0.965) * (mkCeilSpec * 0.21 + mkCoveSpec * 0.13 + mkMicroSparkle * 0.24 + mkMosFresnel * 0.08);
         gl_FragColor.rgb += mkGlazeSpec * mkTileGlaze;
     } else {
-        gl_FragColor.rgb += diffuseColor.rgb * 0.12;
+        gl_FragColor.rgb += diffuseColor.rgb * 0.05;
     }
     `;
 }
@@ -463,11 +463,11 @@ export function applyPsdGlassShading(material) {
                     gStationRefl = mix(gStationRefl, vec3(0.72, 0.1, 0.09), gPillarBand * 0.66);
                     gStationRefl = mix(gStationRefl, vec3(1.12, 1.1, 1.06), gCoveMask * 0.86);
 
-                    float gReflGain = (0.045 + gFresnel * 0.94) * gPaneMod;
+                    float gReflGain = (0.04 + gFresnel * 0.92) * gPaneMod;
                     gl_FragColor.rgb += gStationRefl * gReflGain;
-                    gl_FragColor.a = clamp(0.09 + gFresnel * 0.42, 0.09, 0.51);
+                    gl_FragColor.a = clamp(0.06 + gFresnel * 0.38, 0.06, 0.44);
                 } else {
-                    gl_FragColor.a = 0.18;
+                    gl_FragColor.a = 0.14;
                 }
                 if (entityVisible > 0.5) {
                     float gDist = distance(vGlassWorldPos, entityWorldPos);
@@ -475,7 +475,7 @@ export function applyPsdGlassShading(material) {
                 }`,
             );
     };
-    material.customProgramCacheKey = () => 'mongkok-psd-glass-v13';
+    material.customProgramCacheKey = () => 'mongkok-psd-glass-v14';
     material.needsUpdate = true;
     return material;
 }

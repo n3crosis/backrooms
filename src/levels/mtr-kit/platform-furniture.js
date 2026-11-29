@@ -126,27 +126,31 @@ function addL2NorthMachineryBulkhead(group, parts, models, floorY) {
         // Full-width cylindrical brushed-stainless bottom bumper rail
         new THREE.CylinderGeometry(0.022, 0.022, 5.24, 8).rotateZ(Math.PI / 2).translate(0, floorY + 0.16, faceZ - 0.078),
     );
+    // Dark charcoal terrazzo floor border framing the 3-tier sea-green glass & brushed-steel bulkhead bay (p_20b)
+    parts.terrazzoBorder.push(
+        new THREE.PlaneGeometry(5.5, 0.34).rotateX(-Math.PI / 2).translate(0, floorY + 0.005, faceZ - 0.18),
+    );
     // Centered portable evaporative air cooler inside thin yellow floor tape outline (p_20b)
     addClonedModel(group, models.airCooler, 0, floorY, -6.32, Math.PI);
-    addContactShadow(parts, 0, -6.32, 0.86, 0.56, 0.28, floorY);
+    addContactShadow(parts, 0, -6.32, 0.72, 0.48, 0.26, floorY);
     parts.stairYellow.push(
-        new THREE.BoxGeometry(1.06, 0.004, 0.028).translate(0, floorY + 0.005, -6.68),
-        new THREE.BoxGeometry(0.028, 0.004, 0.72).translate(-0.53, floorY + 0.005, -6.32),
-        new THREE.BoxGeometry(0.028, 0.004, 0.72).translate(0.53, floorY + 0.005, -6.32),
+        new THREE.BoxGeometry(0.92, 0.004, 0.024).translate(0, floorY + 0.005, -6.62),
+        new THREE.BoxGeometry(0.024, 0.004, 0.62).translate(-0.46, floorY + 0.005, -6.32),
+        new THREE.BoxGeometry(0.024, 0.004, 0.62).translate(0.46, floorY + 0.005, -6.32),
     );
 }
 
 function addCoreFlushFireCabinet(parts, x, floorY, z, facing) {
     const sign = facing === '+x' ? 1 : -1;
-    parts.brushedStainless.push(new THREE.BoxGeometry(0.06, 1.38, 0.96).translate(x + sign * 0.01, floorY + 0.84, z));
-    parts.steel.push(
-        new THREE.BoxGeometry(0.075, 0.04, 1.02).translate(x + sign * 0.014, floorY + 1.55, z),
-        new THREE.BoxGeometry(0.075, 0.04, 1.02).translate(x + sign * 0.014, floorY + 0.13, z),
-        new THREE.BoxGeometry(0.075, 1.44, 0.04).translate(x + sign * 0.014, floorY + 0.84, z - 0.49),
-        new THREE.BoxGeometry(0.075, 1.44, 0.04).translate(x + sign * 0.014, floorY + 0.84, z + 0.49),
+    parts.plinth.push(new THREE.BoxGeometry(0.055, 1.38, 0.96).translate(x + sign * 0.01, floorY + 0.84, z));
+    parts.baffleDark.push(
+        new THREE.BoxGeometry(0.068, 0.032, 1.01).translate(x + sign * 0.012, floorY + 1.545, z),
+        new THREE.BoxGeometry(0.068, 0.032, 1.01).translate(x + sign * 0.012, floorY + 0.135, z),
+        new THREE.BoxGeometry(0.068, 1.43, 0.032).translate(x + sign * 0.012, floorY + 0.84, z - 0.49),
+        new THREE.BoxGeometry(0.068, 1.43, 0.032).translate(x + sign * 0.012, floorY + 0.84, z + 0.49),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(x + sign * 0.046, floorY + 0.84, z, 0.92, 1.34, facing, [0.375, 0.625, 0.4375, 0.71875]),
+        createVerticalQuad(x + sign * 0.044, floorY + 0.84, z, 0.92, 1.34, facing, [0.375, 0.625, 0.4375, 0.71875]),
         createVerticalQuad(x + sign * 0.025, floorY + 2.34, z, 0.64, 0.2, facing, [0.5, 0.70996, 0.625, 0.74707]),
     );
 }
@@ -168,27 +172,19 @@ export function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
         }
     }
 
-    // Giant white 旺角 Mong Kok calligraphy on West & East cool-grey core walls (u_104)
+    // Giant white 旺角 Mong Kok calligraphy on West & East warm olive-pewter core walls (p_35, u_104)
     parts.signMongKok.push(
         createVerticalQuad(-2.72, floorY + 2.02, -2.8, 2.7, 1.35, '-x'),
         createVerticalQuad(2.72, floorY + 2.02, 2.6, 2.7, 1.35, '+x'),
     );
 
     // Through-car 3-level KONE passenger lift: L2 opens SOUTH (+Z, p_19), L3 opens NORTH (-Z, p_31, hd_21)
+    // Authentic unobstructed glass transom sightline — NO floating hanging platform signs blocking the lift header (p_19, p_31)!
     parts.liftDoors.push(createVerticalQuad(0, floorY + 1.08, liftSign * 5.875, 1.44, 2.16, isUpperL2 ? '+z' : '-z'));
     addClonedModel(group, models.liftPanel, 0, floorY, liftSign * 5.845, liftRotY);
     addPlatformLiftSurround(parts, floorY, isUpperL2, lit);
 
-    // Dual-sided platform directional signs positioned clear of lift transom/badge (z = liftSign * 8.15, p_19, p_31)
-    const signs = models.hangingSigns || [];
-    if (signs.length >= 4) {
-        const westSign = isUpperL2 ? signs[2] : signs[0];
-        const eastSign = isUpperL2 ? signs[3] : signs[1];
-        addClonedModel(group, westSign, -1.42, floorY + 2.58, liftSign * 8.15, 0);
-        addClonedModel(group, eastSign, 1.42, floorY + 2.58, liftSign * 8.15, 0);
-    }
-
-    // Authentic flush double-bay brushed-stainless Fire Cabinets (p_06, p_17, p_39), AED, East Help Line & 3-stream recycling bin
+    // Authentic flush double-bay dark-bronze Fire Cabinets (p_06, p_17, p_39), AED, East Help Line & 3-stream recycling bin
     addCoreFlushFireCabinet(parts, 2.7, floorY, 0.2, '+x');
     addCoreFlushFireCabinet(parts, -2.7, floorY, 3.6, '-x');
     addWallAedCabinet(parts, 2.705, floorY + 1.48, -1.15, '+x');
@@ -216,16 +212,16 @@ export function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
     // Closed rear core bulkhead & authentic portable air coolers (matching layout.js A3 1:1, NO invented stationKiosk!)
     if (isUpperL2) {
         addL2NorthMachineryBulkhead(group, parts, models, floorY);
-        // Cylindrical stainless trash bin tucked beside L2 South Lift left red pillar (p_19)
-        addClonedModel(group, models.trashBin, -2.55, floorY, 7.85, 0);
-        addContactShadow(parts, -2.55, 7.85, 0.44, 0.44, 0.2, floorY);
+        // Slim brushed-stainless trash bin tucked flush beside L2 South Lift left red pillar (p_19)
+        addClonedModel(group, models.trashBinStainless || models.trashBin, -2.58, floorY, 7.95, 0);
+        addContactShadow(parts, -2.58, 7.95, 0.4, 0.4, 0.2, floorY);
     } else {
         // L3 closed South rear face + twin L3 North waiting-hall air coolers flush against pz = -8 pillars (p_31, hd_21)
         parts.signMongKok.push(createVerticalQuad(0, floorY + 2, 5.84, 2.65, 1.32, '+z'));
-        addClonedModel(group, models.airCooler, -3.3, floorY, -8.88, Math.PI);
-        addClonedModel(group, models.airCooler, 3.3, floorY, -8.88, Math.PI);
-        addContactShadow(parts, -3.3, -8.88, 0.84, 0.52, 0.26, floorY);
-        addContactShadow(parts, 3.3, -8.88, 0.84, 0.52, 0.26, floorY);
+        addClonedModel(group, models.airCooler, -3.3, floorY, -8.84, Math.PI);
+        addClonedModel(group, models.airCooler, 3.3, floorY, -8.84, Math.PI);
+        addContactShadow(parts, -3.3, -8.84, 0.7, 0.46, 0.24, floorY);
+        addContactShadow(parts, 3.3, -8.84, 0.7, 0.46, 0.24, floorY);
     }
 
     // Twin sculpted white/red-cushion hourglass benches nestled against East grey-mosaic core wall (hd_06, u_052)
@@ -414,8 +410,8 @@ function addSinglePlatformColumn(ctx, side, pz, floorY, isUpperL2, benchPlacemen
     const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.21;
     const isHeroFrontCol = archetype === 'station_hero' && !isUpperL2 && side > 0 && pz === 0;
 
-    // Larger authentic 旺角 Mong Kok calligraphy facing the tracks on every red bullnose column (p_32c, hd_18)
-    parts.signMongKok.push(createVerticalQuad(px + side * faceX, floorY + 1.9, pz, 1.06, 0.53, side > 0 ? '+x' : '-x'));
+    // Bold authentic 旺角 Mong Kok calligraphy spanning track-facing red bullnose column width (p_32c, p_44)
+    parts.signMongKok.push(createVerticalQuad(px + side * faceX, floorY + 1.9, pz, 1.2, 0.6, side > 0 ? '+x' : '-x'));
 
     if (archetype === 'station_core') {
         addCoreColumnPanels(parts, px, pz, side, floorY, isUpperL2, faceZ, panelTarget, benchPlacements);
@@ -471,7 +467,9 @@ function addPlatformFurnitureExtras(ctx, floorY, isUpperL2, allOpenings) {
     if (archetype !== 'station_core' && !overlapsAnyOpening(-3.1, -2.1, -9.2, -8.3, allOpenings)) {
         // Keep cz=+1 L3 North Express #5 foreground open (hd_27) by tucking recycling bin beside z=0 column instead
         const binZ = cz === 1 && !isUpperL2 ? 0.85 : -8.8;
-        const binModel = (cz === 1 || cz === -2) && resources.models.recyclingBin ? resources.models.recyclingBin : resources.models.trashBin;
+        const binModel = (cz === 1 || cz === -2) && resources.models.recyclingBin
+            ? resources.models.recyclingBin
+            : (resources.models.trashBinStainless || resources.models.trashBin);
         addClonedModel(group, binModel, -PILLAR_X + 0.78, floorY, binZ, 0);
         addContactShadow(parts, -PILLAR_X + 0.78, binZ, 0.62, 0.46, 0.22, floorY);
     }

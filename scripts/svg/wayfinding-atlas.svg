@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
   <defs>
-    <!-- Authentic HK MTR backlit lightbox acrylic background gradient -->
+    <!-- Authentic frameless HK MTR backlit charcoal-slate acrylic lightbox (p_07, p_10, p_19, p_26, p_31) -->
     <linearGradient id="boxBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#192129"/>
-      <stop offset="50%" stop-color="#202a34"/>
-      <stop offset="100%" stop-color="#171f27"/>
+      <stop offset="0%" stop-color="#151c24"/>
+      <stop offset="50%" stop-color="#1c252f"/>
+      <stop offset="100%" stop-color="#131921"/>
     </linearGradient>
     <linearGradient id="liminalBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#1b1113"/>
@@ -13,173 +13,158 @@
     </linearGradient>
     <style>
       .zh { font-family: 'Noto Sans CJK HK', 'Noto Sans CJK TC', sans-serif; font-weight: 700; fill: #ffffff; }
-      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; fill: #eff4f8; }
+      .en { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; fill: #eef3f8; }
       .num { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
     </style>
 
-    <!-- Authentic HK MTR Front-View Train Pictogram (ref_southbound_platform.jpg) -->
+    <!-- Authentic HK MTR Front-View Train Pictogram (1:1 aspect in 1628x512 logical 3.18:1 frame) -->
     <g id="mtr-train">
-      <rect x="-56" y="-76" width="112" height="128" rx="20" fill="#ffffff"/>
-      <rect x="-24" y="-66" width="48" height="8" rx="4" fill="#1b232c"/>
-      <rect x="-42" y="-50" width="84" height="48" rx="8" fill="#1b232c"/>
-      <circle cx="-29" cy="24" r="10.5" fill="#1b232c"/>
-      <circle cx="29" cy="24" r="10.5" fill="#1b232c"/>
-      <path d="M-38 56 L-58 84 L-36 84 L-20 56 Z M38 56 L58 84 L36 84 L20 56 Z" fill="#ffffff"/>
-      <rect x="-38" y="66" width="76" height="6" rx="2" fill="#ffffff"/>
+      <rect x="-74" y="-102" width="148" height="170" rx="28" fill="#ffffff"/>
+      <rect x="-30" y="-88" width="60" height="10" rx="5" fill="#182028"/>
+      <rect x="-54" y="-66" width="108" height="64" rx="10" fill="#182028"/>
+      <circle cx="-38" cy="30" r="14" fill="#182028"/>
+      <circle cx="38" cy="30" r="14" fill="#182028"/>
+      <path d="M-48 74 L-74 112 L-46 112 L-24 74 Z M48 74 L74 112 L46 112 L24 74 Z" fill="#ffffff"/>
+      <rect x="-50" y="88" width="100" height="9" rx="3" fill="#ffffff"/>
     </g>
 
     <!-- Authentic HK MTR Geometric Chevron Arrow (pointing right, centered at 0,0) -->
-    <path id="mtr-arrow" d="M64 0 L6 -58 L-22 -58 L20 -15 L-64 -15 L-64 15 L20 15 L-22 58 L6 58 Z" fill="#ffffff"/>
+    <path id="mtr-arrow" d="M84 0 L8 -76 L-28 -76 L28 -20 L-84 -20 L-84 20 L28 20 L-28 76 L8 76 Z" fill="#ffffff"/>
 
-    <!-- Authentic HK MTR Ascending Staircase Pictogram (ref_platform_2022_1.jpg) -->
+    <!-- Authentic HK MTR Ascending Staircase Pictogram -->
     <g id="mtr-stairs">
-      <path d="M-58 50 L-58 30 L-32 30 L-32 8 L-6 8 L-6 -14 L20 -14 L20 -36 L56 -36 L56 -22 L34 -22 L34 0 L8 0 L8 22 L-18 22 L-18 44 L-44 44 L-44 50 Z" fill="#ffffff"/>
-      <circle cx="-10" cy="-42" r="11" fill="#ffffff"/>
-      <path d="M-14 -28 L4 -14 L-6 -4 L-16 -14 Z M-18 -14 L-32 6 L-22 12 L-8 -6 Z" fill="#ffffff"/>
+      <path d="M-76 68 L-76 40 L-42 40 L-42 10 L-8 10 L-8 -20 L26 -20 L26 -50 L74 -50 L74 -30 L44 -30 L44 0 L10 0 L10 30 L-24 30 L-24 60 L-58 60 L-58 68 Z" fill="#ffffff"/>
+      <circle cx="-12" cy="-58" r="15" fill="#ffffff"/>
+      <path d="M-18 -38 L6 -18 L-8 -4 L-22 -18 Z M-24 -18 L-42 8 L-28 16 L-10 -8 Z" fill="#ffffff"/>
     </g>
 
-    <!-- Authentic MTR Emblem (32x28) -->
+    <!-- Authentic MTR Emblem -->
     <g id="mtr-emblem">
-      <rect x="-18" y="-15" width="36" height="30" rx="5" fill="#ac1f2d"/>
-      <path d="M-10,-7 C-4,-2 4,-2 10,-7 M-10,7 C-4,2 4,2 10,7 M0,-7 L0,7" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="-24" y="-20" width="48" height="40" rx="6" fill="#ac1f2d"/>
+      <path d="M-13,-9 C-5,-2 5,-2 13,-9 M-13,9 C-5,2 5,2 13,9 M0,-9 L0,9" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
     </g>
   </defs>
 
-  <!-- Slot 0 (0,0): Platform 2 Central (Tsuen Wan Red #e2231a) -->
-  <g transform="translate(0,0)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <use href="#mtr-arrow" transform="translate(116,256) rotate(180)"/>
-    <use href="#mtr-train" transform="translate(290,252)"/>
-    <circle cx="474" cy="256" r="80" fill="#e2231a" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
-    <text x="474" y="256" class="num" font-size="110">2</text>
-    <text x="588" y="232" class="zh" font-size="138" letter-spacing="6">中環</text>
-    <text x="594" y="376" class="en" font-size="68">Central</text>
+  <!-- All 8 slots are designed in 1628.6 x 512 (exact 3.181:1 world aspect of scaled mtr-hanging-sign.glb)
+       and compressed by scale(0.62875, 1) into 1024x512 atlas tiles so every circle & glyph renders 1:1 in 3D! -->
+
+  <!-- Slot 0 (0,0): Platform 2 Central (<- [train] ② 中環 Central) -->
+  <g transform="translate(0,0) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <use href="#mtr-arrow" transform="translate(154,256) rotate(180)"/>
+    <use href="#mtr-train" transform="translate(418,252)"/>
+    <circle cx="696" cy="256" r="102" fill="#e2231a"/>
+    <text x="696" y="256" class="num" font-size="146">2</text>
+    <text x="868" y="232" class="zh" font-size="172" letter-spacing="10">中環</text>
+    <text x="876" y="388" class="en" font-size="88">Central</text>
   </g>
 
-  <!-- Slot 1 (1024,0): Platform 4 Whampoa (Kwun Tong Green #00a651) -->
-  <g transform="translate(1024,0)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <text x="438" y="232" class="zh" font-size="138" letter-spacing="6" text-anchor="end">黃埔</text>
-    <text x="436" y="376" class="en" font-size="64" text-anchor="end">Whampoa</text>
-    <circle cx="552" cy="256" r="80" fill="#00a651" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
-    <text x="552" y="256" class="num" font-size="110">4</text>
-    <use href="#mtr-train" transform="translate(736,252)"/>
-    <use href="#mtr-arrow" transform="translate(908,256)"/>
+  <!-- Slot 1 (1024,0): Platform 4 Whampoa (黃埔 Whampoa ④ [train] ->) -->
+  <g transform="translate(1024,0) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="760" y="232" class="zh" font-size="172" letter-spacing="10" text-anchor="end">黃埔</text>
+    <text x="754" y="388" class="en" font-size="84" text-anchor="end">Whampoa</text>
+    <circle cx="932" cy="256" r="102" fill="#00a651"/>
+    <text x="932" y="256" class="num" font-size="146">4</text>
+    <use href="#mtr-train" transform="translate(1210,252)"/>
+    <use href="#mtr-arrow" transform="translate(1474,256)"/>
   </g>
 
-  <!-- Slot 2 (0,512): Platform 1 Tsuen Wan (Tsuen Wan Red #e2231a) -->
-  <g transform="translate(0,512)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <use href="#mtr-arrow" transform="translate(112,256) rotate(180)"/>
-    <use href="#mtr-train" transform="translate(278,252)"/>
-    <circle cx="456" cy="256" r="78" fill="#e2231a" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
-    <text x="456" y="256" class="num" font-size="106">1</text>
-    <text x="566" y="232" class="zh" font-size="128" letter-spacing="4">荃灣</text>
-    <text x="570" y="376" class="en" font-size="58">Tsuen Wan</text>
+  <!-- Slot 2 (0,512): Platform 1 Tsuen Wan (<- [train] ① 荃灣 Tsuen Wan) -->
+  <g transform="translate(0,512) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <use href="#mtr-arrow" transform="translate(150,256) rotate(180)"/>
+    <use href="#mtr-train" transform="translate(408,252)"/>
+    <circle cx="676" cy="256" r="102" fill="#e2231a"/>
+    <text x="676" y="256" class="num" font-size="146">1</text>
+    <text x="844" y="232" class="zh" font-size="168" letter-spacing="8">荃灣</text>
+    <text x="850" y="388" class="en" font-size="80">Tsuen Wan</text>
   </g>
 
-  <!-- Slot 3 (1024,512): Platform 3 Tiu Keng Leng (Kwun Tong Green #00a651) -->
-  <g transform="translate(1024,512)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <text x="454" y="232" class="zh" font-size="106" letter-spacing="2" text-anchor="end">調景嶺</text>
-    <text x="452" y="374" class="en" font-size="50" text-anchor="end">Tiu Keng Leng</text>
-    <circle cx="560" cy="256" r="78" fill="#00a651" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
-    <text x="560" y="256" class="num" font-size="106">3</text>
-    <use href="#mtr-train" transform="translate(736,252)"/>
-    <use href="#mtr-arrow" transform="translate(908,256)"/>
+  <!-- Slot 3 (1024,512): Platform 3 Tiu Keng Leng (調景嶺 Tiu Keng Leng ③ [train] ->) -->
+  <g transform="translate(1024,512) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="774" y="232" class="zh" font-size="152" letter-spacing="4" text-anchor="end">調景嶺</text>
+    <text x="770" y="388" class="en" font-size="72" text-anchor="end">Tiu Keng Leng</text>
+    <circle cx="942" cy="256" r="102" fill="#00a651"/>
+    <text x="942" y="256" class="num" font-size="146">3</text>
+    <use href="#mtr-train" transform="translate(1214,252)"/>
+    <use href="#mtr-arrow" transform="translate(1476,256)"/>
   </g>
 
   <!-- Slot 4 (0,1024): Concourse & Iconic HK Green EXIT Square -->
-  <g transform="translate(0,1024)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <use href="#mtr-stairs" transform="translate(130,262) scale(1.32)"/>
-    <text x="240" y="228" class="zh" font-size="112">往大堂</text>
-    <text x="244" y="372" class="en" font-size="56">Concourse</text>
-    <rect x="668" y="36" width="320" height="440" rx="4" fill="#00a651"/>
-    <text x="828" y="246" class="zh" font-size="172" text-anchor="middle">出</text>
-    <text x="828" y="402" class="en" font-size="72" text-anchor="middle" font-weight="700" letter-spacing="3">EXIT</text>
+  <g transform="translate(0,1024) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <use href="#mtr-stairs" transform="translate(186,262) scale(1.26)"/>
+    <text x="356" y="232" class="zh" font-size="152">往大堂</text>
+    <text x="362" y="382" class="en" font-size="78">Concourse</text>
+    <rect x="1186" y="46" width="388" height="420" rx="14" fill="#009e54"/>
+    <text x="1380" y="264" class="zh" font-size="198" text-anchor="middle">出</text>
+    <text x="1380" y="408" class="en" font-size="84" text-anchor="middle" font-weight="700" letter-spacing="4">EXIT</text>
   </g>
 
   <!-- Slot 5 (1024,1024): Authentic MTR Green 出 EXIT + Slate Letter Badges A B C D E -->
-  <g transform="translate(1024,1024)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <!-- Authentic MTR Green 出 EXIT Square -->
-    <rect x="44" y="64" width="218" height="384" rx="10" fill="#009e49"/>
-    <text x="153" y="256" class="zh" font-size="144" fill="#ffffff" text-anchor="middle">出</text>
-    <text x="153" y="388" class="en" font-weight="700" font-size="60" fill="#ffffff" text-anchor="middle" letter-spacing="3">EXIT</text>
-    <!-- Authentic MTR Slate-Steel Exit Letter Badges (A-E) -->
-    <g transform="translate(292,108)">
-      <rect x="0" y="0" width="102" height="296" rx="10" fill="#586d84"/>
-      <text x="51" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">A</text>
-      <rect x="10" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
-      <text x="51" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">A1-A2</text>
+  <g transform="translate(1024,1024) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="52" y="56" width="336" height="400" rx="14" fill="#009e49"/>
+    <text x="220" y="262" class="zh" font-size="182" fill="#ffffff" text-anchor="middle">出</text>
+    <text x="220" y="398" class="en" font-weight="700" font-size="74" fill="#ffffff" text-anchor="middle" letter-spacing="4">EXIT</text>
+    <g transform="translate(432,102)">
+      <rect x="0" y="0" width="174" height="308" rx="14" fill="#586d84"/>
+      <text x="87" y="178" class="en" font-weight="700" font-size="136" fill="#ffffff" text-anchor="middle">A</text>
+      <rect x="14" y="226" width="146" height="56" rx="8" fill="#1a2430"/>
+      <text x="87" y="264" class="en" font-weight="700" font-size="30" fill="#e6eff8" text-anchor="middle">A1-A2</text>
 
-      <rect x="116" y="0" width="102" height="296" rx="10" fill="#586d84"/>
-      <text x="167" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">B</text>
-      <rect x="126" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
-      <text x="167" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">B1-B4</text>
+      <rect x="196" y="0" width="174" height="308" rx="14" fill="#586d84"/>
+      <text x="283" y="178" class="en" font-weight="700" font-size="136" fill="#ffffff" text-anchor="middle">B</text>
+      <rect x="210" y="226" width="146" height="56" rx="8" fill="#1a2430"/>
+      <text x="283" y="264" class="en" font-weight="700" font-size="30" fill="#e6eff8" text-anchor="middle">B1-B4</text>
 
-      <rect x="232" y="0" width="102" height="296" rx="10" fill="#586d84"/>
-      <text x="283" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">C</text>
-      <rect x="242" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
-      <text x="283" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">C1-C4</text>
+      <rect x="392" y="0" width="174" height="308" rx="14" fill="#586d84"/>
+      <text x="479" y="178" class="en" font-weight="700" font-size="136" fill="#ffffff" text-anchor="middle">C</text>
+      <rect x="406" y="226" width="146" height="56" rx="8" fill="#1a2430"/>
+      <text x="479" y="264" class="en" font-weight="700" font-size="30" fill="#e6eff8" text-anchor="middle">C1-C4</text>
 
-      <rect x="348" y="0" width="102" height="296" rx="10" fill="#586d84"/>
-      <text x="399" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">D</text>
-      <rect x="358" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
-      <text x="399" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">D1-D3</text>
+      <rect x="588" y="0" width="174" height="308" rx="14" fill="#586d84"/>
+      <text x="675" y="178" class="en" font-weight="700" font-size="136" fill="#ffffff" text-anchor="middle">D</text>
+      <rect x="602" y="226" width="146" height="56" rx="8" fill="#1a2430"/>
+      <text x="675" y="264" class="en" font-weight="700" font-size="30" fill="#e6eff8" text-anchor="middle">D1-D3</text>
 
-      <rect x="464" y="0" width="102" height="296" rx="10" fill="#586d84"/>
-      <text x="515" y="170" class="en" font-weight="700" font-size="108" fill="#ffffff" text-anchor="middle">E</text>
-      <rect x="474" y="220" width="82" height="52" rx="6" fill="#1a2430"/>
-      <text x="515" y="254" class="en" font-weight="700" font-size="22" fill="#e6eff8" text-anchor="middle">E1-E2</text>
+      <rect x="784" y="0" width="174" height="308" rx="14" fill="#586d84"/>
+      <text x="871" y="178" class="en" font-weight="700" font-size="136" fill="#ffffff" text-anchor="middle">E</text>
+      <rect x="798" y="226" width="146" height="56" rx="8" fill="#1a2430"/>
+      <text x="871" y="264" class="en" font-weight="700" font-size="30" fill="#e6eff8" text-anchor="middle">E1-E2</text>
     </g>
-    <use href="#mtr-arrow" transform="translate(932,256) scale(0.86)"/>
+    <use href="#mtr-arrow" transform="translate(1506,256) scale(0.95)"/>
   </g>
 
   <!-- Slot 6 (0,1536): Dual Line Platforms Overhead Sign (往月台 Platforms) -->
-  <g transform="translate(0,1536)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <!-- Crisp Top Header Strip: 往月台 Platforms -->
-    <rect x="20" y="20" width="984" height="84" fill="#101820" fill-opacity="0.72"/>
-    <line x1="20" y1="104" x2="1004" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
-    <text x="56" y="78" class="zh" font-size="46" letter-spacing="4">往月台</text>
-    <text x="232" y="76" class="en" font-size="38" fill="#c6d8ea">Platforms</text>
-
-    <use href="#mtr-arrow" transform="translate(106,304) rotate(-90) scale(0.88)"/>
-    <use href="#mtr-train" transform="translate(248,300) scale(0.90)"/>
-    <!-- Crisp horizontal divider between Red Line & Green Line interchange rows -->
-    <line x1="336" y1="304" x2="964" y2="304" stroke="#ffffff" stroke-opacity="0.24" stroke-width="3"/>
-    <circle cx="394" cy="204" r="54" fill="#e2231a" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5"/>
-    <text x="394" y="204" class="num" font-size="74">2</text>
-    <text x="476" y="228" class="zh" font-size="74">中環</text>
-    <text x="646" y="226" class="en" font-size="54">Central</text>
-    <circle cx="394" cy="404" r="54" fill="#00a651" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5"/>
-    <text x="394" y="404" class="num" font-size="74">4</text>
-    <text x="476" y="428" class="zh" font-size="74">黃埔</text>
-    <text x="646" y="426" class="en" font-size="52">Whampoa</text>
+  <g transform="translate(0,1536) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="0" y="0" width="1630" height="92" fill="#0f161e" fill-opacity="0.82"/>
+    <line x1="0" y1="92" x2="1630" y2="92" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+    <text x="68" y="68" class="zh" font-size="56" letter-spacing="6">往月台</text>
+    <text x="312" y="66" class="en" font-size="46" fill="#c6d8ea">Platforms</text>
+    <use href="#mtr-arrow" transform="translate(160,302) rotate(-90) scale(0.92)"/>
+    <use href="#mtr-train" transform="translate(384,300) scale(0.92)"/>
+    <line x1="528" y1="302" x2="1548" y2="302" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+    <circle cx="628" cy="198" r="64" fill="#e2231a"/>
+    <text x="628" y="198" class="num" font-size="90">2</text>
+    <text x="748" y="226" class="zh" font-size="92">中環</text>
+    <text x="996" y="224" class="en" font-size="66">Central</text>
+    <circle cx="628" cy="404" r="64" fill="#00a651"/>
+    <text x="628" y="404" class="num" font-size="90">4</text>
+    <text x="748" y="432" class="zh" font-size="92">黃埔</text>
+    <text x="996" y="430" class="en" font-size="64">Whampoa</text>
   </g>
 
   <!-- Slot 7 (1024,1536): Liminal Backrooms Dark-Sector Sign -->
-  <g transform="translate(1024,1536)">
-    <rect width="1024" height="512" fill="url(#liminalBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#b82c26" stroke-width="6"/>
-    <use href="#mtr-emblem" transform="translate(946,66) scale(1.25)"/>
-    <circle cx="154" cy="256" r="76" fill="#c41e1a"/>
-    <text x="154" y="256" class="num" font-size="102">?</text>
-    <text x="272" y="228" class="zh" font-size="104" fill="#f7e2e2">尾班車已開出</text>
-    <text x="276" y="372" class="en" font-size="48" fill="#dfb4b4" letter-spacing="1.5">LAST TRAIN DEPARTED</text>
+  <g transform="translate(1024,1536) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#liminalBg)"/>
+    <use href="#mtr-emblem" transform="translate(1524,68) scale(1.2)"/>
+    <circle cx="220" cy="256" r="98" fill="#c41e1a"/>
+    <text x="220" y="256" class="num" font-size="136">?</text>
+    <text x="394" y="230" class="zh" font-size="140" fill="#f7e2e2">尾班車已開出</text>
+    <text x="400" y="378" class="en" font-size="64" fill="#dfb4b4" letter-spacing="2">LAST TRAIN DEPARTED</text>
   </g>
 </svg>

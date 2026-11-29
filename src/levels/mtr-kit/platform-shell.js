@@ -215,7 +215,7 @@ function addSoffitReturnGrilleTrough(parts, gx, troughW, beamY, zMin, zMax, ceil
         parts.plenum.push(createSubdividedPlane(rx, beamY + 0.048, rz, rw, rl, false, 1));
         for (let i = 0; i < 4; i++) {
             const bx = r.xMin + ((i + 0.5) / 4) * rw;
-            parts.pewterBeam.push(new THREE.BoxGeometry(0.012, 0.022, rl).translate(bx, beamY + 0.018, rz));
+            parts.baffleDark.push(new THREE.BoxGeometry(0.012, 0.022, rl).translate(bx, beamY + 0.018, rz));
         }
     }
 }
@@ -232,7 +232,7 @@ function addPlatformSoffitBeam(parts, sx, width, floorY, zMin, zMax, ceilOpening
         const rl = r.zMax - r.zMin;
         if (rw < 0.15 || rl < 0.2) continue;
 
-        parts.soffitPlain.push(
+        parts.baffleDark.push(
             new THREE.BoxGeometry(0.036, beamH, rl).translate(r.xMin, beamY + beamH / 2, rz),
             new THREE.BoxGeometry(0.036, beamH, rl).translate(r.xMax, beamY + beamH / 2, rz),
         );
@@ -249,7 +249,7 @@ function addPlatformSoffitBeam(parts, sx, width, floorY, zMin, zMax, ceilOpening
     addSoffitBeamFixtures(parts, sx, beamY, zMin, zMax, ceilOpenings, lit);
 }
 
-// 3-face-only extruded ceiling baffle fin with per-vertex slot AO (bright white bottom -Y, shadowed vertical +Z/-Z walls tapering into dark plenum)
+// 3-face-only extruded ceiling baffle fin with per-vertex slot AO (warm champagne bottom -Y, softly shadowed vertical +Z/-Z walls)
 function createBaffleFinGeometry(w, h, d, cx, yBottom, cz) {
     const hw = w / 2;
     const hd = d / 2;
@@ -271,13 +271,13 @@ function createBaffleFinGeometry(w, h, d, cx, yBottom, cz) {
         0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1,
     ]);
     const colors = new Float32Array([
-        // Bright crisp off-white bottom face
+        // Warm architectural champagne-aluminium bottom face
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        // Recessed vertical fin walls tapering into cool shadow toward dark plenum
-        0.62, 0.63, 0.65, 0.62, 0.63, 0.65, 0.22, 0.23, 0.25,
-        0.62, 0.63, 0.65, 0.22, 0.23, 0.25, 0.22, 0.23, 0.25,
-        0.62, 0.63, 0.65, 0.62, 0.63, 0.65, 0.22, 0.23, 0.25,
-        0.62, 0.63, 0.65, 0.22, 0.23, 0.25, 0.22, 0.23, 0.25,
+        // Softly shadowed vertical slat walls tapering gently into recessed acoustic reveal
+        0.72, 0.71, 0.69, 0.72, 0.71, 0.69, 0.34, 0.33, 0.32,
+        0.72, 0.71, 0.69, 0.34, 0.33, 0.32, 0.34, 0.33, 0.32,
+        0.72, 0.71, 0.69, 0.72, 0.71, 0.69, 0.34, 0.33, 0.32,
+        0.72, 0.71, 0.69, 0.34, 0.33, 0.32, 0.34, 0.33, 0.32,
     ]);
     const uvs = new Float32Array(36);
     const geom = new THREE.BufferGeometry();
@@ -288,11 +288,11 @@ function createBaffleFinGeometry(w, h, d, cx, yBottom, cz) {
     return geom;
 }
 
-// Authentic Mong Kok DEEP 3D extruded off-white transverse aluminium ceiling baffle fins (ref_mok_2024_1.jpg & ref_mok_2024_2.jpg)
+// Authentic Mong Kok fine closely-spaced warm-champagne linear aluminium ceiling slats (p_10, p_15, p_33, p_35, p_37)
 function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenings, barZList) {
-    const finDepth = 0.105;
-    const pitch = 0.25;
-    const gapZ = 0.14;
+    const finDepth = 0.068;
+    const pitch = 0.2;
+    const gapZ = 0.048;
     const barHalfZ = 0.14;
     const rects = splitRectAroundOpenings(xMin, xMax, zMin, zMax, ceilOpenings);
 
@@ -302,8 +302,8 @@ function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenin
         if (sx < 0.12 || sz < 0.12) continue;
         const mx = (r.xMin + r.xMax) / 2;
         const mz = (r.zMin + r.zMax) / 2;
-        // Dark matte acoustic plenum backing clearly visible between deep white extruded baffle fins
-        parts.plenum.push(createSubdividedPlane(mx, yFace + finDepth + 0.02, mz, sx, sz, false, 2));
+        // Dark matte acoustic plenum backing softly visible through slim 48 mm slat reveals
+        parts.plenum.push(createSubdividedPlane(mx, yFace + finDepth + 0.018, mz, sx, sz, false, 2));
 
         const barGaps = barZList.map((bz) => [bz - barHalfZ, bz + barHalfZ]);
         const zSpans = splitInterval1D(r.zMin, r.zMax, barGaps);
@@ -311,7 +311,7 @@ function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenin
             const spanLen = s1 - s0;
             if (spanLen < 0.12) continue;
             const count = Math.max(1, Math.round(spanLen / pitch));
-            const finZ = Math.max(0.05, (spanLen - (count + 1) * gapZ) / count);
+            const finZ = Math.max(0.055, (spanLen - (count + 1) * gapZ) / count);
             const step = (spanLen - gapZ) / count;
             for (let i = 0; i < count; i++) {
                 const pz = s0 + gapZ + finZ / 2 + i * step;
@@ -428,7 +428,7 @@ export function addPlatformTransverseCeiling(ctx, floorY, zMin, zMax, ceilOpenin
         const coveDiffuser = new THREE.BoxGeometry(0.38, 0.024, zLen)
             .rotateZ(-side * 0.52)
             .translate(side * 6.56, floorY + 2.9, zMid);
-        parts[lit ? 'lightPanel' : 'soffitPlain'].push(coveDiffuser);
+        parts[lit ? 'coveDiffuser' : 'soffitPlain'].push(coveDiffuser);
         parts.pewterBeam.push(
             new THREE.BoxGeometry(0.036, 0.032, zLen).translate(side * 6.4, floorY + SOFFIT_BOTTOM + 0.01, zMid),
             new THREE.BoxGeometry(0.032, 0.028, zLen).translate(side * 6.72, floorY + 2.75, zMid),
@@ -488,7 +488,7 @@ export function addPsdEndPiers(parts, cz, floorY, zMin, zMax, lit, station) {
             parts[lineMat].push(new THREE.BoxGeometry(0.166, 0.052, PSD_END_PIER_LEN).translate(px - side * 0.004, floorY + 2.11, pz));
             parts.psdGlass.push(createVerticalQuad(px - side * 0.02, floorY + 1.115, pz, PSD_END_PIER_LEN - 0.16, 1.87, facing));
             const cove = new THREE.BoxGeometry(0.17, 0.28, PSD_END_PIER_LEN).translate(px, floorY + 2.86, pz);
-            parts[lit ? 'lightPanel' : 'soffitPlain'].push(cove);
+            parts[lit ? 'coveDiffuser' : 'soffitPlain'].push(cove);
         }
         // Car 1-1 / 8-5 headwall end bay: flush crimson control column + cab yellow stripe + framed glass 45° chamfered corner (p_42)
         if (headwallEndSign !== 0) {
@@ -570,12 +570,12 @@ export function addTrackTunnels(parts, floorY, cx, cz, _lit, levelIdx) {
 
 function addHeadwallFlushFireCabinet(parts, x, floorY, faceZ, endSign, inwardFacing) {
     const zSign = -endSign;
-    parts.brushedStainless.push(new THREE.BoxGeometry(0.94, 1.38, 0.055).translate(x, floorY + 0.84, faceZ + zSign * 0.01));
-    parts.steel.push(
-        new THREE.BoxGeometry(1, 0.04, 0.072).translate(x, floorY + 1.55, faceZ + zSign * 0.014),
-        new THREE.BoxGeometry(1, 0.04, 0.072).translate(x, floorY + 0.13, faceZ + zSign * 0.014),
-        new THREE.BoxGeometry(0.04, 1.44, 0.072).translate(x - 0.48, floorY + 0.84, faceZ + zSign * 0.014),
-        new THREE.BoxGeometry(0.04, 1.44, 0.072).translate(x + 0.48, floorY + 0.84, faceZ + zSign * 0.014),
+    parts.plinth.push(new THREE.BoxGeometry(0.94, 1.38, 0.055).translate(x, floorY + 0.84, faceZ + zSign * 0.01));
+    parts.baffleDark.push(
+        new THREE.BoxGeometry(1, 0.032, 0.068).translate(x, floorY + 1.545, faceZ + zSign * 0.012),
+        new THREE.BoxGeometry(1, 0.032, 0.068).translate(x, floorY + 0.135, faceZ + zSign * 0.012),
+        new THREE.BoxGeometry(0.032, 1.43, 0.068).translate(x - 0.48, floorY + 0.84, faceZ + zSign * 0.012),
+        new THREE.BoxGeometry(0.032, 1.43, 0.068).translate(x + 0.48, floorY + 0.84, faceZ + zSign * 0.012),
     );
     parts.platformHdSigns.push(
         createVerticalQuad(x, floorY + 0.84, faceZ + zSign * 0.044, 0.9, 1.34, inwardFacing, [0.375, 0.625, 0.4375, 0.71875]),
@@ -623,13 +623,13 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
         createVerticalQuad(endSign < 0 ? -0.48 : 0.48, floorY + 1.56, faceZ - endSign * 0.038, 0.4, 0.2, inwardFacing, [0.75, 0.75, 1, 0.875]),
     );
 
-    // Centered North Headwall directional sign pair directly in front of double doors (p_26, hd_15)
+    // Centered North Headwall directional sign pair neatly clear between the two red pillars (p_26, hd_15)
     const signs = resources.models.hangingSigns || [];
     if (endSign < 0 && signs.length >= 4) {
         const westSign = isUpperL2 ? signs[2] : signs[0];
         const eastSign = isUpperL2 ? signs[3] : signs[1];
-        addClonedModel(group, westSign, -1.04, floorY + 2.58, -END_WALL_Z + 1.65, 0);
-        addClonedModel(group, eastSign, 1.04, floorY + 2.58, -END_WALL_Z + 1.65, 0);
+        addClonedModel(group, westSign, -0.88, floorY + 2.58, -END_WALL_Z + 1.65, 0);
+        addClonedModel(group, eastSign, 0.88, floorY + 2.58, -END_WALL_Z + 1.65, 0);
     }
 
     // Symmetrical flanks: diagonal yellow/black hazard alarm boxes, North flush Fire Cabinets (p_26), South twin B.T.M. plant doors (p_41b), outer Fire Cabinets & Train Captain CCTV hoods

@@ -202,25 +202,23 @@
   <!-- ================================================================ -->
 
   <!-- Slot 2: Hanging Sign — 升降機 [yellow lift] ↑ (hd_19, hd_21, hd_28!) -->
-  <g transform="translate(0,512)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <text x="64" y="246" class="zh" font-size="136" fill="#ffffff" letter-spacing="8">升降機</text>
-    <text x="72" y="376" class="en" font-size="88" fill="#eff4f8">Lift</text>
-    <!-- Iconic MTR yellow Lift + Wheelchair square badge -->
-    <rect x="540" y="88" width="236" height="336" rx="22" fill="url(#mtrYellow)"/>
-    <polygon points="630,114 646,138 614,138" fill="#181f27"/>
-    <polygon points="686,138 702,114 670,114" fill="#181f27"/>
-    <rect x="564" y="154" width="188" height="244" rx="14" fill="none" stroke="#181f27" stroke-width="14"/>
-    <circle cx="618" cy="212" r="18" fill="#181f27"/>
-    <rect x="598" y="236" width="40" height="84" rx="10" fill="#181f27"/>
-    <rect x="604" y="312" width="12" height="58" rx="5" fill="#181f27"/>
-    <rect x="622" y="312" width="12" height="58" rx="5" fill="#181f27"/>
-    <circle cx="694" cy="218" r="16" fill="#181f27"/>
-    <path d="M682 246 L682 308 L722 308 L732 354" fill="none" stroke="#181f27" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="684" cy="334" r="30" fill="none" stroke="#181f27" stroke-width="12"/>
-    <use href="#arrowUp" transform="translate(894,256)"/>
+  <g transform="translate(0,512) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="106" y="246" class="zh" font-size="172" fill="#ffffff" letter-spacing="10">升降機</text>
+    <text x="116" y="388" class="en" font-size="108" fill="#eff4f8">Lift</text>
+    <!-- Iconic MTR yellow Lift + Wheelchair square badge (1:1 aspect!) -->
+    <rect x="852" y="76" width="320" height="360" rx="24" fill="url(#mtrYellow)"/>
+    <polygon points="974,104 996,132 952,132" fill="#181f27"/>
+    <polygon points="1050,132 1072,104 1028,104" fill="#181f27"/>
+    <rect x="884" y="148" width="256" height="262" rx="16" fill="none" stroke="#181f27" stroke-width="16"/>
+    <circle cx="958" cy="212" r="22" fill="#181f27"/>
+    <rect x="934" y="240" width="48" height="90" rx="12" fill="#181f27"/>
+    <rect x="940" y="322" width="15" height="62" rx="6" fill="#181f27"/>
+    <rect x="962" y="322" width="15" height="62" rx="6" fill="#181f27"/>
+    <circle cx="1058" cy="218" r="20" fill="#181f27"/>
+    <path d="M1044 250 L1044 316 L1096 316 L1108 366" fill="none" stroke="#181f27" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1046" cy="346" r="34" fill="none" stroke="#181f27" stroke-width="14"/>
+    <use href="#arrowUp" transform="translate(1414,256) scale(1.22)"/>
   </g>
 
   <!-- Slot 3: Lift Floor Priority Queue Mat (ref_mongkok_lift.jpg bottom-right!) -->
@@ -260,71 +258,57 @@
   </g>
 
   <!-- ================================================================ -->
-  <!-- ROW 2 (y = 1024..1536): GLTF slots 4 & 5 (1080p Compact Inter-Level, NO yellow bar!) -->
+  <!-- ROW 2 (y = 1024..1536): GLTF slots 4 & 5 (3.18:1 frameless MTR!) -->
   <!-- ================================================================ -->
 
   <!-- Slot 4: L3 Hanging Sign — Tsuen Wan 荃灣 ① / Tiu Keng Leng 調景嶺 ③ | [train] | ↗ (EXACT hd_17!) -->
-  <g transform="translate(0,1024)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <!-- Row 1: Tsuen Wan 荃灣 ① -->
-    <text x="292" y="190" class="en" font-size="40" fill="#eef4f8" text-anchor="end">Tsuen Wan</text>
-    <text x="484" y="198" class="zh" font-size="68" fill="#ffffff" text-anchor="end">荃灣</text>
-    <circle cx="544" cy="172" r="44" fill="#e2231a"/>
-    <text x="544" y="172" class="num" font-size="62">1</text>
-    <!-- Row 2: Tiu Keng Leng 調景嶺 ③ -->
-    <text x="292" y="362" class="en" font-size="35" fill="#eef4f8" text-anchor="end">Tiu Keng Leng</text>
-    <text x="484" y="368" class="zh" font-size="58" fill="#ffffff" text-anchor="end">調景嶺</text>
-    <circle cx="544" cy="346" r="44" fill="#00a651"/>
-    <text x="544" y="346" class="num" font-size="62">3</text>
-    <!-- Train Pictogram + Diagonal Upper-Right Arrow ↗ -->
-    <use href="#trainIcon" transform="translate(702,256) scale(1.04)"/>
-    <use href="#arrowUp" transform="translate(894,256) rotate(45) scale(1.18)"/>
+  <g transform="translate(0,1024) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="530" y="184" class="en" font-size="60" fill="#eef4f8" text-anchor="end">Tsuen Wan</text>
+    <text x="822" y="192" class="zh" font-size="108" fill="#ffffff" text-anchor="end">荃灣</text>
+    <circle cx="928" cy="164" r="64" fill="#e2231a"/>
+    <text x="928" y="164" class="num" font-size="92">1</text>
+    <text x="530" y="366" class="en" font-size="56" fill="#eef4f8" text-anchor="end">Tiu Keng Leng</text>
+    <text x="822" y="374" class="zh" font-size="92" fill="#ffffff" text-anchor="end">調景嶺</text>
+    <circle cx="928" cy="348" r="64" fill="#00a651"/>
+    <text x="928" y="348" class="num" font-size="92">3</text>
+    <use href="#trainIcon" transform="translate(1176,256) scale(1.16)"/>
+    <use href="#arrowUp" transform="translate(1456,256) rotate(45) scale(1.25)"/>
   </g>
 
   <!-- Slot 5: L2 Hanging Sign — Central 中環 ② / Whampoa 黃埔 ④ | [train] | ↘ (EXACT p_10!) -->
-  <g transform="translate(1024,1024)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <!-- Row 1: Central 中環 ② -->
-    <text x="292" y="192" class="en" font-size="48" fill="#eef4f8" text-anchor="end">Central</text>
-    <text x="484" y="200" class="zh" font-size="74" fill="#ffffff" text-anchor="end">中環</text>
-    <circle cx="544" cy="172" r="44" fill="#e2231a"/>
-    <text x="544" y="172" class="num" font-size="62">2</text>
-    <!-- Row 2: Whampoa 黃埔 ④ -->
-    <text x="292" y="364" class="en" font-size="46" fill="#eef4f8" text-anchor="end">Whampoa</text>
-    <text x="484" y="370" class="zh" font-size="74" fill="#ffffff" text-anchor="end">黃埔</text>
-    <circle cx="544" cy="346" r="44" fill="#00a651"/>
-    <text x="544" y="346" class="num" font-size="62">4</text>
-    <!-- Train Pictogram + Diagonal Lower-Right Arrow ↘ -->
-    <use href="#trainIcon" transform="translate(702,256) scale(1.04)"/>
-    <use href="#arrowUp" transform="translate(894,256) rotate(135) scale(1.18)"/>
+  <g transform="translate(1024,1024) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="530" y="184" class="en" font-size="64" fill="#eef4f8" text-anchor="end">Central</text>
+    <text x="822" y="192" class="zh" font-size="108" fill="#ffffff" text-anchor="end">中環</text>
+    <circle cx="928" cy="164" r="64" fill="#e2231a"/>
+    <text x="928" y="164" class="num" font-size="92">2</text>
+    <text x="530" y="366" class="en" font-size="64" fill="#eef4f8" text-anchor="end">Whampoa</text>
+    <text x="822" y="374" class="zh" font-size="108" fill="#ffffff" text-anchor="end">黃埔</text>
+    <circle cx="928" cy="348" r="64" fill="#00a651"/>
+    <text x="928" y="348" class="num" font-size="92">4</text>
+    <use href="#trainIcon" transform="translate(1176,256) scale(1.16)"/>
+    <use href="#arrowUp" transform="translate(1456,256) rotate(135) scale(1.25)"/>
   </g>
 
   <!-- ================================================================ -->
-  <!-- ROW 3 (y = 1536..2048): GLTF slots 6 & 7 (1080p-exact Express!)  -->
+  <!-- ROW 3 (y = 1536..2048): GLTF slots 6 & 7 (3.18:1 frameless MTR!) -->
   <!-- ================================================================ -->
 
   <!-- Slot 6: Hanging Sign — 直上大堂 To concourse only [esc] [出 EXIT] (EXACT hd_27!) -->
-  <g transform="translate(0,1536)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <text x="56" y="236" class="zh" font-size="112" fill="#ffffff" letter-spacing="6">直上大堂</text>
-    <text x="60" y="346" class="en" font-size="52" fill="#dfe8f2">To concourse only</text>
-    <use href="#escIcon" transform="translate(656,258) scale(1.25)"/>
-    <use href="#exitBadge" transform="translate(874,256)"/>
+  <g transform="translate(0,1536) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="86" y="236" class="zh" font-size="152" fill="#ffffff" letter-spacing="8">直上大堂</text>
+    <text x="92" y="364" class="en" font-size="70" fill="#dfe8f2">To concourse only</text>
+    <use href="#escIcon" transform="translate(996,264) scale(1.62)"/>
+    <use href="#exitBadge" transform="translate(1378,256) scale(1.75)"/>
   </g>
 
   <!-- Slot 7: Hanging Sign — [出 EXIT] [escalator] [stairs] (EXACT hd_16 & hd_08!) -->
-  <g transform="translate(1024,1536)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <use href="#exitBadge" transform="translate(166,256)"/>
-    <use href="#escIcon" transform="translate(476,262) scale(1.45)"/>
-    <use href="#stairIcon" transform="translate(796,262) scale(1.45)"/>
+  <g transform="translate(1024,1536) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <use href="#exitBadge" transform="translate(262,256) scale(1.75)"/>
+    <use href="#escIcon" transform="translate(768,266) scale(1.82)"/>
+    <use href="#stairIcon" transform="translate(1284,266) scale(1.82)"/>
   </g>
 </svg>

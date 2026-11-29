@@ -255,94 +255,42 @@
   </g>
 
   <!-- ======================================================================== -->
-  <!-- TOP ROW SLOT 1 (512,0 -> 512x512): LIFT BACKLIT HEADER & LED INDICATOR   -->
-  <!-- Physical lintel 1.176m x 0.220m (5.345:1) -> virtual 2736x512 scaled X   -->
+  <!-- TOP ROW SLOT 1 (512,0 -> 512x512): LIFT BACKLIT TRANSOM & LED INDICATOR  -->
+  <!-- Physical MTR_LiftSign 0.524m x 0.376m (1.394:1) -> virtual 714x512       -->
   <!-- ======================================================================== -->
   <g transform="translate(512,0)" clip-path="url(#clipS)">
-    <g transform="scale(0.18713, 1)">
-      <rect width="2736" height="512" fill="url(#liftAnodized)"/>
-      <!-- Brushed aluminum perimeter frame -->
-      <rect x="14" y="14" width="2708" height="484" rx="16" fill="none" stroke="#c8d2dc" stroke-width="10"/>
-      <rect x="30" y="30" width="2676" height="452" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+    <g transform="scale(0.71708, 1)">
+      <rect width="714" height="512" fill="url(#liftAnodized)"/>
+      <rect x="8" y="8" width="698" height="496" rx="10" fill="none" stroke="#525b66" stroke-width="6"/>
 
-      <!-- Left: Luminous Yellow MTR Lift & Wheelchair Pictogram Box -->
-      <g transform="translate(64,58)">
-        <rect width="416" height="396" rx="22" fill="url(#liftYellow)"/>
-        <!-- Up / Down tiny lift arrows -->
-        <polygon points="168,36 196,68 140,68" fill="#12161c"/>
-        <polygon points="248,68 276,36 220,36" fill="#12161c"/>
-        <!-- Elevator Cabin Frame -->
-        <rect x="44" y="88" width="328" height="268" rx="18" fill="none" stroke="#12161c" stroke-width="15"/>
-        <!-- Wheelchair user -->
-        <g transform="translate(148,242) scale(1.82)" color="#12161c" fill="#12161c">
-          <use href="#wheelchair-icon"/>
-        </g>
-        <!-- Standing passenger -->
-        <circle cx="290" cy="156" r="22" fill="#12161c"/>
-        <rect x="266" y="188" width="48" height="72" rx="12" fill="#12161c"/>
-        <rect x="270" y="256" width="17" height="68" rx="6" fill="#12161c"/>
-        <rect x="293" y="256" width="17" height="68" rx="6" fill="#12161c"/>
+      <!-- Top Row: Yellow MTR Lift Icon + Crisp Bilingual 升降機 / Lift -->
+      <g transform="translate(36,36)">
+        <rect width="206" height="224" rx="16" fill="url(#liftYellow)"/>
+        <polygon points="82,20 98,40 66,40" fill="#12161c"/>
+        <polygon points="124,40 140,20 108,20" fill="#12161c"/>
+        <rect x="22" y="52" width="162" height="150" rx="10" fill="none" stroke="#12161c" stroke-width="11"/>
+        <circle cx="72" cy="96" r="14" fill="#12161c"/>
+        <rect x="56" y="114" width="32" height="54" rx="8" fill="#12161c"/>
+        <circle cx="136" cy="98" r="13" fill="#12161c"/>
+        <path d="M126 118 L126 158 L156 158 L164 186" fill="none" stroke="#12161c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="128" cy="172" r="22" fill="none" stroke="#12161c" stroke-width="9"/>
       </g>
 
-      <!-- MTR Roundel + Backlit Bilingual "升降機 LIFT" -->
-      <use href="#mtr-mini" transform="translate(594,154) scale(2.8)"/>
-      <text x="706" y="220" class="zh" font-weight="700" font-size="168" fill="#ffffff" letter-spacing="18">升降機</text>
-      <text x="1310" y="220" class="en" font-weight="800" font-size="146" fill="#e6f0fa" letter-spacing="8">LIFT</text>
+      <text x="276" y="148" class="zh" font-weight="700" font-size="112" fill="#ffffff" letter-spacing="8">升降機</text>
+      <text x="282" y="236" class="en" font-weight="700" font-size="82" fill="#e6eff8" letter-spacing="4">Lift</text>
 
-      <!-- Clean horizontal illuminated divider & destination route -->
-      <line x1="534" y1="274" x2="1812" y2="274" stroke="#ffffff" stroke-opacity="0.28" stroke-width="5"/>
-      <rect x="534" y="308" width="166" height="84" rx="14" fill="#f5c618"/>
-      <text x="617" y="368" class="en" font-weight="800" font-size="56" fill="#10151c" text-anchor="middle">L3→L1</text>
-      <text x="738" y="370" class="zh" font-weight="700" font-size="76" fill="#ffffff" letter-spacing="8">往大堂</text>
-      <text x="1032" y="370" class="en" font-weight="700" font-size="62" fill="#a8c2dc" letter-spacing="2">to Concourse</text>
-
-      <!-- Right: Recessed Dark Smoked-Acrylic Amber Dot-Matrix LED Indicator ("L3 ↑") -->
-      <g transform="translate(1874,54)">
-        <rect width="796" height="404" rx="22" fill="#07090c" stroke="#5b6775" stroke-width="9"/>
-        <rect x="14" y="14" width="768" height="376" rx="14" fill="url(#amberLedHalo)"/>
-        <!-- Subtle unlit LED matrix background grid -->
-        <g fill="#2b200c" fill-opacity="0.65">
-          <circle cx="72" cy="70" r="8"/><circle cx="108" cy="70" r="8"/><circle cx="144" cy="70" r="8"/><circle cx="180" cy="70" r="8"/><circle cx="216" cy="70" r="8"/>
-          <circle cx="72" cy="112" r="8"/><circle cx="108" cy="112" r="8"/><circle cx="144" cy="112" r="8"/><circle cx="180" cy="112" r="8"/><circle cx="216" cy="112" r="8"/>
-          <circle cx="72" cy="154" r="8"/><circle cx="108" cy="154" r="8"/><circle cx="144" cy="154" r="8"/><circle cx="180" cy="154" r="8"/><circle cx="216" cy="154" r="8"/>
-          <circle cx="72" cy="196" r="8"/><circle cx="108" cy="196" r="8"/><circle cx="144" cy="196" r="8"/><circle cx="180" cy="196" r="8"/><circle cx="216" cy="196" r="8"/>
-          <circle cx="72" cy="238" r="8"/><circle cx="108" cy="238" r="8"/><circle cx="144" cy="238" r="8"/><circle cx="180" cy="238" r="8"/><circle cx="216" cy="238" r="8"/>
-          <circle cx="72" cy="280" r="8"/><circle cx="108" cy="280" r="8"/><circle cx="144" cy="280" r="8"/><circle cx="180" cy="280" r="8"/><circle cx="216" cy="280" r="8"/>
-          <circle cx="72" cy="322" r="8"/><circle cx="108" cy="322" r="8"/><circle cx="144" cy="322" r="8"/><circle cx="180" cy="322" r="8"/><circle cx="216" cy="322" r="8"/>
-        </g>
-
-        <!-- Glowing Amber Dot-Matrix "L" -->
-        <g fill="#ffbb22" stroke="#ffe799" stroke-width="2">
-          <circle cx="88" cy="96" r="13"/><circle cx="88" cy="136" r="13"/><circle cx="88" cy="176" r="13"/>
-          <circle cx="88" cy="216" r="13"/><circle cx="88" cy="256" r="13"/><circle cx="88" cy="296" r="13"/>
-          <circle cx="128" cy="296" r="13"/><circle cx="168" cy="296" r="13"/><circle cx="208" cy="296" r="13"/>
-        </g>
-
-        <!-- Glowing Amber Dot-Matrix "3" -->
-        <g fill="#ffbb22" stroke="#ffe799" stroke-width="2">
-          <circle cx="298" cy="96" r="13"/><circle cx="338" cy="96" r="13"/><circle cx="378" cy="96" r="13"/>
-          <circle cx="418" cy="126" r="13"/><circle cx="418" cy="164" r="13"/>
-          <circle cx="338" cy="196" r="13"/><circle cx="378" cy="196" r="13"/>
-          <circle cx="418" cy="228" r="13"/><circle cx="418" cy="266" r="13"/>
-          <circle cx="298" cy="296" r="13"/><circle cx="338" cy="296" r="13"/><circle cx="378" cy="296" r="13"/>
-        </g>
-
-        <!-- Glowing Amber Dot-Matrix Up Arrow "↑" -->
-        <g fill="#ffbb22" stroke="#ffe799" stroke-width="2">
-          <circle cx="628" cy="84" r="14"/>
-          <circle cx="592" cy="120" r="14"/><circle cx="628" cy="120" r="14"/><circle cx="664" cy="120" r="14"/>
-          <circle cx="556" cy="156" r="14"/><circle cx="628" cy="156" r="14"/><circle cx="700" cy="156" r="14"/>
-          <circle cx="628" cy="196" r="14"/>
-          <circle cx="628" cy="236" r="14"/>
-          <circle cx="628" cy="276" r="14"/>
-          <circle cx="628" cy="316" r="14"/>
-        </g>
-        <!-- Crisp vertical divider inside LED window -->
-        <line x1="496" y1="54" x2="496" y2="350" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+      <!-- Bottom Row: Sleek Smoked-Acrylic Amber Dot-Matrix LED Floor Indicator (L1 / L2 / L3 ▲) -->
+      <g transform="translate(36,288)">
+        <rect width="642" height="186" rx="14" fill="#090c10" stroke="#424a54" stroke-width="6"/>
+        <rect x="8" y="8" width="626" height="170" rx="8" fill="url(#amberLedHalo)"/>
+        <text x="64" y="128" class="en" font-weight="700" font-size="108" fill="#ffba24" letter-spacing="6">L2</text>
+        <text x="242" y="114" class="zh" font-weight="700" font-size="56" fill="#d8e2ec">大堂·月台</text>
+        <text x="246" y="156" class="en" font-weight="600" font-size="30" fill="#9fb0c2">Concourse · Platforms</text>
+        <!-- Glowing Amber Up Arrow -->
+        <polygon points="576,42 616,94 590,94 590,146 562,146 562,94 536,94" fill="#ffba24"/>
       </g>
 
-      <!-- Subtle glass sheen across backlit fascia -->
-      <rect width="2736" height="512" fill="url(#enamelGloss)"/>
+      <rect width="714" height="512" fill="url(#enamelGloss)"/>
     </g>
   </g>
 

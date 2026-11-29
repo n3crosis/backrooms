@@ -525,22 +525,14 @@ export function addEscalatorStepsAndDecks(parts, link, dir, run, rise, slopeAngl
         new THREE.BoxGeometry(width - 0.36, 0.02, 0.11).translate(midX, toY + 0.012, zEnd + dir * 0.05),
     );
 
-    // 1080p-exact ribbed rubber landing mat (esc_central_west_l2_l1 uses sleek dark charcoal ribbed mat matching hd_03; others use Hold the Handrail stencil)
+    // 1080p-exact flush dark-charcoal ribbed landing plates on L2/L3 platform escalator mouths (p_01, p_09, p_16, p_27, hd_03)
     const matW = Math.min(1.42, width - 0.24);
-    const matDepth = link.cz === 2 ? 0.34 : 0.46;
-    const matOff = link.cz === 2 ? 0.96 : 1.06;
-    const isDownLink = link.id === 'esc_central_west_l2_l1';
-    const lowerRot = (dir > 0) === isDownLink ? 0 : Math.PI;
+    const matDepth = link.cz === 2 ? 0.36 : 0.44;
+    const matOff = link.cz === 2 ? 0.98 : 1.04;
     const upperRot = dir > 0 ? 0 : Math.PI;
-    if (isDownLink) {
-        parts.tactileCharcoal.push(
-            new THREE.BoxGeometry(width - 0.14, 0.008, 0.44).translate(midX, fromY + 0.004, zStart - dir * 1.06),
-        );
-    } else {
-        parts.platformHdSigns.push(
-            createFloorDecalQuad(midX, fromY + 0.007, zStart - dir * matOff, matW, matDepth, [0, 0.5, 0.25, 0.625], lowerRot),
-        );
-    }
+    parts.tactileCharcoal.push(
+        new THREE.BoxGeometry(width - 0.14, 0.008, matDepth).translate(midX, fromY + 0.004, zStart - dir * matOff),
+    );
     if (toY >= Y_L1 - 0.1) {
         parts.concourseFloorDecals.push(
             createFloorDecalQuad(midX, toY + 0.007, zEnd + dir * 1.12, matW, 0.56, [0, 0.5, 0.5, 1], upperRot),
@@ -550,8 +542,8 @@ export function addEscalatorStepsAndDecks(parts, link, dir, run, rise, slopeAngl
             new THREE.BoxGeometry(0.036, 0.004, 1.35).translate(midX + width / 2 - 0.04, toY + 0.003, zEnd + dir * 1.12),
         );
     } else {
-        parts.platformHdSigns.push(
-            createFloorDecalQuad(midX, toY + 0.007, zEnd + dir * matOff, matW, matDepth, [0, 0.5, 0.25, 0.625], upperRot),
+        parts.tactileCharcoal.push(
+            new THREE.BoxGeometry(width - 0.14, 0.008, matDepth).translate(midX, toY + 0.004, zEnd + dir * matOff),
         );
     }
 }
@@ -632,16 +624,18 @@ export function addExpressPassThroughParapet(parts, link, dir, halfRun) {
     addSolidParapetSegment(parts, rightX, passMidZ, passLen, Y_L2, true, 1, true);
     addSolidParapetSegment(parts, capX, zNose, capW, Y_L2, false, -dir, true);
 
-    // Subtle flush satin-pewter 6-screw access panel on front bullnose with thin metallic bevel (p_24b)
-    parts.pewterBeam.push(new THREE.BoxGeometry(0.54, 0.48, 0.012).translate(capX, Y_L2 + 0.52, zNose - dir * 0.095));
-    parts.steel.push(
-        new THREE.BoxGeometry(0.56, 0.012, 0.014).translate(capX, Y_L2 + 0.76, zNose - dir * 0.096),
-        new THREE.BoxGeometry(0.56, 0.012, 0.014).translate(capX, Y_L2 + 0.28, zNose - dir * 0.096),
+    // Subtle flush dark-bronze 6-screw access hatch inset on front bullnose parapet (p_24b)
+    parts.baffleDark.push(new THREE.BoxGeometry(0.42, 0.38, 0.014).translate(capX, Y_L2 + 0.48, zNose - dir * 0.094));
+    parts.plinth.push(
+        new THREE.BoxGeometry(0.45, 0.014, 0.018).translate(capX, Y_L2 + 0.675, zNose - dir * 0.095),
+        new THREE.BoxGeometry(0.45, 0.014, 0.018).translate(capX, Y_L2 + 0.285, zNose - dir * 0.095),
+        new THREE.BoxGeometry(0.014, 0.4, 0.018).translate(capX - 0.218, Y_L2 + 0.48, zNose - dir * 0.095),
+        new THREE.BoxGeometry(0.014, 0.4, 0.018).translate(capX + 0.218, Y_L2 + 0.48, zNose - dir * 0.095),
     );
-    for (const sx of [-0.23, 0.23]) {
-        for (const sy of [0.33, 0.52, 0.71]) {
+    for (const sx of [-0.17, 0.17]) {
+        for (const sy of [0.34, 0.48, 0.62]) {
             parts.steel.push(
-                new THREE.CylinderGeometry(0.007, 0.007, 0.016, 6).rotateX(Math.PI / 2).translate(capX + sx, Y_L2 + sy, zNose - dir * 0.098),
+                new THREE.CylinderGeometry(0.006, 0.006, 0.016, 6).rotateX(Math.PI / 2).translate(capX + sx, Y_L2 + sy, zNose - dir * 0.098),
             );
         }
     }

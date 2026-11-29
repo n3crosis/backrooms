@@ -393,10 +393,10 @@ function createMaterials() {
     const baffle = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xe2e1dc,
+                color: 0xcfc9bc,
                 roughness: 0.34,
-                metalness: 0.18,
-                envMapIntensity: 0.42,
+                metalness: 0.24,
+                envMapIntensity: 0.46,
             }),
             { soffitLift: true },
         ),
@@ -404,10 +404,10 @@ function createMaterials() {
     const baffleLit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xefeee9,
+                color: 0xdcd7cc,
                 roughness: 0.32,
-                metalness: 0.16,
-                envMapIntensity: 0.46,
+                metalness: 0.22,
+                envMapIntensity: 0.5,
                 vertexColors: true,
             }),
             { soffitLift: true },
@@ -416,29 +416,29 @@ function createMaterials() {
     const baffleDark = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x22252a,
-                roughness: 0.52,
-                metalness: 0.22,
-                envMapIntensity: 0.2,
+                color: 0x22201e,
+                roughness: 0.46,
+                metalness: 0.28,
+                envMapIntensity: 0.32,
             }),
         ),
     );
+    // Authentic Mong Kok dark bronze-charcoal longitudinal column-line ceiling soffit beams (p_19, p_20b, p_26, p_31, hd_27)
     const soffit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xdeddd8,
+                color: 0x2c2926,
                 map: loadPbrTex('soffit-panel.webp'),
                 roughness: 0.34,
-                metalness: 0.22,
-                envMapIntensity: 0.42,
+                metalness: 0.42,
+                envMapIntensity: 0.72,
             }),
-            { soffitLift: true },
         ),
     );
     const soffitPlain = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xdcdbd6,
+                color: 0xd8d5ce,
                 roughness: 0.34,
                 metalness: 0.2,
                 envMapIntensity: 0.4,
@@ -462,10 +462,10 @@ function createMaterials() {
     const steel = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xd8dfe8,
+                color: 0xd0d7e0,
                 roughness: 0.16,
                 metalness: 0.9,
-                envMapIntensity: 1.25,
+                envMapIntensity: 1.22,
             }),
         ),
     );
@@ -474,12 +474,10 @@ function createMaterials() {
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
                 map: brushedStainlessTex,
-                color: 0xd0d4da,
-                roughness: 0.17,
-                metalness: 0.78,
-                envMapIntensity: 1.38,
-                emissive: 0x1a1c20,
-                emissiveIntensity: 0.08,
+                color: 0xb6bcc4,
+                roughness: 0.2,
+                metalness: 0.84,
+                envMapIntensity: 1.32,
             }),
             { warmBounce: true, glossyEnamel: true },
         ),
@@ -497,10 +495,10 @@ function createMaterials() {
     const smoothConcreteGrey = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xc6c8c4,
-                roughness: 0.62,
+                color: 0x90928c,
+                roughness: 0.64,
                 metalness: 0.04,
-                envMapIntensity: 0.34,
+                envMapIntensity: 0.3,
             }),
             { warmBounce: true },
         ),
@@ -526,52 +524,52 @@ function createMaterials() {
                 map: liftDoorsTex,
                 emissive: 0xffffff,
                 emissiveMap: liftDoorsTex,
-                emissiveIntensity: 0.22,
-                roughness: 0.22,
-                metalness: 0.56,
-                envMapIntensity: 1.05,
+                emissiveIntensity: 0.05,
+                roughness: 0.18,
+                metalness: 0.62,
+                envMapIntensity: 1.12,
             }),
         ),
     );
-    // Brightened speckled architectural Hong Kong granite stair treads & risers + brushed silver-grey nosing lip
+    // Authentic dark charcoal speckled Hong Kong granite stair treads & risers (hd_14, hd_16)
     const stairTread = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xf8f7f2,
+                color: 0xe8e6e0,
                 map: loadPbrTex('stair-tread.webp'),
-                roughness: 0.5,
+                roughness: 0.54,
                 metalness: 0.04,
-                envMapIntensity: 0.3,
+                envMapIntensity: 0.28,
             }),
         ),
     );
     const stairGranite = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xd8d6ce,
-                roughness: 0.5,
+                color: 0x4e5156,
+                roughness: 0.56,
                 metalness: 0.04,
-                envMapIntensity: 0.28,
+                envMapIntensity: 0.24,
             }),
         ),
     );
     const stairNosingDark = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x8a8e94,
-                roughness: 0.36,
-                metalness: 0.42,
-                envMapIntensity: 0.46,
+                color: 0x3b3f46,
+                roughness: 0.38,
+                metalness: 0.52,
+                envMapIntensity: 0.44,
             }),
         ),
     );
     const whiteEnamel = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xf0efeb,
+                color: 0xe6e4de,
                 roughness: 0.24,
                 metalness: 0.04,
-                envMapIntensity: 0.48,
+                envMapIntensity: 0.46,
             }),
         ),
     );
@@ -585,26 +583,27 @@ function createMaterials() {
             }),
         ),
     );
-    // Warm-grey concrete stairwell tunnel soffit with bright indirect fluorescent bounce (hd_14)
+    // Warm-grey concrete stairwell tunnel soffit with soft indirect fluorescent bounce (hd_14)
     const stairCeiling = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x727678,
-                roughness: 0.5,
+                color: 0x5c6062,
+                roughness: 0.54,
                 metalness: 0.06,
-                envMapIntensity: 0.34,
-                emissive: 0x2c3032,
-                emissiveIntensity: 0.42,
+                envMapIntensity: 0.3,
+                emissive: 0x202326,
+                emissiveIntensity: 0.32,
             }),
         ),
     );
+    // Authentic dark gunmetal-charcoal ribbed OTIS/Schindler escalator steps (p_09, hd_03, hd_16)
     const escalatorStep = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x9aa0a8,
-                roughness: 0.28,
-                metalness: 0.72,
-                envMapIntensity: 0.78,
+                color: 0x444950,
+                roughness: 0.32,
+                metalness: 0.78,
+                envMapIntensity: 0.72,
             }),
         ),
     );
@@ -621,16 +620,16 @@ function createMaterials() {
     const escalatorGreenLed = new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false });
     const escalatorAmberLed = new THREE.MeshBasicMaterial({ color: 0xffa824, fog: false });
     const escalatorRedLed = new THREE.MeshBasicMaterial({ color: 0xff2824, fog: false });
-    // Authentic Mong Kok 3-level lift frosted sage-mint glass flank & L2 North 3-tier sea-green glass (p_20b, ref_mongkok_lift.jpg)
+    // Authentic Mong Kok glossy translucent deep jade/sea-green architectural frosted glass (p_19, p_20b, p_31)
     const liftFrostedMint = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x88ae9e,
-                roughness: 0.09,
-                metalness: 0.14,
-                envMapIntensity: 1.05,
-                emissive: 0x1b3329,
-                emissiveIntensity: 0.18,
+                color: 0x476f63,
+                roughness: 0.1,
+                metalness: 0.16,
+                envMapIntensity: 1.25,
+                emissive: 0x0c1c16,
+                emissiveIntensity: 0.12,
             }),
         ),
     );
@@ -654,15 +653,16 @@ function createMaterials() {
         }),
     );
 
-    // 6. Emissive luminaires, soft contact AO shadows & pure SVG-rasterized HK MTR signage decals
-    const lightPanel = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
+    // 6. Emissive luminaires, soft indirect cove diffuser, contact AO shadows & pure SVG-rasterized HK MTR signage decals
+    const lightPanel = new THREE.MeshBasicMaterial({ color: 0xfbf8f0, fog: false });
+    const coveDiffuser = new THREE.MeshBasicMaterial({ color: 0xded8cc, fog: false });
     const psdGlass = registerPbrMaterial(
         createPsdGlassMaterial({
-            color: 0x162028,
-            opacity: 0.1,
-            roughness: 0.025,
+            color: 0x121c24,
+            opacity: 0.07,
+            roughness: 0.02,
             clearcoat: 1,
-            envMapIntensity: 1.85,
+            envMapIntensity: 1.8,
         }),
     );
     psdGlass.userData.isPsdGlass = true;
@@ -1044,6 +1044,7 @@ function createMaterials() {
         tunnelConcrete,
         railSteel,
         lightPanel,
+        coveDiffuser,
         psdGlass,
         contactShadow,
         signMongKok,
@@ -1137,43 +1138,43 @@ const GLB_MATERIAL_TUNING = {
     MTR_BrushedStainlessRail: { color: 0xe2e7ee, metalness: 0.88, roughness: 0.16, envMapIntensity: 1.34 },
     MTR_SilverSculpt: { color: 0xeef3fa, metalness: 0.95, roughness: 0.08, envMapIntensity: 1.42 },
     MTR_SlatePlaque: {
-        color: 0x3c3833,
-        metalness: 0.24,
-        roughness: 0.5,
-        envMapIntensity: 0.52,
-        emissive: 0x161411,
-        emissiveIntensity: 0.24,
+        color: 0x201d1a,
+        metalness: 0.22,
+        roughness: 0.42,
+        envMapIntensity: 0.48,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
     },
     MTR_BrushedSteel: BRUSHED_STAINLESS_SPEC,
     MTR_Stainless: BRUSHED_STAINLESS_SPEC,
-    MTR_PSDFrame: { color: 0xc4cad2, metalness: 0.72, roughness: 0.24, envMapIntensity: 1.04 },
-    MTR_PSDAluminium: { color: 0xdce1e7, metalness: 0.68, roughness: 0.22, envMapIntensity: 1.06 },
+    MTR_PSDFrame: { color: 0xbcc2ca, metalness: 0.74, roughness: 0.24, envMapIntensity: 1.04 },
+    MTR_PSDAluminium: { color: 0xd0d5dc, metalness: 0.7, roughness: 0.22, envMapIntensity: 1.06 },
     MTR_GateSteel: BRUSHED_STAINLESS_SPEC,
     MTR_Steel: BRUSHED_STAINLESS_SPEC,
-    MTR_EscalatorStep: { color: 0x8e9399, metalness: 0.74, roughness: 0.3, envMapIntensity: 0.75 },
+    MTR_EscalatorStep: { color: 0x444950, metalness: 0.78, roughness: 0.32, envMapIntensity: 0.72 },
     MTR_DarkAlum: { color: 0x3b3f46, metalness: 0.72, roughness: 0.34, envMapIntensity: 0.68 },
     MTR_HandrailBlack: { color: 0x0b0c0e, metalness: 0.08, roughness: 0.14, envMapIntensity: 0.64 },
     MTR_SteelDark: { metalness: 0.88, roughness: 0.24, envMapIntensity: 0.78 },
     MTR_AnodizedBlack: { color: 0x15171b, metalness: 0.48, roughness: 0.34, envMapIntensity: 0.45 },
     MTR_BenchWhite: {
-        color: 0xf8f8f5,
+        color: 0xe4e0d8,
         metalness: 0.02,
-        roughness: 0.14,
-        envMapIntensity: 0.68,
-        emissive: 0x5c5b58,
-        emissiveIntensity: 0.42,
+        roughness: 0.22,
+        envMapIntensity: 0.62,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
     },
     MTR_BenchCushion: {
-        color: 0xc81a26,
+        color: 0x9c1622,
         metalness: 0.02,
-        roughness: 0.28,
-        envMapIntensity: 0.48,
-        emissive: 0x48080c,
-        emissiveIntensity: 0.45,
+        roughness: 0.36,
+        envMapIntensity: 0.44,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
     },
     MTR_BenchPlinth: { color: 0x14161a, metalness: 0.12, roughness: 0.44, envMapIntensity: 0.24 },
-    MTR_Crimson: { color: 0xc41a23, metalness: 0.04, roughness: 0.18, envMapIntensity: 0.5 },
-    MTR_FasciaWhite: { color: 0xeae8e2, metalness: 0.04, roughness: 0.24, envMapIntensity: 0.42 },
+    MTR_Crimson: { color: 0xb61822, metalness: 0.04, roughness: 0.18, envMapIntensity: 0.5 },
+    MTR_FasciaWhite: { color: 0xe2dfd8, metalness: 0.04, roughness: 0.24, envMapIntensity: 0.42 },
     MTR_Glass: CLEAR_GLASS_SPEC,
     MTR_BoothGlass: CLEAR_GLASS_SPEC,
     MTR_BalustradeGlass: CLEAR_GLASS_SPEC,
@@ -1234,30 +1235,37 @@ const GLB_MATERIAL_TUNING = {
     MTR_Granite: { color: 0x26292e, metalness: 0.12, roughness: 0.34, envMapIntensity: 0.42 },
     MTR_CCTVDome: { metalness: 0.18, roughness: 0.06, envMapIntensity: 0.82 },
     MTR_CoolerGrey: {
-        color: 0xeaeae6,
-        metalness: 0.06,
-        roughness: 0.32,
-        envMapIntensity: 0.52,
-        emissive: 0x4e4e4a,
-        emissiveIntensity: 0.34,
-    },
-    MTR_CoolerBody: {
-        color: 0xecece8,
-        metalness: 0.04,
+        color: 0xc8cac6,
+        metalness: 0.08,
         roughness: 0.34,
         envMapIntensity: 0.52,
-        emissive: 0x52524e,
-        emissiveIntensity: 0.36,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
     },
-    MTR_CoolerTank: {
-        color: 0xd6d8dc,
+    MTR_CoolerBody: {
+        color: 0xcaccc8,
         metalness: 0.06,
         roughness: 0.36,
-        envMapIntensity: 0.48,
-        emissive: 0x444648,
-        emissiveIntensity: 0.34,
+        envMapIntensity: 0.52,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
     },
-    MTR_CoolerLouver: { color: 0x6a7078, metalness: 0.24, roughness: 0.36, envMapIntensity: 0.56, emissive: 0x1c1e22, emissiveIntensity: 0.24 },
+    MTR_CoolerTank: {
+        color: 0xb6b8bc,
+        metalness: 0.08,
+        roughness: 0.38,
+        envMapIntensity: 0.48,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
+    },
+    MTR_CoolerLouver: {
+        color: 0x52575e,
+        metalness: 0.28,
+        roughness: 0.38,
+        envMapIntensity: 0.52,
+        emissive: 0x000000,
+        emissiveIntensity: 0,
+    },
     MTR_CoolerPanel: { color: 0x1a1e24, metalness: 0.14, roughness: 0.32, envMapIntensity: 0.36 },
     MTR_CoolerCyanLED: { color: 0x2a769e, metalness: 0, roughness: 0.24, envMapIntensity: 0.3, emissive: 0x185c80, emissiveIntensity: 0.38 },
     MTR_CoolerDotBlue: { color: 0x2a88cc, metalness: 0, roughness: 0.22, envMapIntensity: 0.3, emissive: 0x1a68a4, emissiveIntensity: 0.38 },
@@ -1557,7 +1565,7 @@ function prepareConcourseInfoLcd(source, concourseSignsL1GltfTex) {
 }
 
 const SHARED_EMISSIVE_MATS = {
-    MTR_CoveLight: new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 1.12, 1.06), fog: false }),
+    MTR_CoveLight: new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true, fog: false }),
     MTR_LEDGreen: new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false }),
     MTR_GreenLED: new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false }),
     MTR_LEDRed: new THREE.MeshBasicMaterial({ color: 0xff2b20, fog: false }),
@@ -1567,6 +1575,33 @@ const SHARED_EMISSIVE_MATS = {
     MTR_DoorCloseLED: new THREE.MeshBasicMaterial({ color: 0xd84c14, fog: false }),
     MTR_ClockHand: new THREE.MeshBasicMaterial({ color: 0xf6f6f2 }),
 };
+
+function applyCoveLightGradient(mesh) {
+    const geom = mesh.geometry.clone();
+    const pos = geom.attributes.position;
+    if (!pos) return;
+    const colors = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+        const t = THREE.MathUtils.clamp((pos.getY(i) - 2.686) / 0.308, 0, 1);
+        const falloff = Math.pow(t, 0.85);
+        colors[i * 3] = THREE.MathUtils.lerp(0.95, 0.56, falloff);
+        colors[i * 3 + 1] = THREE.MathUtils.lerp(0.92, 0.54, falloff);
+        colors[i * 3 + 2] = THREE.MathUtils.lerp(0.86, 0.5, falloff);
+    }
+    geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    mesh.geometry = geom;
+}
+
+function scaleRawTemplateGeometry(root, sx, sy, sz) {
+    if (!root) return;
+    root.traverse((child) => {
+        if (!child.isMesh || !child.geometry?.attributes?.position) return;
+        child.geometry = child.geometry.clone();
+        child.geometry.scale(sx, sy, sz);
+        child.geometry.computeBoundingBox();
+        child.geometry.computeBoundingSphere();
+    });
+}
 
 function prepareAvmMachine(source, ticketKioskTex) {
     if (!source) return null;
@@ -1669,6 +1704,7 @@ function preparePsdVariant(source, headerTex, psdGlass, decalMat) {
                 break;
             }
             case 'MTR_CoveLight': {
+                applyCoveLightGradient(child);
                 child.material = SHARED_EMISSIVE_MATS.MTR_CoveLight;
                 break;
             }
@@ -2244,6 +2280,10 @@ async function loadAllAssets() {
         cctvAisleRaw,
     ] = await Promise.all(modelFiles.map((file) => loadOptionalGltf(file)));
 
+    // Calibrate hanging sign width to authentic 3.18:1 HK MTR lightbox (1.126m x 0.354m) and air cooler to compact 0.84x (p_20b, p_31)
+    scaleRawTemplateGeometry(hangingSignRaw, 0.78, 1, 1);
+    scaleRawTemplateGeometry(airCoolerRaw, 0.84, 0.84, 0.84);
+
     const {
         wayfindingTex,
         wayfindingSouthTex,
@@ -2359,15 +2399,23 @@ async function loadAllAssets() {
         trashBin: prepareSimpleModel(trashBinRaw, 1.06),
         trashBinStainless: (() => {
             if (!trashBinRaw) return null;
-            const clone = prepareSimpleModel(trashBinRaw, 1.06).clone();
+            const clone = trashBinRaw.clone();
+            scaleRawTemplateGeometry(clone, 0.86, 0.88, 0.86);
+            const satinSteel = registerPbrMaterial(
+                new THREE.MeshStandardMaterial({
+                    color: 0x7b8189,
+                    roughness: 0.24,
+                    metalness: 0.86,
+                    envMapIntensity: 1.15,
+                }),
+            );
             clone.traverse((child) => {
-                if (!child.isMesh || !child.material) return;
-                const name = (child.name || child.material.name || '').toLowerCase();
-                if (name.includes('white') || name.includes('body') || (child.material.color && child.material.color.r > 0.72)) {
-                    child.material = materials.brushedStainless;
+                if (child.isMesh && child.material?.name === 'MTR_Steel') {
+                    child.material = satinSteel;
                 }
             });
-            return clone;
+            enhanceGlbMaterials(clone);
+            return stampPropLighting(clone, 1.04);
         })(),
         recyclingBin: prepareSimpleModel(recyclingBinRaw, 1.08),
         starburstRelief: prepareSimpleModel(starburstRaw, 1.04),

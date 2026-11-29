@@ -490,24 +490,24 @@ function buildTerrazzoSet() {
   mCtx.fillStyle = '#000000';
   mCtx.fillRect(0, 0, size, size);
 
-  // Authentic Mong Kok bright warm cream-champagne precast terrazzo slabs (#d9b98d to #e4c59b, ~+12% luminance)
-  const slabBases = ['#ddbd92', '#d9b98d', '#e1c196', '#e4c59b'];
+  // Authentic Mong Kok rich warm golden-amber precast terrazzo slabs (p_16, p_33, p_35, p_36)
+  const slabBases = ['#cca474', '#c69e6e', '#d1aa7a', '#d5ae7f'];
 
-  // Refined finely-ground Hong Kong MTR aggregate marble chip palette (bright cream-champagne calibrated)
+  // Refined finely-ground Hong Kong MTR aggregate marble chip palette (warm honey-amber calibrated)
   const weightedPalette = [
-    // ~37% Crisp warm ivory marble / quartz (#f3e7d2 family)
-    '#f3e7d2', '#f7ecda', '#ede0c9', '#f5e9d5', '#f9efe0', '#efe2cc',
-    '#f2e6d1', '#e9dcc5', '#f6ebd8', '#eee1cb', '#f1e5cf',
-    // ~33% Warm honey ochre limestone (#c39f72 family)
-    '#c39f72', '#cca87b', '#ba9669', '#d4b083', '#c7a376',
-    '#bf9b6e', '#d0ac7f', '#b59164', '#caa679', '#c19d70',
-    // ~17% Crisp charcoal / grey-quartz mineral flecks (#686056 family — crisp flecks only)
-    '#686056', '#776f64', '#5e564d', '#847b6f', '#70685d',
-    // ~13% Subtle warm burnt sienna specks (#ae805e family — muted & authentic, never orange)
-    '#ae805e', '#b98b68', '#a27555', '#b48664',
+    // ~37% Crisp warm ivory marble / quartz (#eadac0 family)
+    '#eadac0', '#efe0c8', '#e3d2b6', '#ecddc4', '#f2e4ce', '#e6d5ba',
+    '#e8d8be', '#dfd0b4', '#eee0c7', '#e5d4b9', '#e7d7bd',
+    // ~33% Warm honey ochre limestone (#b1895a family)
+    '#b1895a', '#ba9263', '#a88052', '#c29a6b', '#b58d5e',
+    '#ad8556', '#be9667', '#a37b4e', '#b89061', '#af8758',
+    // ~17% Crisp charcoal / grey-quartz mineral flecks (#5a5248 family)
+    '#5a5248', '#696056', '#504940', '#756c60', '#625a50',
+    // ~13% Subtle warm burnt sienna specks (#9e704f family)
+    '#9e704f', '#aa7b59', '#926546', '#a47554',
   ];
   // Light/medium subset (excludes darkest flecks for Pass 1 larger chips)
-  const largeChipPalette = weightedPalette.filter((hex) => hex !== '#686056' && hex !== '#5e564d');
+  const largeChipPalette = weightedPalette.filter((hex) => hex !== '#5a5248' && hex !== '#504940');
 
   const drawChip = (cx, cy, r, sides, color, rot, markPolish) => {
     const pts = [];
@@ -1072,19 +1072,19 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
   ctx.fillRect(0, yMatEnd + 1.5, w, 1.4);
 
   // ---- ZONE 4 (0.68-1.30m, y=405..774): Warm Golden-Ochre Mong Kok Terrazzo Tiles ----
-  // Exact match to buildTerrazzoSet() cream-champagne/golden-ochre precast terrazzo + 600mm grout seams
+  // Exact match to buildTerrazzoSet() rich warm golden-amber precast terrazzo + 600mm grout seams
   const terrazzoH = yTerrazzoEnd - yMatEnd;
   const tRand = seededRandom(197942);
-  const slabBases = ['#ddbd92', '#d9b98d', '#e1c196', '#e4c59b'];
+  const slabBases = ['#cca474', '#c69e6e', '#d1aa7a', '#d5ae7f'];
   const weightedPalette = [
-    '#f3e7d2', '#f7ecda', '#ede0c9', '#f5e9d5', '#f9efe0', '#efe2cc',
-    '#f2e6d1', '#e9dcc5', '#f6ebd8', '#eee1cb', '#f1e5cf',
-    '#c39f72', '#cca87b', '#ba9669', '#d4b083', '#c7a376',
-    '#bf9b6e', '#d0ac7f', '#b59164', '#caa679', '#c19d70',
-    '#686056', '#776f64', '#5e564d', '#847b6f', '#70685d',
-    '#ae805e', '#b98b68', '#a27555', '#b48664',
+    '#eadac0', '#efe0c8', '#e3d2b6', '#ecddc4', '#f2e4ce', '#e6d5ba',
+    '#e8d8be', '#dfd0b4', '#eee0c7', '#e5d4b9', '#e7d7bd',
+    '#b1895a', '#ba9263', '#a88052', '#c29a6b', '#b58d5e',
+    '#ad8556', '#be9667', '#a37b4e', '#b89061', '#af8758',
+    '#5a5248', '#696056', '#504940', '#756c60', '#625a50',
+    '#9e704f', '#aa7b59', '#926546', '#a47554',
   ];
-  const largeChipPalette = weightedPalette.filter((hex) => hex !== '#686056' && hex !== '#5e564d');
+  const largeChipPalette = weightedPalette.filter((hex) => hex !== '#5a5248' && hex !== '#504940');
   const drawTerrazzoChip = (cx, cy, rx, ry, sides, color, rot) => {
     ctx.beginPath();
     for (let s = 0; s < sides; s++) {
@@ -1564,7 +1564,7 @@ function buildSoffitPanelTexture() {
   return c;
 }
 
-// 8. Bright Light-Grey Speckled HK Granite Stair Tread (#c8c6be) + Authentic Narrow 28 mm Brushed Silver Nosing & 2 Subtle Carborundum Ribs
+// 8. Authentic Dark Charcoal Speckled HK Granite Stair Tread (#4d5056) + High-Contrast Safety-Yellow Carborundum Anti-Slip Nosing (hd_14, hd_16)
 function buildStairTreadTexture() {
   const w = 512;
   const h = 512;
@@ -1572,69 +1572,63 @@ function buildStairTreadTexture() {
   const ctx = c.getContext('2d');
   const rand = seededRandom(9193);
 
-  // Authentic bright light-grey speckled Hong Kong granite step tread (#c8c6be) covering 91.5% of tread depth
-  drawHongKongGranite(ctx, 0, 44, w, h - 44, 9192, '#c8c6be');
+  // Authentic dark speckled charcoal Hong Kong granite step tread (#4d5056) covering 89% of tread depth
+  drawHongKongGranite(ctx, 0, 56, w, h - 56, 9192, '#4d5056');
 
-  // Crisp fine crystalline quartz & subtle biotite salt-and-pepper grain for bright HK granite
-  for (let i = 0; i < 2600; i++) {
-    const q = 232 + Math.floor(rand() * 22);
-    ctx.fillStyle = `rgba(${q},${q - 1},${q - 5},${0.28 + rand() * 0.28})`;
+  // Crisp fine crystalline quartz & deep biotite salt-and-pepper grain for dark HK granite
+  for (let i = 0; i < 2800; i++) {
+    const q = 148 + Math.floor(rand() * 54);
+    ctx.fillStyle = `rgba(${q},${q - 1},${q - 4},${0.22 + rand() * 0.26})`;
     const sw = 0.9 + rand() * 1.4;
     const sh = 0.8 + rand() * 1.2;
-    ctx.fillRect(rand() * w, 44 + rand() * (h - 44), sw, sh);
+    ctx.fillRect(rand() * w, 56 + rand() * (h - 56), sw, sh);
   }
-  for (let i = 0; i < 1800; i++) {
-    const b = 82 + Math.floor(rand() * 44);
-    ctx.fillStyle = `rgba(${b},${b - 1},${b - 4},${0.26 + rand() * 0.26})`;
-    const s = 0.75 + rand() * 1.2;
-    ctx.fillRect(rand() * w, 44 + rand() * (h - 44), s, s * (0.75 + rand() * 0.45));
+  for (let i = 0; i < 2200; i++) {
+    const b = 26 + Math.floor(rand() * 34);
+    ctx.fillStyle = `rgba(${b},${b},${b + 2},${0.32 + rand() * 0.30})`;
+    const s = 0.75 + rand() * 1.25;
+    ctx.fillRect(rand() * w, 56 + rand() * (h - 56), s, s * (0.75 + rand() * 0.45));
   }
 
   // Subtle step-edge foot-traffic polish sheen near front of granite tread
-  const wear = ctx.createLinearGradient(0, 44, 0, 180);
-  wear.addColorStop(0, 'rgba(246, 244, 238, 0.18)');
-  wear.addColorStop(1, 'rgba(246, 244, 238, 0)');
+  const wear = ctx.createLinearGradient(0, 56, 0, 195);
+  wear.addColorStop(0, 'rgba(216, 218, 224, 0.14)');
+  wear.addColorStop(1, 'rgba(216, 218, 224, 0)');
   ctx.fillStyle = wear;
-  ctx.fillRect(0, 44, w, 136);
+  ctx.fillRect(0, 56, w, 140);
 
-  // Subtle rear riser contact shadow
-  const backShadow = ctx.createLinearGradient(0, h - 24, 0, h);
-  backShadow.addColorStop(0, 'rgba(56, 56, 52, 0)');
-  backShadow.addColorStop(1, 'rgba(56, 56, 52, 0.12)');
+  // Rear riser contact shadow
+  const backShadow = ctx.createLinearGradient(0, h - 32, 0, h);
+  backShadow.addColorStop(0, 'rgba(18, 20, 24, 0)');
+  backShadow.addColorStop(1, 'rgba(18, 20, 24, 0.32)');
   ctx.fillStyle = backShadow;
-  ctx.fillRect(0, h - 24, w, 24);
+  ctx.fillRect(0, h - 32, w, 32);
 
-  // Authentic narrow 28 mm brushed silver-aluminium front nosing carrier strip (y = 0..44 = 8.5% of tread)
-  const carrierGrad = ctx.createLinearGradient(0, 0, 0, 44);
-  carrierGrad.addColorStop(0, '#cfd3d8');
-  carrierGrad.addColorStop(0.5, '#bcc0c6');
-  carrierGrad.addColorStop(1, '#adb1b8');
+  // High-contrast safety-yellow HK MTR anti-slip nosing strip (y = 0..56 = ~11% of tread, exact hd_14 & hd_16!)
+  const carrierGrad = ctx.createLinearGradient(0, 0, 0, 56);
+  carrierGrad.addColorStop(0, '#f3cd2c');
+  carrierGrad.addColorStop(0.55, '#e2b718');
+  carrierGrad.addColorStop(1, '#c89e10');
   ctx.fillStyle = carrierGrad;
-  ctx.fillRect(0, 0, w, 44);
+  ctx.fillRect(0, 0, w, 56);
 
-  // Front chamfered brushed silver-aluminium nosing lip catchlight
-  ctx.fillStyle = '#e6e9ee';
-  ctx.fillRect(0, 0, w, 3);
+  // Front chamfered nosing edge catchlight
+  ctx.fillStyle = '#fff08c';
+  ctx.fillRect(0, 0, w, 3.5);
 
-  // 2 subtle inlaid medium-charcoal carborundum anti-slip grip ribs (#565a60)
-  for (const ry of [10, 25]) {
-    ctx.fillStyle = 'rgba(242, 245, 250, 0.48)';
+  // 2 subtle dark-charcoal carborundum anti-slip grip grooves recessed inside the yellow nosing
+  for (const ry of [13, 32]) {
+    ctx.fillStyle = 'rgba(255, 244, 168, 0.36)';
     ctx.fillRect(0, ry - 2, w, 1.5);
-    ctx.fillStyle = '#565a60';
-    ctx.fillRect(0, ry, w, 7.5);
-    ctx.fillStyle = 'rgba(175, 180, 188, 0.24)';
-    for (let gx = 4; gx < w; gx += 6) {
-      ctx.fillRect(gx, ry + 2 + (gx % 3) * 1.4, 1.6, 1.4);
-    }
-    ctx.fillStyle = 'rgba(42, 45, 50, 0.42)';
-    ctx.fillRect(0, ry + 7.5, w, 1.5);
+    ctx.fillStyle = '#363228';
+    ctx.fillRect(0, ry, w, 6.5);
+    ctx.fillStyle = 'rgba(24, 22, 18, 0.45)';
+    ctx.fillRect(0, ry + 6.5, w, 1.5);
   }
 
-  // Crisp silver rear retaining flange separating anti-slip nosing from speckled granite
-  ctx.fillStyle = '#d4d8de';
-  ctx.fillRect(0, 40, w, 3);
-  ctx.fillStyle = 'rgba(68, 68, 64, 0.28)';
-  ctx.fillRect(0, 43, w, 1.5);
+  // Crisp dark metallic rear retaining lip separating yellow nosing from dark granite
+  ctx.fillStyle = '#2d3138';
+  ctx.fillRect(0, 52, w, 4);
 
   return c;
 }
@@ -1884,36 +1878,36 @@ function buildLiftDoorsTexture() {
       ctx.fillRect(ix, iy, 12 + rand() * 38, 1);
     }
 
-    // 5. Translucent architectural safety-glass tint + soft lower translucent privacy mist + crisp diagonal reflection sweep
-    ctx.fillStyle = 'rgba(176, 204, 200, 0.14)';
+    // 5. Authentic smoked architectural safety-glass tint + crisp diagonal platform reflection sweep (p_19, p_31!)
+    ctx.fillStyle = 'rgba(12, 22, 26, 0.56)';
     ctx.fillRect(gx, gyTop, gw, gh);
 
-    // Soft translucent lower mist below waist stripes so cabin floor & handrail subtly show through
-    const mistGrad = ctx.createLinearGradient(0, 840, 0, gyBot);
-    mistGrad.addColorStop(0, 'rgba(196, 214, 210, 0.24)');
-    mistGrad.addColorStop(0.5, 'rgba(182, 202, 198, 0.34)');
-    mistGrad.addColorStop(1, 'rgba(164, 184, 180, 0.42)');
+    // Subtle deeper smoke vignette near lower floor & cabin corners for authentic KONE through-car glass depth
+    const mistGrad = ctx.createLinearGradient(0, 820, 0, gyBot);
+    mistGrad.addColorStop(0, 'rgba(10, 18, 22, 0.12)');
+    mistGrad.addColorStop(0.55, 'rgba(12, 22, 26, 0.28)');
+    mistGrad.addColorStop(1, 'rgba(8, 14, 18, 0.44)');
     ctx.fillStyle = mistGrad;
-    ctx.fillRect(gx, 840, gw, gyBot - 840);
+    ctx.fillRect(gx, 820, gw, gyBot - 820);
 
     // Crisp diagonal glass specular reflection streak catching overhead platform tubes
     const specGrad = ctx.createLinearGradient(gx, gyTop, gx + gw, gyTop + gh * 0.78);
-    specGrad.addColorStop(0, 'rgba(255,255,255,0.04)');
-    specGrad.addColorStop(0.32, 'rgba(244,250,252,0.22)');
-    specGrad.addColorStop(0.41, 'rgba(255,255,255,0.03)');
-    specGrad.addColorStop(0.68, 'rgba(232,246,248,0.12)');
-    specGrad.addColorStop(1, 'rgba(255,255,255,0.02)');
+    specGrad.addColorStop(0, 'rgba(255,255,255,0.06)');
+    specGrad.addColorStop(0.28, 'rgba(232,246,248,0.28)');
+    specGrad.addColorStop(0.36, 'rgba(255,255,255,0.04)');
+    specGrad.addColorStop(0.66, 'rgba(220,238,242,0.16)');
+    specGrad.addColorStop(1, 'rgba(255,255,255,0.03)');
     ctx.fillStyle = specGrad;
     ctx.fillRect(gx, gyTop, gw, gh);
 
     // 6. THREE thin crisp horizontal crimson safety stripes across lower-mid vision glass (aligned with 1.02/1.09/1.16m flank stripes, p_19 & p_31!)
     for (const sy of [705, 755, 805]) {
-      ctx.fillStyle = 'rgba(40, 8, 12, 0.28)';
+      ctx.fillStyle = 'rgba(24, 4, 8, 0.42)';
       ctx.fillRect(gx, sy + 11, gw, 2.5);
-      ctx.fillStyle = '#c21c28';
+      ctx.fillStyle = '#b41824';
       ctx.fillRect(gx, sy, gw, 11.5);
-      ctx.fillStyle = 'rgba(255, 208, 212, 0.34)';
-      ctx.fillRect(gx, sy, gw, 2.2);
+      ctx.fillStyle = 'rgba(255, 198, 204, 0.28)';
+      ctx.fillRect(gx, sy, gw, 2.0);
     }
 
     // Inner glass edge subtle refraction highlight
@@ -2081,34 +2075,34 @@ function buildBrushedStainlessSet() {
 globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(boardingMatSvg) {
   const redMosaic = buildMosaicSet({
     seed: 1014,
-    baseRgb: [196, 26, 35], // Luminous vibrant cherry-crimson vitreous glass tiles (±6% kiln variation)
-    varRgb: [11, 3.2, 3.5],
-    accentRange: 5.5,
-    warmShiftAmp: 2.2,
-    groutRgb: [68, 14, 18], // Deep crimson-burgundy recessed grout (#440e12)
-    recessShadowRgba: 'rgba(42, 8, 11, 0.52)',
-    roughTileMin: 0.16,
-    roughTileMax: 0.22,
-    roughGrout: 0.78,
-    shimmer: 0.11,
-    domeDepth: 0.26,
-    normalStrength: 2.35,
+    baseRgb: [176, 20, 28], // Deep lustrous cherry-crimson vitreous glass tiles (p_19, p_32c, p_44)
+    varRgb: [12, 3.2, 3.5],
+    accentRange: 7.0,
+    warmShiftAmp: 2.4,
+    groutRgb: [54, 10, 14], // Deep crimson-burgundy recessed grout (#360a0e)
+    recessShadowRgba: 'rgba(32, 6, 9, 0.58)',
+    roughTileMin: 0.11,
+    roughTileMax: 0.17,
+    roughGrout: 0.80,
+    shimmer: 0.12,
+    domeDepth: 0.28,
+    normalStrength: 2.45,
     isGlass: true,
   });
   const greyMosaic = buildMosaicSet({
     seed: 2026,
-    baseRgb: [162, 165, 168], // True cool neutral architectural silver-grey ceramic mosaic (u_049 / u_093 / u_104)
-    varRgb: [5.0, 5.0, 5.2],
-    accentRange: 2.5,
-    warmShiftAmp: 0.7,
-    groutRgb: [108, 112, 118], // Crisp cool slate-grey recessed grout (#6c7076)
-    recessShadowRgba: 'rgba(64, 68, 74, 0.30)',
-    roughTileMin: 0.16,
-    roughTileMax: 0.22,
-    roughGrout: 0.78,
-    shimmer: 0.08,
-    domeDepth: 0.22,
-    normalStrength: 2.15,
+    baseRgb: [130, 128, 118], // Authentic Mong Kok warm olive-pewter / stone-khaki 22mm mosaic (p_05, p_17, p_24b, p_35, p_41b)
+    varRgb: [7.5, 7.2, 6.5],
+    accentRange: 6.5,
+    warmShiftAmp: 2.2,
+    groutRgb: [70, 68, 60], // Crisp warm dark recessed mortar grout (#46443c)
+    recessShadowRgba: 'rgba(38, 36, 30, 0.42)',
+    roughTileMin: 0.14,
+    roughTileMax: 0.20,
+    roughGrout: 0.80,
+    shimmer: 0.09,
+    domeDepth: 0.24,
+    normalStrength: 2.35,
     isGlass: false,
   });
   const concourseEnamel = buildConcourseEnamelSet();

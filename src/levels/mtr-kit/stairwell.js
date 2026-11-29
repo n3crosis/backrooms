@@ -184,18 +184,13 @@ export function addStairFlightSteps(parts, { xMin, xMax, zStart, fromY, run, ris
         }
         tread.translate(midX, yTop + 0.002, zCenter);
         parts.stairTread.push(tread);
-        parts.stairNosingDark.push(
-            new THREE.BoxGeometry(width - 0.04, 0.008, 0.032).translate(midX, yTop + 0.004, zFront + dir * 0.016),
+        parts.stairYellow.push(
+            new THREE.BoxGeometry(width - 0.04, 0.009, yellowSet.has(s) ? 0.046 : 0.032).translate(midX, yTop + 0.005, zFront + dir * 0.018),
         );
         if (centerYellowLine) {
             parts.stairYellow.push(
                 new THREE.BoxGeometry(0.06, 0.006, stepD + 0.012).translate(midX, yTop + 0.006, zCenter),
                 new THREE.BoxGeometry(0.06, stepH + 0.004, 0.007).translate(midX, yTop - stepH / 2, zFront - dir * 0.01),
-            );
-        }
-        if (yellowSet.has(s)) {
-            parts.stairYellow.push(
-                new THREE.BoxGeometry(width - 0.04, 0.01, 0.042).translate(midX, yTop + 0.006, zFront + dir * 0.022),
             );
         }
     }
@@ -440,6 +435,25 @@ export function buildOpenStairwellLink(ctx, link) {
         addUpperOpeningBalustrade(parts, xMin, xMax, zStart, zEnd, toY, pairedSide);
     }
     addStairwellLinkHandrails(parts, xMin, xMax, zStart, zEnd, fromY, toY, dir, slopeAngle, slopeLen, false, 0.08);
+    // Authentic center tubular brushed-stainless dividing handrail with stanchions on L3 Car 1 open granite stair (p_27, hd_16)
+    const centerRotX = Math.PI / 2 - dir * slopeAngle;
+    const midY = (fromY + toY) / 2;
+    const midZ = (zStart + zEnd) / 2;
+    parts.steel.push(
+        new THREE.CylinderGeometry(0.022, 0.022, slopeLen + 0.12, 10).rotateX(centerRotX).translate(midX, midY + 0.88, midZ),
+        new THREE.CylinderGeometry(0.016, 0.016, slopeLen + 0.04, 8).rotateX(centerRotX).translate(midX, midY + 0.46, midZ),
+        new THREE.SphereGeometry(0.024, 8, 6).translate(midX, fromY + 0.88, zStart),
+        new THREE.SphereGeometry(0.024, 8, 6).translate(midX, toY + 0.88, zEnd),
+    );
+    for (let p = 0; p <= 4; p++) {
+        const t = p / 4;
+        const sy = fromY + t * rise;
+        const sz = zStart + dir * t * run;
+        parts.steel.push(
+            new THREE.CylinderGeometry(0.019, 0.019, 0.88, 8).translate(midX, sy + 0.44, sz),
+            new THREE.CylinderGeometry(0.042, 0.042, 0.014, 8).translate(midX, sy + 0.007, sz),
+        );
+    }
     addOpenStairSignsAndRailings(group, parts, resources, link, midX, dir);
     addContactShadow(parts, midX, zStart - dir * 0.4, width, 1, 0.24, fromY);
     addContactShadow(parts, midX, zEnd + dir * 0.4, width, 1, 0.24, toY);

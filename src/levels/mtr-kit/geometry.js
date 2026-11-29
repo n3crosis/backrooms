@@ -106,6 +106,7 @@ export function createMtrParts() {
         tunnelYellow: [],
         railSteel: [],
         lightPanel: [],
+        coveDiffuser: [],
         psdGlass: [],
         contactShadow: [],
         signMongKok: [],
@@ -943,6 +944,7 @@ function flushDetailMeshes(group, parts, materials, lit) {
     addStampedPart(group, parts.tunnelYellow, materials.stairYellow, lit ? 0.55 : 0.1);
     addStampedPart(group, parts.railSteel, materials.railSteel, lit ? 0.58 : 0.12, undefined, lit ? 0.1 : 0.04);
     addStampedPart(group, parts.lightPanel, materials.lightPanel, 1);
+    addStampedPart(group, parts.coveDiffuser, materials.coveDiffuser || materials.lightPanel, 1);
     const pierGlass = addStampedPart(group, parts.psdGlass, materials.psdGlass, lit ? 0.96 : 0.14);
     if (pierGlass) pierGlass.renderOrder = 2;
     const shadows = addStampedPart(group, parts.contactShadow, materials.contactShadow, 1);

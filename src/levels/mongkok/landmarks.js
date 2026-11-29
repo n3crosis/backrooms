@@ -145,12 +145,13 @@ export function addPlatformZoneStructuralPiers(parts, cz, floorY, isUpperL2) {
     if (isUpperL2 && (cz === -3 || cz === -2)) {
         addNorthMidExpressFramingWalls(parts, cz);
     }
-    // Zone 3 L2 Central Express landing twin massive bullnose grey-mosaic pillars (hd_03, P02!)
+    // Zone 3 L2 Central Express landing twin massive bullnose grey-mosaic pillars & chrome guardrail (hd_03, p_01, P02!)
     if (cz === 0 && isUpperL2) {
         addGreyMosaicPierWithPlinth(parts, -2.42, 2.35, floorY, 1, 1);
         addGreyMosaicPierWithPlinth(parts, 2.42, 2.35, floorY, 1, 1);
         // Subtle brushed-stainless trim post kissing the right balustrade of esc_central_west_l2_l1 (hd_03)
         parts.brushedStainless.push(new THREE.BoxGeometry(0.08, 1.24, 0.1).translate(-1.89, floorY + 0.62, 1.82));
+        addTwoBarTubularGuardrail(parts, -1.9, 2.42, 3.55, floorY);
     }
     // Zone 3B Exit C2 L2 massive bullnose grey-mosaic framing piers + 2-bar crowd guardrail (p_16)
     if (cz === 1 && isUpperL2) {
@@ -186,9 +187,9 @@ export function addLikeWaterShaftLandmarks(ctx) {
         addPillarWithPlinth(parts, side * 2.38, 1.88, Y_L1, 0.62, 0.62, CONCOURSE_CEILING_OFFSET);
     }
     if (resources.models.starburstRelief) {
-        // Wide ~2:1 liquid-chrome starburst plaque on dark-bronze slate framed by crisp ~25-30 cm grey-mosaic margin on all 4 sides (hd_01)
-        const art = addClonedModel(group, resources.models.starburstRelief, 0, (fasciaBottomY + fasciaTopY) / 2, fasciaZ - 0.14, Math.PI, true);
-        if (art) art.scale.set(1.16, 0.84, 1);
+        // Bold ~2:1 liquid-chrome starburst plaque centered with balanced olive-pewter grey-mosaic margins (hd_01)
+        const art = addClonedModel(group, resources.models.starburstRelief, 0, (fasciaBottomY + fasciaTopY) / 2 - 0.08, fasciaZ - 0.14, Math.PI, true);
+        if (art) art.scale.set(1.22, 0.86, 1.15);
     }
 
     // 2. Sealed recessed dark-bronze slatted underside soffit tucked BEHIND fasciaZ with 2 rows x 3 bright recessed light bars (hd_01!)
@@ -215,16 +216,16 @@ export function addLikeWaterShaftLandmarks(ctx) {
         }
     }
 
-    // 3. Stepped eye-level silver-framed portrait lightboxes on BOTH descending shaft walls + deep L2->L3 Express chute wall (hd_01 & hd_03!)
+    // 3. Stepped eye-level silver-framed portrait lightboxes cleanly spaced down BOTH shaft walls + deep L2->L3 Express chute wall (hd_01 & hd_03!)
     const upperWallStops = [
-        [-5.1, 9.24, 0],
-        [-3.4, 8.34, 1],
-        [-1.7, 7.44, 2],
-        [0, 6.54, 3],
+        [-4.2, 8.45, 0],
+        [-2.7, 7.58, 1],
+        [-1.2, 6.72, 2],
+        [0.3, 5.95, 3],
     ];
     for (const [pz, py, idx] of upperWallStops) {
-        addEscalatorSilverLightbox(parts, -1.835, py, pz, 0.74, 1.04, '+x', ESCALATOR_POSTER_UVS[idx]);
-        addEscalatorSilverLightbox(parts, 1.835, py, pz, 0.74, 1.04, '-x', ESCALATOR_POSTER_UVS[(idx + 2) % 4]);
+        addEscalatorSilverLightbox(parts, -1.835, py, pz, 0.54, 0.78, '+x', ESCALATOR_POSTER_UVS[idx]);
+        addEscalatorSilverLightbox(parts, 1.835, py, pz, 0.54, 0.78, '-x', ESCALATOR_POSTER_UVS[(idx + 2) % 4]);
     }
     // Deep Express chute descending wall lightboxes visible on left of P01 (hd_01) & cleanly below L2 parapet lip in P02 (hd_03)
     const deepExpressStops = [

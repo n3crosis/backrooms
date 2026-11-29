@@ -465,64 +465,64 @@
     <text x="128" y="39" class="en" font-size="31" fill="#f4f6f8" text-anchor="middle" letter-spacing="5">RADO</text>
     <text x="128" y="55" class="en-reg" font-size="10.5" fill="#cfd6de" text-anchor="middle" letter-spacing="3.2">SWITZERLAND</text>
 
-    <!-- 1. Flush Brushed-Stainless Double-Bay Fire Cabinet Front Plate (atlas x=768..896, y=576..768 -> flipY UV [0.375, 0.625, 0.4375, 0.71875]) -->
+    <!-- 1. Authentic Mong Kok Flush Dark-Bronze/Charcoal Double-Bay Fire Cabinet (atlas x=768..896, y=576..768 -> flipY UV [0.375, 0.625, 0.4375, 0.71875], EXACT p_06 & p_17!) -->
     <g transform="translate(0,64)">
-      <rect x="0" y="0" width="128" height="192" fill="url(#brushedCab)"/>
+      <rect x="0" y="0" width="128" height="192" fill="#32302d"/>
       <rect x="0" y="0" width="128" height="192" fill="url(#cabHairline)"/>
-      <!-- Outer flush stainless trim bezel -->
-      <rect x="1.5" y="1.5" width="125" height="189" fill="none" stroke="#5c636b" stroke-width="3"/>
-      <rect x="4" y="4" width="120" height="184" fill="none" stroke="#eef2f6" stroke-opacity="0.45" stroke-width="1"/>
-      <!-- Vertical center parting shadow between left narrow call-point bay (x=0..42) & right wide hose/extinguisher door (x=42..128) -->
-      <rect x="41" y="3" width="2.4" height="186" fill="#2e343c"/>
-      <rect x="43.4" y="3" width="1.2" height="186" fill="#eef2f6" fill-opacity="0.5"/>
+      <!-- Slim anodized dark bronze-steel flush bezel -->
+      <rect x="1.5" y="1.5" width="125" height="189" fill="none" stroke="#181715" stroke-width="3"/>
+      <rect x="4" y="4" width="120" height="184" fill="none" stroke="#625e56" stroke-opacity="0.55" stroke-width="1"/>
+      <!-- Vertical center parting shadow between left narrow call-point bay (x=0..40) & right dark smoked-bronze door (x=40..128) -->
+      <rect x="39" y="3" width="2.6" height="186" fill="#121110"/>
+      <rect x="41.6" y="3" width="1.2" height="186" fill="#706b62" fill-opacity="0.45"/>
 
-      <!-- Left narrow bay: Red break-glass box + tag 4103 + green fire extinguisher icon (p_06, p_17, p_39) -->
-      <rect x="8" y="22" width="26" height="26" rx="2" fill="#c81e28" stroke="#7c1016" stroke-width="1.4"/>
-      <rect x="13" y="27" width="16" height="14" rx="1" fill="#f8fafc" stroke="#181c22" stroke-width="1"/>
-      <circle cx="21" cy="34" r="3" fill="#181c22"/>
-      <text x="21" y="46.5" class="en" font-size="4.4" fill="#ffffff" text-anchor="middle">ALARM</text>
+      <!-- Left narrow bay: Red break-glass fire alarm box + subtle ID tag 4103 + dark bronze inspection panel (p_06, p_17) -->
+      <rect x="7" y="24" width="25" height="26" rx="2" fill="#b81a24" stroke="#5e0d12" stroke-width="1.4"/>
+      <rect x="12" y="29" width="15" height="13" rx="1" fill="#e8ecee" stroke="#181c22" stroke-width="1"/>
+      <circle cx="19.5" cy="35.5" r="2.8" fill="#181c22"/>
+      <text x="19.5" y="48" class="en" font-size="4.2" fill="#f2f4f6" text-anchor="middle">ALARM</text>
 
       <!-- Station fire cabinet ID tag "4103" -->
-      <rect x="7" y="57" width="28" height="15" rx="1.5" fill="#f4f6f8" stroke="#4c545c" stroke-width="1.2"/>
-      <text x="21" y="68" class="en" font-size="10.2" fill="#14181e" text-anchor="middle">4103</text>
+      <rect x="7" y="60" width="25" height="14" rx="1.5" fill="#22201e" stroke="#6a665d" stroke-width="1"/>
+      <text x="19.5" y="70" class="en" font-size="9.5" fill="#dfd9cc" text-anchor="middle">4103</text>
 
       <!-- Green Fire Extinguisher safety icon -->
-      <rect x="8" y="81" width="26" height="26" rx="2.5" fill="#008242" stroke="#dcece4" stroke-width="1.2"/>
-      <rect x="17" y="89" width="8" height="14" rx="2" fill="#ffffff"/>
-      <path d="M21 89 L21 85 L26 85 M21 87 L15 88" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="7.5" y="84" width="24" height="24" rx="2" fill="#00763a" stroke="#486856" stroke-width="1"/>
+      <rect x="16" y="91" width="7" height="13" rx="2" fill="#eef4f0"/>
+      <path d="M19.5 91 L19.5 87 L24 87 M19.5 89 L14 90" fill="none" stroke="#eef4f0" stroke-width="1.5" stroke-linecap="round"/>
 
-      <!-- Subtle recessed inspection louvre / lock plate on lower left bay -->
-      <rect x="13" y="138" width="16" height="26" rx="1.5" fill="#8c949c" stroke="#4c535a" stroke-width="1.2"/>
-      <circle cx="21" cy="151" r="3.5" fill="#2c3238"/>
+      <!-- Subtle dark bronze recessed key lock on lower left bay -->
+      <rect x="12" y="138" width="15" height="24" rx="1.5" fill="#242220" stroke="#524e47" stroke-width="1"/>
+      <circle cx="19.5" cy="150" r="3" fill="#121110"/>
 
-      <!-- Right wide brushed-stainless cabinet door: flush recessed latch handle + bold black vertical bilingual fire text -->
-      <rect x="45.5" y="88" width="5" height="28" rx="1.2" fill="#323840" stroke="#788088" stroke-width="0.9"/>
-      <rect x="47" y="93" width="2" height="18" rx="0.8" fill="#181c20"/>
+      <!-- Right wide smoked-bronze cabinet door: recessed dark latch + warm off-white/champagne bilingual fire text (EXACT p_17!) -->
+      <rect x="44.5" y="86" width="5" height="28" rx="1.2" fill="#181715" stroke="#5a564e" stroke-width="0.9"/>
+      <rect x="46" y="91" width="2" height="18" rx="0.8" fill="#0c0b0a"/>
 
-      <g text-anchor="middle" fill="#14181e">
-        <text x="90" y="42" class="zh" font-size="14.5" letter-spacing="1.0">滅火筒</text>
-        <text x="90" y="54" class="en" font-size="7.3">Fire Extinguisher</text>
-        <line x1="56" y1="64" x2="122" y2="64" stroke="#6c747c" stroke-opacity="0.55" stroke-width="1"/>
+      <!-- Subtle smoked-glass vertical glint across right bronze door -->
+      <rect x="52" y="8" width="18" height="176" fill="#ffffff" fill-opacity="0.04"/>
 
-        <text x="90" y="92" class="zh" font-size="14.2" letter-spacing="0.6">消防喉轆</text>
-        <text x="90" y="104" class="en" font-size="7.3">Fire Hose Reel</text>
-        <line x1="56" y1="114" x2="122" y2="114" stroke="#6c747c" stroke-opacity="0.55" stroke-width="1"/>
+      <g text-anchor="middle" fill="#e6dfd2">
+        <text x="89" y="44" class="zh" font-size="14" letter-spacing="1.0">滅火筒</text>
+        <text x="89" y="56" class="en" font-size="7.0" fill="#c8c1b4">Fire Extinguisher</text>
+        <line x1="56" y1="66" x2="120" y2="66" stroke="#767066" stroke-opacity="0.45" stroke-width="0.9"/>
 
-        <text x="90" y="142" class="zh" font-size="14.2" letter-spacing="0.6">消防龍頭</text>
-        <text x="90" y="154" class="en" font-size="7.3">Fire Hydrant</text>
+        <text x="89" y="94" class="zh" font-size="13.8" letter-spacing="0.6">消防喉轆</text>
+        <text x="89" y="106" class="en" font-size="7.0" fill="#c8c1b4">Fire Hose Reel</text>
+        <line x1="56" y1="116" x2="120" y2="116" stroke="#767066" stroke-opacity="0.45" stroke-width="0.9"/>
+
+        <text x="89" y="144" class="zh" font-size="13.8" letter-spacing="0.6">消防龍頭</text>
+        <text x="89" y="156" class="en" font-size="7.0" fill="#c8c1b4">Fire Hydrant</text>
       </g>
     </g>
 
     <!-- 2. Wide Dark Box with Green 出 EXIT Square on Left Half (atlas x=896..1024, y=576..640 -> flipY UV [0.4375, 0.6875, 0.5, 0.71875]) -->
-    <g transform="translate(128,64)">
-      <rect x="0" y="0" width="128" height="64" fill="url(#boxBg)"/>
-      <rect x="2" y="2" width="124" height="60" rx="2" fill="none" stroke="#d8dfe6" stroke-width="2.2"/>
-      <!-- Vibrant green 出 EXIT square filling left half cleanly (hd_16 / hd_27) -->
-      <rect x="6" y="6" width="54" height="52" rx="4" fill="#009e54"/>
-      <text x="33" y="34" class="zh" font-size="27" fill="#ffffff" text-anchor="middle">出</text>
-      <text x="33" y="51" class="en" font-size="12" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">EXIT</text>
-      <!-- Clean subtle dark anodized fascia right half -->
-      <line x1="65" y1="6" x2="65" y2="58" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    <g transform="translate(128,64) scale(0.62875,1)">
+      <rect x="0" y="0" width="204" height="64" fill="url(#boxBg)"/>
+      <!-- Vibrant green 出 EXIT 1:1 square on left cleanly matching hd_16 & hd_27 -->
+      <rect x="5" y="4" width="56" height="56" rx="4" fill="#009e54"/>
+      <text x="33" y="34" class="zh" font-size="28" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="33" y="52" class="en" font-size="12" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">EXIT</text>
     </g>
 
     <!-- 3. Compact Square Green 出 EXIT Cube Face (atlas x=896..960, y=640..704 -> flipY UV [0.4375, 0.65625, 0.46875, 0.6875]) -->
@@ -756,25 +756,21 @@
   <!-- ====================================================================== -->
 
   <!-- Slot 4 (0,1024): Arrowless 升降機 Lift [yellow icon] (EXACT p_19 — directly at Lift Lobby!) -->
-  <g transform="translate(0,1024)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <text x="116" y="246" class="zh" font-size="146" fill="#ffffff" letter-spacing="10">升降機</text>
-    <text x="126" y="382" class="en" font-size="94" fill="#eff4f8">Lift</text>
-    <use href="#yellowLiftBadge" transform="translate(788,256)"/>
+  <g transform="translate(0,1024) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="196" y="246" class="zh" font-size="182" fill="#ffffff" letter-spacing="12">升降機</text>
+    <text x="208" y="392" class="en" font-size="116" fill="#eff4f8">Lift</text>
+    <use href="#yellowLiftBadge" transform="translate(1248,256) scale(1.16)"/>
   </g>
 
   <!-- Slot 5 (1024,1024): U-turn 升降機 Lift [yellow icon] ↷ (EXACT p_03, p_22, p_34!) -->
-  <g transform="translate(1024,1024)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <text x="58" y="246" class="zh" font-size="136" fill="#ffffff" letter-spacing="8">升降機</text>
-    <text x="66" y="376" class="en" font-size="88" fill="#eff4f8">Lift</text>
-    <use href="#yellowLiftBadge" transform="translate(646,256) scale(0.95)"/>
+  <g transform="translate(1024,1024) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <text x="98" y="246" class="zh" font-size="172" fill="#ffffff" letter-spacing="10">升降機</text>
+    <text x="108" y="388" class="en" font-size="108" fill="#eff4f8">Lift</text>
+    <use href="#yellowLiftBadge" transform="translate(1018,256) scale(1.12)"/>
     <!-- Crisp bold white clockwise U-turn arrow ↷ (EXACT p_03!) -->
-    <g transform="translate(884,256)">
+    <g transform="translate(1410,256) scale(1.22)">
       <path d="M-46 86 L-46 -20 A46 46 0 0 1 46 -20 L46 46" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="butt"/>
       <polygon points="46,96 96,26 -4,26" fill="#ffffff"/>
     </g>
@@ -785,32 +781,25 @@
   <!-- ====================================================================== -->
 
   <!-- Slot 6 (0,1536): Mirrored [出 EXIT green] [esc] 直上大堂 To concourse only (EXACT p_46!) -->
-  <g transform="translate(0,1536)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <use href="#exitBadge" transform="translate(150,256)"/>
-    <use href="#escIcon" transform="translate(366,258) scale(1.22)"/>
-    <text x="488" y="236" class="zh" font-size="112" fill="#ffffff" letter-spacing="6">直上大堂</text>
-    <text x="492" y="346" class="en" font-size="52" fill="#dfe8f2">To concourse only</text>
+  <g transform="translate(0,1536) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <use href="#exitBadge" transform="translate(248,256) scale(1.75)"/>
+    <use href="#escIcon" transform="translate(612,264) scale(1.60)"/>
+    <text x="820" y="236" class="zh" font-size="152" fill="#ffffff" letter-spacing="8">直上大堂</text>
+    <text x="826" y="364" class="en" font-size="70" fill="#dfe8f2">To concourse only</text>
   </g>
 
   <!-- Slot 7 (1024,1536): Compact L2->L3 Descending Stair Header [train] ② 中環 Central | ④ 黃埔 Whampoa (EXACT hd_12 & p_09!) -->
-  <g transform="translate(1024,1536)">
-    <rect width="1024" height="512" fill="url(#boxBg)"/>
-    <rect x="12" y="12" width="1000" height="488" rx="4" fill="none" stroke="#e4e9ee" stroke-width="6"/>
-    <rect x="20" y="20" width="984" height="472" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-    <!-- Left MTR train front icon -->
-    <use href="#trainIcon" transform="translate(178,256) scale(1.32)"/>
-    <!-- Center column: ② / 中環 / Central -->
-    <circle cx="526" cy="148" r="70" fill="#e2231a"/>
-    <text x="526" y="148" class="num" font-size="96">2</text>
-    <text x="526" y="330" class="zh" font-size="96" fill="#ffffff" text-anchor="middle" letter-spacing="6">中環</text>
-    <text x="526" y="408" class="en" font-size="50" fill="#e2ebf4" text-anchor="middle">Central</text>
-    <!-- Right column: ④ / 黃埔 / Whampoa -->
-    <circle cx="826" cy="148" r="70" fill="#00a651"/>
-    <text x="826" y="148" class="num" font-size="96">4</text>
-    <text x="826" y="330" class="zh" font-size="96" fill="#ffffff" text-anchor="middle" letter-spacing="6">黃埔</text>
-    <text x="826" y="408" class="en" font-size="50" fill="#e2ebf4" text-anchor="middle">Whampoa</text>
+  <g transform="translate(1024,1536) scale(0.62875,1)">
+    <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <use href="#trainIcon" transform="translate(256,256) scale(1.42)"/>
+    <circle cx="816" cy="148" r="88" fill="#e2231a"/>
+    <text x="816" y="148" class="num" font-size="122">2</text>
+    <text x="816" y="346" class="zh" font-size="122" fill="#ffffff" text-anchor="middle" letter-spacing="8">中環</text>
+    <text x="816" y="432" class="en" font-size="64" fill="#e2ebf4" text-anchor="middle">Central</text>
+    <circle cx="1318" cy="148" r="88" fill="#00a651"/>
+    <text x="1318" y="148" class="num" font-size="122">4</text>
+    <text x="1318" y="346" class="zh" font-size="122" fill="#ffffff" text-anchor="middle" letter-spacing="8">黃埔</text>
+    <text x="1318" y="432" class="en" font-size="64" fill="#e2ebf4" text-anchor="middle">Whampoa</text>
   </g>
 </svg>
