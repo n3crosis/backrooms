@@ -1,4 +1,42 @@
 import { CHUNK_SIZE } from '../../constants.js';
+import {
+    CEILING_HEIGHT,
+    CONCOURSE_HALF_WIDTH,
+    EXIT_HALF_Z,
+    EXIT_RAMP_RISE,
+    EXIT_RAMP_RUN,
+    EXIT_RAMP_START_X,
+    FLOOR_PITCH,
+    HALF_CHUNK,
+    PILLAR_SIZE_X,
+    PILLAR_SIZE_Z,
+    PILLAR_X,
+    PILLAR_Z_POSITIONS,
+    PLATFORM_HALF_WIDTH,
+    SOFFIT_BOTTOM,
+    STAIRWELL_LANDING_END,
+    STAIRWELL_LOWER_RUN,
+    Y_L1,
+    Y_L2,
+    Y_L3,
+    isExpressLink,
+} from '../mtr-kit/constants.js';
+
+export {
+    HALF_CHUNK,
+    PILLAR_SIZE_X,
+    PILLAR_SIZE_Z,
+    PILLAR_X,
+    PILLAR_Z_POSITIONS,
+    PLATFORM_HALF_WIDTH,
+    SOFFIT_BOTTOM,
+    STAIRWELL_LANDING_END,
+    STAIRWELL_LOWER_RUN,
+    Y_L1,
+    Y_L2,
+    Y_L3,
+    isExpressLink,
+} from '../mtr-kit/constants.js';
 
 /**
  * Level 79 (Mong Kok Station / 旺角站) pure 3-level stacked station layout rules (no Three.js),
@@ -19,37 +57,12 @@ import { CHUNK_SIZE } from '../../constants.js';
  * - L1 Street Exit Subways (cx = ±1 at y = Y_L1 = 9.2 m): Exits A, B, C, D, E1, and E2.
  */
 
-export const HALF_CHUNK = CHUNK_SIZE / 2; // 12 m
-export const FLOOR_PITCH = 4.6; // Exact 4.60 m floor-to-floor vertical pitch (ICE Paper 8390)
-export const Y_L3 = 0; // Lower island platform deck (Platforms 2 & 4)
-export const Y_L2 = 4.6; // Upper island platform deck (Platforms 1 & 3)
-export const Y_L1 = 9.2; // Main concourse deck (Paid / Unpaid Ticket Halls & Street Exits)
-export const PLATFORM_HALF_WIDTH = 6.75; // 13.50 m clear PSD-to-PSD island platform
-export const TRACK_WALL_X = 11.0; // Exact 22.0 m structural cut-and-cover box inside walls
-export const PILLAR_X = 3.3; // 6.60 m c/c platform column rows
-export const PILLAR_SIZE_X = 0.95; // Transverse width: 800 mm steel box + crimson mosaic cladding
-export const PILLAR_SIZE_Z = 1.15; // Longitudinal length: 1,000 mm steel box + crimson mosaic cladding
-export const PILLAR_SIZE = PILLAR_SIZE_X;
-export const PILLAR_Z_POSITIONS = [-8, 0, 8]; // 3 bays / 24 m = 8.0 m pitch
-export const SOFFIT_BOTTOM = 3.0; // Exact 3.00 m FFL-to-louvre clear headroom (ICE Fig. 11)
-export const CEILING_HEIGHT = 3.2; // 200 mm louvre ceiling depth (3.00 -> 3.20 m)
-export const PLENUM_HEIGHT = 3.65; // Upper HVAC duct plenum above louvers
-export const SLAB_THICKNESS = 1.4; // Structural slab + ceiling service plenum (4.6 - 3.2 = 1.4 m)
-export const CONCOURSE_HALF_WIDTH = 10.8; // 21.60 m clear L1 Concourse width
 export const STATION_MIN_CZ = -4;
 export const STATION_MAX_CZ = 4;
-export const STAIR_MAX_HEIGHT = FLOOR_PITCH; // 4.6 m full-floor climb L3 <-> L2
-export const STAIRWELL_LOWER_RUN = 3.3; // Lower 12-step enclosed stairwell flight (s ∈ [0..3.3 m], rise 2.3 m)
-export const STAIRWELL_LANDING_END = 4.7; // Flat bright-granite mid-landing end (s ∈ [3.3..4.7 m], 1.4 m deep)
-export const TRANSFER_HALF_Z = 2.0; // Legacy export; L1 street exit subways are 4.4 m wide (half-width 2.2 m)
-export const EXIT_HALF_Z = 2.2;
 
 const HEADWALL_CENTER_Z = 10.75; // Inner face at ±10.55 m (5 cm safety margin behind visual ±10.5 m wall)
 const HEADWALL_THICKNESS = 0.4;
 const EXIT_SHUTTER_OUTWARD_X = 10.75;
-const EXIT_RAMP_START_X = 4.0;
-const EXIT_RAMP_RUN = 6.0;
-const EXIT_RAMP_RISE = 2.0;
 
 const SPINE_ARCHETYPES = new Map([
     [-4, 'station_north_end'],
@@ -302,10 +315,6 @@ export const VERTICAL_LINKS = [
         pairedSide: 'east',
     },
 ];
-
-export function isExpressLink(link) {
-    return Boolean(link.express) || Math.abs((link.toY - link.fromY) - FLOOR_PITCH * 2) < 0.05;
-}
 
 export function getLinkWorldZ(link) {
     const base = link.cz * CHUNK_SIZE;
@@ -1470,3 +1479,4 @@ export function groundHeightAt(worldX, worldZ, currentY = 0) {
 
     return 0;
 }
+export {PILLAR_SIZE, PLENUM_HEIGHT, SLAB_THICKNESS, STAIR_MAX_HEIGHT, TRACK_WALL_X, TRANSFER_HALF_Z, CEILING_HEIGHT, CONCOURSE_HALF_WIDTH, EXIT_HALF_Z, FLOOR_PITCH} from '../mtr-kit/constants.js';

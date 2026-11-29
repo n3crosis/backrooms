@@ -2,7 +2,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { resolveAssetUrl } from '../../asset-url.js';
 import { loadGltfScene, loadTexture } from '../../models.js';
+import { normalizeGeometryForMerge } from '../mtr-kit/geometry.js';
 import { applyStationSurfaceShading, createPsdGlassMaterial } from './shading.js';
+
+
 
 /**
  * Level 79 (Mong Kok Station) materials, 28 PBR/SVG texture sets, and 24 custom Blender 4 GLB models.
@@ -1862,26 +1865,6 @@ function prepareTrainCar(source) {
     return stampPropLighting(clone, 1.25);
 }
 
-export function normalizeGeometryForMerge(srcGeom, matrix, { needsUv = false, needsIrrad = false } = {}) {
-    const geom = srcGeom.index ? srcGeom.toNonIndexed() : srcGeom.clone();
-    if (matrix) geom.applyMatrix4(matrix);
-    if (!geom.attributes.normal) geom.computeVertexNormals();
-    const count = geom.attributes.position.count;
-    for (const attrName of Object.keys(geom.attributes)) {
-        if (attrName === 'position' || attrName === 'normal') continue;
-        if (attrName === 'uv' && needsUv) continue;
-        if (attrName === 'fixtureIrradiance' && needsIrrad) continue;
-        geom.deleteAttribute(attrName);
-    }
-    if (needsUv && !geom.attributes.uv) {
-        geom.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
-    }
-    if (needsIrrad && !geom.attributes.fixtureIrradiance) {
-        geom.setAttribute('fixtureIrradiance', new THREE.BufferAttribute(new Float32Array(count).fill(1), 1));
-    }
-    return geom;
-}
-
 function mergeTemplateByMaterial(root) {
     root.updateMatrixWorld(true);
     const invRoot = root.matrixWorld.clone().invert();
@@ -2387,4 +2370,5 @@ export function getMongKokResources() {
 export function getMongKokMaterials() {
     return darkenableMaterials;
 }
+export {normalizeGeometryForMerge} from '../mtr-kit/geometry.js';
 
