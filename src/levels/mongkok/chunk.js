@@ -52,6 +52,13 @@ import { getMongKokResources } from './resources.js';
 
 export const MONGKOK_LIGHT = MTR_DEFAULT_LIGHT;
 
+const DOWN_ESCALATOR_IDS = new Set([
+    'esc_nmid_express_l3_l1',
+    'esc_central_west_l2_l1',
+    'esc_south_s_l2_l1',
+    'esc_south_s_l3_l2',
+]);
+
 /**
  * Mong Kok Station (旺角站) blueprint descriptor passed into the reusable `mtr-kit` engine.
  * New HK MTR stations (e.g. Prince Edward, Yau Ma Tei, Admiralty) supply their own descriptor
@@ -93,7 +100,7 @@ export const MONGKOK_STATION = {
             addPlatformZoneStructuralPiers(parts, cz, floorY, isUpperL2);
         },
         onPlatformAlcoves: (parts, cz, floorY, isUpperL2, benchPlacements) => {
-            if (cz === 1 && isUpperL2) {
+            if (cz === 2 && isUpperL2) {
                 addL2HalfWallBenchAlcove(parts, floorY, benchPlacements);
             }
         },
@@ -109,10 +116,8 @@ export const MONGKOK_STATION = {
             }
             return false;
         },
-        hasOverheadLintel: (link) =>
-            link.cz === 2 || (link.cz === 1 && Math.abs(link.fromY - Y_L2) < 0.1),
-        isLowerEscalatorAllow: (link) =>
-            !(link.cz === 2 || (link.cz === 1 && Math.abs(link.fromY - Y_L2) < 0.1)),
+        hasOverheadLintel: (link) => link.cz === 2,
+        isLowerEscalatorAllow: (link) => !DOWN_ESCALATOR_IDS.has(link.id),
     },
 };
 

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+  <defs>
+    <style>
+      .zh { font-family: 'Noto Sans CJK TC', 'Noto Sans CJK HK', sans-serif; font-weight: 700; }
+      .en { font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; font-weight: 700; }
+      .num { font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+    <linearGradient id="boxBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191d24"/>
+      <stop offset="50%" stop-color="#1e242d"/>
+      <stop offset="100%" stop-color="#161a20"/>
+    </linearGradient>
+    <linearGradient id="mtrYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fae04b"/>
+      <stop offset="50%" stop-color="#f4c824"/>
+      <stop offset="100%" stop-color="#e5b616"/>
+    </linearGradient>
+
+    <!-- Reusable Green 出 EXIT Square Badge (1:1 near-square proportion inside 1630x512) -->
+    <g id="exitBadge">
+      <rect x="-184" y="-194" width="368" height="388" rx="22" fill="#1ea34a"/>
+      <text x="0" y="18" class="zh" font-size="210" fill="#ffffff" text-anchor="middle">出</text>
+      <text x="0" y="140" class="en" font-size="76" fill="#ffffff" text-anchor="middle" letter-spacing="4">EXIT</text>
+    </g>
+
+    <!-- Reusable White Up-Right Escalator Pictogram (flip with scale(-1,1) for up-left) -->
+    <g id="escIcon">
+      <path d="M-56 46 L-18 46 L38 -24 L62 -24 C74 -24 74 -4 62 -4 L46 -4 L-10 66 L-56 66 C-70 66 -70 46 -56 46 Z" fill="none" stroke="#ffffff" stroke-width="11" stroke-linejoin="round"/>
+      <circle cx="8" cy="-42" r="13" fill="#ffffff"/>
+      <path d="M2 -24 L16 -24 L20 12 L-2 12 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Reusable White Stairs-Up-Right Person Pictogram (flip with scale(-1,1) for up-left) -->
+    <g id="stairIcon">
+      <path d="M-56 54 L-56 32 L-30 32 L-30 10 L-4 10 L-4 -12 L22 -12 L22 -34 L58 -34 L58 -20 L36 -20 L36 2 L10 2 L10 24 L-16 24 L-16 46 L-42 46 L-42 54 Z" fill="#ffffff"/>
+      <circle cx="-10" cy="-42" r="12" fill="#ffffff"/>
+      <path d="M-16 -26 L6 -12 L-4 0 L-22 -12 Z M-20 -12 L-34 8 L-22 14 L-8 -4 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Reusable Bold Crisp HK MTR UP Arrow ↑ -->
+    <path id="arrowUp" d="M0 -84 L76 -8 L76 28 L20 -28 L20 84 L-20 84 L-20 -28 L-76 28 L-76 -8 Z" fill="#ffffff"/>
+
+    <!-- Reusable Bold Crisp White Clockwise U-Turn Arrow ↷ (flip scale(-1,1) for ↶) -->
+    <g id="uTurnRight">
+      <path d="M-46 86 L-46 -20 A46 46 0 0 1 46 -20 L46 46" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="butt"/>
+      <polygon points="46,96 96,26 -4,26" fill="#ffffff"/>
+    </g>
+
+    <!-- Reusable MTR Yellow Lift + Wheelchair Badge (centered at 0,0, 236x336) -->
+    <g id="yellowLiftBadge">
+      <rect x="-118" y="-168" width="236" height="336" rx="22" fill="url(#mtrYellow)"/>
+      <polygon points="-28,-142 -12,-118 -44,-118" fill="#191d24"/>
+      <polygon points="28,-118 44,-142 12,-142" fill="#191d24"/>
+      <rect x="-94" y="-102" width="188" height="244" rx="14" fill="none" stroke="#191d24" stroke-width="14"/>
+      <circle cx="-40" cy="-44" r="18" fill="#191d24"/>
+      <rect x="-60" y="-20" width="40" height="84" rx="10" fill="#191d24"/>
+      <rect x="-54" y="56" width="12" height="58" rx="5" fill="#191d24"/>
+      <rect x="-36" y="56" width="12" height="58" rx="5" fill="#191d24"/>
+      <circle cx="36" cy="-38" r="16" fill="#191d24"/>
+      <path d="M24 -10 L24 52 L64 52 L74 98" fill="none" stroke="#191d24" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="78" r="30" fill="none" stroke="#191d24" stroke-width="12"/>
+    </g>
+
+    <!-- Reusable MTR Frontal Train Pictogram -->
+    <g id="trainIcon">
+      <rect x="-74" y="-108" width="148" height="176" rx="34" fill="#ffffff"/>
+      <rect x="-50" y="-82" width="100" height="66" rx="12" fill="#191d24"/>
+      <rect x="-24" y="-98" width="48" height="10" rx="4" fill="#191d24"/>
+      <circle cx="-40" cy="24" r="14" fill="#191d24"/>
+      <circle cx="40" cy="24" r="14" fill="#191d24"/>
+      <path d="M-42 68 L-68 108 L-44 108 L-24 68 Z M42 68 L68 108 L44 108 L24 68 Z" fill="#ffffff"/>
+      <rect x="-54" y="84" width="108" height="11" rx="3" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 0 (y = 0..512): GLTF Slots 0 & 1 (scale(0.62875,1) on 1628x512)    -->
+  <!-- ====================================================================== -->
+
+  <!-- Slot (0,0) y=0..512, x=0..1024 — exitEscOnly: [出 EXIT] [escalator up-right] (NO stair icon! p_02, p_03, p_11, p_12, p_13, p_39) -->
+  <g transform="translate(0,0) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <use href="#exitBadge" transform="translate(490,256)"/>
+    <use href="#escIcon" transform="translate(1126,264) scale(2.04)"/>
+  </g>
+
+  <!-- Slot (1,0) y=0..512, x=1024..2048 — exitUpArrow: [出 EXIT] [UP arrow ↑] (p_22, p_25) -->
+  <g transform="translate(1024,0) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <use href="#exitBadge" transform="translate(490,256)"/>
+    <use href="#arrowUp" transform="translate(1136,256) scale(1.68)"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 1 (y = 512..1024): GLTF Slots 2 & 3                                -->
+  <!-- ====================================================================== -->
+
+  <!-- Slot (0,1) y=512..1024, x=0..1024 — exitEscStairMirrored: [stair up-left] [esc up-left] [出 EXIT right] (L3 p_27, hd_16) -->
+  <g transform="translate(0,512) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <use href="#stairIcon" transform="translate(332,266) scale(-1.82,1.82)"/>
+    <use href="#escIcon" transform="translate(816,266) scale(-1.82,1.82)"/>
+    <use href="#exitBadge" transform="translate(1332,256)"/>
+  </g>
+
+  <!-- Slot (1,1) y=512..1024, x=1024..2048 — liftUturnLeft: [U-turn ↶ left] [yellow Lift] [升降機 Lift right] (p_04, p_32, p_34b) -->
+  <g transform="translate(1024,512) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <use href="#uTurnRight" transform="translate(222,256) scale(-1.22,1.22)"/>
+    <use href="#yellowLiftBadge" transform="translate(612,256) scale(1.12)"/>
+    <text x="920" y="246" class="zh" font-size="172" fill="#ffffff" letter-spacing="10">升降機</text>
+    <text x="930" y="388" class="en" font-size="108" fill="#eff4f8">Lift</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 2 (y = 1024..1536): GLTF Slots 4 & 5                               -->
+  <!-- ====================================================================== -->
+
+  <!-- Slot (0,2) y=1024..1536, x=0..1024 — lowerTransferAhead: [↑ left] [train] [② 中環 Central / ④ 黃埔 Whampoa] (p_01) -->
+  <g transform="translate(0,1024) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <use href="#arrowUp" transform="translate(180,256) scale(1.26)"/>
+    <use href="#trainIcon" transform="translate(454,256) scale(1.16)"/>
+    <circle cx="700" cy="164" r="64" fill="#c81e24"/>
+    <text x="700" y="164" class="num" font-size="90">2</text>
+    <text x="804" y="198" class="zh" font-size="108" fill="#ffffff">中環</text>
+    <text x="1064" y="186" class="en" font-size="60" fill="#eef4f8">Central</text>
+    <circle cx="700" cy="348" r="64" fill="#00984a"/>
+    <text x="700" y="348" class="num" font-size="90">4</text>
+    <text x="804" y="382" class="zh" font-size="108" fill="#ffffff">黃埔</text>
+    <text x="1064" y="370" class="en" font-size="60" fill="#eef4f8">Whampoa</text>
+  </g>
+
+  <!-- Slot (1,2) y=1024..1536, x=1024..2048 — lowerTransferUturn: [Central 中環 ② / Whampoa 黃埔 ④] [train] [U-turn ↷ right] (p_15) -->
+  <g transform="translate(1024,1024) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <text x="536" y="186" class="en" font-size="60" fill="#eef4f8" text-anchor="end">Central</text>
+    <text x="816" y="198" class="zh" font-size="108" fill="#ffffff" text-anchor="end">中環</text>
+    <circle cx="920" cy="164" r="64" fill="#c81e24"/>
+    <text x="920" y="164" class="num" font-size="90">2</text>
+    <text x="536" y="370" class="en" font-size="60" fill="#eef4f8" text-anchor="end">Whampoa</text>
+    <text x="816" y="382" class="zh" font-size="108" fill="#ffffff" text-anchor="end">黃埔</text>
+    <circle cx="920" cy="348" r="64" fill="#00984a"/>
+    <text x="920" y="348" class="num" font-size="90">4</text>
+    <use href="#trainIcon" transform="translate(1158,256) scale(1.16)"/>
+    <use href="#uTurnRight" transform="translate(1432,256) scale(1.22)"/>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ROW 3 (y = 1536..2048): GLTF Slots 6 & 7                               -->
+  <!-- ====================================================================== -->
+
+  <!-- Slot (0,3) y=1536..2048, x=0..1024 — exitStairLeft: [stairs-up person icon left] [出 EXIT right] (p_01) -->
+  <g transform="translate(0,1536) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+    <use href="#stairIcon" transform="translate(514,266) scale(-1.9,1.9)"/>
+    <use href="#exitBadge" transform="translate(1136,256)"/>
+  </g>
+
+  <!-- Slot (1,3) y=1536..2048, x=1024..2048 — blankBackBox: clean matte dark charcoal #171b22 w/ slim silver #cfd6de 7px bezel (p_06, p_09, p_10, p_29, p_38, p_43) -->
+  <g transform="translate(1024,1536) scale(0.62875,1)">
+    <rect width="1628" height="512" fill="#171b22"/>
+    <rect x="5" y="5" width="1618" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
+  </g>
+</svg>

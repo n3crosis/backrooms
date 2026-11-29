@@ -60,12 +60,12 @@ export {
 export const STATION_MIN_CZ = -4;
 export const STATION_MAX_CZ = 4;
 
-// Single source of truth for all 5 grounded, collided MTR platform waste & recycling bins (L2 & L3).
+// Single source of truth for all 5 grounded, collided MTR platform waste bins (L2 & L3).
 export const PLATFORM_BINS = [
-    { id: 'l2_lift_cyl', cz: -1, floor: 'L2', floorY: Y_L2, kind: 'cylinder', x: -2.62, z: 7.55, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
+    { id: 'l2_lift_cyl', cz: -1, floor: 'L2', floorY: Y_L2, kind: 'cylinder', x: -2.52, z: 6.18, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
     { id: 'l2_south_rect', cz: 3, floor: 'L2', floorY: Y_L2, kind: 'rect', x: -2.6, z: -8, sx: 0.36, sy: 0.82, sz: 0.58, facing: '+x' },
-    { id: 'l3_nmid_cyl', cz: -3, floor: 'L3', floorY: Y_L3, kind: 'cylinder', x: 3.3, z: 8.82, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
-    { id: 'l3_lift_recycle', cz: -1, floor: 'L3', floorY: Y_L3, kind: 'recycle', x: -2.7, z: -6.2, sx: 0.52, sy: 0.92, sz: 1.04, rotY: Math.PI / 2 },
+    { id: 'l3_nmid_cyl', cz: -3, floor: 'L3', floorY: Y_L3, kind: 'cylinder', x: 2.62, z: 8.55, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
+    { id: 'l3_lift_rect', cz: -1, floor: 'L3', floorY: Y_L3, kind: 'rect', x: -2.62, z: -6.02, sx: 0.56, sy: 0.82, sz: 0.36, facing: '-z' },
     { id: 'l3_south_rect', cz: 3, floor: 'L3', floorY: Y_L3, kind: 'rect', x: -2.6, z: -8, sx: 0.36, sy: 0.82, sz: 0.58, facing: '+x' },
 ];
 
@@ -272,20 +272,20 @@ export const VERTICAL_LINKS = [
         kind: 'escalator',
     },
 
-    // Zone 4 — Car 6-7 South Side-by-Side Scissor Pair under Exit C / C4 (cz = +2, p_09 & p_38):
-    // West lane: L2 -> L1 UP escalators (Esc #8 / & Esc #9 \, arriving at L1 apex z = ±1.5)
-    // East lane: L3 -> L2 escalators (Esc #10 \ & Esc #11 /, arriving at L2 outer mouths z = ±9.5 right beside L2->L1!)
+    // Zone 4 — Car 6-7 South Staggered Scissor Pair under Exit C / C4 (cz = +2, p_04, p_09 & p_38):
+    // North half (z ∈ [-9.5, -1.5]): East lane L2 -> L1 UP-South (/), West lane L3 -> L2 UP-North (\) arriving at L2 z = -9.5
+    // South half (z ∈ [+1.5, +9.5]): West lane L2 -> L1 UP-North (\), East lane L3 -> L2 UP-South (/) arriving at L2 z = +9.5
     {
         id: 'esc_south_n_l2_l1',
         cz: 2,
         fromY: Y_L2,
         toY: Y_L1,
-        xMin: -1.75,
-        xMax: -0.1,
+        xMin: 0.1,
+        xMax: 1.75,
         zStart: -9.5,
         zEnd: -1.5,
         kind: 'escalator',
-        pairedSide: 'west',
+        pairedSide: 'east',
     },
     {
         id: 'esc_south_s_l2_l1',
@@ -304,12 +304,12 @@ export const VERTICAL_LINKS = [
         cz: 2,
         fromY: Y_L3,
         toY: Y_L2,
-        xMin: 0.1,
-        xMax: 1.75,
-        zStart: -9.5,
-        zEnd: -1.5,
+        xMin: -1.75,
+        xMax: -0.1,
+        zStart: -1.5,
+        zEnd: -9.5,
         kind: 'escalator',
-        pairedSide: 'east',
+        pairedSide: 'west',
     },
     {
         id: 'esc_south_s_l3_l2',
@@ -457,13 +457,17 @@ function makeBlock(x, floorY, z, sx, sy, sz, kind, floor = floorLabelForY(floorY
     return { x, y: floorY + sy / 2, z, sx, sy, sz, kind, floor };
 }
 
+function isL2ReplacedByStructuralPier(cz, side, pz) {
+    if (cz === -4 || cz === 0) return pz !== (cz === -4 ? -8 : 8);
+    if (cz === -3) return pz === 8;
+    if (cz === -2) return true;
+    if (cz === 1) return pz === 0;
+    return cz === 2 && (pz !== 0 || side > 0);
+}
+
 export function isReplacedByStructuralPier(cz, side, pz, floorY) {
     if (floorY === Y_L2) {
-        if (cz === -4) return pz !== -8;
-        if (cz === -2) return pz === -8;
-        if (cz === 0 || cz === 1) return pz === 0;
-        if (cz === 2) return pz !== 0;
-        return false;
+        return isL2ReplacedByStructuralPier(cz, side, pz);
     }
     if (cz === -4) return side > 0 && pz === 0;
     if (cz === -2) return side > 0 && (pz === -8 || pz === 0);
@@ -502,8 +506,8 @@ function addStationCoreDeckBlocks(blocks, floorY, floor, h) {
     const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
     // Slim 4.10 m grey-mosaic 3-level through-car lift core at cz = -1 (matching L1_LIFT_SHAFT.sx = 4.1):
     // - L2 (Y_L2): 4.10 x 11.6 m (lz ∈ [-5.80, +5.80]); lift opens South (+Z), North face hosts 1 centered cooler (0, -6.32).
-    // - L3 (Y_L3): compact 4.10 x 6.0 m (lz ∈ [-5.80, +0.20]); lift opens North (-Z) flanked by 2 coolers at (±3.3, -8.88),
-    //   South rear wall is glazed (hd_23/p_33) opening the rear hall.
+    // - L3 (Y_L3): compact 4.10 x 6.0 m (lz ∈ [-5.80, +0.20]) + flush West grey-mosaic flank niche (X[-3.05, -2.05], lz[-5.80, +0.20]);
+    //   lift opens North (-Z) flanked by 2 coolers at (±3.3, -8.88), South rear wall is glazed (hd_23/p_33) opening the rear hall.
     // No station_kiosk exists on L2 or L3.
     if (floorY === Y_L2) {
         blocks.push(
@@ -513,13 +517,14 @@ function addStationCoreDeckBlocks(blocks, floorY, floor, h) {
     } else {
         blocks.push(
             makeBlock(0, floorY, -2.8, 4.1, h, 6, 'grey_core', floor),
+            makeBlock(-2.55, floorY, -2.8, 1, h, 6, 'grey_core', floor),
             makeBlock(-PILLAR_X, floorY, -8.88, 0.84, 1.12, 0.52, 'air_cooler', floor),
             makeBlock(PILLAR_X, floorY, -8.88, 0.84, 1.12, 0.52, 'air_cooler', floor),
         );
     }
 
     // Flanking crimson columns at z = ±8; inward benches sit only on the closed-bulkhead end
-    // (z = -8 on L2 matching p_20b; z = +8 on L3 matching p_34b) so the open lift vestibules
+    // (z = -8 on L2 both sides per p_20b; z = +8 on L3 East side ONLY per hd_23) so the open lift vestibules
     // (L2 South z = +5.85..+9.5 and L3 North z = -9.5..-5.85) stay completely clear.
     const closedEndPz = floorY === Y_L2 ? -8 : 8;
     for (const pz of [-8, 8]) {
@@ -528,10 +533,10 @@ function addStationCoreDeckBlocks(blocks, floorY, floor, h) {
             makeBlock(PILLAR_X, floorY, pz, PILLAR_SIZE_X, h, PILLAR_SIZE_Z, 'pillar', floor),
         );
         if (pz === closedEndPz) {
-            blocks.push(
-                makeBlock(-benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor),
-                makeBlock(benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor),
-            );
+            if (floorY === Y_L2) {
+                blocks.push(makeBlock(-benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor));
+            }
+            blocks.push(makeBlock(benchX, floorY, pz, 0.44, 0.45, 1, 'bench', floor));
         }
     }
 }
@@ -562,17 +567,30 @@ function addZone4PierBlocks(blocks, floorY, floor, h) {
                 blocks.push(makeBlock(sx, floorY, sz, 1.15, h, 1.15, 'structural_pier', floor));
             }
         }
+        blocks.push(
+            // L2 Zone 4 vertical-picket crowd rails at North (p_04) & South West (p_09)
+            makeBlock(1.92, floorY, -10.05, 0.08, 1, 1.1, 'railing', floor),
+            makeBlock(-1.025, floorY, -10.35, 1.95, 1, 0.08, 'railing', floor),
+            makeBlock(-1.92, floorY, 10.075, 0.08, 1, 1.15, 'railing', floor),
+            // Relocated hd_06 Car 7-1 Open-Top Half-Wall Twin-Bench Alcove on East pier line (x = +2.05, lz = 0, clear of (+1.1, Y_L2, 0))
+            makeBlock(2.05, floorY, 0, 0.24, 1.08, 2.66, 'half_wall_alcove', floor),
+            makeBlock(2.05, floorY, -1.73, 0.8, h, 0.8, 'half_wall_alcove', floor),
+            makeBlock(2.05, floorY, 1.73, 0.8, h, 0.8, 'half_wall_alcove', floor),
+            makeBlock(2.41, floorY, -0.62, 0.48, 0.5, 0.86, 'bench', floor),
+            makeBlock(2.41, floorY, 0.62, 0.48, 0.5, 0.86, 'bench', floor),
+        );
         return;
     }
     blocks.push(
-        // Flush East framing piers (X[+2.03, +3.15]) with zero overlap on esc walls
-        makeBlock(2.59, floorY, -9.35, 1.12, h, 1.15, 'structural_pier', floor),
+        // Flush framing piers at L3 mouths of swapped esc_south_n_l3_l2 (West, lz=-1.45) & esc_south_s_l3_l2 (East, lz=+1.45, p_38)
+        makeBlock(-2.59, floorY, -1.45, 1.12, h, 1.1, 'structural_pier', floor),
         makeBlock(2.59, floorY, 1.45, 1.12, h, 1.1, 'structural_pier', floor),
-        // Full-width West grey-mosaic core (X[-3.05, 0]) split around lz ∈ [-1.5, +1.5] open cross-passage
-        makeBlock(-1.525, floorY, -5.325, 3.05, h, 7.65, 'structural_pier', floor),
+        // Full-width staggered grey-mosaic cores: North East (X[0, +3.05], lz[-9.03, -1.50]) & South West (X[-3.05, 0], lz[+1.50, +9.03], p_39)
+        makeBlock(1.525, floorY, -5.265, 3.05, h, 7.53, 'structural_pier', floor),
         makeBlock(-1.525, floorY, 5.265, 3.05, h, 7.53, 'structural_pier', floor),
-        // South rear under-belly bulkhead seal (X[-3.05, +2.03], lz[+9.03, +9.27], y ∈ [0, 3.0] — riders at y >= 4.04 m!)
-        makeBlock(-0.51, floorY, 9.15, 5.08, SOFFIT_BOTTOM, 0.24, 'utility_bulkhead', floor),
+        // North & South rear under-belly bulkhead seals (y ∈ [0, 2.6] — riders at z = ±9.15 are at y >= 4.04 m!)
+        makeBlock(0.51, floorY, -9.15, 5.08, 2.6, 0.24, 'utility_bulkhead', floor),
+        makeBlock(-0.51, floorY, 9.15, 5.08, 2.6, 0.24, 'utility_bulkhead', floor),
         // West crowd railing (hd_24) continuing into cz = +3
         makeBlock(-3.05, floorY, 10.75, 0.08, 1, 2.5, 'railing', floor),
     );
@@ -591,10 +609,10 @@ function addL3ZoneStructuralPierBlocks(blocks, cz, floorY, floor, h) {
             break;
         }
         case 3: {
-            // Zone 4 West crowd railing continuation (hd_24) + relocated East chrome railing (hd_26 / p_43)
+            // Zone 4 West crowd railing continuation (hd_24) + East chrome railing South of pz = -8 (lz ∈ [-7.45, -5.80], hd_26 / p_43)
             blocks.push(
                 makeBlock(-3.05, floorY, -10.4, 0.08, 1, 3.2, 'railing', floor),
-                makeBlock(2.685, floorY, -9.58, 0.14, 1, 1.85, 'railing', floor),
+                makeBlock(2.685, floorY, -6.625, 0.14, 1, 1.65, 'railing', floor),
             );
             break;
         }
@@ -608,9 +626,9 @@ function addL2ZoneStructuralPierBlocks(blocks, cz, floorY, floor, h) {
     switch (cz) {
         case -4: {
             blocks.push(
-                // Flush Zone 1 L2 South mouth piers (X[±2.05, ±3.15], lz[+7.5, +8.6]) + twin collided guardrails on West esc mouth
-                makeBlock(-2.6, floorY, 8.05, 1.1, h, 1.1, 'structural_pier', floor),
-                makeBlock(2.6, floorY, 8.05, 1.1, h, 1.1, 'structural_pier', floor),
+                // Flush Zone 1 L2 South mouth piers (X[±2.05, ±3.15], lz[+6.40, +7.50], p_25/hd_12) + twin collided guardrails on West esc mouth
+                makeBlock(-2.6, floorY, 6.95, 1.1, h, 1.1, 'structural_pier', floor),
+                makeBlock(2.6, floorY, 6.95, 1.1, h, 1.1, 'structural_pier', floor),
                 makeBlock(-2, floorY, 8.2, 0.08, 1, 1.3, 'railing', floor),
                 makeBlock(-0.1, floorY, 8.2, 0.08, 1, 1.3, 'railing', floor),
             );
@@ -626,41 +644,32 @@ function addL2ZoneStructuralPierBlocks(blocks, cz, floorY, floor, h) {
         }
         case -2: {
             blocks.push(
-                // East B.C.F. core (X[+1.23, +3.25], lz[-12.0, -7.2]), West piers (X[-3.05, -1.23]), and sealed L2 apex machine room (lz[-0.08, +2.2])
+                // East B.C.F. core (X[+1.23, +3.25], lz[-12.0, -7.2]), West Express front pier (lz[-12.0, -11.2]),
+                // continuous West grey-mosaic core wall (X[-2.85, -1.23], lz[-8.5, +10.0], leaving open p_21 cross-walkway), and sealed L2 apex room
                 makeBlock(2.24, floorY, -9.6, 2.02, h, 4.8, 'utility_bulkhead', floor),
                 makeBlock(-2.14, floorY, -11.6, 1.82, h, 0.8, 'structural_pier', floor),
-                makeBlock(-2.14, floorY, -7.9, 1.82, h, 1.4, 'structural_pier', floor),
+                makeBlock(-2.04, floorY, 0.75, 1.62, h, 18.5, 'utility_bulkhead', floor),
                 makeBlock(0, floorY, 1.06, 2.46, h, 2.28, 'utility_bulkhead', floor),
             );
             break;
         }
         case 0: {
             blocks.push(
-                // Flush West core wall (X[-2.75, -2.13], lz[-6.5, +1.85]), West shaft North rear bulkhead seal (X[-2.13, -0.12], lz = -6.3),
-                // non-overlapping landing piers (X[-2.95, -2.05] & X[+2.13, +3.05]), and collided twin 2-bar guardrails
-                makeBlock(-2.44, floorY, -2.325, 0.62, h, 8.35, 'utility_bulkhead', floor),
+                // Flush West core wall (X[-2.75, -2.13], lz[-6.5, -0.5]) + recessed West bench+AED alcove (X[-2.42, -2.08], lz[-0.5, +1.05]),
+                // West shaft North rear bulkhead seal (X[-2.13, -0.12], lz = -6.3), shifted landing piers, and West-only guardrail (hd_03/p_16)
+                makeBlock(-2.44, floorY, -3.5, 0.62, h, 6, 'utility_bulkhead', floor),
+                makeBlock(-2.25, floorY, 0.275, 0.34, h, 1.55, 'utility_bulkhead', floor),
+                makeBlock(-2.68, floorY, 0.35, 0.44, 0.45, 1, 'bench', floor),
                 makeBlock(-1.125, floorY, -6.3, 2.01, SOFFIT_BOTTOM, 0.24, 'utility_bulkhead', floor),
-                makeBlock(-2.5, floorY, 2.35, 0.9, h, 1, 'structural_pier', floor),
-                makeBlock(2.59, floorY, 2.35, 0.92, h, 1, 'structural_pier', floor),
-                makeBlock(-1.92, floorY, 3.01, 0.08, 1, 1.18, 'railing', floor),
-                makeBlock(-0.16, floorY, 3.01, 0.08, 1, 1.18, 'railing', floor),
+                makeBlock(-2.5, floorY, 1.55, 0.9, h, 1, 'structural_pier', floor),
+                makeBlock(2.59, floorY, 1.4, 0.92, h, 1, 'structural_pier', floor),
+                makeBlock(-1.92, floorY, 2.775, 0.08, 1, 1.35, 'railing', floor),
             );
             break;
         }
         case 1: {
-            blocks.push(
-                // Zone 3B swapped East stair & West esc non-overlapping framing piers + West P1 crowd railing
-                makeBlock(2.58, floorY, -6.6, 0.94, h, 1, 'structural_pier', floor),
-                makeBlock(-2.58, floorY, 5, 0.94, h, 1, 'structural_pier', floor),
-                makeBlock(0.34, floorY, 5, 0.92, h, 1, 'structural_pier', floor),
-                makeBlock(-2.95, floorY, 9.925, 0.08, 1, 2.55, 'railing', floor),
-                // Relocated hd_06 Car 7-1 Open-Top Half-Wall Twin-Bench Alcove (lz ∈ [+6.45, +11.15], 3 non-overlapping colliders + twin benches)
-                makeBlock(0, floorY, 6.96, 1.02, h, 1.02, 'half_wall_alcove', floor),
-                makeBlock(0, floorY, 8.8, 0.24, 1.08, 2.66, 'half_wall_alcove', floor),
-                makeBlock(0, floorY, 10.64, 1.02, h, 1.02, 'half_wall_alcove', floor),
-                makeBlock(0.36, floorY, 8.18, 0.44, 0.55, 1, 'bench', floor),
-                makeBlock(0.36, floorY, 9.42, 0.44, 0.55, 1, 'bench', floor),
-            );
+            // West P1 vertical-picket crowd railing (lz ∈ [+8.65, +11.4], p_14); open cross-hall restored after relocating hd_06 alcove to cz = +2
+            blocks.push(makeBlock(-2.95, floorY, 10.025, 0.08, 1, 2.75, 'railing', floor));
             break;
         }
         default: {
@@ -725,12 +734,13 @@ function addPlatformDeckBlocks(blocks, cz, floorY) {
     addPlatformZoneStructuralPierBlocks(blocks, cz, floorY, floor, h);
 
     // Standard platform benches on inward column faces clear of any vertical link Z span
-    // (L3 North headwall pz=-8 carries inward benches; L2 North headwall stays open per p_26; South headwall cz=+4 pz=+8 carries benches per p_41b)
+    // (L3 North headwall pz=-8 carries inward benches; L2 North headwall stays open per p_26;
+    // South headwall cz=+4 pz=+8 carries benches per p_41b; L3 cz=+1 keeps benches at pz=0 ONLY per hd_27/p_38/p_45)
     const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.22;
     for (const bz of [-8, 0, 8]) {
         const allowBenchZ =
             bz === 0 ||
-            Math.abs(cz) <= 2 ||
+            (Math.abs(cz) <= 2 && !(cz === 1 && floorY === Y_L3)) ||
             (cz === STATION_MAX_CZ && bz === 8) ||
             (cz === STATION_MIN_CZ && floorY === Y_L3 && bz === -8);
         if (!allowBenchZ || isPointNearAnyLinkOnFloor(cz, bz, floorY, 1.5)) continue;
@@ -841,27 +851,26 @@ function addStandardLinkBlocks(blocks, link, cz) {
     const isStair = isEnclosedStair || link.kind === 'open_stair';
     const lowerHeight = isEnclosedStair ? CEILING_HEIGHT : 1.85;
     const upperHeight = isEnclosedStair ? CEILING_HEIGHT : 1.25;
-    const isZone4L2EastWall = link.cz === 2 && link.pairedSide === 'east' && Math.abs(link.toY - Y_L2) < 0.1;
-    const eastUpperHeight = isZone4L2EastWall ? CEILING_HEIGHT : upperHeight;
+    const isZone4L2Arrival = link.cz === 2 && Math.abs(link.toY - Y_L2) < 0.1;
+    const westUpperHeight = isZone4L2Arrival && link.pairedSide === 'west' ? CEILING_HEIGHT : upperHeight;
+    const eastUpperHeight = isZone4L2Arrival && link.pairedSide === 'east' ? CEILING_HEIGHT : upperHeight;
     const lowerKind = isStair ? 'stair_wall' : 'escalator_balustrade';
     const upperKind = isStair ? 'stair_parapet' : 'escalator_parapet';
     // Stacked-above flights trim lower side walls 0.2 m short of zEnd so L3->L2 riders exit freely at zEnd
     const lowerEnd = link.stackedAbove ? wzEnd - dir * 0.2 : wzEnd;
+    const isSoloUpperL1 = link.cz === 2 && Math.abs(link.toY - Y_L1) < 0.1;
 
     if (link.pairedSide !== 'east') {
         addClippedBlock(blocks, cz, leftX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
-        if (!link.stackedBelow) {
-            addClippedBlock(blocks, cz, leftX, link.toY, wzStart, wzEnd, sideThick, upperHeight, upperKind);
-        }
     }
-    const isSoloUpperL1 = link.cz === 2 && Math.abs(link.toY - Y_L1) < 0.1;
-    if (link.pairedSide !== 'west' || isSoloUpperL1) {
-        if (link.pairedSide !== 'west') {
-            addClippedBlock(blocks, cz, rightX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
-        }
-        if (!link.stackedBelow) {
-            addClippedBlock(blocks, cz, rightX, link.toY, wzStart, wzEnd, sideThick, eastUpperHeight, upperKind);
-        }
+    if ((link.pairedSide !== 'east' || isSoloUpperL1) && !link.stackedBelow) {
+        addClippedBlock(blocks, cz, leftX, link.toY, wzStart, wzEnd, sideThick, westUpperHeight, upperKind);
+    }
+    if (link.pairedSide !== 'west') {
+        addClippedBlock(blocks, cz, rightX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);
+    }
+    if ((link.pairedSide !== 'west' || isSoloUpperL1) && !link.stackedBelow) {
+        addClippedBlock(blocks, cz, rightX, link.toY, wzStart, wzEnd, sideThick, eastUpperHeight, upperKind);
     }
     addStandardLinkBackBlock(blocks, link, cz, wzStart, dir, leftX, rightX, sideThick);
     addPairedCenterAndPierBlocks(blocks, link, cz, wzStart, wzEnd, lowerEnd, sideThick);

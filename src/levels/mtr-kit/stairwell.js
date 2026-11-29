@@ -243,7 +243,7 @@ export function addGraniteStairSteps(parts, link, dir, run, rise) {
     );
 }
 
-// 1:1 Enclosed stairwell: bright speckled light-granite mid-landing + dark charcoal (or light granite for C2) flight treads with bright yellow nosings at top/bottom steps (hd_04, hd_13, hd_14)
+// 1:1 Enclosed stairwell: bright speckled light-granite mid-landing + dark charcoal (or clean light granite for C2) flight treads (hd_04, hd_13, hd_14)
 export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTreads = true) {
     const { fromY, toY, xMin, xMax, zStart, zEnd } = link;
     const width = xMax - xMin;
@@ -256,7 +256,7 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
     const midY = fromY + midRise;
     const landingMidZ = zStart + dir * ((lowerRun + landingEnd) / 2);
 
-    // Lower flight: s ∈ [0..3.3 m], 12 steps with bright yellow nosing at top & bottom (hd_04, hd_14)
+    // Lower flight: s ∈ [0..3.3 m], 12 steps (Zone 3B C2 uses uniform speckled granite steps w/ thin dark-grey nosings & NO bright yellow lines, hd_04!)
     addStairFlightSteps(parts, {
         xMin,
         xMax,
@@ -266,8 +266,8 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
         rise: midRise,
         dir,
         steps: 12,
-        centerYellowLine: true,
-        yellowNosingIndices: [0, 11],
+        centerYellowLine: darkTreads,
+        yellowNosingIndices: darkTreads ? [0, 11] : [],
         darkTreads,
     });
 
@@ -284,16 +284,18 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
     landingTop.translate(midX, midY + 0.002, landingMidZ);
     parts.stairTread.push(landingTop);
 
-    // 1080p-exact dark charcoal rubber blister tactile pads at BOTH mid-landing ends + bright yellow front lip + center yellow divider (hd_13, hd_14)
+    // Dark charcoal rubber blister tactile pads at BOTH mid-landing ends
     parts.tactileCharcoal.push(
         new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (lowerRun + 0.22)),
         new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (landingEnd - 0.22)),
     );
-    parts.stairYellow.push(
-        new THREE.BoxGeometry(0.06, 0.008, Math.max(0.08, landingLen - 0.78)).translate(midX, midY + 0.004, landingMidZ),
-        // Prominent bright yellow edge warning strip right at the top landing step lip looking down (exact hd_13 & hd_14!)
-        new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, midY + 0.005, zStart + dir * (lowerRun + 0.03)),
-    );
+    if (darkTreads) {
+        parts.stairYellow.push(
+            new THREE.BoxGeometry(0.06, 0.008, Math.max(0.08, landingLen - 0.78)).translate(midX, midY + 0.004, landingMidZ),
+            // Prominent bright yellow edge warning strip right at the top landing step lip looking down (exact hd_13 & hd_14!)
+            new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, midY + 0.005, zStart + dir * (lowerRun + 0.03)),
+        );
+    }
     // Yellow circular directional floor arrows rotated +PI/4 to cancel baked 45-degree icon tilt (circular geometry = zero diamond corners, hd_14)
     const upFloorRot = dir > 0 ? (-3 * Math.PI) / 4 : Math.PI / 4;
     const downFloorRot = dir > 0 ? Math.PI / 4 : (-3 * Math.PI) / 4;
@@ -314,19 +316,21 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
         rise: rise - midRise,
         dir,
         steps: 12,
-        centerYellowLine: true,
-        yellowNosingIndices: [0, 11],
+        centerYellowLine: darkTreads,
+        yellowNosingIndices: darkTreads ? [0, 11] : [],
         darkTreads,
     });
 
-    // Bottom & top landing dark charcoal rubber blister tactile pads + top yellow step warning edge (hd_12, hd_13, hd_14)
+    // Bottom & top landing dark charcoal rubber blister tactile pads + top yellow step warning edge (dark-tread stairs only)
     parts.tactileCharcoal.push(
         new THREE.PlaneGeometry(width - 0.08, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.44),
         new THREE.PlaneGeometry(width - 0.08, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.44),
     );
-    parts.stairYellow.push(
-        new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, toY + 0.006, zEnd + dir * 0.04),
-    );
+    if (darkTreads) {
+        parts.stairYellow.push(
+            new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, toY + 0.006, zEnd + dir * 0.04),
+        );
+    }
 }
 
 // Stepped & sloped 22 mm grey-mosaic & brushed-stainless balustrade parapet (Frame 08 side-by-side bank)
@@ -383,22 +387,65 @@ export function addSlopedGreyMosaicParapet(
     addContactShadow(parts, bx, midZ, widthX + 0.1, run + 0.4, 0.22, fromY);
 }
 
-// Authentic Zone 1 L2 South descending stair mouth (lz = +7.5..+8.5): dark acoustic ceiling + 4 fluorescent bars + black-inlay blister frame (hd_12-hd_14)
-function addNorthStairL2SouthMouth(parts, link, dir) {
-    const { toY, xMin, xMax, zEnd } = link;
+function addDoubleLineBlackTerrazzoFrame(parts, midX, padZ, floorY, innerW, innerD) {
+    const y = floorY + 0.003;
+    for (const [halfW, halfD, lineW] of [[innerW / 2, innerD / 2, 0.02], [innerW / 2 + 0.06, innerD / 2 + 0.06, 0.024]]) {
+        parts.plinth.push(
+            new THREE.BoxGeometry(halfW * 2 + lineW, 0.004, lineW).translate(midX, y, padZ - halfD),
+            new THREE.BoxGeometry(halfW * 2 + lineW, 0.004, lineW).translate(midX, y, padZ + halfD),
+            new THREE.BoxGeometry(lineW, 0.004, halfD * 2 + lineW).translate(midX - halfW, y, padZ),
+            new THREE.BoxGeometry(lineW, 0.004, halfD * 2 + lineW).translate(midX + halfW, y, padZ),
+        );
+    }
+}
+
+// Authentic Zone 1 L2 South descending stair tunnel (p_25, hd_12):
+// Warm-champagne slats stay untouched outside on L2; sloped dark-charcoal segmented soffit + 4 widely-spaced fluorescent bars sit INSIDE tunnel (lz < +7.5)
+function addNorthStairL2SouthMouth(parts, link, dir, slopeAngle) {
+    const { fromY, toY, xMin, xMax, zStart, zEnd } = link;
     const width = xMax - xMin;
     const midX = (xMin + xMax) / 2;
-    const ceilY = toY + SOFFIT_BOTTOM;
 
-    parts.baffleDark.push(new THREE.BoxGeometry(width + 0.08, 0.06, 1.04).translate(midX, ceilY - 0.01, zEnd + dir * 0.5));
-    for (let i = 0; i < 4; i++) {
-        const barZ = zEnd + dir * (0.16 + i * 0.22);
-        parts.ceilingGroove.push(new THREE.BoxGeometry(width - 0.28, 0.022, 0.088).translate(midX, ceilY - 0.038, barZ));
-        parts.lightPanel.push(new THREE.BoxGeometry(width - 0.34, 0.016, 0.052).translate(midX, ceilY - 0.048, barZ));
+    // 1. Sloped dark-charcoal segmented ceiling soffit + 4 widely-spaced transverse white fluorescent light bars INSIDE descending stair tunnel (lz < +7.5)
+    const z0 = zStart + dir * 1.1;
+    const z1 = zEnd - dir * 0.08;
+    const y0 = fromY + 4.3;
+    const y1 = toY + SOFFIT_BOTTOM - 0.04;
+    const tunnelRun = Math.abs(z1 - z0);
+    const tunnelRise = y1 - y0;
+    const tunnelAngle = Math.atan2(tunnelRise, tunnelRun);
+    const tunnelLen = Math.hypot(tunnelRise, tunnelRun);
+    const tunnelMidZ = (z0 + z1) / 2;
+    const tunnelMidY = (y0 + y1) / 2;
+    const tunnelRot = -dir * tunnelAngle;
+
+    parts.baffleDark.push(
+        new THREE.BoxGeometry(width + 0.04, 0.06, tunnelLen).rotateX(tunnelRot).translate(midX, tunnelMidY, tunnelMidZ),
+    );
+    for (let i = 1; i <= 7; i++) {
+        const t = i / 8;
+        const ribZ = z0 + dir * (t * tunnelRun);
+        const ribY = y0 + t * tunnelRise - 0.032;
+        parts.plinth.push(new THREE.BoxGeometry(width + 0.02, 0.016, 0.026).rotateX(tunnelRot).translate(midX, ribY, ribZ));
     }
-    // Black-inlay recessed floor frame around the L2 dark charcoal blister tactile pad + yellow top-step warning edge
-    parts.plinth.push(new THREE.BoxGeometry(width + 0.02, 0.005, 0.68).translate(midX, toY + 0.003, zEnd + dir * 0.42));
+    for (const t of [0.22, 0.45, 0.68, 0.89]) {
+        const barZ = z0 + dir * (t * tunnelRun);
+        const barY = y0 + t * tunnelRise - 0.036;
+        parts.ceilingGroove.push(new THREE.BoxGeometry(width - 0.3, 0.024, 0.14).rotateX(tunnelRot).translate(midX, barY, barZ));
+        parts.lightPanel.push(new THREE.BoxGeometry(width - 0.38, 0.018, 0.085).rotateX(tunnelRot).translate(midX, barY - 0.012, barZ));
+    }
+
+    // 2. Crisp double-line black terrazzo inlay frame around L2 stair tactile pad + yellow top-step warning edge
+    addDoubleLineBlackTerrazzoFrame(parts, midX, zEnd + dir * 0.42, toY, width - 0.04, 0.6);
     parts.stairYellow.push(new THREE.BoxGeometry(width - 0.04, 0.01, 0.06).translate(midX, toY + 0.006, zEnd + dir * 0.04));
+
+    // 3. Small yellow circular down-arrow decals: top stair lip (x = +1.4, lz = +7.6) & high on inner right (-x) stair wall (hd_12)
+    const downFloorRot = dir > 0 ? Math.PI / 4 : (-3 * Math.PI) / 4;
+    const downWallRoll = dir > 0 ? slopeAngle + (3 * Math.PI) / 4 : -slopeAngle - (5 * Math.PI) / 4;
+    parts.platformHdSigns.push(
+        createRotatedFloorCircleDecal(1.4, toY + 0.008, zEnd + dir * 0.1, 0.115, [0.5, 0.5, 0.625, 0.625], downFloorRot),
+        createRotatedCircleDecal(xMax + 0.03, toY + 1.65, zEnd - dir * 0.75, 0.115, '-x', [0.5, 0.5, 0.625, 0.625], downWallRoll),
+    );
 }
 
 export function addOpenStairEntrancePier(parts, fromY, _xMin, _xMax, _zStart, dir, isEastStair) {
@@ -448,18 +495,58 @@ export function addCompactGreenExitCube(parts, x, y, z, approachDir = 0) {
 
 function addOpenStairSignsAndRailings(group, parts, resources, link, midX, dir) {
     const { fromY, toY, zStart, zEnd, pairedSide = null } = link;
-    // Sleek brushed-stainless 2-bar guardrails cleanly flanking the adjacent 2016 escalator mouth clear of z=-2.95 cross-tactile (hd_16)
+    // Shortened ~0.5 m center barrier (x = -0.1) + compact L-shaped West barrier tying cleanly into West red column (hd_16)
     if (pairedSide === 'east') {
-        addTwoBarTubularGuardrail(parts, -1.98, zStart - dir * 0.25, zStart - dir * 1.45, fromY);
-        addTwoBarTubularGuardrail(parts, -0.1, zStart - dir * 0.25, zStart - dir * 1.45, fromY);
+        const zNear = zStart - dir * 0.25;
+        const zFar = zStart - dir * 0.75;
+        addTwoBarTubularGuardrail(parts, -0.1, zNear, zFar, fromY);
+        addTwoBarTubularGuardrail(parts, -1.98, zNear, zFar, fromY);
+        // Transverse return leg tying West guardrail cleanly back into West red column face (x = -2.185..-2.48)
+        const legX0 = -1.98;
+        const legX1 = -2.42;
+        const legMidX = (legX0 + legX1) / 2;
+        const legLen = Math.abs(legX1 - legX0);
+        parts.brushedStainless.push(
+            new THREE.CylinderGeometry(0.02, 0.02, legLen, 8).rotateZ(Math.PI / 2).translate(legMidX, fromY + 0.96, zNear),
+            new THREE.CylinderGeometry(0.018, 0.018, legLen, 8).rotateZ(Math.PI / 2).translate(legMidX, fromY + 0.52, zNear),
+            new THREE.CylinderGeometry(0.02, 0.02, 0.96, 8).translate(legX1, fromY + 0.48, zNear),
+            new THREE.CylinderGeometry(0.048, 0.052, 0.016, 10).translate(legX1, fromY + 0.008, zNear),
+        );
     }
-    // Authentic compact square green 出 EXIT cube centered over Zone 1 open granite stair (hd_16, P13!)
-    addCompactGreenExitCube(parts, midX, fromY + 2.56, zStart - dir * 0.72);
+    // Single-sided compact square green 出 EXIT cube facing approaching riders only (blank matte charcoal back in p_26!)
+    addCompactGreenExitCube(parts, midX, fromY + 2.56, zStart - dir * 0.72, dir);
     const extra = resources.models.hangingSignsExtra || {};
     const lowerSign = extra.lowerStairCompact || extra.lowerPlatform;
     if (toY < Y_L1 - 0.1 && lowerSign) {
-        addClonedModel(group, lowerSign, midX, toY + 2.58, zEnd + dir * 0.95, dir > 0 ? Math.PI : 0);
+        // Flush at lz = +7.55 aligned beside the Zone 1 L2 red ✕ status box (p_25, hd_12)
+        addClonedModel(group, lowerSign, midX, toY + 2.58, zEnd + dir * 0.05, dir > 0 ? Math.PI : 0);
     }
+}
+
+// Full-height East 22 mm grey-mosaic rear enclosure wall behind Zone 1 open-stair pier carrying compact Mong Kok lettering (p_28, hd_20)
+function addOpenStairFullHeightOuterWall(parts, outerX, fromY, zStart, zEnd, dir, isEastStair) {
+    const wallZ0 = zStart + dir * 0.72;
+    const wallZ1 = zEnd + dir * 0.12;
+    const wallLen = Math.abs(wallZ1 - wallZ0);
+    const wallMidZ = (wallZ0 + wallZ1) / 2;
+    const outerSign = isEastStair ? 1 : -1;
+    const outerFacing = isEastStair ? '+x' : '-x';
+    const faceX = outerX + outerSign * 0.125;
+
+    parts.greyMosaic.push(createMosaicBox(outerX, fromY + SOFFIT_BOTTOM / 2, wallMidZ, 0.24, SOFFIT_BOTTOM, wallLen, MOSAIC_TILE));
+    parts.plinth.push(new THREE.BoxGeometry(0.026, 0.14, wallLen + 0.02).translate(faceX, fromY + 0.07, wallMidZ));
+    parts.steel.push(
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(faceX, fromY + SOFFIT_BOTTOM / 2, wallZ1),
+    );
+    for (const seamZ of [wallMidZ - 1.8, wallMidZ + 1.8]) {
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.008, SOFFIT_BOTTOM - 0.14, 0.012).translate(faceX + outerSign * 0.002, fromY + 0.14 + (SOFFIT_BOTTOM - 0.14) / 2, seamZ),
+        );
+    }
+    parts.signMongKok.push(
+        createVerticalQuad(faceX + outerSign * 0.012, fromY + 2.04, wallMidZ + dir * 0.3, 1.12, 0.56, outerFacing),
+    );
+    addContactShadow(parts, outerX + outerSign * 0.26, wallMidZ, 0.24, wallLen, 0.06, fromY);
 }
 
 // Authentic Mong Kok side-by-side Open Granite Staircase beside an ascending escalator (hd_16 / hd_17 / hd_12)
@@ -478,10 +565,14 @@ export function buildOpenStairwellLink(ctx, link) {
     addGraniteStairSteps(parts, link, dir, run, rise);
 
     const outerX = isEastStair ? xMax + 0.16 : xMin - 0.16;
-    addSlopedGreyMosaicParapet(parts, outerX, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, 0.22, true, stackedBelow);
+    if (stackedBelow) {
+        addOpenStairFullHeightOuterWall(parts, outerX, fromY, zStart, zEnd, dir, isEastStair);
+    } else {
+        addSlopedGreyMosaicParapet(parts, outerX, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, 0.22, true, stackedBelow);
+    }
     addOpenStairEntrancePier(parts, fromY, xMin, xMax, zStart, dir, isEastStair);
 
-    // Sleek brushed-stainless & grey-mosaic center divider separating open staircase from adjacent ascending escalator + slope-aligned arrows (hd_16)
+    // Sleek brushed-stainless & grey-mosaic center divider separating open staircase from adjacent ascending escalator + 3 slope-aligned arrows (hd_16, hd_17)
     const centerX = pairedSide ? 0 : xMax + 0.16;
     addSlopedGreyMosaicParapet(parts, centerX, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, 0.22, false, stackedBelow);
     const innerSign = isEastStair ? 1 : -1;
@@ -489,18 +580,24 @@ export function buildOpenStairwellLink(ctx, link) {
     const outerFace = isEastStair ? '-x' : '+x';
     const leftRoll = dir > 0 ? -slopeAngle - Math.PI / 4 : slopeAngle - Math.PI / 4;
     const rightRoll = dir > 0 ? slopeAngle - Math.PI / 4 : -slopeAngle - Math.PI / 4;
-    for (const frac of [0.28, 0.68]) {
+    for (const frac of [0.1, 0.4, 0.72]) {
         const az = zStart + dir * (frac * run);
         const ay = fromY + frac * rise + 0.56;
         parts.platformHdSigns.push(
             createRotatedCircleDecal(centerX + innerSign * 0.12, ay, az, 0.115, centerFace, [0.5, 0.5, 0.625, 0.625], centerFace === '+x' ? leftRoll : rightRoll),
-            createRotatedCircleDecal(outerX - innerSign * 0.12, ay, az, 0.115, outerFace, [0.5, 0.5, 0.625, 0.625], outerFace === '+x' ? leftRoll : rightRoll),
+        );
+    }
+    for (const frac of [0.28, 0.68]) {
+        const az = zStart + dir * (frac * run);
+        const ay = fromY + frac * rise + 0.56;
+        parts.platformHdSigns.push(
+            createRotatedCircleDecal(outerX - innerSign * 0.132, ay, az, 0.115, outerFace, [0.5, 0.5, 0.625, 0.625], outerFace === '+x' ? leftRoll : rightRoll),
         );
     }
 
     if (stackedBelow) {
         if (Math.abs(toY - Y_L2) < 0.1) {
-            addNorthStairL2SouthMouth(parts, link, dir);
+            addNorthStairL2SouthMouth(parts, link, dir, slopeAngle);
         }
     } else {
         addUpperOpeningBalustrade(parts, xMin, xMax, zStart, zEnd, toY, pairedSide);
@@ -551,8 +648,9 @@ function addStairwellHangingSigns(group, parts, resources, link, midX, dir) {
         // Zone 3B Exit C2 North mouth: authentic compact square green 出 EXIT cube facing approaching riders only (hd_04)
         addCompactGreenExitCube(parts, midX, fromY + 2.56, zStart - dir * 0.72, dir);
     } else if (signs.length >= 5) {
-        // Pure [出 EXIT] [stair] overhead sign (no escalator icon on stairwells)
+        // Pure [出 EXIT] [stair] overhead sign (supports dual-sided exitStairDual when provided by resources.js)
         const exitStairSign =
+            extra.exitStairDual ||
             models.platformSigns?.exitStairOnly ||
             extra.exitStairOnly ||
             models.platformSigns?.exitEscStair ||
@@ -560,13 +658,15 @@ function addStairwellHangingSigns(group, parts, resources, link, midX, dir) {
             signs[4];
         const signZ = zStart - dir * 0.7;
         addClonedModel(group, exitStairSign, midX, fromY + 2.58, signZ, dir > 0 ? 0 : Math.PI);
-        // Ensure descending riders exiting the stairwell see the platform direction sign rather than backwards [出 EXIT]
-        const descFacing = dir > 0 ? '+z' : '-z';
-        const descFaceZ = signZ + dir * 0.056;
-        if (Math.abs(fromY - Y_L2) < 0.1) {
-            parts.platformExtraSigns.push(createVerticalQuad(midX, fromY + 2.58, descFaceZ, 1.126, 0.354, descFacing, [0, 0.25, 0.5, 0.5]));
-        } else {
-            parts.platformHdSigns.push(createVerticalQuad(midX, fromY + 2.58, descFaceZ, 1.126, 0.354, descFacing, [0.5, 0, 1, 0.25]));
+        if (!extra.exitStairDual) {
+            // Ensure descending riders exiting the stairwell see the platform direction sign rather than backwards [出 EXIT]
+            const descFacing = dir > 0 ? '+z' : '-z';
+            const descFaceZ = signZ + dir * 0.056;
+            if (Math.abs(fromY - Y_L2) < 0.1) {
+                parts.platformExtraSigns.push(createVerticalQuad(midX, fromY + 2.58, descFaceZ, 1.126, 0.354, descFacing, [0, 0.25, 0.5, 0.5]));
+            } else {
+                parts.platformHdSigns.push(createVerticalQuad(midX, fromY + 2.58, descFaceZ, 1.126, 0.354, descFacing, [0.5, 0, 1, 0.25]));
+            }
         }
     }
     const lowerSign = extra.lowerStairCompact || extra.lowerPlatform;
@@ -575,54 +675,171 @@ function addStairwellHangingSigns(group, parts, resources, link, midX, dir) {
     }
 }
 
-// Zone 3B stair_c2_l2_l1 East entrance: stepped grey-mosaic parapet framing light granite treads + full-height main East wall with L2 AED (hd_04)
-function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH, withAed, withLowerTransferBoard) {
-    const mouthZ0 = zStart - dir * 0.2;
-    const pierEnd = zStart + dir * 0.4;
-    const stepMid1 = zStart + dir * 0.8;
-    const stepMid2 = zStart + dir * 1.6;
-    const stepEnd = zStart + dir * 2;
-    const fullEnd = zEnd + dir * 0.2;
-    const stepLen = 0.8;
-    const upperBandH = totalWallH - SOFFIT_BOTTOM;
-
-    // Clean inner mosaic cheek behind Zone 3B East framing pier (zStart-0.2..zStart+0.4, X[+1.99,+2.11]) with zero coping overlap
-    const pierZoneLen = Math.abs(pierEnd - mouthZ0);
-    const pierZoneMid = (mouthZ0 + pierEnd) / 2;
-    parts.greyMosaic.push(createMosaicBox(wx - 0.06, fromY + totalWallH / 2, pierZoneMid, 0.12, totalWallH, pierZoneLen, MOSAIC_TILE));
-
-    for (const [sz, sh] of [[stepMid1, 1.05], [stepMid2, 1.85]]) {
-        parts.greyMosaic.push(createMosaicBox(wx, fromY + sh / 2, sz, 0.24, sh, stepLen, MOSAIC_TILE));
-        parts.steel.push(new THREE.BoxGeometry(0.28, 0.045, stepLen + 0.02).translate(wx, fromY + sh + 0.022, sz));
+function pushSlopedWallQuad(buf, pts, norm, uvs) {
+    const base = buf.pos.length / 3;
+    for (let i = 0; i < 4; i++) {
+        buf.pos.push(pts[i][0], pts[i][1], pts[i][2]);
+        buf.norm.push(norm[0], norm[1], norm[2]);
+        buf.uv.push(uvs[i][0], uvs[i][1]);
     }
-    const stepTotalLen = Math.abs(stepEnd - pierEnd);
-    const stepMid = (pierEnd + stepEnd) / 2;
-    parts.plinth.push(
-        new THREE.BoxGeometry(0.025, 0.14, stepTotalLen).translate(wx + 0.125, fromY + 0.07, stepMid),
-        new THREE.BoxGeometry(0.025, 0.14, stepTotalLen).translate(wx + 0.125, toY + 0.07, stepMid),
-    );
-    // Keep L1 upper enclosure wall continuous above the stepped L2 entrance
-    parts.greyMosaic.push(createMosaicBox(wx, fromY + SOFFIT_BOTTOM + upperBandH / 2, stepMid, 0.24, upperBandH, stepTotalLen, MOSAIC_TILE));
-
-    const mainLen = Math.abs(fullEnd - stepEnd);
-    const mainMidZ = (stepEnd + fullEnd) / 2;
-    parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, mainMidZ, 0.24, totalWallH, mainLen, MOSAIC_TILE));
-    parts.plinth.push(
-        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(wx + 0.125, fromY + 0.07, mainMidZ),
-        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(wx + 0.125, toY + 0.07, mainMidZ),
-    );
-    addEscalatorOuterWallDetails(parts, wx, '+x', fromY, mainMidZ, Math.max(3.2, mainLen - 0.2), withAed, withLowerTransferBoard);
+    buf.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
 }
 
-// Zone 3B stair_c2_l2_l1 South rear underside (lz = +1.5, facing +Z): sealed grey-mosaic bulkhead + square aluminium HVAC louvre grille (p_14)
+// Exact smooth-sloped 22 mm grey-mosaic trapezoid parapet prism (zero stair-stepping, hd_04)
+function createSlopedMosaicWall(wx, rawZ0, rawZ1, yBase, rawTop0, rawTop1, thick = 0.24, tileScale = MOSAIC_TILE) {
+    const swap = rawZ0 > rawZ1;
+    const z0 = swap ? rawZ1 : rawZ0;
+    const z1 = swap ? rawZ0 : rawZ1;
+    const y0 = swap ? rawTop1 : rawTop0;
+    const y1 = swap ? rawTop0 : rawTop1;
+    const x0 = wx - thick / 2;
+    const x1 = wx + thick / 2;
+    const dz = z1 - z0;
+    const dy = y1 - y0;
+    const topLen = Math.hypot(dz, dy) || 1;
+    const buf = { pos: [], norm: [], uv: [], idx: [] };
+
+    pushSlopedWallQuad(
+        buf,
+        [[x1, yBase, z1], [x1, yBase, z0], [x1, y0, z0], [x1, y1, z1]],
+        [1, 0, 0],
+        [[z1 / tileScale, yBase / tileScale], [z0 / tileScale, yBase / tileScale], [z0 / tileScale, y0 / tileScale], [z1 / tileScale, y1 / tileScale]],
+    );
+    pushSlopedWallQuad(
+        buf,
+        [[x0, yBase, z0], [x0, yBase, z1], [x0, y1, z1], [x0, y0, z0]],
+        [-1, 0, 0],
+        [[z0 / tileScale, yBase / tileScale], [z1 / tileScale, yBase / tileScale], [z1 / tileScale, y1 / tileScale], [z0 / tileScale, y0 / tileScale]],
+    );
+    pushSlopedWallQuad(
+        buf,
+        [[x1, yBase, z0], [x0, yBase, z0], [x0, y0, z0], [x1, y0, z0]],
+        [0, 0, -1],
+        [[x1 / tileScale, yBase / tileScale], [x0 / tileScale, yBase / tileScale], [x0 / tileScale, y0 / tileScale], [x1 / tileScale, y0 / tileScale]],
+    );
+    pushSlopedWallQuad(
+        buf,
+        [[x0, yBase, z1], [x1, yBase, z1], [x1, y1, z1], [x0, y1, z1]],
+        [0, 0, 1],
+        [[x0 / tileScale, yBase / tileScale], [x1 / tileScale, yBase / tileScale], [x1 / tileScale, y1 / tileScale], [x0 / tileScale, y1 / tileScale]],
+    );
+    pushSlopedWallQuad(
+        buf,
+        [[x0, y0, z0], [x0, y1, z1], [x1, y1, z1], [x1, y0, z0]],
+        [0, dz / topLen, -dy / topLen],
+        [[x0 / tileScale, z0 / tileScale], [x0 / tileScale, z1 / tileScale], [x1 / tileScale, z1 / tileScale], [x1 / tileScale, z0 / tileScale]],
+    );
+
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(buf.pos, 3));
+    geom.setAttribute('normal', new THREE.Float32BufferAttribute(buf.norm, 3));
+    geom.setAttribute('uv', new THREE.Float32BufferAttribute(buf.uv, 2));
+    geom.setIndex(buf.idx);
+    return geom;
+}
+
+// Recessed brushed-stainless vertical Help Line intercom box on Zone 3B C2 East mosaic wall (x = +2.11, lz = -3.5, p_02)
+function addRecessedHelpLineIntercom(parts, faceX, floorY, zPos) {
+    const cy = floorY + 1.42;
+    parts.plinth.push(new THREE.BoxGeometry(0.02, 0.56, 0.22).translate(faceX + 0.004, cy, zPos));
+    parts.brushedStainless.push(new THREE.BoxGeometry(0.024, 0.52, 0.18).translate(faceX + 0.008, cy, zPos));
+    parts.steel.push(
+        new THREE.BoxGeometry(0.032, 0.022, 0.22).translate(faceX + 0.01, cy + 0.27, zPos),
+        new THREE.BoxGeometry(0.032, 0.022, 0.22).translate(faceX + 0.01, cy - 0.27, zPos),
+        new THREE.BoxGeometry(0.032, 0.56, 0.022).translate(faceX + 0.01, cy, zPos - 0.1),
+        new THREE.BoxGeometry(0.032, 0.56, 0.022).translate(faceX + 0.01, cy, zPos + 0.1),
+    );
+    for (let i = 0; i < 4; i++) {
+        parts.ceilingGroove.push(
+            new THREE.BoxGeometry(0.01, 0.012, 0.11).translate(faceX + 0.02, cy + 0.04 - i * 0.026, zPos),
+        );
+    }
+    parts.concourseEnamel.push(
+        new THREE.CylinderGeometry(0.018, 0.018, 0.016, 10).rotateZ(Math.PI / 2).translate(faceX + 0.022, cy - 0.13, zPos),
+    );
+    parts.platformHdSigns.push(
+        createVerticalQuad(faceX + 0.022, cy + 0.16, zPos, 0.13, 0.13, '+x', [0.25, 0.625, 0.375, 0.75]),
+    );
+}
+
+// Zone 3B stair_c2_l2_l1 East entrance: continuous smooth sloped bullnose 22 mm grey-mosaic parapet + clean East mosaic wall w/ recessed Help Line intercom (hd_04, p_02)
+function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH) {
+    const slopeStartZ = zStart - dir * 0.18;
+    const slopeEndZ = zStart + dir * 2.75;
+    const fullEnd = zEnd + dir * 0.2;
+    const upperBandH = totalWallH - SOFFIT_BOTTOM;
+    const startH = 0.96;
+    const endH = SOFFIT_BOTTOM - 0.12;
+    const slopeRun = Math.abs(slopeEndZ - slopeStartZ);
+    const slopeRise = endH - startH;
+    const slopeAngle = Math.atan2(slopeRise, slopeRun);
+    const slopeLen = Math.hypot(slopeRise, slopeRun);
+    const slopeMidZ = (slopeStartZ + slopeEndZ) / 2;
+    const slopeMidY = fromY + (startH + endH) / 2;
+
+    // 1. Continuous smooth sloped bullnose 22 mm grey-mosaic entrance parapet rising parallel to the lower handrail (hd_04)
+    parts.greyMosaic.push(
+        createSlopedMosaicWall(wx, slopeStartZ, slopeEndZ, fromY, fromY + startH, fromY + endH, 0.24, MOSAIC_TILE),
+        new THREE.CylinderGeometry(0.12, 0.12, slopeLen, 10).rotateX(Math.PI / 2 - dir * slopeAngle).translate(wx, slopeMidY, slopeMidZ),
+        new THREE.CylinderGeometry(0.12, 0.12, startH, 10).translate(wx, fromY + startH / 2, slopeStartZ),
+        new THREE.SphereGeometry(0.12, 10, 8).translate(wx, fromY + startH, slopeStartZ),
+    );
+    parts.plinth.push(
+        new THREE.BoxGeometry(0.025, 0.14, slopeRun + 0.12).translate(wx + 0.125, fromY + 0.07, slopeMidZ),
+        new THREE.BoxGeometry(0.025, 0.14, slopeRun + 0.12).translate(wx + 0.125, toY + 0.07, slopeMidZ),
+    );
+    // Keep L1 upper enclosure wall continuous above the sloped L2 entrance
+    parts.greyMosaic.push(createMosaicBox(wx, fromY + SOFFIT_BOTTOM + upperBandH / 2, slopeMidZ, 0.24, upperBandH, slopeRun, MOSAIC_TILE));
+
+    // 2. Clean full-height 22 mm grey-mosaic main East wall (NO addEscalatorOuterWallDetails clutter spam!) + recessed Help Line intercom box at lz = -3.5 (p_02)
+    const mainLen = Math.abs(fullEnd - slopeEndZ);
+    const mainMidZ = (slopeEndZ + fullEnd) / 2;
+    const faceX = wx + 0.125;
+    parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, mainMidZ, 0.24, totalWallH, mainLen, MOSAIC_TILE));
+    parts.plinth.push(
+        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(faceX, fromY + 0.07, mainMidZ),
+        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(faceX, toY + 0.07, mainMidZ),
+    );
+    parts.steel.push(
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(faceX, fromY + SOFFIT_BOTTOM / 2, fullEnd),
+    );
+    for (const seamZ of [-2.4, -0.2]) {
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.008, SOFFIT_BOTTOM - 0.14, 0.012).translate(faceX + 0.002, fromY + 0.14 + (SOFFIT_BOTTOM - 0.14) / 2, seamZ),
+        );
+    }
+    addRecessedHelpLineIntercom(parts, faceX, fromY, -3.5);
+    parts.signMongKok.push(createVerticalQuad(faceX + 0.012, fromY + 2.04, -1.1, 1.05, 0.55, '+x'));
+}
+
+// Zone 3B stair_c2_l2_l1 South rear underside (lz = +1.5, facing +Z):
+// Vertical grey-mosaic bulkhead + square HVAC louvre beneath sloped smooth-grey concrete overhang soffit (p_13, p_14)
 function addC2StairSouthRearWall(parts, backCenterX, backSpanX, fromY, zEnd, dir) {
     const rearZ = zEnd + dir * 0.18;
     const faceZ = rearZ + dir * 0.135;
     const facing = dir > 0 ? '+z' : '-z';
-    parts.greyMosaic.push(createMosaicBox(backCenterX, fromY + SOFFIT_BOTTOM / 2, rearZ, backSpanX, SOFFIT_BOTTOM, 0.24, MOSAIC_TILE));
+    const bulkH = 2.38;
+
+    parts.greyMosaic.push(createMosaicBox(backCenterX, fromY + bulkH / 2, rearZ, backSpanX, bulkH, 0.24, MOSAIC_TILE));
     parts.plinth.push(new THREE.BoxGeometry(backSpanX, 0.14, 0.025).translate(backCenterX, fromY + 0.07, faceZ));
-    addHvacLouvreGrille(parts, backCenterX, fromY + 2.36, faceZ + dir * 0.012, 0.56, 0.56, facing);
+    parts.steel.push(
+        new THREE.BoxGeometry(0.036, bulkH, 0.036).translate(backCenterX - backSpanX / 2, fromY + bulkH / 2, faceZ),
+        new THREE.BoxGeometry(0.036, bulkH, 0.036).translate(backCenterX + backSpanX / 2, fromY + bulkH / 2, faceZ),
+    );
+    addHvacLouvreGrille(parts, backCenterX, fromY + 1.96, faceZ + dir * 0.012, 0.56, 0.56, facing);
     addContactShadow(parts, backCenterX, rearZ + dir * 0.22, backSpanX, 0.28, 0.08, fromY);
+
+    // Sloped smooth-grey concrete overhang soffit rising cleanly from bulkhead top (2.38 m) up to L2 ceiling (3.02 m)
+    const ovRun = 0.88;
+    const ovRise = SOFFIT_BOTTOM - bulkH + 0.04;
+    const ovAngle = Math.atan2(ovRise, ovRun);
+    const ovLen = Math.hypot(ovRise, ovRun);
+    const ovMidZ = rearZ + dir * (0.12 + ovRun / 2);
+    const ovMidY = fromY + bulkH + ovRise / 2;
+    parts.smoothConcreteGrey.push(
+        new THREE.BoxGeometry(backSpanX, 0.08, ovLen).rotateX(-dir * ovAngle).translate(backCenterX, ovMidY, ovMidZ),
+        new THREE.BoxGeometry(backSpanX, ovRise, 0.24).translate(backCenterX, ovMidY, rearZ),
+    );
 }
 
 // 1:1 Enclosed 22 mm grey-mosaic stairwell box with continuous 8.0 m sloped dark-concrete ceiling tunnel,
@@ -640,7 +857,6 @@ export function buildStairwellLink(ctx, link) {
     const slopeLen = Math.hypot(rise, run);
     const totalWallH = FLOOR_PITCH + SOFFIT_BOTTOM;
     const isC2Stair = link.id === 'stair_c2_l2_l1';
-    const isL2LowerTransferZone = Math.abs(fromY - Y_L2) < 0.1 && cz === 1;
 
     addEnclosedStairwellSteps(parts, link, dir, run, rise, !isC2Stair);
 
@@ -650,7 +866,7 @@ export function buildStairwellLink(ctx, link) {
     for (const [side, wx] of [[-1, leftWallX], [1, rightWallX]]) {
         const isZone3bEastL2Wall = cz === 1 && Math.abs(fromY - Y_L2) < 0.1 && side > 0 && wx > 0.3;
         if (isC2Stair && isZone3bEastL2Wall) {
-            addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH, true, isL2LowerTransferZone);
+            addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH);
             continue;
         }
         parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, midZ, 0.24, totalWallH, run + 0.4, MOSAIC_TILE));
@@ -660,7 +876,7 @@ export function buildStairwellLink(ctx, link) {
         );
         if (Math.abs(wx) > 0.3) {
             const outerFacing = side < 0 ? '-x' : '+x';
-            addEscalatorOuterWallDetails(parts, wx, outerFacing, fromY, midZ, run + 0.2, isZone3bEastL2Wall, isL2LowerTransferZone);
+            addEscalatorOuterWallDetails(parts, wx, outerFacing, fromY, midZ, run + 0.2, false, false);
             if (toY < Y_L1 - 0.1) {
                 addEscalatorOuterWallDetails(parts, wx, outerFacing, toY, midZ, run + 0.2, false, false);
             }

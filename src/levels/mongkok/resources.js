@@ -996,6 +996,7 @@ function createMaterials() {
     const platformMicrosignsGltfTex = loadGltfTex('platform-microsigns.webp');
     const platformExtraSignsGltfTex = loadGltfTex('platform-signs-extra.webp');
     const platformHdSignsGltfTex = loadGltfTex('platform-signs-hd.webp');
+    const platformV3SignsGltfTex = loadGltfTex('platform-signs-v3.webp');
     const pillarPanelsGltfTex = loadGltfTex('pillar-panels.webp');
     const stationLayoutMapGltfTex = loadGltfTex('station-layout-map.webp');
 
@@ -1156,6 +1157,7 @@ function createMaterials() {
             platformExtraSignsGltfTex,
             platformHdSignsTex,
             platformHdSignsGltfTex,
+            platformV3SignsGltfTex,
             pillarPanelsGltfTex,
             stationLayoutMapGltfTex,
         },
@@ -2397,6 +2399,7 @@ async function loadAllAssets() {
         platformMicrosignsGltfTex,
         platformExtraSignsGltfTex,
         platformHdSignsGltfTex,
+        platformV3SignsGltfTex,
     } = materials.textures;
 
     const microsignsPlateMat = createLitPlateMat(platformMicrosignsGltfTex, 0.26);
@@ -2405,6 +2408,9 @@ async function loadAllAssets() {
         stampPropLighting(s, 1.04),
     );
     const hdHangingVariants = prepareHangingSignVariants(hangingSignRaw, platformHdSignsGltfTex, 2, 4).map((s) =>
+        stampPropLighting(s, 1.04),
+    );
+    const v3HangingVariants = prepareHangingSignVariants(hangingSignRaw, platformV3SignsGltfTex, 2, 4).map((s) =>
         stampPropLighting(s, 1.04),
     );
     const hdMappedSigns = prepareMappedSignVariants(hangingSignRaw, platformHdSignsGltfTex, {
@@ -2444,7 +2450,17 @@ async function loadAllAssets() {
 
     const liftFrontMat = new THREE.MeshBasicMaterial({ map: platformExtraSignsGltfTex, color: 0xf6f8fa });
     const liftBackMat = new THREE.MeshBasicMaterial({ map: platformHdSignsGltfTex, color: 0xf6f8fa });
+    const v3SignMat = new THREE.MeshBasicMaterial({ map: platformV3SignsGltfTex, color: 0xf6f8fa });
     const dualLiftSign = createDualSidedSign(hangingSignRaw, [0, 0.25, 0.5, 0.5], [0.5, 0.5, 1, 0.75], liftFrontMat, liftBackMat);
+    const lowerTransferAheadUturn = createDualSidedSign(
+        hangingSignRaw,
+        [0.5, 0.5, 1, 0.75],
+        [0, 0.5, 0.5, 0.75],
+        v3SignMat,
+        v3SignMat,
+    );
+    const exitStairDual = createDualSidedSign(hangingSignRaw, [0.5, 0.5, 1, 0.75], [0, 0.75, 0.5, 1], liftFrontMat, v3SignMat);
+    const expressConcourseDual = createDualSidedSign(hangingSignRaw, [0, 0.75, 0.5, 1], [0, 0.75, 0.5, 1], liftBackMat, liftFrontMat);
     const transferMat = new THREE.MeshBasicMaterial({ map: wayfindingTransferTex, color: 0xf6f8fa });
     const upperPlatformWest = createDualSidedSign(hangingSignRaw, [0, 0, 0.5, 0.5], [0.5, 0, 1, 0.5], transferMat, transferMat);
     const upperPlatformEast = createDualSidedSign(hangingSignRaw, [0.5, 0, 1, 0.5], [0, 0, 0.5, 0.5], transferMat, transferMat);
@@ -2468,18 +2484,26 @@ async function loadAllAssets() {
             lift: dualLiftSign || extraHangingVariants[2] || null,
             liftNoArrow: hdHangingVariants[4] || null,
             liftUturn: hdHangingVariants[5] || null,
+            liftUturnLeft: v3HangingVariants[3] || null,
             upperPlatform: upperPlatformWest || extraHangingVariants[4] || null,
             upperPlatformWest: upperPlatformWest || extraHangingVariants[4] || null,
             upperPlatformEast: upperPlatformEast || extraHangingVariants[4] || null,
             lowerPlatform: lowerPlatformWest || null,
             lowerPlatformWest: lowerPlatformWest || null,
             lowerPlatformEast: lowerPlatformEast || null,
+            lowerTransferAheadUturn: lowerTransferAheadUturn || v3HangingVariants[5] || null,
             expressConcourse: extraHangingVariants[6] || null,
             expressConcourseMirrored: hdHangingVariants[6] || null,
+            expressConcourseDual: expressConcourseDual || hdHangingVariants[6] || null,
             exitEscStair: extraHangingVariants[7] || null,
+            exitEscStairMirrored: v3HangingVariants[2] || null,
+            exitEscOnly: v3HangingVariants[0] || null,
+            exitUpArrow: v3HangingVariants[1] || null,
             exitStairOnly: extraHangingVariants[5] || null,
+            exitStairDual: exitStairDual || extraHangingVariants[5] || null,
             lowerStairCompact: hdHangingVariants[7] || null,
             exitWideLeft: hdMappedSigns.exitWideLeft || null,
+            blankBackBox: v3HangingVariants[7] || null,
         },
         exitSigns: prepareMappedSignVariants(hangingSignRaw, exitSignsGltfTex, EXIT_SIGN_UV_RECTS),
         concourseSignsL1: prepareMappedSignVariants(hangingSignRaw, concourseSignsL1GltfTex, CONCOURSE_SIGN_L1_UV_RECTS),
@@ -2535,6 +2559,16 @@ async function loadAllAssets() {
         ),
         liftPanelPlatform: (() => {
             const panel = prepareAtlasProp(liftPanelRaw, { MTR_LiftLED: { material: liftLedMat } }, 1.06);
+            stripGeometryAboveY(panel, 2.42);
+            return panel;
+        })(),
+        liftPanelPlatformL2: (() => {
+            const cleanStainlessMat = new THREE.MeshStandardMaterial({
+                color: 0xb8bec6,
+                roughness: 0.22,
+                metalness: 0.86,
+            });
+            const panel = prepareAtlasProp(liftPanelRaw, { MTR_LiftLED: { material: cleanStainlessMat } }, 1.06);
             stripGeometryAboveY(panel, 2.42);
             return panel;
         })(),

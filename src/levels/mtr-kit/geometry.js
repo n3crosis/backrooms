@@ -665,12 +665,11 @@ export function addWallAedCabinet(parts, x, y, z, facing) {
     );
 }
 
-// Giant Mong Kok Neighborhood Street Map with cantilevered brushed-stainless linear top light pelmet & white multi-slat HVAC grille (p_35, p_29)
-export function addGiantMapWithPelmet(parts, x, y, z, width, height, facing) {
+// Giant Mong Kok Neighborhood Street Map with cantilevered brushed-stainless linear top light pelmet & optional white multi-slat HVAC grille (p_35, p_29)
+export function addGiantMapWithPelmet(parts, x, y, z, width, height, facing, withWhiteVent = false) {
     const sign = facing === '+x' ? 1 : -1;
     addFramedPanel(parts, x, y, z, width, height, facing, [0, 0, 1, 1], 0.028, 0.024, 'mongkokStreetMap');
     const pelmetY = y + height / 2 + 0.14;
-    const ventY = y - height / 2 - 0.42;
     parts.steel.push(
         new THREE.BoxGeometry(0.32, 0.042, width + 0.08).translate(x + sign * 0.16, pelmetY, z),
         new THREE.BoxGeometry(0.03, 0.08, 0.04).translate(x + sign * 0.02, pelmetY - 0.04, z - width * 0.36),
@@ -679,7 +678,9 @@ export function addGiantMapWithPelmet(parts, x, y, z, width, height, facing) {
     parts.lightPanel.push(
         new THREE.BoxGeometry(0.08, 0.014, width - 0.08).translate(x + sign * 0.22, pelmetY - 0.024, z),
     );
-    // Authentic white/silver multi-slat recessed ventilation louvre grille below street map (p_29)
+    if (!withWhiteVent) return;
+    // Authentic white/silver multi-slat recessed ventilation louvre grille below street map (Zone 2 East p_29 ONLY)
+    const ventY = y - height / 2 - 0.42;
     parts.ceilingGroove.push(new THREE.BoxGeometry(0.016, 0.28, 0.62).translate(x + sign * 0.008, ventY, z));
     parts.whiteEnamel.push(
         new THREE.BoxGeometry(0.032, 0.03, 0.68).translate(x + sign * 0.016, ventY + 0.155, z),
@@ -705,6 +706,139 @@ export function addTwoBarTubularGuardrail(parts, rx, zA, zB, floorY) {
             new THREE.CylinderGeometry(0.02, 0.02, 0.96, 8).translate(rx, floorY + 0.48, pz),
             new THREE.CylinderGeometry(0.048, 0.052, 0.016, 10).translate(rx, floorY + 0.008, pz),
         );
+    }
+}
+
+// Brushed-stainless vertical-picket crowd guardrail: top/bottom tubular rails + curved 90° end posts + dense vertical pickets every 0.15 m (p_04, p_13, hd_24)
+export function addVerticalPicketGuardrail(parts, x1, z1, x2, z2, floorY, height = 1.02) {
+    const dx = x2 - x1;
+    const dz = z2 - z1;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.08) return;
+    const ux = dx / len;
+    const uz = dz / len;
+    const rotY = Math.atan2(dx, dz);
+    const midX = (x1 + x2) / 2;
+    const midZ = (z1 + z2) / 2;
+    const rBend = Math.min(0.11, len * 0.25);
+    const topY = floorY + height;
+    const botY = floorY + 0.14;
+    const postH = Math.max(0.1, height - rBend);
+    const topRailLen = Math.max(0.02, len - rBend * 2);
+
+    parts.brushedStainless.push(
+        new THREE.CylinderGeometry(0.02, 0.02, topRailLen, 8).rotateX(Math.PI / 2).rotateY(rotY).translate(midX, topY, midZ),
+        new THREE.CylinderGeometry(0.016, 0.016, len, 8).rotateX(Math.PI / 2).rotateY(rotY).translate(midX, botY, midZ),
+        new THREE.TorusGeometry(rBend, 0.02, 6, 6, Math.PI / 2)
+            .rotateY(Math.PI / 2)
+            .translate(0, topY - rBend, rBend)
+            .rotateY(rotY)
+            .translate(x1, 0, z1),
+        new THREE.TorusGeometry(rBend, 0.02, 6, 6, Math.PI / 2)
+            .rotateY(-Math.PI / 2)
+            .translate(0, topY - rBend, len - rBend)
+            .rotateY(rotY)
+            .translate(x1, 0, z1),
+    );
+    for (const [ex, ez] of [[x1, z1], [x2, z2]]) {
+        parts.brushedStainless.push(
+            new THREE.CylinderGeometry(0.02, 0.02, postH, 8).translate(ex, floorY + postH / 2, ez),
+            new THREE.CylinderGeometry(0.048, 0.052, 0.016, 10).translate(ex, floorY + 0.008, ez),
+        );
+    }
+    if (len > 1.8) {
+        const stanchions = Math.floor(len / 1.6);
+        for (let i = 1; i <= stanchions; i++) {
+            const s = (i / (stanchions + 1)) * len;
+            const sx = x1 + ux * s;
+            const sz = z1 + uz * s;
+            parts.brushedStainless.push(
+                new THREE.CylinderGeometry(0.02, 0.02, height, 8).translate(sx, floorY + height / 2, sz),
+                new THREE.CylinderGeometry(0.048, 0.052, 0.016, 10).translate(sx, floorY + 0.008, sz),
+            );
+        }
+    }
+    const picketCount = Math.max(1, Math.floor((len - 0.14) / 0.15));
+    const picketH = Math.max(0.1, topY - botY);
+    const picketMidY = (topY + botY) / 2;
+    for (let k = 1; k <= picketCount; k++) {
+        const s = (k / (picketCount + 1)) * len;
+        parts.brushedStainless.push(
+            new THREE.CylinderGeometry(0.009, 0.009, picketH, 6).translate(x1 + ux * s, picketMidY, z1 + uz * s),
+        );
+    }
+}
+
+function resolveFacingYaw(facing) {
+    switch (facing) {
+        case '+x': {
+            return Math.PI / 2;
+        }
+        case '-x': {
+            return -Math.PI / 2;
+        }
+        case '-z': {
+            return Math.PI;
+        }
+        default: {
+            return 0;
+        }
+    }
+}
+
+// Chunky ~0.14 m protruding 3D black-and-yellow diagonal hazard-striped alarm hood + red indicator above (p_17, p_06, p_11)
+export function add3DHazardStrobeBox(parts, wallX, floorY, zPos, facing, yCenter = 1.88) {
+    const rotY = resolveFacingYaw(facing);
+    const depth = 0.14;
+    const cy = floorY + yCenter;
+    const place = (geom) => (rotY === 0 ? geom : geom.rotateY(rotY)).translate(wallX, cy, zPos);
+
+    parts.steel.push(place(new THREE.BoxGeometry(0.26, 0.26, 0.016).translate(0, 0, 0.008)));
+    parts.stairYellow.push(place(new THREE.BoxGeometry(0.24, 0.24, depth).translate(0, 0, depth / 2)));
+    for (const sideX of [-0.122, 0.122]) {
+        for (const sy of [-0.055, 0.005, 0.065]) {
+            parts.plinth.push(place(new THREE.BoxGeometry(0.008, 0.12, 0.024).rotateX(Math.PI / 4).translate(sideX, sy, 0.07)));
+        }
+    }
+    for (const capY of [-0.122, 0.122]) {
+        for (const sx of [-0.06, 0, 0.06]) {
+            parts.plinth.push(place(new THREE.BoxGeometry(0.024, 0.008, 0.12).rotateY(Math.PI / 4).translate(sx, capY, 0.07)));
+        }
+    }
+    // Tiny red strobe/indicator beacon directly above the protruding hood
+    parts.plinth.push(place(new THREE.BoxGeometry(0.062, 0.022, 0.062).translate(0, 0.132, 0.065)));
+    parts.escalatorRedLed.push(place(new THREE.BoxGeometry(0.044, 0.036, 0.044).translate(0, 0.158, 0.065)));
+
+    const outSign = facing === '+x' || facing === '+z' ? 1 : -1;
+    const isX = facing === '+x' || facing === '-x';
+    const qx = isX ? wallX + outSign * (depth + 0.004) : wallX;
+    const qz = isX ? zPos : zPos + outSign * (depth + 0.004);
+    parts.platformHdSigns.push(createVerticalQuad(qx, cy, qz, 0.22, 0.22, facing, [0.46875, 0.65625, 0.5, 0.6875]));
+}
+
+// Flush 3-bar brushed-stainless bumper/leaning rail frame bolted onto a pillar face (p_14)
+export function addThreeBarPillarRail(parts, wallX, floorY, zCenter, facing, width = 0.88) {
+    const rotY = resolveFacingYaw(facing);
+    const out = 0.095;
+    const halfW = width / 2;
+    const place = (geom) => (rotY === 0 ? geom : geom.rotateY(rotY)).translate(wallX, floorY, zCenter);
+
+    for (const barY of [0.42, 0.68, 0.94]) {
+        parts.brushedStainless.push(
+            place(new THREE.CylinderGeometry(0.018, 0.018, width, 8).rotateZ(Math.PI / 2).translate(0, barY, out)),
+        );
+    }
+    for (const endX of [-halfW, halfW]) {
+        parts.brushedStainless.push(
+            place(new THREE.CylinderGeometry(0.018, 0.018, 0.52, 8).translate(endX, 0.68, out)),
+        );
+        for (const mountY of [0.42, 0.94]) {
+            parts.brushedStainless.push(
+                place(new THREE.SphereGeometry(0.02, 8, 6).translate(endX, mountY, out)),
+                place(new THREE.CylinderGeometry(0.016, 0.016, out, 8).rotateX(Math.PI / 2).translate(endX, mountY, out / 2)),
+                place(new THREE.CylinderGeometry(0.036, 0.036, 0.012, 10).rotateX(Math.PI / 2).translate(endX, mountY, 0.006)),
+            );
+        }
     }
 }
 

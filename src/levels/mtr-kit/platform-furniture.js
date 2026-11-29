@@ -25,6 +25,7 @@ import {
     addPillarMicroFixtures,
     addPillarWithPlinth,
     addSlottedHorizontalSlab,
+    addThreeBarPillarRail,
     createFloorDecalQuad,
     createMosaicBox,
     createVerticalQuad,
@@ -44,6 +45,50 @@ import {
  * Benches, Gilgen PSD Bays, PID Monitors, Rado Clocks & Wayfinding Component.
  */
 
+function addRecessedCeilingDownlight(parts, x, y, z, lit) {
+    parts.steel.push(new THREE.CylinderGeometry(0.09, 0.09, 0.012, 10).translate(x, y - 0.004, z));
+    const disc = new THREE.CircleGeometry(0.068, 10).rotateX(Math.PI / 2).translate(x, y - 0.012, z);
+    parts[lit ? 'lightPanel' : 'soffitPlain'].push(disc);
+}
+
+// L2 (+Z) brushed-stainless lintel L2 plaque, tall right-jamb black-glass red-LED indicator panel & left-jamb silver cover (p_18, p_19)
+function addL2LiftJambAndLintelHardware(parts, floorY, faceZ) {
+    // Seamless brushed-stainless fascia cover over legacy LED recess + compact brushed-silver L2 plaque centered directly on lintel
+    parts.brushedStainless.push(
+        new THREE.BoxGeometry(0.54, 0.18, 0.022).translate(0, floorY + 2.295, faceZ + 0.126),
+    );
+    parts.platformHdSigns.push(
+        createVerticalQuad(0, floorY + 2.33, faceZ + 0.14, 0.24, 0.12, '+z', [0.625, 0.5625, 0.75, 0.625]),
+    );
+
+    // Tall vertical black-glass red-LED floor+call indicator panel mounted flush on RIGHT (+X) stainless jamb (x = +0.83, y = 1.42)
+    parts.steel.push(new THREE.BoxGeometry(0.126, 0.63, 0.022).translate(0.83, floorY + 1.42, faceZ + 0.121));
+    parts.plinth.push(new THREE.BoxGeometry(0.114, 0.61, 0.03).translate(0.83, floorY + 1.42, faceZ + 0.126));
+    parts.psdGlass.push(createVerticalQuad(0.83, floorY + 1.42, faceZ + 0.142, 0.11, 0.6, '+z'));
+    for (const [dx, dy] of [
+        [-0.018, 1.62],
+        [0, 1.62],
+        [0.018, 1.62],
+        [-0.01, 1.585],
+        [0.01, 1.585],
+        [0, 1.51],
+    ]) {
+        parts.escalatorRedLed.push(
+            new THREE.BoxGeometry(0.01, 0.01, 0.004).translate(0.83 + dx, floorY + dy, faceZ + 0.143),
+        );
+    }
+    parts.escalatorRedLed.push(
+        new THREE.BoxGeometry(0.03, 0.03, 0.004).translate(0.83, floorY + 1.22, faceZ + 0.143),
+    );
+    parts.steel.push(
+        new THREE.BoxGeometry(0.018, 0.018, 0.006).translate(0.83, floorY + 1.22, faceZ + 0.145),
+        // Small square brushed-silver service cover trim on LEFT (-X) stainless jamb above hall-call plate (p_18, p_19)
+        new THREE.BoxGeometry(0.118, 0.118, 0.01).translate(-0.83, floorY + 1.54, faceZ + 0.115),
+    );
+    parts.brushedStainless.push(
+        new THREE.BoxGeometry(0.106, 0.106, 0.014).translate(-0.83, floorY + 1.54, faceZ + 0.118),
+    );
+}
 
 // 1080p-exact Mong Kok Through-Car 3-Level Lift Surround: L2 opens SOUTH (+Z, p_19), L3 opens NORTH (-Z, p_31, hd_21)
 function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
@@ -54,13 +99,12 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
     const leftX = -liftSign * 1.42;
     const rightX = liftSign * 1.42;
     const priorityUv = isUpperL2 ? [1 / 3, 0, 2 / 3, 1] : [2 / 3, 0, 1, 1];
-    const badgeUv = isUpperL2 ? [0.625, 0.5625, 0.75, 0.625] : [0.625, 0.5, 0.75, 0.5625];
 
     // Full-width pale milky frosted sage-mint glass upper transom spanning doors & both flanks (exact p_18, p_19, p_31!)
     parts.liftFrostedMint.push(
         createVerticalQuad(0, floorY + 2.74, faceZ + liftSign * 0.018, 4.02, 0.56, facing),
     );
-    // Left flank: CLEAR glass window showing recessed brushed-stainless lift shaft interior behind it + 3 slim horizontal crimson stripes (exact p_18, p_19, p_31!)
+    // Left flank: CLEAR glass window showing recessed brushed-stainless lift shaft interior behind it + 3 slim horizontal crimson stripes
     parts.brushedStainless.push(
         createVerticalQuad(leftX, floorY + 1.28, faceZ - liftSign * 0.008, 1.12, 2.36, facing),
     );
@@ -71,14 +115,16 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
         createVerticalQuad(leftX, floorY + 1.28, faceZ + liftSign * 0.022, 1.12, 2.36, facing),
     );
     for (const stripeY of [1.02, 1.09, 1.16]) {
-        parts.redMosaic.push(new THREE.BoxGeometry(1.08, 0.026, 0.012).translate(leftX, floorY + stripeY, faceZ + liftSign * 0.028));
+        parts.redMosaic.push(
+            new THREE.BoxGeometry(1.08, 0.026, 0.012).translate(leftX, floorY + stripeY, faceZ + liftSign * 0.028),
+        );
     }
-    // Right flank: Level-specific crimson "優先使用 Priority" + sleek white L1/L2/L3 directory panel flush beneath y=2.46 transom rail (p_18, p_19, p_31)
-    parts.liftPriorityPanel.push(createVerticalQuad(rightX, floorY + 1.28, faceZ + liftSign * 0.018, 1.12, 2.36, facing, priorityUv));
-    // Compact brushed-silver 2:1 L2 / L3 plaque centered cleanly proud of the brushed-stainless lintel lip (p_19, p_31)
-    parts.platformHdSigns.push(createVerticalQuad(0, floorY + 2.51, faceZ + liftSign * 0.048, 0.24, 0.12, facing, badgeUv));
+    // Right flank: Level-specific crimson "優先使用 Priority" + sleek white L1/L2/L3 directory panel flush beneath y=2.46 transom rail
+    parts.liftPriorityPanel.push(
+        createVerticalQuad(rightX, floorY + 1.28, faceZ + liftSign * 0.018, 1.12, 2.36, facing, priorityUv),
+    );
 
-    // Brushed-stainless mullions, flush upper transom rail & cylindrical bottom bumper rails
+    // Brushed-stainless mullions, flush upper transom rail & cylindrical bottom bumper rails (NO extra horizontal mid-bars!)
     parts.steel.push(
         new THREE.BoxGeometry(0.044, 2.94, 0.04).translate(-2, floorY + 1.48, faceZ + liftSign * 0.02),
         new THREE.BoxGeometry(0.044, 2.94, 0.04).translate(-0.84, floorY + 1.48, faceZ + liftSign * 0.02),
@@ -86,67 +132,97 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
         new THREE.BoxGeometry(0.044, 2.94, 0.04).translate(2, floorY + 1.48, faceZ + liftSign * 0.02),
         new THREE.BoxGeometry(4.06, 0.048, 0.038).translate(0, floorY + 2.46, faceZ + liftSign * 0.018),
         new THREE.BoxGeometry(4.06, 0.044, 0.038).translate(0, floorY + 2.96, faceZ + liftSign * 0.018),
-        new THREE.BoxGeometry(1.12, 0.052, 0.028).translate(leftX, floorY + 0.86, faceZ + liftSign * 0.026),
-        new THREE.BoxGeometry(1.12, 0.052, 0.028).translate(rightX, floorY + 0.56, faceZ + liftSign * 0.026),
         new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(leftX, floorY + 0.14, faceZ + liftSign * 0.068),
         new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(rightX, floorY + 0.14, faceZ + liftSign * 0.068),
     );
-    // Right-side-only crimson Priority floor strip beside longitudinal charcoal tactile stem (p_18, p_19, p_31)
-    parts.plinth.push(new THREE.BoxGeometry(1.62, 0.008, 0.48).translate(0, floorY + 0.004, liftSign * 6.18));
-    parts.platformExtraSigns.push(
-        createFloorDecalQuad(liftSign * 0.58, floorY + 0.006, liftSign * 6.96, 0.92, 0.92, [0.5, 0.5, 0.75, 0.75], isUpperL2 ? 0 : Math.PI),
-    );
-    // 2 warm recessed round vestibule ceiling downlights illuminating frosted transom directly in front of lift doors (p_18, p_19, p_31)
+    parts.plinth.push(new THREE.BoxGeometry(1.62, 0.005, 0.26).translate(0, floorY + 0.0025, liftSign * 6.01));
+
+    if (isUpperL2) {
+        addL2LiftJambAndLintelHardware(parts, floorY, faceZ);
+        // Crimson Priority floor mat shifted cleanly North to z = +6.55 (0.78 x 0.78 m, zero collision with +7.35 cross-tactile!)
+        parts.platformExtraSigns.push(
+            createFloorDecalQuad(0.58, floorY + 0.007, 6.55, 0.78, 0.78, [0.5, 0.5, 0.75, 0.75], 0),
+        );
+        // Stepped-down flat warm-beige vestibule canopy soffit (lz = +5.85..+6.75, y = floorY + 2.94) housing ONE row of 2 warm round downlights
+        parts.soffit.push(new THREE.BoxGeometry(4.1, 0.08, 0.9).translate(0, floorY + 2.98, 6.3));
+        for (const dx of [-0.72, 0.72]) {
+            addRecessedCeilingDownlight(parts, dx, floorY + 2.94, 6.35, lit);
+        }
+        return;
+    }
+
+    // L3 North lift vestibule: clean terrazzo + charcoal tactile stem (NO red floor decal, NO floating silver L3 badge!)
     for (const dx of [-0.72, 0.72]) {
-        for (const dz of [6.35, 7.25]) {
-            parts.steel.push(new THREE.CylinderGeometry(0.09, 0.09, 0.012, 10).translate(dx, floorY + SOFFIT_BOTTOM - 0.004, liftSign * dz));
-            const disc = new THREE.CircleGeometry(0.068, 10).rotateX(Math.PI / 2).translate(dx, floorY + SOFFIT_BOTTOM - 0.012, liftSign * dz);
-            parts[lit ? 'lightPanel' : 'soffitPlain'].push(disc);
+        for (const dz of [-6.35, -7.25]) {
+            addRecessedCeilingDownlight(parts, dx, floorY + SOFFIT_BOTTOM, dz, lit);
         }
     }
 }
 
-// 1080p-exact L2 North Core 3-tier pale frosted sage-mint glass + 3 vertical brushed-stainless sheets bulkhead matching slim 4.10 m shaft (p_20b)
-function addL2NorthMachineryBulkhead(group, parts, models, floorY) {
+// 1080p-exact L2 North Core 3-tier pale frosted sage-mint glass + 4-panel brushed-stainless bulkhead & canopy soffit (p_20b, hd_09)
+function addL2NorthMachineryBulkhead(group, parts, models, floorY, lit) {
     const faceZ = -5.84;
-    // Lower 0.64m & upper 0.48m 3-bay pale milky frosted sage-mint glass bands (4.06 m wide) + middle 1.66m gleaming vertical brushed-stainless panels
+    const panelCenters = [-1.5225, -0.5075, 0.5075, 1.5225];
+    const seamXs = [-1.015, 0, 1.015];
+
+    // Lower 0.64m & upper 0.48m 4-bay pale milky frosted sage-mint glass bands (4.06 m wide) + 4 gleaming vertical brushed-stainless panels
     parts.liftFrostedMint.push(
         createVerticalQuad(0, floorY + 0.47, faceZ - 0.028, 4.06, 0.64, '-z'),
         createVerticalQuad(0, floorY + 2.72, faceZ - 0.028, 4.06, 0.48, '-z'),
     );
-    parts.brushedStainless.push(
-        new THREE.BoxGeometry(1.33, 1.66, 0.055).translate(-1.35, floorY + 1.63, faceZ - 0.008),
-        new THREE.BoxGeometry(1.33, 1.66, 0.055).translate(0, floorY + 1.63, faceZ - 0.008),
-        new THREE.BoxGeometry(1.33, 1.66, 0.055).translate(1.35, floorY + 1.63, faceZ - 0.008),
-    );
-    parts.plinth.push(
-        new THREE.BoxGeometry(0.016, 1.66, 0.02).translate(-0.675, floorY + 1.63, faceZ - 0.036),
-        new THREE.BoxGeometry(0.016, 1.66, 0.02).translate(0.675, floorY + 1.63, faceZ - 0.036),
-    );
+    for (const px of panelCenters) {
+        parts.brushedStainless.push(new THREE.BoxGeometry(0.998, 1.66, 0.055).translate(px, floorY + 1.63, faceZ - 0.008));
+    }
+    for (const sx of seamXs) {
+        parts.plinth.push(new THREE.BoxGeometry(0.016, 1.66, 0.02).translate(sx, floorY + 1.63, faceZ - 0.036));
+        parts.steel.push(
+            new THREE.BoxGeometry(0.032, 0.64, 0.072).translate(sx, floorY + 0.47, faceZ - 0.014),
+            new THREE.BoxGeometry(0.032, 0.48, 0.072).translate(sx, floorY + 2.72, faceZ - 0.014),
+        );
+    }
     parts.steel.push(
         new THREE.BoxGeometry(4.1, 0.048, 0.084).translate(0, floorY + 0.8, faceZ - 0.014),
         new THREE.BoxGeometry(4.1, 0.048, 0.084).translate(0, floorY + 2.47, faceZ - 0.014),
         new THREE.BoxGeometry(4.1, 0.045, 0.084).translate(0, floorY + 2.96, faceZ - 0.014),
-        new THREE.BoxGeometry(0.032, 0.64, 0.072).translate(-0.675, floorY + 0.47, faceZ - 0.014),
-        new THREE.BoxGeometry(0.032, 0.64, 0.072).translate(0.675, floorY + 0.47, faceZ - 0.014),
-        new THREE.BoxGeometry(0.032, 0.48, 0.072).translate(-0.675, floorY + 2.72, faceZ - 0.014),
-        new THREE.BoxGeometry(0.032, 0.48, 0.072).translate(0.675, floorY + 2.72, faceZ - 0.014),
-        // Full-width cylindrical brushed-stainless bottom bumper rail (continuous warm golden terrazzo right up to skirt — NO black floor border, exact p_20b!)
+        // Grounded full-width brushed-stainless bottom bumper rail with 4 vertical floor legs & end returns (no floating cylinder!)
         new THREE.CylinderGeometry(0.022, 0.022, 3.98, 8).rotateZ(Math.PI / 2).translate(0, floorY + 0.16, faceZ - 0.078),
     );
-    // Centered portable evaporative air cooler inside thin yellow floor tape outline (p_20b)
+    for (const lx of [-1.88, -0.68, 0.68, 1.88]) {
+        parts.steel.push(
+            new THREE.CylinderGeometry(0.018, 0.018, 0.16, 8).translate(lx, floorY + 0.08, faceZ - 0.078),
+            new THREE.CylinderGeometry(0.036, 0.04, 0.012, 10).translate(lx, floorY + 0.006, faceZ - 0.078),
+        );
+    }
+    for (const endX of [-1.99, 1.99]) {
+        parts.steel.push(
+            new THREE.CylinderGeometry(0.02, 0.02, 0.08, 8).rotateX(Math.PI / 2).translate(endX, floorY + 0.16, faceZ - 0.039),
+        );
+    }
+
+    // Stepped-down flat warm-beige canopy soffit (lz = -6.75..-5.85, y = floorY + 2.94) w/ 1 warm downlight (+X) + 1 round cream detector (-X)
+    parts.soffit.push(new THREE.BoxGeometry(4.1, 0.08, 0.9).translate(0, floorY + 2.98, -6.3));
+    addRecessedCeilingDownlight(parts, 0.72, floorY + 2.94, -6.35, lit);
+    parts.whiteEnamel.push(
+        new THREE.CylinderGeometry(0.072, 0.076, 0.018, 12).translate(-0.72, floorY + 2.931, -6.35),
+        new THREE.CylinderGeometry(0.052, 0.06, 0.022, 12).translate(-0.72, floorY + 2.914, -6.35),
+    );
+    parts.ceilingGroove.push(
+        new THREE.CylinderGeometry(0.056, 0.056, 0.008, 12).translate(-0.72, floorY + 2.921, -6.35),
+    );
+
+    // Centered portable evaporative air cooler inside widened 1.22 m yellow floor tape outline (p_20b)
     addClonedModel(group, models.airCooler, 0, floorY, -6.32, Math.PI);
     addContactShadow(parts, 0, -6.32, 0.72, 0.48, 0.26, floorY);
     parts.stairYellow.push(
-        new THREE.BoxGeometry(0.92, 0.004, 0.024).translate(0, floorY + 0.005, -6.62),
-        new THREE.BoxGeometry(0.024, 0.004, 0.62).translate(-0.46, floorY + 0.005, -6.32),
-        new THREE.BoxGeometry(0.024, 0.004, 0.62).translate(0.46, floorY + 0.005, -6.32),
+        new THREE.BoxGeometry(1.22, 0.004, 0.024).translate(0, floorY + 0.005, -6.62),
+        new THREE.BoxGeometry(0.024, 0.004, 0.62).translate(-0.61, floorY + 0.005, -6.32),
+        new THREE.BoxGeometry(0.024, 0.004, 0.62).translate(0.61, floorY + 0.005, -6.32),
     );
 }
 
 // 1080p-exact L3 Glazed Lift Rear Shaft Wall at lz = +0.20 (X[-2.05, +2.05], hd_23 / p_33):
 // Frosted mint lower band (0.14..0.72), clear architectural glass (0.72..2.46) w/ 3 crimson stripes & stainless mullions, frosted mint transom (2.46..3.00)
-function addL3GlazedLiftRearWall(parts, floorY) {
+function addL3GlazedLiftRearWall(parts, floorY, lit) {
     const rearZ = 0.2;
     parts.plinth.push(new THREE.BoxGeometry(4.1, 0.14, 0.044).translate(0, floorY + 0.07, rearZ));
     parts.liftFrostedMint.push(
@@ -174,6 +250,10 @@ function addL3GlazedLiftRearWall(parts, floorY) {
         new THREE.BoxGeometry(4.08, 0.044, 0.044).translate(0, floorY + 2.97, rearZ + 0.018),
         new THREE.CylinderGeometry(0.02, 0.02, 3.96, 8).rotateZ(Math.PI / 2).translate(0, floorY + 0.16, rearZ + 0.068),
     );
+    // 3 recessed round ceiling downlights in front of glazed South rear wall of L3 Lift (hd_23)
+    for (const dx of [-1.2, 0, 1.2]) {
+        addRecessedCeilingDownlight(parts, dx, floorY + SOFFIT_BOTTOM, 0.75, lit);
+    }
 }
 
 export function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
@@ -200,18 +280,29 @@ export function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
             createVerticalQuad(-(coreHalfW + 0.02), floorY + 2.02, -1.6, 2.7, 1.35, '-x'),
             createVerticalQuad(coreHalfW + 0.02, floorY + 2.02, 1.6, 2.7, 1.35, '+x'),
         );
-        addL2NorthMachineryBulkhead(group, parts, models, floorY);
+        addL2NorthMachineryBulkhead(group, parts, models, floorY, lit);
     } else {
-        // Slim shortened 4.10 x 6.0 m L3 Lift Core (X[-2.05, +2.05], lz[-5.8, +0.2]) w/ glazed South rear wall (hd_23 / p_33)
-        parts.greyMosaic.push(createMosaicBox(0, floorY + CEILING_HEIGHT / 2, -2.82, coreW, CEILING_HEIGHT, 5.96, MOSAIC_TILE));
-        parts.plinth.push(new THREE.BoxGeometry(coreW + 0.04, 0.15, 5.98).translate(0, floorY + 0.075, -2.82));
+        // Slim shortened 4.10 x 6.0 m L3 Lift Core (X[-2.05, +2.05], lz[-5.8, +0.2]) + flush 22 mm grey-mosaic West flank niche (X[-3.05, -2.05], p_32b/hd_22)
+        parts.greyMosaic.push(
+            createMosaicBox(0, floorY + CEILING_HEIGHT / 2, -2.82, coreW, CEILING_HEIGHT, 5.96, MOSAIC_TILE),
+            createMosaicBox(-2.55, floorY + CEILING_HEIGHT / 2, -2.82, 1, CEILING_HEIGHT, 5.96, MOSAIC_TILE),
+        );
+        parts.plinth.push(
+            new THREE.BoxGeometry(coreW + 0.04, 0.15, 5.98).translate(0, floorY + 0.075, -2.82),
+            new THREE.BoxGeometry(1, 0.15, 5.98).translate(-2.57, floorY + 0.075, -2.82),
+        );
         addContactShadow(parts, 0, -2.8, coreW, 6, 0.45, floorY);
+        addContactShadow(parts, -2.55, -2.8, 1, 6, 0.3, floorY);
         for (const cxSign of [-1, 1]) {
             parts.steel.push(
                 new THREE.BoxGeometry(0.042, SOFFIT_BOTTOM, 0.042).translate(cxSign * coreHalfW, floorY + SOFFIT_BOTTOM / 2, -5.8),
             );
         }
-        addL3GlazedLiftRearWall(parts, floorY);
+        parts.steel.push(
+            new THREE.BoxGeometry(0.038, SOFFIT_BOTTOM, 0.038).translate(-3.05, floorY + SOFFIT_BOTTOM / 2, -5.8),
+            new THREE.BoxGeometry(0.038, SOFFIT_BOTTOM, 0.038).translate(-3.05, floorY + SOFFIT_BOTTOM / 2, 0.16),
+        );
+        addL3GlazedLiftRearWall(parts, floorY, lit);
         // Sync BOTH L3 Lift Lobby evaporative air coolers visually at (±3.30, Y_L3, -8.88) matching layout.js colliders & hd_21
         for (const side of [-1, 1]) {
             const cx = side * PILLAR_X;
@@ -222,7 +313,10 @@ export function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
 
     // Through-car 3-level KONE passenger lift: L2 opens SOUTH (+Z, p_18/p_19), L3 opens NORTH (-Z, p_31)
     parts.liftDoors.push(createVerticalQuad(0, floorY + 1.08, liftSign * 5.875, 1.44, 2.16, isUpperL2 ? '+z' : '-z'));
-    addClonedModel(group, models.liftPanelPlatform || models.liftPanel, 0, floorY, liftSign * 5.845, liftRotY);
+    const liftPanelModel = isUpperL2
+        ? (models.liftPanelPlatformL2 || models.liftPanelPlatform || models.liftPanel)
+        : (models.liftPanelPlatform || models.liftPanel);
+    addClonedModel(group, liftPanelModel, 0, floorY, liftSign * 5.845, liftRotY);
     addPlatformLiftSurround(parts, floorY, isUpperL2, lit);
 
     // Visual Help Line synced to slim East Lift Core wall (+2.07, -1.2) matching getPhoneSpot(0, -1)
@@ -230,51 +324,94 @@ export function addPlatformCoreStructure(ctx, floorY, isUpperL2 = false) {
 }
 
 function addHeroPlatformExtras(ctx, floorY) {
-    const { group, parts, resources } = ctx;
+    const { group, resources } = ctx;
     const { models } = resources;
-    const faceZ = PILLAR_SIZE_Z / 2;
 
-    parts.steel.push(new THREE.BoxGeometry(0.22, 0.24, 0.008).translate(PILLAR_X, floorY + 2.28, faceZ + 0.004));
-    parts.plinth.push(new THREE.BoxGeometry(0.195, 0.092, 0.007).translate(PILLAR_X, floorY + 1.82, faceZ + 0.004));
-    parts.pillarPanels.push(
-        createVerticalQuad(PILLAR_X, floorY + 2.28, faceZ + 0.011, 0.2, 0.22, '+z', [0.5, 0, 0.75, 0.5]),
-    );
-    parts.baffle.push(
-        new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(PILLAR_X - 0.052, floorY + 1.82, faceZ + 0.012),
-        new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(PILLAR_X + 0.052, floorY + 1.82, faceZ + 0.012),
-    );
     addClonedModel(group, models.ceilingMonitor, 3.92, floorY + 2.66, -2.1, 0);
     // Track-facing Help Line + Emergency Train Stop safety clusters on platform columns
     addClonedModel(group, models.phone, PILLAR_X + PILLAR_SIZE_X / 2 + 0.008, floorY + 1.15, 0, Math.PI / 2);
     addClonedModel(group, models.phone, -PILLAR_X - PILLAR_SIZE_X / 2 - 0.008, floorY + 1.15, -8, -Math.PI / 2);
 }
 
-function addPillarWifiAndSwitch(parts, px, faceZ, sign, floorY) {
+function addPillarWifiBadgeOnly(parts, px, faceZ, sign, floorY, badgeY = 2.28) {
     const facing = sign > 0 ? '+z' : '-z';
-    parts.steel.push(new THREE.BoxGeometry(0.22, 0.24, 0.008).translate(px, floorY + 2.28, faceZ + sign * 0.004));
-    parts.plinth.push(new THREE.BoxGeometry(0.195, 0.092, 0.007).translate(px, floorY + 1.82, faceZ + sign * 0.004));
+    parts.steel.push(new THREE.BoxGeometry(0.22, 0.24, 0.008).translate(px, floorY + badgeY, faceZ + sign * 0.004));
     parts.pillarPanels.push(
-        createVerticalQuad(px, floorY + 2.28, faceZ + sign * 0.011, 0.2, 0.22, facing, [0.5, 0, 0.75, 0.5]),
-    );
-    parts.baffle.push(
-        new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(px - 0.052, floorY + 1.82, faceZ + sign * 0.012),
-        new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(px + 0.052, floorY + 1.82, faceZ + sign * 0.012),
+        createVerticalQuad(px, floorY + badgeY, faceZ + sign * 0.011, 0.2, 0.22, facing, [0.5, 0, 0.75, 0.5]),
     );
 }
 
-// 1080p-exact compact square black hanging Help Point "?" cube with white B&W speaking-head+question pictogram (p_19, p_29, p_36, hd_27)
-function addHelpLineHangingFlag(parts, px, pz, side, floorY) {
-    const fx = px + side * 0.52;
-    const fy = floorY + 2.66;
+function addPillarTwinGreySwitches(parts, px, faceZ, sign, floorY, switchY = 1.82) {
+    parts.plinth.push(new THREE.BoxGeometry(0.195, 0.092, 0.007).translate(px, floorY + switchY, faceZ + sign * 0.004));
+    parts.baffle.push(
+        new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(px - 0.052, floorY + switchY, faceZ + sign * 0.012),
+        new THREE.BoxGeometry(0.072, 0.072, 0.014).translate(px + 0.052, floorY + switchY, faceZ + sign * 0.012),
+    );
+}
+
+function addPillarWifiAndSwitch(parts, px, faceZ, sign, floorY) {
+    addPillarWifiBadgeOnly(parts, px, faceZ, sign, floorY, 2.28);
+    addPillarTwinGreySwitches(parts, px, faceZ, sign, floorY, 1.82);
+}
+
+// Compact authentic tiny switches on L2 cz=-1 North pillars (p_20b) — NO red alarms!
+function addL2CoreNorthSwitches(parts, px, faceZ, side, floorY) {
+    if (side > 0) {
+        // NE (+3.3, -8): 1 centered dark dual-gang switch at y = 2.25
+        parts.plinth.push(new THREE.BoxGeometry(0.13, 0.074, 0.016).translate(px, floorY + 2.25, faceZ - 0.008));
+        parts.pewterBeam.push(
+            new THREE.BoxGeometry(0.032, 0.038, 0.012).translate(px - 0.028, floorY + 2.25, faceZ - 0.018),
+            new THREE.BoxGeometry(0.032, 0.038, 0.012).translate(px + 0.028, floorY + 2.25, faceZ - 0.018),
+        );
+        return;
+    }
+    // NW (-3.3, -8): 3 horizontal tiny boxes at y = 2.25 + low plate at y = 0.35
+    for (const dx of [-0.14, 0, 0.14]) {
+        parts.steel.push(new THREE.BoxGeometry(0.064, 0.064, 0.016).translate(px + dx, floorY + 2.25, faceZ - 0.008));
+        parts.pewterBeam.push(new THREE.BoxGeometry(0.034, 0.034, 0.01).translate(px + dx, floorY + 2.25, faceZ - 0.017));
+    }
+    parts.steel.push(new THREE.BoxGeometry(0.11, 0.08, 0.012).translate(px, floorY + 0.35, faceZ - 0.006));
+    parts.plinth.push(new THREE.BoxGeometry(0.046, 0.038, 0.008).translate(px, floorY + 0.35, faceZ - 0.013));
+}
+
+function addTinyWhiteSwitch(parts, px, faceZ, sign, floorY, switchY = 1.48) {
+    parts.whiteEnamel.push(
+        new THREE.BoxGeometry(0.086, 0.086, 0.014).translate(px, floorY + switchY, faceZ + sign * 0.007),
+    );
+    parts.soffitPlain.push(
+        new THREE.BoxGeometry(0.024, 0.036, 0.01).translate(px, floorY + switchY, faceZ + sign * 0.015),
+    );
+}
+
+// Slim vertical white surface conduit pipe down North face of L3 cz=-1 North pillars (p_31)
+function addVerticalSurfaceConduit(parts, x, z, floorY) {
+    const pipeH = SOFFIT_BOTTOM - 0.14;
+    parts.whiteEnamel.push(
+        new THREE.CylinderGeometry(0.014, 0.014, pipeH, 8).translate(x, floorY + 0.14 + pipeH / 2, z),
+    );
+    for (const cy of [0.65, 1.55, 2.45]) {
+        parts.steel.push(new THREE.BoxGeometry(0.042, 0.02, 0.028).translate(x, floorY + cy, z + 0.004));
+    }
+}
+
+// 1080p-exact compact square black hanging Help Point "?" cube with white B&W speaking-head+question pictogram (p_19, p_20b, p_29, p_36, hd_04, hd_27)
+function addHelpPointCubeAt(parts, fx, fy, fz, floorY) {
     const uv = [0.25, 0.625, 0.375, 0.75];
+    const stemTop = floorY + SOFFIT_BOTTOM;
+    const stemBot = fy + 0.14;
+    const stemH = Math.max(0.08, stemTop - stemBot);
     parts.plinth.push(
-        new THREE.CylinderGeometry(0.012, 0.012, 0.24, 6).translate(fx, fy + 0.22, pz),
-        new THREE.BoxGeometry(0.28, 0.28, 0.08).translate(fx, fy, pz),
+        new THREE.CylinderGeometry(0.012, 0.012, stemH, 6).translate(fx, stemBot + stemH / 2, fz),
+        new THREE.BoxGeometry(0.28, 0.28, 0.08).translate(fx, fy, fz),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(fx, fy, pz + 0.044, 0.25, 0.25, '+z', uv),
-        createVerticalQuad(fx, fy, pz - 0.044, 0.25, 0.25, '-z', uv),
+        createVerticalQuad(fx, fy, fz + 0.044, 0.25, 0.25, '+z', uv),
+        createVerticalQuad(fx, fy, fz - 0.044, 0.25, 0.25, '-z', uv),
     );
+}
+
+function addHelpLineHangingFlag(parts, px, pz, side, floorY) {
+    addHelpPointCubeAt(parts, px + side * 0.52, floorY + 2.66, pz, floorY);
 }
 
 const PILLAR_HD_POSTERS = [
@@ -285,50 +422,116 @@ const PILLAR_HD_POSTERS = [
 ];
 
 function addCoreColumnPanels(parts, px, pz, side, floorY, isUpperL2, faceZ, benchPlacements) {
-    // Mirror layout.js A3: inward pillar benches sit ONLY on the closed bulkhead end (L2 pz = -8, L3 pz = +8)
-    const isClosedBulkheadSide = (isUpperL2 && pz < 0) || (!isUpperL2 && pz > 0);
-    if (isClosedBulkheadSide) {
-        const benchX = PILLAR_X - PILLAR_SIZE_X / 2 - 0.21;
-        const bx = side * benchX;
-        benchPlacements.push([bx, floorY, pz, side < 0 ? Math.PI / 2 : -Math.PI / 2]);
-        addContactShadow(parts, bx, pz, 0.48, 1.06, 0.26, floorY);
+    // Mirror layout.js: L2 pz=-8 gets inward benches both sides; L3 pz=+8 gets East bench ONLY (NO West bench per hd_23!)
+    const allowCoreBench = (isUpperL2 && pz < 0) || (!isUpperL2 && pz > 0 && side > 0);
+    if (allowCoreBench) {
+        pushInwardColumnBench(parts, benchPlacements, side, pz, floorY);
     }
+
     const outSign = pz < 0 ? -1 : 1;
-    // L2 South Lift right pillar carries paired side-by-side safety posters (p_19)
-    if (isUpperL2 && pz > 0 && side > 0) {
-        addFramedPanel(parts, px - 0.21, floorY + 1.54, pz + faceZ, 0.38, 0.38, '+z', [0.5, 0.75, 0.75, 1], 0.016, 0.016, 'platformExtraSigns');
-        addFramedPanel(parts, px + 0.21, floorY + 1.54, pz + faceZ, 0.38, 0.38, '+z', [0, 0.75, 0.25, 1], 0.016, 0.016, 'platformHdSigns');
-    } else {
-        const [target, uv] = PILLAR_HD_POSTERS[(side > 0 ? 0 : 3)];
-        addFramedPanel(parts, px, floorY + 1.56, pz + outSign * faceZ, 0.54, 0.54, outSign < 0 ? '-z' : '+z', uv, 0.02, 0.018, target);
-    }
-    // Always read Mind the Gap from 'pillarPanels' on BOTH L2 and L3 (pillarPanelsL2 Col 2-3 hold L2 transfer boards)
+    // Always read Mind the Gap from 'pillarPanels' on the inward core-facing side
     addFramedPanel(parts, px, floorY + 1.56, pz - outSign * faceZ, 0.48, 0.52, outSign < 0 ? '+z' : '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, 'pillarPanels');
+
+    if (isUpperL2) {
+        if (pz < 0) {
+            // L2 NW & NE (-Z) faces: bare crimson EXCEPT authentic tiny upper switches (NO red alarms, p_20b)
+            addL2CoreNorthSwitches(parts, px, pz - faceZ, side, floorY);
+            return;
+        }
+        // L2 SW & SE (+Z) South faces: 100% BARE crimson (p_18, p_19); SE carries 2 portrait (0.36x0.52m) blue-header posters on WEST (-X, inward) face
+        if (side > 0) {
+            const inwardX = px - PILLAR_SIZE_X / 2;
+            addFramedPanel(parts, inwardX, floorY + 1.56, pz - 0.22, 0.36, 0.52, '-x', [0.5, 0.75, 0.75, 1], 0.016, 0.016, 'platformExtraSigns');
+            addFramedPanel(parts, inwardX, floorY + 1.56, pz + 0.22, 0.36, 0.52, '-x', [0.5, 0.75, 0.75, 1], 0.016, 0.016, 'platformHdSigns');
+        }
+        return;
+    }
+
+    // L3 cz=-1: North pillars (±3.3, -8, p_31) get slim vertical white surface conduit pipe down North face
+    if (pz < 0) {
+        addVerticalSurfaceConduit(parts, px + side * 0.34, pz - faceZ - 0.016, floorY);
+    }
+    const [target, uv] = PILLAR_HD_POSTERS[side > 0 ? 0 : 3];
+    addFramedPanel(parts, px, floorY + 1.56, pz + outSign * faceZ, 0.54, 0.54, outSign < 0 ? '-z' : '+z', uv, 0.02, 0.018, target);
     addPillarMicroFixtures(parts, px, pz + outSign * faceZ, outSign, floorY);
 }
 
-function addEndColumnPanels(parts, cz, px, side, floorY, faceZ, station) {
-    const { stationMinCz, stationMaxCz } = station;
-    if (cz === stationMaxCz) {
-        // South headwall flanking crimson columns carry 列車緊急疏散篇 Evacuating from the train (p_41b, NO retro yellow-foot poster!)
-        addFramedPanel(parts, px, floorY + 1.56, 8 - faceZ, 0.56, 0.56, '-z', [0.5, 0.75, 0.75, 1], 0.022, 0.02, 'platformExtraSigns');
-    } else {
-        addFramedPanel(parts, px, floorY + 1.56, 8 - faceZ, 0.48, 0.52, '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, 'pillarPanels');
+function addEndColumnNorthFace(parts, cz, px, side, floorY, isUpperL2, faceZ, station) {
+    const northZ = 8 - faceZ;
+    if (cz === station.stationMaxCz) {
+        // L3 cz=+4 South Headwall columns: -Z North faces 100% BARE crimson (p_41b, p_42 — NO false 列車緊急疏散篇!)
+        if (isUpperL2) {
+            addFramedPanel(parts, px, floorY + 1.56, northZ, 0.56, 0.56, '-z', [0.5, 0.75, 0.75, 1], 0.022, 0.02, 'platformExtraSigns');
+        }
+        return;
     }
-    if (cz === stationMinCz && side < 0) {
-        // Zone 1 Car 1 North crimson column right of 2016 esc carries 緊握扶手 左右企穩 安全要緊 (p_27, hd_16)
-        addFramedPanel(parts, px, floorY + 1.58, 8 + faceZ, 0.56, 0.56, '+z', [0.25, 0.75, 0.5, 1], 0.022, 0.02, 'platformHdSigns');
-    } else if ((cz + (side > 0 ? 1 : 0)) % 2 === 0) {
-        const [target, uv] = PILLAR_HD_POSTERS[Math.abs(cz + (side > 0 ? 1 : 0)) % PILLAR_HD_POSTERS.length];
-        addFramedPanel(parts, px, floorY + 1.58, 8 + faceZ, 0.56, 0.56, '+z', uv, 0.022, 0.02, target);
-    } else {
-        // Always read MTR System Map from 'pillarPanels' on BOTH L2 and L3
-        addFramedPanel(parts, px, floorY + 1.54, 8 + faceZ, 0.54, 1.15, '+z', [0.75, 0, 1, 1], 0.022, 0.02, 'pillarPanels');
+    if (isUpperL2 && cz === 0) {
+        // L2 cz=0 South (±3.3, +8): East North face bare; West North face = orange FREE Wi-Fi above blue-header 小心月台空隙 (p_01)
+        if (side < 0) {
+            addFramedPanel(parts, px, floorY + 1.52, northZ, 0.56, 0.56, '-z', [0.5, 0.75, 0.75, 1], 0.022, 0.02, 'platformHdSigns');
+            addPillarWifiBadgeOnly(parts, px, northZ, -1, floorY, 2.22);
+        }
+        return;
     }
-    addPillarMicroFixtures(parts, px, 8 + faceZ, 1, floorY);
+    if (isUpperL2 && cz === 1 && side > 0) {
+        // L2 cz=+1 pz=+8 East North face: bare crimson + tiny white switch (p_02)
+        addTinyWhiteSwitch(parts, px, northZ, -1, floorY, 1.48);
+        return;
+    }
+    if (!isUpperL2 && cz === -3 && side > 0) {
+        // L3 cz=-3 pz=+8 East North face: 100% BARE crimson (p_28, hd_19)
+        return;
+    }
+    if (!isUpperL2 && cz === 1 && side > 0) {
+        // L3 cz=+1 pz=+8 East North face: blue safety poster (p_38)
+        addFramedPanel(parts, px, floorY + 1.56, northZ, 0.56, 0.56, '-z', [0.5, 0.75, 0.75, 1], 0.022, 0.02, 'platformHdSigns');
+        return;
+    }
+    addFramedPanel(parts, px, floorY + 1.56, northZ, 0.48, 0.52, '-z', [0.5, 0.5, 0.75, 1], 0.02, 0.018, 'pillarPanels');
 }
 
-function addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, faceZ, uv, panelTarget, station) {
+function addEndColumnSouthFace(parts, cz, px, side, floorY, isUpperL2, faceZ, station) {
+    const southZ = 8 + faceZ;
+    if (isUpperL2 && cz === 1) {
+        // L2 cz=+1 pz=+8: West = ← ① 往荃灣 (Col 0), East = ③ 往調景嶺 → (Col 1), clean, NO micro-fixtures (p_13, p_14)
+        const uv = side < 0 ? [0, 0, 0.25, 1] : [0.25, 0, 0.5, 1];
+        addFramedPanel(parts, px, floorY + 1.54, southZ, 0.62, 1.32, '+z', uv, 0.024, 0.022, 'pillarPanelsL2');
+        return;
+    }
+    if (!isUpperL2 && cz === 1 && side < 0) {
+        // L3 cz=+1 pz=+8 West: ← ② 往中環 + twin grey switches (NO Wi-Fi, NO red alarm, p_45)
+        addFramedPanel(parts, px, floorY + 1.54, southZ, 0.62, 1.32, '+z', [0, 0, 0.25, 1], 0.024, 0.022, 'pillarPanels');
+        addPillarTwinGreySwitches(parts, px, southZ, 1, floorY, 2.38);
+        return;
+    }
+    if (cz === station.stationMinCz && side < 0) {
+        // Zone 1 Car 1 North crimson column right of 2016 esc carries 緊握扶手 左右企穩 安全要緊 (p_27, hd_16)
+        addFramedPanel(parts, px, floorY + 1.58, southZ, 0.56, 0.56, '+z', [0.25, 0.75, 0.5, 1], 0.022, 0.02, 'platformHdSigns');
+    } else if ((cz + (side > 0 ? 1 : 0)) % 2 === 0) {
+        const [target, uv] = PILLAR_HD_POSTERS[Math.abs(cz + (side > 0 ? 1 : 0)) % PILLAR_HD_POSTERS.length];
+        addFramedPanel(parts, px, floorY + 1.58, southZ, 0.56, 0.56, '+z', uv, 0.022, 0.02, target);
+    } else {
+        // Always read MTR System Map from 'pillarPanels' on BOTH L2 and L3
+        addFramedPanel(parts, px, floorY + 1.54, southZ, 0.54, 1.15, '+z', [0.75, 0, 1, 1], 0.022, 0.02, 'pillarPanels');
+    }
+    addPillarMicroFixtures(parts, px, southZ, 1, floorY);
+}
+
+function addEndColumnPanels(parts, cz, px, side, floorY, isUpperL2, faceZ, station) {
+    addEndColumnNorthFace(parts, cz, px, side, floorY, isUpperL2, faceZ, station);
+    addEndColumnSouthFace(parts, cz, px, side, floorY, isUpperL2, faceZ, station);
+}
+
+function addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, uv, panelTarget, station) {
+    // L2 cz=-3 NW (-3.3, -8): South face 100% BARE crimson (p_22)
+    if (isUpperL2 && cz === -3 && pz === -8 && side < 0) return;
+    // L3 cz=+1 pz=-8: both faces clean bare crimson (hd_27, p_36)
+    if (!isUpperL2 && cz === 1 && pz === -8) return;
+    // L3 Hero Thumbnail column (cz=+3, pz=-8 East, p_43/hd_26): bare crimson + orange FREE Wi-Fi (y=2.28) + twin grey switches (y=1.82)
+    if (!isUpperL2 && cz === 3 && pz === -8 && side > 0) {
+        addPillarWifiAndSwitch(parts, px, pz + faceZ, 1, floorY);
+        return;
+    }
     // North Headwall flanking columns (cz=-4, pz=-8) carry 列車緊急疏散篇 with NO Wi-Fi above (p_26, hd_18)
     if (cz === station.stationMinCz && pz === -8) {
         addFramedPanel(parts, px, floorY + 1.56, pz + faceZ, 0.56, 0.56, '+z', [0.5, 0.75, 0.75, 1], 0.022, 0.02, 'platformExtraSigns');
@@ -344,17 +547,19 @@ function addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, faceZ, uv, 
     addPillarMicroFixtures(parts, px, pz + faceZ, 1, floorY);
 }
 
-function addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, northUv, station) {
-    // Zone 1 L3 North 2016 escalator right red pillar carries blue 緊握扶手 左右企穩 安全要緊 facing North (-z, p_27, hd_16)
+function addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, northUv, station) {
+    // Zone 1 L3 North 2016 escalator right red pillar carries blue 緊握扶手 poster facing North ONLY (NO false Wi-Fi/switches, p_27, hd_16)
     if (cz === station.stationMinCz && pz === 0 && side < 0) {
         addFramedPanel(parts, px, floorY + 1.56, pz - faceZ, 0.56, 0.56, '-z', [0.25, 0.75, 0.5, 1], 0.022, 0.02, 'platformHdSigns');
-        addPillarWifiAndSwitch(parts, px, pz - faceZ, -1, floorY);
         return;
     }
-    if (cz === 0 && pz === -8 && side > 0) {
-        // Hero North-East red pillar carries 隨時為你提供協助 2928 4220 + 鐵仔 mascot (p_44)
+    // L3 cz=0 pz=-8 West (p_34b) & East (p_48): North faces 100% BARE crimson!
+    if (!isUpperL2 && cz === 0 && pz === -8) return;
+    // L3 cz=+1: pz=-8 both faces clean & pz=0 East -Z clean (hd_27, p_36, p_37)
+    if (!isUpperL2 && cz === 1 && (pz === -8 || (pz === 0 && side > 0))) return;
+    // L3 Hero Thumbnail column (cz=+3, pz=-8 East, p_44): 隨時為你提供協助 2928 4220 + 鐵仔 poster!
+    if (!isUpperL2 && cz === 3 && pz === -8 && side > 0) {
         addFramedPanel(parts, px, floorY + 1.56, pz - faceZ, 0.58, 0.58, '-z', [0, 0.75, 0.25, 1], 0.022, 0.02, 'platformHdSigns');
-        addPillarMicroFixtures(parts, px, pz - faceZ, -1, floorY);
         return;
     }
     addFramedPanel(parts, px, floorY + 1.54, pz - faceZ, 0.62, 1.32, '-z', northUv, 0.024, 0.022, 'pillarRoutesNorth');
@@ -362,16 +567,22 @@ function addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, nort
 
 const EMERGENCY_PHONE_CZS = new Set([-3, 0, 2, 3]);
 
-function addStandaloneEmergencyStopButton(parts, px, pz, side, floorY) {
+function addStandaloneEmergencyStopButton(parts, px, pz, side, floorY, buttonY = 1.34) {
     const stopX = px + side * (PILLAR_SIZE_X / 2 + 0.018);
-    parts.steel.push(new THREE.BoxGeometry(0.028, 0.31, 0.22).translate(stopX, floorY + 1.34, pz));
+    parts.steel.push(new THREE.BoxGeometry(0.028, 0.31, 0.22).translate(stopX, floorY + buttonY, pz));
     parts.platformHdSigns.push(
-        createVerticalQuad(stopX + side * 0.018, floorY + 1.34, pz, 0.2, 0.29, side > 0 ? '+x' : '-x', [0.3975, 0.5039, 0.4775, 0.6201]),
+        createVerticalQuad(stopX + side * 0.018, floorY + buttonY, pz, 0.2, 0.29, side > 0 ? '+x' : '-x', [0.3975, 0.5039, 0.4775, 0.6201]),
     );
 }
 
-function addColumnTrackSideFixture(ctx, px, pz, side, floorY, isHeroFrontCol) {
+function addColumnTrackSideFixture(ctx, px, pz, side, floorY, isUpperL2, isHeroFrontCol) {
     const { group, parts, cz, resources } = ctx;
+    // L3 cz=+1 pz=-8 West column: track-side Help Line + hanging "?" cube at (-4.0, 2.58, -8.0) (hd_27, p_36)
+    if (!isUpperL2 && cz === 1 && pz === -8 && side < 0) {
+        addClonedModel(group, resources.models.phone, px - PILLAR_SIZE_X / 2 - 0.008, floorY + 1.15, pz, -Math.PI / 2);
+        addHelpPointCubeAt(parts, -4, floorY + 2.58, -8, floorY);
+        return;
+    }
     if (pz !== 0) return;
     // Track-facing Help Line + Emergency Train Stop + B&W "?" cube (hd_09, hd_27) OR standalone pill 緊急停車掣 (p_16)
     if (EMERGENCY_PHONE_CZS.has(cz) && !isHeroFrontCol) {
@@ -391,6 +602,8 @@ function getNorthPillarRouteUv(isUpperL2, side) {
 }
 
 function allowColumnBench(cz, pz, isUpperL2, stationMinCz) {
+    // L3 cz=+1 keeps benches ONLY at pz=0 (NO benches on pz=-8 or pz=+8 per hd_27/p_38/p_45)
+    if (!isUpperL2 && cz === 1 && pz !== 0) return false;
     // Keep North Headwall (cz=-4, pz=-8) benches on L3 ONLY (!isUpperL2, matching hd_15; L2 North Headwall stays clean per p_26)
     return pz === 0 || Math.abs(cz) <= 2 || (cz === stationMinCz && pz === -8 && !isUpperL2);
 }
@@ -402,9 +615,27 @@ function pushInwardColumnBench(parts, benchPlacements, side, pz, floorY) {
     addContactShadow(parts, bx, pz, 0.48, 1.06, 0.26, floorY);
 }
 
+function addEndColumnDetails(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, station, benchPlacements) {
+    const { stationMaxCz, isPointNearAnyLinkOnFloor } = station;
+    addEndColumnPanels(parts, cz, px, side, floorY, isUpperL2, faceZ, station);
+    // Zone 3 (cz = 0, L2): mount standalone pill 緊急停車掣 raised to y=1.50 on pz=+8 West red column (p_16)
+    if (cz === 0 && isUpperL2 && side < 0) {
+        addStandaloneEmergencyStopButton(parts, px, pz, side, floorY, 1.5);
+    }
+    // L2 cz=+1 pz=+8 East inward West (-X) face gets 3-bar stainless pillar rail (p_14, NO bench!)
+    if (cz === 1 && isUpperL2 && side > 0) {
+        addThreeBarPillarRail(parts, px - PILLAR_SIZE_X / 2, floorY, pz, '-x', 0.88);
+    }
+    // Sync pz=+8 benches on South Headwall (L2/L3, p_41b) and L3 |cz|<=2 excluding cz=+1 (hd_21, p_38, p_45)
+    const allowEndBench = cz === stationMaxCz || (!isUpperL2 && Math.abs(cz) <= 2 && cz !== 1);
+    if (allowEndBench && !isPointNearAnyLinkOnFloor(cz, pz, floorY, 1.5)) {
+        pushInwardColumnBench(parts, benchPlacements, side, pz, floorY);
+    }
+}
+
 function addSinglePlatformColumn(ctx, side, pz, floorY, isUpperL2, benchPlacements) {
     const { parts, cz, archetype, station } = ctx;
-    const { stationMinCz, stationMaxCz, isPointNearAnyLinkOnFloor } = station;
+    const { stationMinCz, isPointNearAnyLinkOnFloor } = station;
     const isZone1FlushRed = cz === stationMinCz && !isUpperL2 && side < 0 && pz === 0;
     const px = isZone1FlushRed ? -2.98 : side * PILLAR_X;
     const sizeX = isZone1FlushRed ? 1.59 : PILLAR_SIZE_X;
@@ -414,33 +645,25 @@ function addSinglePlatformColumn(ctx, side, pz, floorY, isUpperL2, benchPlacemen
     const faceX = sizeX / 2 + 0.012;
     const isHeroFrontCol = archetype === 'station_hero' && !isUpperL2 && side > 0 && pz === 0;
 
-    // Bold authentic 旺角 Mong Kok calligraphy spanning track-facing red bullnose column width (p_32c, p_44)
-    parts.signMongKok.push(createVerticalQuad(px + side * faceX, floorY + 1.9, pz, 1.2, 0.6, side > 0 ? '+x' : '-x'));
+    // Bold authentic 旺角 Mong Kok calligraphy spanning track-facing red bullnose column width (omit above L2 cz=0 pz=+8 West pill button per p_16!)
+    const omitMongKokSign = isUpperL2 && cz === 0 && pz === 8 && side < 0;
+    if (!omitMongKokSign) {
+        parts.signMongKok.push(createVerticalQuad(px + side * faceX, floorY + 1.9, pz, 1.2, 0.6, side > 0 ? '+x' : '-x'));
+    }
 
     if (archetype === 'station_core') {
         addCoreColumnPanels(parts, px, pz, side, floorY, isUpperL2, faceZ, benchPlacements);
         return;
     }
     if (pz === 8) {
-        addEndColumnPanels(parts, cz, px, side, floorY, faceZ, station);
-        // Zone 3 (cz = 0, L2): mount standalone pill 緊急停車掣 on pz = +8 West red column (X = -3.79, lz = +8.0, p_16)
-        if (cz === 0 && isUpperL2 && side < 0) {
-            addStandaloneEmergencyStopButton(parts, px, pz, side, floorY);
-        }
-        // Sync pz = +8 benches on South Headwall (L2/L3, p_41b) and L3 |cz| <= 2 (cz = -2 & cz = +1, hd_21)
-        const allowEndBench = cz === stationMaxCz || (!isUpperL2 && Math.abs(cz) <= 2);
-        if (allowEndBench && !isPointNearAnyLinkOnFloor(cz, pz, floorY, 1.5)) {
-            pushInwardColumnBench(parts, benchPlacements, side, pz, floorY);
-        }
+        addEndColumnDetails(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, station, benchPlacements);
         return;
     }
 
     const uv = side < 0 ? [0, 0, 0.25, 1] : [0.25, 0, 0.5, 1];
-    addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, faceZ, getNorthPillarRouteUv(isUpperL2, side), station);
-    if (!isHeroFrontCol) {
-        addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, faceZ, uv, panelTarget, station);
-    }
-    addColumnTrackSideFixture(ctx, px, pz, side, floorY, isHeroFrontCol);
+    addStandardColumnNorthFace(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, getNorthPillarRouteUv(isUpperL2, side), station);
+    addStandardColumnFrontFace(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, uv, panelTarget, station);
+    addColumnTrackSideFixture(ctx, px, pz, side, floorY, isUpperL2, isHeroFrontCol);
 
     if (allowColumnBench(cz, pz, isUpperL2, stationMinCz) && !isPointNearAnyLinkOnFloor(cz, pz, floorY, 1.5)) {
         pushInwardColumnBench(parts, benchPlacements, side, pz, floorY);
@@ -503,10 +726,10 @@ export function addMtrRectangularStainlessBin(parts, x, floorY, z, facing = '+x'
 // Shared 5 real, grounded, collided platform bins matching PLATFORM_BINS in layout.js (p_18/19, p_30/hd_20, p_32, p_44)
 const DEFAULT_PLATFORM_BINS = [
     { cz: -1, floorY: Y_L2, x: -2.62, z: 7.55, kind: 'cylinder', rotY: 0 },
-    { cz: 3, floorY: Y_L2, x: -2.6, z: -8, kind: 'rectangular', facing: '+x' },
+    { cz: 3, floorY: Y_L2, x: -2.6, z: -8, kind: 'rect', facing: '+x' },
     { cz: -3, floorY: Y_L3, x: 3.3, z: 8.82, kind: 'cylinder', rotY: 0 },
-    { cz: -1, floorY: Y_L3, x: -2.7, z: -6.2, kind: 'recycling', rotY: Math.PI / 2 },
-    { cz: 3, floorY: Y_L3, x: -2.6, z: -8, kind: 'rectangular', facing: '+x' },
+    { cz: -1, floorY: Y_L3, x: -2.62, z: -6.02, kind: 'rect', facing: '-z' },
+    { cz: 3, floorY: Y_L3, x: -2.6, z: -8, kind: 'rect', facing: '+x' },
 ];
 
 function binMatchesFloor(bin, floorY, isUpperL2) {
@@ -588,14 +811,17 @@ function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2, zMin, z
     const bayOffset = (PSD_BAY_WIDTH * PSD_BAYS_PER_CHUNK) / 2;
     const westPlacements = [];
     const eastPlacements = [];
-    const carIdxBase = Math.max(0, Math.min(7, station.stationMaxCz - cz));
+    // L2 runs Car 1 (North cz=-4) -> Car 8 (South cz=+3/+4); L3 runs Car 8 (North) -> Car 1 (South)
+    const carIdxBase = isUpperL2
+        ? Math.max(0, Math.min(7, cz - station.stationMinCz))
+        : Math.max(0, Math.min(7, station.stationMaxCz - cz));
     for (let bay = 0; bay < PSD_BAYS_PER_CHUNK; bay++) {
         const bz = -bayOffset + (bay + 0.5) * PSD_BAY_WIDTH;
         if (bz + PSD_BAY_WIDTH / 2 <= zMin || bz - PSD_BAY_WIDTH / 2 >= zMax) continue;
         westPlacements.push([-PLATFORM_HALF_WIDTH, floorY, bz, Math.PI / 2]);
         eastPlacements.push([PLATFORM_HALF_WIDTH, floorY, bz, -Math.PI / 2]);
         // Compact subtle dark translucent glass-corner car-door codes (exact 1080p p_10, p_17, p_35, p_43!)
-        const uv = CAR_DOOR_DECAL_UVS[(carIdxBase + (bay >= 3 ? 1 : 0)) % CAR_DOOR_DECAL_UVS.length];
+        const uv = CAR_DOOR_DECAL_UVS[Math.min(CAR_DOOR_DECAL_UVS.length - 1, carIdxBase + (bay >= 3 ? 1 : 0))];
         parts.platformHdSigns.push(
             createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.028, floorY + 2.02, bz + 1.52, 0.112, 0.056, '+x', uv),
             createVerticalQuad(PLATFORM_HALF_WIDTH - 0.028, floorY + 2.02, bz - 1.52, 0.112, 0.056, '-x', uv),
@@ -605,77 +831,215 @@ function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2, zMin, z
     addInstancedModelGroup(group, eastPsdModel, eastPlacements);
 }
 
-const SIDE_EXIT_SIGN_ARCHETYPES = new Set(['station_north_mid', 'station_south_gates']);
-const LIFT_APPROACH_CZS = new Set([-3, -2, 0, 1]);
+function addL2HangingSigns(group, parts, extra, signs, cz, floorY) {
+    const levelTransferWest = extra.lowerPlatformWest || extra.lowerPlatform;
+    const levelTransferEast = extra.lowerPlatformEast || extra.lowerPlatform;
+    const exitEscOnly = extra.exitEscOnly || extra.exitEscStair || signs[4];
+    const liftUturnLeft = extra.liftUturnLeft || extra.liftUturn || extra.lift;
 
-function addMidPlatformLiftSigns(group, extra, cz, floorY, isUpperL2, levelTransferEast) {
-    // 1080p-exact Lift wayfinding: arrowless in open lift vestibules at cz = -1 (L2 lz=+7, L3 lz=-7, p_19/p_31), directional ↑ approaching
-    if (cz === -1 && extra.liftNoArrow) {
-        const liftVestibuleZ = isUpperL2 ? 7 : -7;
-        addClonedModel(group, extra.liftNoArrow, -4.72, floorY + 2.6, liftVestibuleZ, 0);
-        addClonedModel(group, extra.liftNoArrow, 4.72, floorY + 2.6, liftVestibuleZ, 0);
-        return;
+    switch (cz) {
+        case -4: {
+            // L2 Zone 1 Car 1 North (p_25, hd_12): P1 Central ② / Whampoa ④ ↘ + [出 EXIT] ↑, P3 ↙ ② 中環 / ④ 黃埔
+            addClonedModel(group, levelTransferWest, -5.2, floorY + 2.6, 8.4, 0);
+            addClonedModel(group, extra.exitUpArrow || extra.exitEscStair || signs[4], -3.9, floorY + 2.6, 8.4, 0);
+            addClonedModel(group, levelTransferEast, 4.4, floorY + 2.6, 7.8, 0);
+            break;
+        }
+        case -3: {
+            // L2 cz=-3 P1 (p_22): 升降機 ↷ aligned with NW red pillar (NO lz=-0.8 lift sign!)
+            addClonedModel(group, extra.lift, -4.5, floorY + 2.6, -7.5, Math.PI);
+            break;
+        }
+        case -1: {
+            // L2 Lift Vestibule (p_18, p_19, p_20b): arrowless Lift signs + black "?" Help Point cube off NW pillar West side
+            addClonedModel(group, extra.liftNoArrow || extra.lift, -4.4, floorY + 2.6, 8.2, 0);
+            addClonedModel(group, extra.liftNoArrow || extra.lift, 4.4, floorY + 2.6, 8.1, 0);
+            addHelpPointCubeAt(parts, -3.9, floorY + 2.58, -8, floorY);
+            break;
+        }
+        case 0: {
+            // L2 cz=0 P1 (p_01, p_15, p_17): paired dual-sided signs at lz=+8.0 clear of -3.775 pillar (NO fake lz=-0.8 lift sign!)
+            addClonedModel(group, extra.lowerTransferAheadUturn || levelTransferWest, -5.55, floorY + 2.6, 8, 0);
+            addClonedModel(group, extra.exitStairDual || extra.exitStairOnly || extra.exitEscStair || signs[4], -4.38, floorY + 2.6, 8, 0);
+            break;
+        }
+        case 1: {
+            // L2 cz=+1 (p_02, p_03, p_13, hd_04): East & West [出 EXIT | esc] clear behind RADO clock + hanging "?" cube beside stair East wall
+            addClonedModel(group, exitEscOnly, 4.1, floorY + 2.6, 4, 0);
+            addClonedModel(group, exitEscOnly, -3.95, floorY + 2.6, 5.4, 0);
+            addHelpPointCubeAt(parts, 2.9, floorY + 2.58, -4, floorY);
+            break;
+        }
+        case 2: {
+            // L2 Zone 4 North (lz=-9.6, p_03, p_04, p_11, p_12): paired Lift U-turn outer + [出 EXIT | esc] inner on BOTH aisles
+            addClonedModel(group, liftUturnLeft, 5.22, floorY + 2.6, -9.6, 0);
+            addClonedModel(group, exitEscOnly, 4, floorY + 2.6, -9.6, 0);
+            addClonedModel(group, liftUturnLeft, -5.22, floorY + 2.6, -9.6, 0);
+            addClonedModel(group, exitEscOnly, -4, floorY + 2.6, -9.6, 0);
+            // L2 Zone 4 South (lz=+10.1, p_06, p_07, p_09, p_10): lower-platform transfer outer + paired blankBackBox inner w/ crisp air gap
+            addClonedModel(group, levelTransferWest, -5.02, floorY + 2.6, 10.1, 0);
+            addClonedModel(group, extra.blankBackBox, -3.52, floorY + 2.6, 10.1, 0);
+            addClonedModel(group, levelTransferEast, 5.02, floorY + 2.6, 10.1, 0);
+            addClonedModel(group, extra.blankBackBox, 3.52, floorY + 2.6, 10.1, 0);
+            break;
+        }
+        default: {
+            break;
+        }
     }
-    if (LIFT_APPROACH_CZS.has(cz) && extra.lift) {
-        const liftRot = cz >= 0 ? 0 : Math.PI;
-        addClonedModel(group, extra.lift, -4.72, floorY + 2.6, -0.8, liftRot);
-        addClonedModel(group, extra.lift, 4.72, floorY + 2.6, -0.8, liftRot);
-        return;
-    }
-    if (cz === -4) return;
-    if (extra.exitEscStair) addClonedModel(group, extra.exitEscStair, -4.72, floorY + 2.6, -0.8, 0);
-    // Skip East transfer sign at z=-0.8 on cz=2 (would point into Zone 4 solid East wall)
-    if (cz !== 2 && levelTransferEast) addClonedModel(group, levelTransferEast, 4.72, floorY + 2.6, -0.8, 0);
 }
 
-function addPlatformHangingSigns(group, models, cz, floorY, isUpperL2, lit, ceilOpenings, archetype, station) {
-    const { stationMinCz } = station;
+const L3_CENTRAL_HALL_SIGN_Z = new Map([
+    [-3, 4.5],
+    [1, -4],
+    [3, -4],
+]);
+
+function addL3HangingSigns(group, extra, signs, westSign, eastSign, cz, floorY, ceilOpenings) {
+    const levelTransferWest = extra.upperPlatformWest || extra.upperPlatform;
+    const levelTransferEast = extra.upperPlatformEast || extra.upperPlatform;
+    const hallZ = L3_CENTRAL_HALL_SIGN_Z.get(cz);
+    if (hallZ !== undefined && !overlapsAnyOpening(-1.8, 1.8, hallZ - 0.4, hallZ + 0.4, ceilOpenings)) {
+        addClonedModel(group, westSign, -0.96, floorY + 2.6, hallZ, 0);
+        addClonedModel(group, eastSign, 0.96, floorY + 2.6, hallZ, 0);
+    }
+
+    switch (cz) {
+        case -4: {
+            // Zone 1 Car 1 North L3 (p_27, hd_16, hd_17): East [出 EXIT|esc|stair] + upperPlatformEast; West mirrored [stair|esc|出 EXIT] + upperPlatformWest
+            addClonedModel(group, extra.exitEscStair || signs[4], 4.02, floorY + 2.58, -2.7, 0);
+            addClonedModel(group, levelTransferEast || eastSign, 5.3, floorY + 2.58, -2.7, 0);
+            addClonedModel(group, extra.exitEscStairMirrored || extra.exitEscStair || signs[4], -4.02, floorY + 2.58, -2.7, 0);
+            addClonedModel(group, levelTransferWest || westSign, -5.3, floorY + 2.58, -2.7, 0);
+            break;
+        }
+        case -2: {
+            // L3 cz=-2 (p_29, hd_19, p_32, p_34b): P4 升降機 ↑ + paired blankBackBox; P2 West liftUturnLeft approaching from North
+            addClonedModel(group, extra.lift, 4.85, floorY + 2.6, -0.8, Math.PI);
+            addClonedModel(group, extra.blankBackBox, 3.65, floorY + 2.6, -0.8, Math.PI);
+            addClonedModel(group, extra.liftUturnLeft || extra.lift, -4.72, floorY + 2.6, -0.8, Math.PI);
+            break;
+        }
+        case -1: {
+            // L3 North Lift Vestibule (p_31): arrowless Lift signs
+            addClonedModel(group, extra.liftNoArrow || extra.lift, -4.72, floorY + 2.6, -7, 0);
+            addClonedModel(group, extra.liftNoArrow || extra.lift, 4.72, floorY + 2.6, -7, 0);
+            break;
+        }
+        case 1: {
+            // L3 cz=+1 (p_38, p_45): [← ② 中環] beside pz=+8 West column + blankBackBox beside pz=+8 East column
+            addClonedModel(group, signs[0], -4.42, floorY + 2.6, 8.4, 0);
+            addClonedModel(group, extra.blankBackBox, 4.42, floorY + 2.6, 8, 0);
+            break;
+        }
+        case 2: {
+            // L3 cz=+2 P2 South (p_39, hd_24): transfer & exit signs at lz=+10.5
+            addClonedModel(group, extra.exitEscOnly || extra.exitEscStair || signs[4], -4, floorY + 2.6, 10.5, Math.PI);
+            addClonedModel(group, levelTransferWest || westSign, -5.3, floorY + 2.6, 10.5, Math.PI);
+            break;
+        }
+        case 3: {
+            // L3 cz=+3 (p_43, hd_26): blankBackBox beside pz=-8 East column
+            addClonedModel(group, extra.blankBackBox, 4.42, floorY + 2.6, -8, 0);
+            break;
+        }
+        default: {
+            break;
+        }
+    }
+}
+
+function addPlatformHangingSigns(group, parts, models, cz, floorY, isUpperL2, lit, ceilOpenings) {
     const signs = models.hangingSigns || [];
     const extra = models.hangingSignsExtra || {};
     if (signs.length < 8) return;
-    let westSign = signs[7];
-    if (lit) {
-        westSign = isUpperL2 ? signs[2] : signs[0];
+    if (isUpperL2) {
+        addL2HangingSigns(group, parts, extra, signs, cz, floorY);
+        return;
     }
-    const eastSign = isUpperL2 ? signs[3] : signs[1];
-
-    // Skip center z=-4 pair at North End (cz=-4) and Lift Core (station_core) so signs are never buried inside Lift Core or obstructing Zone 1
-    if (cz !== stationMinCz && archetype !== 'station_core' && !overlapsAnyOpening(-1.8, 1.8, -4.4, -3.6, ceilOpenings)) {
-        addClonedModel(group, westSign, -0.96, floorY + 2.6, -4, 0);
-        addClonedModel(group, eastSign, 0.96, floorY + 2.6, -4, 0);
-    }
-    // Omit z=-8.0 outer aisle signs at North End (cz=stationMinCz) to avoid overlapping North Headwall Driver CCTV hoods (C11/P14)
-    if (cz !== stationMinCz) {
-        addClonedModel(group, eastSign, 4.72, floorY + 2.6, -8, 0);
-        addClonedModel(group, westSign, -4.72, floorY + 2.6, -8, 0);
-    }
-
-    const levelTransferWest = isUpperL2 ? (extra.lowerPlatformWest || extra.lowerPlatform) : (extra.upperPlatformWest || extra.upperPlatform);
-    const levelTransferEast = isUpperL2 ? (extra.lowerPlatformEast || extra.lowerPlatform) : (extra.upperPlatformEast || extra.upperPlatform);
-    addMidPlatformLiftSigns(group, extra, cz, floorY, isUpperL2, levelTransferEast);
-
-    if (SIDE_EXIT_SIGN_ARCHETYPES.has(archetype)) {
-        addClonedModel(group, extra.exitEscStair || signs[4], -4.72, floorY + 2.6, 4.4, 0);
-        addClonedModel(group, levelTransferEast || signs[5], 4.72, floorY + 2.6, 4.4, 0);
-    }
-    // Zone 1 Car 1 North L3 (hd_16/hd_17): cleanly spaced (±4.02 & ±5.30) [出 EXIT][esc][stair] + upperPlatform (1 Tsuen Wan / 3 Tiu Keng Leng)
-    if (cz === stationMinCz && !isUpperL2) {
-        addClonedModel(group, extra.exitEscStair || signs[4], 4.02, floorY + 2.58, -2.7, 0);
-        addClonedModel(group, levelTransferEast || eastSign, 5.3, floorY + 2.58, -2.7, 0);
-        addClonedModel(group, extra.exitEscStair || signs[4], -4.02, floorY + 2.58, -2.7, 0);
-        addClonedModel(group, levelTransferWest || westSign, -5.3, floorY + 2.58, -2.7, 0);
-    }
-    // Zone 4 South L2 (p_09, p_07, p_10): flanking dual-sided Central ② / Whampoa ④ lower-platform transfer signs at South entrance (sz = +10.1 ONLY)
-    if (cz === 2 && isUpperL2 && levelTransferWest && levelTransferEast) {
-        addClonedModel(group, levelTransferWest, -4.35, floorY + 2.58, 10.1, 0);
-        addClonedModel(group, levelTransferEast, 4.35, floorY + 2.58, 10.1, 0);
-    }
+    const westSign = lit ? signs[0] : signs[7];
+    const eastSign = signs[1];
+    addL3HangingSigns(group, extra, signs, westSign, eastSign, cz, floorY, ceilOpenings);
 }
 
 const EXTRA_MONITOR_CZS = new Set([-2, 2, 4]);
 
+// Exact video-grounded RADO clock spots (p_03, p_13, hd_08, p_21, hd_10, p_31, p_38)
+const L2_CLOCK_SPOTS = new Map([
+    [-2, [[-4.18, -4.5]]],
+    [1, [[4.18, 7.5], [-4.18, 7.5]]],
+]);
+const L3_CLOCK_SPOTS = new Map([
+    [-2, [[-4.18, 8]]],
+    [1, [[4.18, 4.2]]],
+]);
+
+// Exact video-grounded Platform Ceiling Fan spots — ZERO fans on L2! (p_26, p_38, p_41b, p_43, hd_26)
+const L3_FAN_SPOTS = new Map([
+    [-4, [[-3.9, -9, 0], [3.9, -9, Math.PI]]],
+    [1, [[3.9, 4.8, Math.PI]]],
+    [3, [[3.9, -9, Math.PI]]],
+    [4, [[3.9, 7, Math.PI]]],
+]);
+
+// Exact verified video-spot white ceiling mini-dome CCTVs
+const L2_MINI_DOME_CCTVS = new Map([
+    [0, [[0, 3.45, 1.5]]],
+    [1, [[5.22, SOFFIT_BOTTOM, 0], [-5.6, SOFFIT_BOTTOM, 7.5]]],
+    [2, [[-0.9, SOFFIT_BOTTOM, -9.8], [0.9, SOFFIT_BOTTOM, -9.8], [5.6, SOFFIT_BOTTOM, 1.5], [-5.22, SOFFIT_BOTTOM, 0.5]]],
+]);
+const L3_MINI_DOME_CCTVS = new Map([
+    [-4, [[-2, SOFFIT_BOTTOM, -3.5]]],
+    [-2, [[5.85, SOFFIT_BOTTOM, -9]]],
+    [0, [[2.5, SOFFIT_BOTTOM, 11]]],
+]);
+
+function addPlatformClocksAndFans(group, models, cz, floorY, isUpperL2) {
+    const clockSpots = (isUpperL2 ? L2_CLOCK_SPOTS : L3_CLOCK_SPOTS).get(cz);
+    if (clockSpots) {
+        for (const [cx, czPos] of clockSpots) {
+            addClonedModel(group, models.clock, cx, floorY + 2.58, czPos, 0);
+        }
+    }
+    if (isUpperL2) return;
+    const fanSpots = L3_FAN_SPOTS.get(cz);
+    if (fanSpots) {
+        for (const [fx, fz, rotY] of fanSpots) {
+            addClonedModel(group, models.platformFan, fx, floorY + 2.98, fz, rotY);
+        }
+    }
+}
+
+function addPlatformCctvCameras(group, models, cz, floorY, isUpperL2, ceilOpenings) {
+    // Paired ceiling CCTV domes on soffit beams (p_26, hd_18), skipped if overlapping ceiling cutouts
+    if (!overlapsAnyOpening(-PILLAR_X - 0.3, -PILLAR_X + 0.3, -4.2, -3.8, ceilOpenings)) {
+        addClonedModel(group, models.cctv, -PILLAR_X - 0.16, floorY + SOFFIT_BOTTOM, -4, 0);
+        addClonedModel(group, models.cctv, -PILLAR_X + 0.16, floorY + SOFFIT_BOTTOM, -4, 0);
+    }
+    if (!overlapsAnyOpening(PILLAR_X - 0.3, PILLAR_X + 0.3, 3.8, 4.2, ceilOpenings)) {
+        addClonedModel(group, models.cctv, PILLAR_X - 0.16, floorY + SOFFIT_BOTTOM, 4, 0);
+        addClonedModel(group, models.cctv, PILLAR_X + 0.16, floorY + SOFFIT_BOTTOM, 4, 0);
+    }
+    // Verified video-spot white ceiling mini-dome CCTVs
+    const miniDomes = (isUpperL2 ? L2_MINI_DOME_CCTVS : L3_MINI_DOME_CCTVS).get(cz);
+    if (miniDomes) {
+        for (const [dx, dy, dz] of miniDomes) {
+            addClonedModel(group, models.cctv, dx, floorY + dy, dz, 0);
+        }
+    }
+    // Hanging black aisle CCTV dome boxes: L2 cz=-1 moved to (-5.5, 3.0, +10.2) per p_18
+    if (models.cctvAisle) {
+        if (isUpperL2 && cz === -1) {
+            addClonedModel(group, models.cctvAisle, -5.5, floorY + SOFFIT_BOTTOM, 10.2, 0);
+        } else if (Math.abs(cz) <= 1) {
+            addClonedModel(group, models.cctvAisle, -5.25, floorY + SOFFIT_BOTTOM, 0.8, 0);
+            addClonedModel(group, models.cctvAisle, 5.25, floorY + SOFFIT_BOTTOM, 0.8, Math.PI);
+        }
+    }
+}
+
 function addPlatformPropsAndSigns(ctx, floorY, isUpperL2, zMin, zMax, ceilOpenings) {
-    const { group, parts, cz, archetype, lit, resources, station } = ctx;
+    const { group, parts, cz, lit, resources, station } = ctx;
     const { stationMinCz, stationMaxCz } = station;
     const { models } = resources;
 
@@ -687,7 +1051,7 @@ function addPlatformPropsAndSigns(ctx, floorY, isUpperL2, zMin, zMax, ceilOpenin
         addClonedModel(group, models.trainCar, trainSide * TRACK_CENTER_OFFSET, floorY, 0, trainSide > 0 ? Math.PI : 0);
     }
 
-    addPlatformHangingSigns(group, models, cz, floorY, isUpperL2, lit, ceilOpenings, archetype, station);
+    addPlatformHangingSigns(group, parts, models, cz, floorY, isUpperL2, lit, ceilOpenings);
 
     // 4 platform-specific bright white/sky-blue MTR PIDS: L2 West P1 / East P3, L3 West P2 / East P4 (p_02, p_11, p_28, p_39)
     const pids = models.pidMonitors || {};
@@ -697,26 +1061,12 @@ function addPlatformPropsAndSigns(ctx, floorY, isUpperL2, zMin, zMax, ceilOpenin
         addClonedModel(group, eastPid, 4.72, floorY + 2.58, -5.8, 0);
     }
     addClonedModel(group, westPid, -4.72, floorY + 2.58, 2.6, 0);
-    if (EXTRA_MONITOR_CZS.has(cz)) {
+    // Stop spawning ceilingMonitor on L2 cz=+2 (p_06, hd_07)
+    if (EXTRA_MONITOR_CZS.has(cz) && !(isUpperL2 && cz === 2)) {
         addClonedModel(group, models.ceilingMonitor, 3.92, floorY + 2.66, -2.1, 0);
     }
-    addClonedModel(group, models.clock, 4.18, floorY + 2.58, -3.4, 0);
-    addClonedModel(group, models.clock, -4.18, floorY + 2.58, -4.5, 0);
-    addClonedModel(group, models.platformFan, 3.9, floorY + 2.98, -4.2, Math.PI);
-    addClonedModel(group, models.platformFan, -3.9, floorY + 2.98, 4.2, 0);
-    if (cz === 1 && !isUpperL2) {
-        addClonedModel(group, models.clock, 4.18, floorY + 2.58, 4.2, 0);
-        addClonedModel(group, models.platformFan, 3.9, floorY + 2.98, 3.4, Math.PI);
-    }
-    // Paired ceiling CCTV domes on soffit beams (p_26, hd_18) + sleek hanging black aisle CCTV dome boxes (p_18, p_32)
-    addClonedModel(group, models.cctv, -PILLAR_X - 0.16, floorY + SOFFIT_BOTTOM, -4, 0);
-    addClonedModel(group, models.cctv, -PILLAR_X + 0.16, floorY + SOFFIT_BOTTOM, -4, 0);
-    addClonedModel(group, models.cctv, PILLAR_X - 0.16, floorY + SOFFIT_BOTTOM, 4, 0);
-    addClonedModel(group, models.cctv, PILLAR_X + 0.16, floorY + SOFFIT_BOTTOM, 4, 0);
-    if (Math.abs(cz) <= 1 && models.cctvAisle) {
-        addClonedModel(group, models.cctvAisle, -5.25, floorY + SOFFIT_BOTTOM, 0.8, 0);
-        addClonedModel(group, models.cctvAisle, 5.25, floorY + SOFFIT_BOTTOM, 0.8, Math.PI);
-    }
+    addPlatformClocksAndFans(group, models, cz, floorY, isUpperL2);
+    addPlatformCctvCameras(group, models, cz, floorY, isUpperL2, ceilOpenings);
 }
 
 export function buildPlatformLevel(ctx, floorY, isUpperL2) {
