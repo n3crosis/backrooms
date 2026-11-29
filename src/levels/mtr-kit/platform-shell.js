@@ -22,6 +22,7 @@ import {
     addTactileRunClipped,
     createFloorDecalQuad,
     createMosaicBox,
+    createRotatedCircleDecal,
     createSubdividedPlane,
     createVerticalQuad,
     overlapsAnyOpening,
@@ -64,12 +65,14 @@ function addBayEdgeAndQueues(parts, stripW, b0, b1, floorY, bay, cz) {
                     new THREE.BoxGeometry(0.58, 0.004, 0.032).translate(qx, floorY + 0.006, bz + dz),
                 );
             }
-            // Slim 0.13 x 0.94 m Priority Boarding + Lift Direction decal printed flush inside the 1.58-1.72m dark navy border
+            // Slim 0.13 x 0.94 m Priority Boarding + Lift Direction decal printed flush inside the 1.58-1.72m dark navy border:
+            // Arrow points -U (left) in SVG -> rotY = +PI/2 points South (+Z) toward cz=-1, rotY = -PI/2 points North (-Z) toward cz=-1!
             if (bay === 1 || bay === 3) {
                 const decalX = side * (PLATFORM_HALF_WIDTH - 1.65);
-                const towardLiftRot = cz >= -1 ? 0 : Math.PI;
+                const pointSouth = cz < -1 || (cz === -1 && bz < 0);
+                const rotY = pointSouth ? Math.PI / 2 : -Math.PI / 2;
                 parts.platformHdSigns.push(
-                    createFloorDecalQuad(decalX, floorY + 0.007, bz, 0.94, 0.13, [0, 0.625, 0.25, 0.75], side > 0 ? Math.PI / 2 + towardLiftRot : -Math.PI / 2 + towardLiftRot),
+                    createFloorDecalQuad(decalX, floorY + 0.007, bz, 0.94, 0.13, [0, 0.625, 0.25, 0.75], rotY),
                 );
             }
         }
@@ -113,13 +116,35 @@ function collectAscendingLinkRects(links, floorY) {
     return rects;
 }
 
-const CROSS_TACTILE_Z = new Map([
-    [-4, -2.95],
-    [0, -1.2],
-    [2, 0],
+const CROSS_TACTILE_Z_L3 = new Map([
+    [-4, [-2.95]],
+    [0, [-1.2]],
+    [2, [0]],
 ]);
 
-function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, blocked, station) {
+const CROSS_TACTILE_Z_L2 = new Map([
+    [-4, [9.4]],
+    [0, [9.8]],
+    [2, [-10.8, 10.8]],
+]);
+
+function addNonCoreCrossTactiles(parts, cz, floorY, isUpperL2, spanHalf, blocked, floorOpenings, stationMinCz) {
+    const crossMap = isUpperL2 ? CROSS_TACTILE_Z_L2 : CROSS_TACTILE_Z_L3;
+    const crossZs = crossMap.get(cz);
+    if (crossZs) {
+        for (const crossZ of crossZs) {
+            addTactileRunClipped(parts, crossZ, -spanHalf, spanHalf, floorY, false, blocked, 'tactileCharcoal');
+        }
+    }
+    // Zone 1 (cz = -4) charcoal tactile guidance stems leading cleanly into stair_north_l3_l2 mouths on L2 & L3 (hd_12, hd_16)
+    if (cz === stationMinCz) {
+        const [stemZ0, stemZ1, junctionZ] = isUpperL2 ? [7.5, 9.4, 9.4] : [-2.95, -0.5, -2.95];
+        addTactileRunClipped(parts, 1.05, stemZ0, stemZ1, floorY, true, floorOpenings, 'tactileCharcoal');
+        parts.tactileCharcoal.push(new THREE.BoxGeometry(0.36, 0.008, 0.36).translate(1.05, floorY + 0.006, junctionZ));
+    }
+}
+
+function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, blocked, floorOpenings, station) {
     const { stationMinCz, stationMaxCz } = station;
     const spanHalf = PLATFORM_HALF_WIDTH - 1.44;
     if (archetype === 'station_core') {
@@ -130,8 +155,8 @@ function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, bloc
         const stemX = liftSign * -0.32;
         addTactileRunClipped(parts, stemX, Math.min(liftSign * 5.9, crossZ), Math.max(liftSign * 5.9, crossZ), floorY, true, blocked, 'tactileCharcoal');
         parts.tactileCharcoal.push(new THREE.BoxGeometry(0.36, 0.008, 0.36).translate(stemX, floorY + 0.006, crossZ));
-    } else if (CROSS_TACTILE_Z.has(cz)) {
-        addTactileRunClipped(parts, CROSS_TACTILE_Z.get(cz), -spanHalf, spanHalf, floorY, false, blocked, 'tactileCharcoal');
+    } else {
+        addNonCoreCrossTactiles(parts, cz, floorY, isUpperL2, spanHalf, blocked, floorOpenings, stationMinCz);
     }
 
     // Blister termination squares on longitudinal charcoal PSD tactile strips ~1.85 m before North/South headwalls (p_42)
@@ -150,9 +175,9 @@ export function addPlatformFloorDetails(parts, cz, floorY, isUpperL2, zMin, zMax
 
     const blocked = [...floorOpenings, ...collectAscendingLinkRects(links, floorY)];
     if (archetype === 'station_core') {
-        blocked.push({ xMin: -2.85, xMax: 2.85, zMin: -5.95, zMax: 5.95 });
+        blocked.push({ xMin: -2.15, xMax: 2.15, zMin: -5.9, zMax: isUpperL2 ? 5.9 : 0.3 });
     }
-    addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, blocked, station);
+    addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, blocked, floorOpenings, station);
 
     const hatches = [
         [-5, -2.2, 0.68],
@@ -617,10 +642,11 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
     }
 
     // Exact 1080p differentiation:
-    // - North Headwall (endSign < 0, p_26): CLEAN warm-grey 22mm mosaic between red pillars (ZERO fire cabinets or hazard boxes between pillars!) + tall stainless fire cabinets on outer flanks (x = ±5.05)
-    // - South Headwall (endSign > 0, p_41b): Paired yellow/black alarm & red break-glass boxes on narrow grey piers flanking center doors + flush brushed-stainless B.T.M. panels behind pillar benches + outer fire cabinets
+    // - North Headwall L2 (endSign < 0, isUpperL2, p_26): CLEAN warm-grey 22mm mosaic between red pillars + outer fire cabinets
+    // - North Headwall L3 (endSign < 0, !isUpperL2, hd_15/hd_18): Paired yellow/black alarm & red break-glass boxes flanking center doors + outer fire cabinets
+    // - South Headwall L2 & L3 (endSign > 0, p_41b): Paired alarm/break-glass boxes + flush brushed-stainless B.T.M. panels w/ circular decals & recessed pull-latches + outer fire cabinets
     for (const side of [-1, 1]) {
-        if (endSign > 0) {
+        if (endSign > 0 || !isUpperL2) {
             const boxX = side * 1.48;
             parts.steel.push(new THREE.BoxGeometry(0.26, 0.26, 0.045).translate(boxX, floorY + 1.56, faceZ - endSign * 0.015));
             parts.platformHdSigns.push(
@@ -629,9 +655,15 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
             parts.concourseEnamel.push(
                 new THREE.BoxGeometry(0.11, 0.11, 0.038).translate(side * 1.78, floorY + 1.68, faceZ - endSign * 0.018),
             );
+        }
+        if (endSign > 0) {
             // Flush brushed-stainless B.T.M. side equipment panels tucked behind pillar benches (exact 1080p p_41b!)
             const dx = side * 2.85;
-            parts.plinth.push(new THREE.BoxGeometry(0.98, 2.26, 0.022).translate(dx, floorY + 1.13, faceZ - endSign * 0.004));
+            const latchX = dx - side * 0.34;
+            parts.plinth.push(
+                new THREE.BoxGeometry(0.98, 2.26, 0.022).translate(dx, floorY + 1.13, faceZ - endSign * 0.004),
+                new THREE.BoxGeometry(0.064, 0.14, 0.012).translate(latchX, floorY + 1.04, faceZ - endSign * 0.033),
+            );
             parts.brushedStainless.push(
                 new THREE.BoxGeometry(0.92, 2.22, 0.038).translate(dx, floorY + 1.11, faceZ - endSign * 0.012),
             );
@@ -639,9 +671,11 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
                 new THREE.BoxGeometry(0.055, 2.26, 0.068).translate(dx - 0.48, floorY + 1.13, faceZ - endSign * 0.018),
                 new THREE.BoxGeometry(0.055, 2.26, 0.068).translate(dx + 0.48, floorY + 1.13, faceZ - endSign * 0.018),
                 new THREE.BoxGeometry(1.02, 0.055, 0.068).translate(dx, floorY + 2.26, faceZ - endSign * 0.018),
+                new THREE.BoxGeometry(0.076, 0.152, 0.008).translate(latchX, floorY + 1.04, faceZ - endSign * 0.03),
+                new THREE.BoxGeometry(0.014, 0.095, 0.016).translate(latchX, floorY + 1.04, faceZ - endSign * 0.036),
             );
             parts.platformHdSigns.push(
-                createVerticalQuad(dx, floorY + 1.48, faceZ - endSign * 0.038, 0.30, 0.30, inwardFacing, [0.28125, 0.5625, 0.34375, 0.625]),
+                createRotatedCircleDecal(dx, floorY + 1.48, faceZ - endSign * 0.038, 0.135, inwardFacing, [0.28125, 0.5625, 0.34375, 0.625], 0),
             );
         }
         const fx = side * 5.05;

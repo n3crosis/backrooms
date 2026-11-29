@@ -120,14 +120,25 @@
     <text x="905" y="473" class="en" font-weight="600" font-size="9.5" fill="#6e2824">to Central</text>
   </g>
 
-  <!-- Escalators & Stairwells connecting L2 <-> L3 -->
+  <!-- Escalators & Stairwells connecting L2 <-> L3 (Zone 1 North stair+esc & Zone 4 South bank) -->
+  <!-- Zone 1 North stair + esc (L3 -> L2) and Zone 4 South ∧ bank (L3 -> L2) -->
   <g stroke="#2a5582" stroke-width="10" stroke-linecap="round">
-    <line x1="296" y1="406" x2="264" y2="488"/><line x1="364" y1="398" x2="336" y2="478"/>
-    <line x1="598" y1="368" x2="574" y2="452"/><line x1="712" y1="354" x2="690" y2="438"/>
+    <line x1="250" y1="490" x2="278" y2="394"/>
+    <line x1="274" y1="486" x2="298" y2="390"/>
+    <line x1="704" y1="436" x2="728" y2="342"/>
+    <line x1="744" y1="430" x2="730" y2="342"/>
   </g>
   <g stroke="#8db7e2" stroke-width="5" stroke-linecap="round">
-    <line x1="296" y1="406" x2="264" y2="488"/><line x1="364" y1="398" x2="336" y2="478"/>
-    <line x1="598" y1="368" x2="574" y2="452"/><line x1="712" y1="354" x2="690" y2="438"/>
+    <line x1="250" y1="490" x2="278" y2="394"/>
+    <line x1="274" y1="486" x2="298" y2="390"/>
+    <line x1="704" y1="436" x2="728" y2="342"/>
+    <line x1="744" y1="430" x2="730" y2="342"/>
+  </g>
+  <!-- Tiny stair tread ticks on Zone 1 North L3->L2 stair -->
+  <g stroke="#1b3f66" stroke-width="1.6">
+    <line x1="253" y1="476" x2="261" y2="474"/><line x1="257" y1="462" x2="265" y2="460"/>
+    <line x1="261" y1="448" x2="269" y2="446"/><line x1="265" y1="434" x2="273" y2="432"/>
+    <line x1="269" y1="420" x2="277" y2="418"/>
   </g>
 
   <!-- ================= L2 UPPER PLATFORM DECK (Platforms 1 & 3) ================= -->
@@ -143,6 +154,10 @@
     <polygon points="224,392 824,318 834,328 234,402" fill="#f3f6fa" stroke="#3c4a58" stroke-width="1.5"/>
     <line x1="230" y1="397" x2="828" y2="323" stroke="#e2231a" stroke-width="3.5"/>
 
+    <!-- Recessed L2 Pass-Through Floor Cutouts for BOTH Direct 2-Storey L3->L1 Express Escalators! -->
+    <polygon points="357,366 389,362 397,372 365,376" fill="#183454" stroke="#e4eef8" stroke-width="1.4"/>
+    <polygon points="571,340 603,336 611,346 579,350" fill="#183454" stroke="#e4eef8" stroke-width="1.4"/>
+
     <!-- L2 Platform 3 & Platform 1 Callout Labels (Cleanly Left/Below of Deck — Zero Overlap!) -->
     <rect x="128" y="314" width="136" height="36" rx="18" fill="#ffffff" fill-opacity="0.92" stroke="#00a651" stroke-width="1.5"/>
     <circle cx="146" cy="332" r="12" fill="#00a651"/>
@@ -157,18 +172,43 @@
     <text x="69" y="416" class="en" font-weight="600" font-size="9" fill="#6e2824">to Tsuen Wan</text>
   </g>
 
-  <!-- Escalators connecting L1 Concourse <-> L2 Platform (all emerging inside Unified Paid Area!) -->
-  <g stroke="#2a5582" stroke-width="10" stroke-linecap="round">
-    <line x1="290" y1="274" x2="266" y2="372"/>
-    <line x1="418" y1="258" x2="394" y2="356"/>
-    <line x1="578" y1="238" x2="600" y2="334"/>
-    <line x1="726" y1="220" x2="706" y2="318"/>
+  <!-- Single-Storey Escalators & Stairs connecting L2 <-> L1 (North, Zone 2 companion, Zone 3B Exit C2 bank, Zone 4 South bank) -->
+  <g stroke="#2a5582" stroke-width="9.5" stroke-linecap="round">
+    <line x1="292" y1="272" x2="268" y2="372"/>
+    <line x1="406" y1="258" x2="432" y2="356"/>
+    <line x1="636" y1="230" x2="656" y2="328"/>
+    <line x1="654" y1="228" x2="674" y2="326"/>
+    <line x1="744" y1="216" x2="722" y2="318"/>
+    <line x1="748" y1="216" x2="764" y2="314"/>
   </g>
-  <g stroke="#8db7e2" stroke-width="5" stroke-linecap="round">
-    <line x1="290" y1="274" x2="266" y2="372"/>
-    <line x1="418" y1="258" x2="394" y2="356"/>
-    <line x1="578" y1="238" x2="600" y2="334"/>
-    <line x1="726" y1="220" x2="706" y2="318"/>
+  <g stroke="#8db7e2" stroke-width="4.8" stroke-linecap="round">
+    <line x1="292" y1="272" x2="268" y2="372"/>
+    <line x1="406" y1="258" x2="432" y2="356"/>
+    <line x1="636" y1="230" x2="656" y2="328"/>
+    <line x1="654" y1="228" x2="674" y2="326"/>
+    <line x1="744" y1="216" x2="722" y2="318"/>
+    <line x1="748" y1="216" x2="764" y2="314"/>
+  </g>
+  <!-- Tiny stair tread ticks on Zone 3B L2->L1 East stair -->
+  <g stroke="#1b3f66" stroke-width="1.5">
+    <line x1="655" y1="252" x2="663" y2="250"/><line x1="658" y1="266" x2="666" y2="264"/>
+    <line x1="661" y1="280" x2="669" y2="278"/><line x1="664" y1="294" x2="672" y2="292"/>
+    <line x1="667" y1="308" x2="675" y2="306"/>
+  </g>
+
+  <!-- BOTH DIRECT 2-STOREY L3 -> L1 EXPRESS ESCALATORS (Zone 2 North-Mid '/' & Zone 3 Central '\') -->
+  <!-- Unbroken continuous direct shafts piercing cleanly through L2 floor cutouts from L3 all the way up to L1 Concourse! -->
+  <g stroke="#153860" stroke-width="11.5" stroke-linecap="round">
+    <line x1="342" y1="482" x2="404" y2="256"/>
+    <line x1="616" y1="448" x2="556" y2="236"/>
+  </g>
+  <g stroke="#f6c844" stroke-width="5.2" stroke-linecap="round">
+    <line x1="342" y1="482" x2="404" y2="256"/>
+    <line x1="616" y1="448" x2="556" y2="236"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round">
+    <line x1="342" y1="482" x2="404" y2="256"/>
+    <line x1="616" y1="448" x2="556" y2="236"/>
   </g>
 
   <!-- ================= L1 CONCOURSE DECK (Official Oct 2025 Unified Topology!) ================= -->
@@ -352,26 +392,30 @@
     <text x="96" y="35" class="dir-en">Grand Plaza (E1) · Bank Centre · Nelson Street · Sneakers Street (Fa Yuen St E2)</text>
   </g>
 
-  <!-- Compact Bottom Legend Footer (Updated: Paid L1 Toilets!) -->
+  <!-- Compact Bottom Legend Footer (Updated: Paid L1 Toilets + L3->L1 Express Escalators!) -->
   <rect x="24" y="952" width="976" height="46" rx="8" fill="#14263b"/>
-  <g transform="translate(44,965)">
+  <g transform="translate(38,965)">
     <rect x="0" y="0" width="22" height="20" rx="4" fill="#f4cb22"/>
     <text x="11" y="13.5" class="en" font-weight="800" font-size="8" fill="#14181c" text-anchor="middle">LIFT</text>
-    <text x="30" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">升降機 Lift</text>
+    <text x="28" y="15" class="zh" font-weight="600" font-size="12.5" fill="#e6eff8">升降機 Lift</text>
 
-    <circle cx="152" cy="10" r="10" fill="#F4BE00"/>
-    <text x="152" y="14.5" class="en" font-weight="800" font-size="13" fill="#14181C" text-anchor="middle">?</text>
-    <text x="170" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">客務中心 CSC (×2)</text>
+    <line x1="122" y1="16" x2="142" y2="4" stroke="#f6c844" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="122" y1="16" x2="142" y2="4" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+    <text x="150" y="15" class="zh" font-weight="600" font-size="12.5" fill="#e6eff8">直上大堂 L3→L1 (×2)</text>
 
-    <rect x="358" y="0" width="26" height="20" rx="4" fill="#234872" stroke="#88b8e8" stroke-width="1.2"/>
-    <text x="371" y="14" class="en" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle">WC</text>
-    <text x="392" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">洗手間 Toilets (L1 Paid)</text>
+    <circle cx="316" cy="10" r="9.5" fill="#F4BE00"/>
+    <text x="316" y="14.5" class="en" font-weight="800" font-size="12.5" fill="#14181C" text-anchor="middle">?</text>
+    <text x="332" y="15" class="zh" font-weight="600" font-size="12.5" fill="#e6eff8">客務中心 CSC (×2)</text>
 
-    <rect x="614" y="0" width="28" height="20" rx="4" fill="#c41e1a"/>
-    <text x="628" y="14" class="en" font-weight="800" font-size="9" fill="#ffffff" text-anchor="middle">AED</text>
-    <text x="650" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">心臟除顫器</text>
+    <rect x="486" y="0" width="24" height="20" rx="4" fill="#234872" stroke="#88b8e8" stroke-width="1.2"/>
+    <text x="498" y="14" class="en" font-weight="700" font-size="9.5" fill="#ffffff" text-anchor="middle">WC</text>
+    <text x="516" y="15" class="zh" font-weight="600" font-size="12.5" fill="#e6eff8">洗手間 (L1 Paid)</text>
 
-    <rect x="768" y="2" width="16" height="16" rx="3" fill="#9e74ba"/>
-    <text x="792" y="15" class="zh" font-weight="600" font-size="13.5" fill="#e6eff8">車站商店 Shops</text>
+    <rect x="656" y="0" width="26" height="20" rx="4" fill="#c41e1a"/>
+    <text x="669" y="14" class="en" font-weight="800" font-size="8.5" fill="#ffffff" text-anchor="middle">AED</text>
+    <text x="688" y="15" class="zh" font-weight="600" font-size="12.5" fill="#e6eff8">心臟除顫器</text>
+
+    <rect x="788" y="2" width="16" height="16" rx="3" fill="#9e74ba"/>
+    <text x="810" y="15" class="zh" font-weight="600" font-size="12.5" fill="#e6eff8">車站商店 Shops</text>
   </g>
 </svg>

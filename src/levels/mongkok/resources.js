@@ -2471,12 +2471,13 @@ async function loadAllAssets() {
             upperPlatform: upperPlatformWest || extraHangingVariants[4] || null,
             upperPlatformWest: upperPlatformWest || extraHangingVariants[4] || null,
             upperPlatformEast: upperPlatformEast || extraHangingVariants[4] || null,
-            lowerPlatform: lowerPlatformWest || extraHangingVariants[5] || null,
-            lowerPlatformWest: lowerPlatformWest || extraHangingVariants[5] || null,
-            lowerPlatformEast: lowerPlatformEast || extraHangingVariants[5] || null,
+            lowerPlatform: lowerPlatformWest || null,
+            lowerPlatformWest: lowerPlatformWest || null,
+            lowerPlatformEast: lowerPlatformEast || null,
             expressConcourse: extraHangingVariants[6] || null,
             expressConcourseMirrored: hdHangingVariants[6] || null,
             exitEscStair: extraHangingVariants[7] || null,
+            exitStairOnly: extraHangingVariants[5] || null,
             lowerStairCompact: hdHangingVariants[7] || null,
             exitWideLeft: hdMappedSigns.exitWideLeft || null,
         },
@@ -2497,13 +2498,14 @@ async function loadAllAssets() {
         trashBinStainless: (() => {
             if (!trashBinRaw) return null;
             const clone = trashBinRaw.clone();
-            scaleRawTemplateGeometry(clone, 0.86, 0.88, 0.86);
+            scaleRawTemplateGeometry(clone, 0.78, 0.86, 0.78);
+            enhanceGlbMaterials(clone);
             const satinSteel = registerPbrMaterial(
                 new THREE.MeshStandardMaterial({
-                    color: 0x7b8189,
-                    roughness: 0.24,
-                    metalness: 0.86,
-                    envMapIntensity: 1.15,
+                    color: 0xb8bec6,
+                    roughness: 0.2,
+                    metalness: 0.88,
+                    envMapIntensity: 1.25,
                 }),
             );
             clone.traverse((child) => {
@@ -2511,7 +2513,6 @@ async function loadAllAssets() {
                     child.material = satinSteel;
                 }
             });
-            enhanceGlbMaterials(clone);
             return stampPropLighting(clone, 1.04);
         })(),
         recyclingBin: prepareSimpleModel(recyclingBinRaw, 1.08),

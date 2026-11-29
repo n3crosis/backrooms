@@ -110,33 +110,74 @@
     </g>
   </g>
 
-  <!-- Slot (1,0): 1080p-exact L2 Express Equipment Door Signs (Hard hats / Mind your head / B.C.F. ONLY — exact hd_11!) -->
+  <!-- Slot (1,0): 5 Crisp Edge-to-Edge Plant-Room Door Decals (x=512..1024, y=0..512 -> UV [0.25, 0.75, 0.5, 1]) -->
   <g transform="translate(512,0)">
-    <rect width="512" height="512" fill="#aeb3b8"/>
-    <rect x="0" y="0" width="512" height="220" fill="#c0c5ca" fill-opacity="0.45"/>
-    <!-- Subtle vertical double-door center seam matching brushed stainless steel door in hd_11 -->
-    <rect x="254" y="0" width="4" height="512" fill="#52575e"/>
-    <!-- Top-left blue Hard Hats sign (hd_11) -->
-    <rect x="20" y="24" width="228" height="168" rx="4" fill="#f4f6f8"/>
-    <circle cx="72" cy="108" r="40" fill="#0d5ca8"/>
-    <path d="M48 112 C48 88 96 88 96 112 Z" fill="#ffffff"/>
-    <rect x="42" y="112" width="60" height="8" rx="3" fill="#ffffff"/>
-    <rect x="122" y="34" width="118" height="148" rx="3" fill="#0d5ca8"/>
-    <text x="181" y="88" class="zh" font-size="24" fill="#ffffff" text-anchor="middle">安全帽</text>
-    <text x="181" y="124" class="en" font-size="19" fill="#ffffff" text-anchor="middle">Hard hats</text>
-    <text x="181" y="152" class="en" font-size="14" fill="#cfe4f8" text-anchor="middle">must be worn</text>
-    <!-- Top-right yellow Mind Your Head sign (hd_11) -->
-    <rect x="266" y="24" width="226" height="168" rx="4" fill="url(#mtrYellow)" stroke="#c79e10" stroke-width="4"/>
-    <polygon points="318,54 358,136 278,136" fill="#151a20" stroke="#151a20" stroke-width="8" stroke-linejoin="round"/>
-    <polygon points="318,68 348,128 288,128" fill="#ffe14a"/>
-    <rect x="314" y="88" width="8" height="22" fill="#151a20"/>
-    <circle cx="318" cy="119" r="5" fill="#151a20"/>
-    <text x="426" y="96" class="zh" font-size="28" fill="#14181e" text-anchor="middle">小心碰頭</text>
-    <text x="426" y="132" class="en" font-size="18" fill="#14181e" text-anchor="middle">Mind your head</text>
-    <!-- Bottom-left yellow B.C.F. disc (exact hd_11 — bottom-right leaf is clean bare brushed stainless steel!) -->
-    <circle cx="136" cy="346" r="106" fill="#e5c010" stroke="#22262b" stroke-width="5"/>
-    <text x="136" y="342" class="en" font-size="66" fill="#14181e" text-anchor="middle">B.C.F.</text>
-    <text x="136" y="390" class="zh" font-size="23" fill="#14181e" text-anchor="middle">溴氯二氟甲烷氣</text>
+    <!-- 1A. Top-Left (512..768, 0..256 -> UV [0.25, 0.875, 0.375, 1]): 安全帽 Hard hats must be worn (crisp blue & white, zero grey gutter!) -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="256" height="256" fill="#f6f8fa"/>
+      <rect x="3" y="3" width="250" height="250" fill="none" stroke="#c8d0d8" stroke-width="4"/>
+      <circle cx="62" cy="128" r="50" fill="#0d5ca8"/>
+      <path d="M32 134 C32 102 92 102 92 134 Z" fill="#ffffff"/>
+      <rect x="24" y="134" width="76" height="10" rx="4" fill="#ffffff"/>
+      <rect x="55" y="96" width="14" height="16" rx="3" fill="#ffffff"/>
+      <rect x="122" y="12" width="124" height="232" rx="4" fill="#0d5ca8"/>
+      <text x="184" y="54" class="zh" font-size="11" fill="#d8ebfc" text-anchor="middle">在此範圍工作必須佩戴</text>
+      <text x="184" y="106" class="zh" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="2">安全帽</text>
+      <line x1="138" y1="126" x2="230" y2="126" stroke="#7ab2e4" stroke-width="2.2"/>
+      <text x="184" y="164" class="en" font-size="22" fill="#ffffff" text-anchor="middle">Hard hats</text>
+      <text x="184" y="196" class="en" font-size="16.5" fill="#dcecfb" text-anchor="middle">must be worn</text>
+      <text x="184" y="220" class="en" font-size="11.5" fill="#bddaf6" text-anchor="middle">when working here</text>
+    </g>
+
+    <!-- 1B. Top-Right (768..1024, 0..256 -> UV [0.375, 0.875, 0.5, 1]): 小心碰頭 Mind your head (crisp yellow & black, zero grey gutter!) -->
+    <g transform="translate(256,0)">
+      <rect x="0" y="0" width="256" height="256" fill="url(#mtrYellow)"/>
+      <rect x="5" y="5" width="246" height="246" fill="none" stroke="#14181e" stroke-width="6"/>
+      <!-- Bold ISO caution triangle (top-centered for crisp legibility at any aspect!) -->
+      <polygon points="128,24 186,124 70,124" fill="#14181e" stroke="#14181e" stroke-width="10" stroke-linejoin="round"/>
+      <polygon points="128,44 172,116 84,116" fill="#ffe14a"/>
+      <rect x="122" y="64" width="12" height="29" rx="3" fill="#14181e"/>
+      <circle cx="128" cy="105" r="7" fill="#14181e"/>
+      <text x="128" y="182" class="zh" font-size="48" fill="#14181e" text-anchor="middle" letter-spacing="4">小心碰頭</text>
+      <text x="128" y="222" class="en" font-size="27" fill="#14181e" text-anchor="middle">Mind your head</text>
+    </g>
+
+    <!-- 1C. Bottom-Left (512..768, 256..512 -> UV [0.25, 0.75, 0.375, 0.875]): Centered B.C.F. Yellow Circular Emblem (fits createRotatedCircleDecal 10% pad!) -->
+    <g transform="translate(0,256)">
+      <rect x="0" y="0" width="256" height="256" fill="#ecc414"/>
+      <circle cx="128" cy="128" r="99" fill="#ecc414" stroke="#1a1e24" stroke-width="6.5"/>
+      <circle cx="128" cy="128" r="91" fill="none" stroke="#fff094" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="128" y="130" class="en" font-size="56" fill="#14181e" text-anchor="middle" letter-spacing="1">B.C.F.</text>
+      <text x="128" y="170" class="zh" font-size="19.5" fill="#14181e" text-anchor="middle" letter-spacing="0.6">溴氯二氟甲烷氣</text>
+    </g>
+
+    <!-- 1D. Bottom-Right Top Half (768..1024, 256..384 -> UV [0.375, 0.8125, 0.5, 0.875]): Authentic HK MTR 3014 Red/White Door ID Plate (hd_11!) -->
+    <g transform="translate(256,256)">
+      <rect x="0" y="0" width="256" height="128" fill="#f6f8fa"/>
+      <rect x="3" y="3" width="250" height="122" fill="none" stroke="#30363e" stroke-width="5"/>
+      <!-- Dark MTR crimson top header bar -->
+      <rect x="5" y="5" width="246" height="24" fill="#a81924"/>
+      <text x="128" y="21.5" class="en" font-size="13.5" fill="#ffffff" text-anchor="middle" letter-spacing="2.4">MTR DOOR ID</text>
+      <!-- Bold high-contrast crimson 3014 -->
+      <text x="128" y="102" class="en" font-size="78" fill="#b81b24" text-anchor="middle" letter-spacing="5">3014</text>
+      <rect x="5" y="117" width="246" height="6" fill="#a81924"/>
+    </g>
+
+    <!-- 1E. Bottom-Right Lower Half (768..1024, 384..512 -> UV [0.375, 0.75, 0.5, 0.8125]): CAUTION / 小心 Yellow/Black Plant Door Notice (hd_19 & u_144!) -->
+    <g transform="translate(256,384)">
+      <rect x="0" y="0" width="256" height="128" fill="url(#mtrYellow)"/>
+      <rect x="3" y="3" width="250" height="122" fill="none" stroke="#14181e" stroke-width="6"/>
+      <!-- Bold black header strip with caution triangle + 小心 CAUTION -->
+      <rect x="5" y="5" width="246" height="38" fill="#14181e"/>
+      <polygon points="34,11 49,37 19,37" fill="#ffe14a"/>
+      <rect x="32.4" y="19" width="3.2" height="9" fill="#14181e"/>
+      <circle cx="34" cy="32.5" r="2.1" fill="#14181e"/>
+      <text x="142" y="32" class="zh" font-size="23" fill="#ffe14a" text-anchor="middle" letter-spacing="2">小心 CAUTION</text>
+      <!-- Bilingual plant-room safety notice -->
+      <text x="128" y="74" class="zh" font-size="22" fill="#14181e" text-anchor="middle" letter-spacing="1.2">機房重地 切勿擅進</text>
+      <text x="128" y="96" class="en" font-size="13" fill="#14181e" text-anchor="middle" letter-spacing="0.4">PLANT ROOM · KEEP CLOSED</text>
+      <text x="128" y="114" class="en" font-size="11.5" fill="#2a3038" text-anchor="middle" letter-spacing="0.5">AUTHORISED STAFF ONLY</text>
+    </g>
   </g>
 
   <!-- Slot (2,0): 1080p-exact Blue-Header Pillar Safety Poster (列車緊急疏散篇 — hd_18!) + MTR By-Laws -->
@@ -273,20 +314,12 @@
     <use href="#arrowUp" transform="translate(1456,256) rotate(45) scale(1.25)"/>
   </g>
 
-  <!-- Slot 5: L2 Hanging Sign — Central 中環 ② / Whampoa 黃埔 ④ | [train] | ↘ (EXACT p_10!) -->
+  <!-- Slot 5: Pure Stairwell Hanging Sign — [出 EXIT] [stairs] (exitStairOnly — ZERO escalator icon!) -->
   <g transform="translate(1024,1024) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
     <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
-    <text x="530" y="184" class="en" font-size="64" fill="#eef4f8" text-anchor="end">Central</text>
-    <text x="822" y="192" class="zh" font-size="108" fill="#ffffff" text-anchor="end">中環</text>
-    <circle cx="928" cy="164" r="64" fill="#e2231a"/>
-    <text x="928" y="164" class="num" font-size="92">2</text>
-    <text x="530" y="366" class="en" font-size="64" fill="#eef4f8" text-anchor="end">Whampoa</text>
-    <text x="822" y="374" class="zh" font-size="108" fill="#ffffff" text-anchor="end">黃埔</text>
-    <circle cx="928" cy="348" r="64" fill="#00a651"/>
-    <text x="928" y="348" class="num" font-size="92">4</text>
-    <use href="#trainIcon" transform="translate(1176,256) scale(1.16)"/>
-    <use href="#arrowUp" transform="translate(1456,256) rotate(135) scale(1.25)"/>
+    <use href="#exitBadge" transform="translate(496,256) scale(1.75)"/>
+    <use href="#stairIcon" transform="translate(1112,266) scale(1.88)"/>
   </g>
 
   <!-- ================================================================ -->

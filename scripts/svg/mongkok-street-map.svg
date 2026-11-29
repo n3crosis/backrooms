@@ -144,7 +144,7 @@
   <g stroke="#cbc6b8" stroke-width="2">
     <!-- Secondary Vertical Streets -->
     <rect x="136" y="90" width="32" height="732" fill="#ffffff"/>   <!-- 上海街 Shanghai St -->
-    <rect x="326" y="90" width="32" height="732" fill="#ffffff"/>   <!-- 鉢蘭街 Portland St -->
+    <rect x="326" y="90" width="32" height="732" fill="#ffffff"/>   <!-- 砵蘭街 Portland St -->
     <rect x="814" y="90" width="36" height="732" fill="#ffffff"/>   <!-- 西洋菜南街 Sai Yeung Choi St S -->
     <rect x="1026" y="90" width="36" height="732" fill="#ffffff"/>  <!-- 通菜街 Tung Choi St -->
     <rect x="1244" y="90" width="38" height="732" fill="#ffffff"/>  <!-- 花園街 Fa Yuen St -->
@@ -193,8 +193,7 @@
     <g stroke="#2a5286" stroke-width="14" stroke-linecap="round" stroke-opacity="0.28">
       <line x1="556" y1="224" x2="510" y2="218"/>
       <line x1="556" y1="326" x2="510" y2="326"/>
-      <line x1="592" y1="210" x2="626" y2="188"/>
-      <line x1="592" y1="296" x2="642" y2="296"/>
+      <line x1="592" y1="284" x2="642" y2="284"/>
       <line x1="592" y1="326" x2="804" y2="326"/>
       <line x1="556" y1="454" x2="368" y2="454"/>
       <line x1="556" y1="504" x2="342" y2="548"/>
@@ -223,20 +222,20 @@
   <!-- HIGHLIGHTED LANDMARK BLOCKS (8 Iconic Mong Kok Destinations!)          -->
   <!-- ====================================================================== -->
 
-  <!-- 1. 彌敦道726-740號 / 旺角道商廈 (North of Mong Kok Rd — B1/B3) -->
+  <!-- 1. 彌敦道726-740號 / 旺角道商廈 (North of Mong Kok Rd — A2/B3) -->
   <g>
     <rect x="616" y="102" width="188" height="68" rx="6" fill="url(#landmarkSky)" stroke="#4c82b4" stroke-width="2.2"/>
     <text x="710" y="128" class="lm-zh" font-size="17">旺角道 · 彌敦道</text>
     <text x="710" y="147" class="lm-en" font-size="11.5">726–740 Nathan Rd</text>
-    <text x="710" y="163" class="lm-tag" font-size="11.5">Exit B1 / B3</text>
+    <text x="710" y="163" class="lm-tag" font-size="11.5">Exit A2 / B3</text>
   </g>
 
   <!-- 2. T.O.P (700 Nathan Rd — B4) -->
   <g>
     <rect x="616" y="224" width="188" height="82" rx="6" fill="url(#landmarkWarm)" stroke="#c8863c" stroke-width="2.2"/>
-    <text x="710" y="254" class="lm-zh" font-size="20">T.O.P</text>
-    <text x="710" y="274" class="lm-en" font-size="12">700 Nathan Road</text>
-    <text x="710" y="293" class="lm-tag" font-size="12">Exit B4</text>
+    <text x="732" y="254" class="lm-zh" font-size="20">T.O.P</text>
+    <text x="732" y="274" class="lm-en" font-size="12">700 Nathan Road</text>
+    <text x="732" y="293" class="lm-tag" font-size="12">Exit B4</text>
   </g>
 
   <!-- 3. 旺角中心 Argyle Centre (D1 / D2) -->
@@ -350,8 +349,8 @@
     <text transform="translate(157,266) rotate(-90)" class="st-zh" text-anchor="middle">上海街</text>
     <text transform="translate(156,668) rotate(-90)" class="st-en" text-anchor="middle">SHANGHAI STREET</text>
 
-    <!-- 鉢蘭街 Portland St (x = 342) -->
-    <text transform="translate(347,266) rotate(-90)" class="st-zh" text-anchor="middle">鉢蘭街</text>
+    <!-- 砵蘭街 Portland St (x = 342) -->
+    <text transform="translate(347,266) rotate(-90)" class="st-zh" text-anchor="middle">砵蘭街</text>
     <text transform="translate(346,668) rotate(-90)" class="st-en" text-anchor="middle">PORTLAND STREET</text>
 
     <!-- 彌敦道 Nathan Road (x = 574) -->
@@ -387,11 +386,11 @@
     <text x="470" y="330" class="en" font-size="11.5" fill="#14181e" text-anchor="middle">LIFT</text>
     <g transform="translate(510,218)"><use href="#exitPill"/><text class="exit-txt">A2</text></g>
 
-    <!-- Exits B1, B2, B3, B4 -->
-    <g transform="translate(634,186)"><use href="#exitPill"/><text class="exit-txt">B1</text></g>
+    <!-- Exits B1 (Fife St / Nathan Rd corner!), B2, B3, B4 (T.O.P) -->
+    <g transform="translate(642,326)"><use href="#exitPill"/><text class="exit-txt">B1</text></g>
     <g transform="translate(804,326)"><use href="#exitPill"/><text class="exit-txt">B2</text></g>
     <g transform="translate(926,216)"><use href="#exitPill"/><text class="exit-txt">B3</text></g>
-    <g transform="translate(642,294)"><use href="#exitPill"/><text class="exit-txt">B4</text></g>
+    <g transform="translate(642,284)"><use href="#exitPill"/><text class="exit-txt">B4</text></g>
 
     <!-- Exits C1, C2, C3, C4 -->
     <g transform="translate(510,446)"><use href="#exitPill"/><text class="exit-txt">C1</text></g>
@@ -427,7 +426,7 @@
       <rect x="10" y="10" width="54" height="26" rx="4" fill="#008c45"/>
       <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">A1–A2</text>
       <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">快富街 · 旺角道</text>
-      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">彌敦道西 · 鉢蘭街 · 上海街</text>
+      <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">彌敦道西 · 砵蘭街 · 上海街</text>
       <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">A1 路面升降機 (往大堂)</text>
       <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Fife St · Mong Kok Rd · A1 Street Lift</text>
     </g>
@@ -450,7 +449,7 @@
       <text x="37" y="28" class="en" font-size="14" fill="#ffffff" text-anchor="middle">C1–C4</text>
       <text x="74" y="28" class="zh" font-size="15.5" fill="#142842">朗豪坊 · 亞皆老街</text>
       <text x="12" y="54" class="zh-med" font-size="13.5" fill="#2c3846">C3/C4 朗豪坊 · 康得思酒店</text>
-      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">C1/C2 鉢蘭街 · 上海街 · 恒生大廈</text>
+      <text x="12" y="74" class="zh-med" font-size="13" fill="#4e5c6c">C1/C2 砵蘭街 · 上海街 · 恒生大廈</text>
       <text x="12" y="96" class="en-reg" font-size="11.5" fill="#526274">Langham Place (C3/C4) · Portland St</text>
     </g>
 

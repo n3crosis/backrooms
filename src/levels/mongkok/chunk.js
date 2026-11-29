@@ -27,6 +27,7 @@ import {
     L1_SHOP_PLACEMENTS,
     L1_STREET_LIFT_ALCOVE,
     L1_TICKET_BANKS,
+    PLATFORM_BINS,
     STATION_MAX_CZ,
     STATION_MIN_CZ,
     getChunkArchetype,
@@ -60,6 +61,7 @@ export const MONGKOK_STATION = {
     id: 'mongkok',
     stationMinCz: STATION_MIN_CZ,
     stationMaxCz: STATION_MAX_CZ,
+    platformBins: PLATFORM_BINS,
     getChunkArchetype,
     getChunkFixtures,
     getChunkVerticalLinks,
@@ -91,7 +93,7 @@ export const MONGKOK_STATION = {
             addPlatformZoneStructuralPiers(parts, cz, floorY, isUpperL2);
         },
         onPlatformAlcoves: (parts, cz, floorY, isUpperL2, benchPlacements) => {
-            if (cz === 3 && isUpperL2) {
+            if (cz === 1 && isUpperL2) {
                 addL2HalfWallBenchAlcove(parts, floorY, benchPlacements);
             }
         },

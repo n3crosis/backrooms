@@ -378,13 +378,13 @@
     <!-- Left Dark Navy Lift Direction Half (0..836) -->
     <rect x="0" y="0" width="836" height="256" fill="#182438"/>
     <rect x="8" y="8" width="820" height="240" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="5"/>
-    <!-- Bold white directional arrow ↑ -->
-    <path d="M98 38 L158 110 L122 110 L122 218 L74 218 L74 110 L38 110 Z" fill="#ffffff"/>
+    <!-- Bold white horizontal LEFT directional arrow ← along -U (matching real p_32 floor strip!) -->
+    <path d="M26 128 L100 54 L138 54 L92 104 L196 104 L196 152 L92 152 L138 202 L100 202 Z" fill="#ffffff"/>
     <!-- Yellow Lift + Wheelchair square icon filling full height cleanly -->
-    <use href="#yellowLiftBadge" transform="translate(274,128) scale(0.61)"/>
+    <use href="#yellowLiftBadge" transform="translate(296,128) scale(0.61)"/>
     <!-- Crisp bold bilingual Lift text -->
-    <text x="386" y="128" class="zh" font-size="112" fill="#ffffff" letter-spacing="8">升降機</text>
-    <text x="394" y="218" class="en" font-size="80" fill="#e2eefc" letter-spacing="2">Lift</text>
+    <text x="408" y="128" class="zh" font-size="112" fill="#ffffff" letter-spacing="8">升降機</text>
+    <text x="416" y="218" class="en" font-size="80" fill="#e2eefc" letter-spacing="2">Lift</text>
 
     <!-- Crisp white vertical divider -->
     <rect x="836" y="0" width="12" height="256" fill="#ffffff"/>
