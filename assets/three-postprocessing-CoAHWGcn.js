@@ -1,4 +1,4 @@
-import{M as y,O as R,B as U,F as M,S as f,U as C,V as n,W as p,H as v,N as P,C as D,a as g,b as c,A as z,c as F}from"./three-DXLdEyIW.js";const w={name:"CopyShader",uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
+import{M as y,O as R,B as U,F as M,S as f,U as C,V as n,W as p,H as v,N as P,C as D,a as g,b as c,A as z,c as F}from"./three-D8plFv6h.js";const w={name:"CopyShader",uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
 
 		varying vec2 vUv;
 
