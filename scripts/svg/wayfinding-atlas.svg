@@ -51,6 +51,7 @@
   <!-- Slot 0 (0,0): Platform 2 Central (<- [train] ② 中環 Central) -->
   <g transform="translate(0,0) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-arrow" transform="translate(154,256) rotate(180)"/>
     <use href="#mtr-train" transform="translate(418,252)"/>
     <circle cx="696" cy="256" r="102" fill="#e2231a"/>
@@ -62,6 +63,7 @@
   <!-- Slot 1 (1024,0): Platform 4 Whampoa (黃埔 Whampoa ④ [train] ->) -->
   <g transform="translate(1024,0) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="760" y="232" class="zh" font-size="172" letter-spacing="10" text-anchor="end">黃埔</text>
     <text x="754" y="388" class="en" font-size="84" text-anchor="end">Whampoa</text>
     <circle cx="932" cy="256" r="102" fill="#00a651"/>
@@ -73,6 +75,7 @@
   <!-- Slot 2 (0,512): Platform 1 Tsuen Wan (<- [train] ① 荃灣 Tsuen Wan) -->
   <g transform="translate(0,512) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-arrow" transform="translate(150,256) rotate(180)"/>
     <use href="#mtr-train" transform="translate(408,252)"/>
     <circle cx="676" cy="256" r="102" fill="#e2231a"/>
@@ -84,6 +87,7 @@
   <!-- Slot 3 (1024,512): Platform 3 Tiu Keng Leng (調景嶺 Tiu Keng Leng ③ [train] ->) -->
   <g transform="translate(1024,512) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="774" y="232" class="zh" font-size="152" letter-spacing="4" text-anchor="end">調景嶺</text>
     <text x="770" y="388" class="en" font-size="72" text-anchor="end">Tiu Keng Leng</text>
     <circle cx="942" cy="256" r="102" fill="#00a651"/>
@@ -95,6 +99,7 @@
   <!-- Slot 4 (0,1024): Concourse & Iconic HK Green EXIT Square -->
   <g transform="translate(0,1024) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-stairs" transform="translate(186,262) scale(1.26)"/>
     <text x="356" y="232" class="zh" font-size="152">往大堂</text>
     <text x="362" y="382" class="en" font-size="78">Concourse</text>
@@ -106,6 +111,7 @@
   <!-- Slot 5 (1024,1024): Authentic MTR Green 出 EXIT + Slate Letter Badges A B C D E -->
   <g transform="translate(1024,1024) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <rect x="52" y="56" width="336" height="400" rx="14" fill="#009e49"/>
     <text x="220" y="262" class="zh" font-size="182" fill="#ffffff" text-anchor="middle">出</text>
     <text x="220" y="398" class="en" font-weight="700" font-size="74" fill="#ffffff" text-anchor="middle" letter-spacing="4">EXIT</text>
@@ -141,6 +147,7 @@
   <!-- Slot 6 (0,1536): Dual Line Platforms Overhead Sign (往月台 Platforms) -->
   <g transform="translate(0,1536) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <rect x="0" y="0" width="1630" height="92" fill="#0f161e" fill-opacity="0.82"/>
     <line x1="0" y1="92" x2="1630" y2="92" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
     <text x="68" y="68" class="zh" font-size="56" letter-spacing="6">往月台</text>

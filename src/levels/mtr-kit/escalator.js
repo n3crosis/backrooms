@@ -507,10 +507,10 @@ export function addEscalatorStepsAndDecks(parts, link, dir, run, rise, slopeAngl
             parts.stairNosingDark.push(
                 new THREE.BoxGeometry(flightW - 0.01, stepRise + 0.01, 0.032).translate(fx, yTop - stepRise / 2 - 0.01, zFront + dir * 0.016),
             );
+            // Authentic HK MTR escalator steps: crisp yellow demarcation ONLY along left & right step borders (exact hd_03, hd_11, p_27, hd_27!)
             parts.stairYellow.push(
-                new THREE.BoxGeometry(0.032, 0.008, stepRun).translate(fx - flightW / 2 + 0.022, yTop + 0.003, sz),
-                new THREE.BoxGeometry(0.032, 0.008, stepRun).translate(fx + flightW / 2 - 0.022, yTop + 0.003, sz),
-                new THREE.BoxGeometry(flightW - 0.06, 0.008, 0.028).translate(fx, yTop + 0.003, zFront + dir * 0.024),
+                new THREE.BoxGeometry(0.026, 0.008, stepRun).translate(fx - flightW / 2 + 0.018, yTop + 0.003, sz),
+                new THREE.BoxGeometry(0.026, 0.008, stepRun).translate(fx + flightW / 2 - 0.018, yTop + 0.003, sz),
             );
         }
     }
@@ -624,13 +624,13 @@ export function addExpressPassThroughParapet(parts, link, dir, halfRun) {
     addSolidParapetSegment(parts, rightX, passMidZ, passLen, Y_L2, true, 1, true);
     addSolidParapetSegment(parts, capX, zNose, capW, Y_L2, false, -dir, true);
 
-    // Subtle flush dark-bronze 6-screw access hatch inset on front bullnose parapet (p_24b)
-    parts.baffleDark.push(new THREE.BoxGeometry(0.42, 0.38, 0.014).translate(capX, Y_L2 + 0.48, zNose - dir * 0.094));
-    parts.plinth.push(
-        new THREE.BoxGeometry(0.45, 0.014, 0.018).translate(capX, Y_L2 + 0.675, zNose - dir * 0.095),
-        new THREE.BoxGeometry(0.45, 0.014, 0.018).translate(capX, Y_L2 + 0.285, zNose - dir * 0.095),
-        new THREE.BoxGeometry(0.014, 0.4, 0.018).translate(capX - 0.218, Y_L2 + 0.48, zNose - dir * 0.095),
-        new THREE.BoxGeometry(0.014, 0.4, 0.018).translate(capX + 0.218, Y_L2 + 0.48, zNose - dir * 0.095),
+    // Subtle flush warm brushed-bronze 6-screw access hatch inset on front bullnose parapet (exact 1080p p_24b!)
+    parts.soffit.push(new THREE.BoxGeometry(0.42, 0.38, 0.012).translate(capX, Y_L2 + 0.48, zNose - dir * 0.094));
+    parts.steel.push(
+        new THREE.BoxGeometry(0.436, 0.008, 0.015).translate(capX, Y_L2 + 0.674, zNose - dir * 0.095),
+        new THREE.BoxGeometry(0.436, 0.008, 0.015).translate(capX, Y_L2 + 0.286, zNose - dir * 0.095),
+        new THREE.BoxGeometry(0.008, 0.396, 0.015).translate(capX - 0.214, Y_L2 + 0.48, zNose - dir * 0.095),
+        new THREE.BoxGeometry(0.008, 0.396, 0.015).translate(capX + 0.214, Y_L2 + 0.48, zNose - dir * 0.095),
     );
     for (const sx of [-0.17, 0.17]) {
         for (const sy of [0.34, 0.48, 0.62]) {

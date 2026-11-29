@@ -30,6 +30,7 @@
   <!-- Slot 0 (0,0): South-Facing Platform 4 Whampoa LEFT (<- [train] ④ 黃埔 Whampoa) -->
   <g transform="translate(0,0) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-arrow" transform="translate(154,256) rotate(180)"/>
     <use href="#mtr-train" transform="translate(418,252)"/>
     <circle cx="696" cy="256" r="102" fill="#00a651"/>
@@ -41,6 +42,7 @@
   <!-- Slot 1 (1024,0): South-Facing Platform 2 Central RIGHT (中環 Central ② [train] ->) -->
   <g transform="translate(1024,0) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="760" y="232" class="zh" font-size="172" letter-spacing="10" text-anchor="end">中環</text>
     <text x="754" y="388" class="en" font-size="88" text-anchor="end">Central</text>
     <circle cx="932" cy="256" r="102" fill="#e2231a"/>
@@ -52,6 +54,7 @@
   <!-- Slot 2 (0,512): South-Facing Platform 3 Tiu Keng Leng LEFT (<- [train] ③ 調景嶺 Tiu Keng Leng) -->
   <g transform="translate(0,512) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-arrow" transform="translate(150,256) rotate(180)"/>
     <use href="#mtr-train" transform="translate(408,252)"/>
     <circle cx="676" cy="256" r="102" fill="#00a651"/>
@@ -63,6 +66,7 @@
   <!-- Slot 3 (1024,512): South-Facing Platform 1 Tsuen Wan RIGHT (荃灣 Tsuen Wan ① [train] ->) -->
   <g transform="translate(1024,512) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="774" y="232" class="zh" font-size="168" letter-spacing="8" text-anchor="end">荃灣</text>
     <text x="770" y="388" class="en" font-size="80" text-anchor="end">Tsuen Wan</text>
     <circle cx="942" cy="256" r="102" fill="#e2231a"/>

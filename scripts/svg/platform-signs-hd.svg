@@ -465,60 +465,66 @@
     <text x="128" y="39" class="en" font-size="31" fill="#f4f6f8" text-anchor="middle" letter-spacing="5">RADO</text>
     <text x="128" y="55" class="en-reg" font-size="10.5" fill="#cfd6de" text-anchor="middle" letter-spacing="3.2">SWITZERLAND</text>
 
-    <!-- 1. Authentic Mong Kok Flush Dark-Bronze/Charcoal Double-Bay Fire Cabinet (atlas x=768..896, y=576..768 -> flipY UV [0.375, 0.625, 0.4375, 0.71875], EXACT p_06 & p_17!) -->
+    <!-- 1. Authentic Mong Kok Flush Brushed Pewter-Bronze Double-Bay Fire Cabinet (atlas x=768..896, y=576..768 -> flipY UV [0.375, 0.625, 0.4375, 0.71875], EXACT 1080p p_17!) -->
     <g transform="translate(0,64)">
-      <rect x="0" y="0" width="128" height="192" fill="#32302d"/>
-      <rect x="0" y="0" width="128" height="192" fill="url(#cabHairline)"/>
-      <!-- Slim anodized dark bronze-steel flush bezel -->
-      <rect x="1.5" y="1.5" width="125" height="189" fill="none" stroke="#181715" stroke-width="3"/>
-      <rect x="4" y="4" width="120" height="184" fill="none" stroke="#625e56" stroke-opacity="0.55" stroke-width="1"/>
-      <!-- Vertical center parting shadow between left narrow call-point bay (x=0..40) & right dark smoked-bronze door (x=40..128) -->
-      <rect x="39" y="3" width="2.6" height="186" fill="#121110"/>
-      <rect x="41.6" y="3" width="1.2" height="186" fill="#706b62" fill-opacity="0.45"/>
+      <rect x="0" y="0" width="128" height="192" fill="#777268"/>
+      <rect x="0" y="0" width="128" height="192" fill="url(#cabHairline)" fill-opacity="0.55"/>
+      <!-- Subtle warm brushed pewter-bronze metallic sheen across cabinet face -->
+      <rect x="3" y="3" width="122" height="186" fill="#827c71" fill-opacity="0.42"/>
+      <!-- Slim recessed perimeter bevel -->
+      <rect x="1.5" y="1.5" width="125" height="189" fill="none" stroke="#3c3934" stroke-width="3"/>
+      <rect x="4" y="4" width="120" height="184" fill="none" stroke="#a6a094" stroke-opacity="0.55" stroke-width="1"/>
+      <!-- Vertical parting shadow between left call-point/instruction bay (x=0..40) & right brushed pewter-bronze door (x=40..128) -->
+      <rect x="39" y="3" width="2.4" height="186" fill="#2e2b27"/>
+      <rect x="41.4" y="3" width="1.2" height="186" fill="#b4aea2" fill-opacity="0.55"/>
 
-      <!-- Left narrow bay: Red break-glass fire alarm box + subtle ID tag 4103 + dark bronze inspection panel (p_06, p_17) -->
-      <rect x="7" y="24" width="25" height="26" rx="2" fill="#b81a24" stroke="#5e0d12" stroke-width="1.4"/>
-      <rect x="12" y="29" width="15" height="13" rx="1" fill="#e8ecee" stroke="#181c22" stroke-width="1"/>
-      <circle cx="19.5" cy="35.5" r="2.8" fill="#181c22"/>
-      <text x="19.5" y="48" class="en" font-size="4.2" fill="#f2f4f6" text-anchor="middle">ALARM</text>
+      <!-- Left narrow bay: Red break-glass fire alarm box + slim green extinguisher badge + lower red/white notice card (exact p_17!) -->
+      <rect x="7" y="22" width="25" height="26" rx="2" fill="#c21c26" stroke="#640d12" stroke-width="1.4"/>
+      <rect x="12" y="27" width="15" height="13" rx="1" fill="#f0f2f4" stroke="#181c22" stroke-width="1"/>
+      <circle cx="19.5" cy="33.5" r="2.8" fill="#181c22"/>
+      <text x="19.5" y="46" class="en" font-size="4.2" fill="#ffffff" text-anchor="middle">ALARM</text>
+
+      <!-- Slim green Fire Extinguisher badge below alarm box -->
+      <rect x="8.5" y="56" width="22" height="22" rx="2" fill="#007a3d" stroke="#365c48" stroke-width="1"/>
+      <rect x="16.5" y="63" width="6.5" height="12" rx="2" fill="#ffffff"/>
+      <path d="M19.8 63 L19.8 59.5 L24 59.5 M19.8 61.5 L14.5 62.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
 
       <!-- Station fire cabinet ID tag "4103" -->
-      <rect x="7" y="60" width="25" height="14" rx="1.5" fill="#22201e" stroke="#6a665d" stroke-width="1"/>
-      <text x="19.5" y="70" class="en" font-size="9.5" fill="#dfd9cc" text-anchor="middle">4103</text>
+      <rect x="8" y="86" width="23" height="12" rx="1.5" fill="#2b2824" stroke="#5c5850" stroke-width="0.9"/>
+      <text x="19.5" y="95" class="en" font-size="8.6" fill="#ece6da" text-anchor="middle">4103</text>
 
-      <!-- Green Fire Extinguisher safety icon -->
-      <rect x="7.5" y="84" width="24" height="24" rx="2" fill="#00763a" stroke="#486856" stroke-width="1"/>
-      <rect x="16" y="91" width="7" height="13" rx="2" fill="#eef4f0"/>
-      <path d="M19.5 91 L19.5 87 L24 87 M19.5 89 L14 90" fill="none" stroke="#eef4f0" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Lower red-header white instruction card on left bay (p_17) -->
+      <rect x="7.5" y="110" width="24" height="36" rx="1.5" fill="#f2f1ed" stroke="#4c4943" stroke-width="1"/>
+      <rect x="8.5" y="111" width="22" height="9" fill="#c21c26"/>
+      <line x1="11" y1="126" x2="28" y2="126" stroke="#42403c" stroke-width="1.4"/>
+      <line x1="11" y1="132" x2="26" y2="132" stroke="#42403c" stroke-width="1.4"/>
+      <line x1="11" y1="138" x2="27" y2="138" stroke="#42403c" stroke-width="1.4"/>
 
-      <!-- Subtle dark bronze recessed key lock on lower left bay -->
-      <rect x="12" y="138" width="15" height="24" rx="1.5" fill="#242220" stroke="#524e47" stroke-width="1"/>
-      <circle cx="19.5" cy="150" r="3" fill="#121110"/>
+      <!-- Right wide brushed pewter-bronze door: slim flush vertical recessed latch + DARK CHARCOAL ENGRAVED LETTERING in exact p_17 order! -->
+      <rect x="44.5" y="84" width="4.6" height="26" rx="1.2" fill="#3a3732" stroke="#969086" stroke-width="0.9"/>
+      <rect x="45.8" y="89" width="2" height="16" rx="0.8" fill="#181715"/>
 
-      <!-- Right wide smoked-bronze cabinet door: recessed dark latch + warm off-white/champagne bilingual fire text (EXACT p_17!) -->
-      <rect x="44.5" y="86" width="5" height="28" rx="1.2" fill="#181715" stroke="#5a564e" stroke-width="0.9"/>
-      <rect x="46" y="91" width="2" height="18" rx="0.8" fill="#0c0b0a"/>
+      <!-- Soft diagonal specular sheen on satin metal door -->
+      <rect x="52" y="8" width="20" height="176" fill="#ffffff" fill-opacity="0.08"/>
 
-      <!-- Subtle smoked-glass vertical glint across right bronze door -->
-      <rect x="52" y="8" width="18" height="176" fill="#ffffff" fill-opacity="0.04"/>
+      <g text-anchor="middle" fill="#1c1a18">
+        <text x="89" y="46" class="zh" font-size="14" letter-spacing="0.6">消防喉轆</text>
+        <text x="89" y="58" class="en" font-size="7.2" fill="#2c2925">Fire Hose Reel</text>
+        <line x1="56" y1="68" x2="120" y2="68" stroke="#4a4640" stroke-opacity="0.48" stroke-width="0.9"/>
 
-      <g text-anchor="middle" fill="#e6dfd2">
-        <text x="89" y="44" class="zh" font-size="14" letter-spacing="1.0">滅火筒</text>
-        <text x="89" y="56" class="en" font-size="7.0" fill="#c8c1b4">Fire Extinguisher</text>
-        <line x1="56" y1="66" x2="120" y2="66" stroke="#767066" stroke-opacity="0.45" stroke-width="0.9"/>
+        <text x="89" y="96" class="zh" font-size="14" letter-spacing="0.6">消防龍頭</text>
+        <text x="89" y="108" class="en" font-size="7.2" fill="#2c2925">Fire Hydrant</text>
+        <line x1="56" y1="118" x2="120" y2="118" stroke="#4a4640" stroke-opacity="0.48" stroke-width="0.9"/>
 
-        <text x="89" y="94" class="zh" font-size="13.8" letter-spacing="0.6">消防喉轆</text>
-        <text x="89" y="106" class="en" font-size="7.0" fill="#c8c1b4">Fire Hose Reel</text>
-        <line x1="56" y1="116" x2="120" y2="116" stroke="#767066" stroke-opacity="0.45" stroke-width="0.9"/>
-
-        <text x="89" y="144" class="zh" font-size="13.8" letter-spacing="0.6">消防龍頭</text>
-        <text x="89" y="156" class="en" font-size="7.0" fill="#c8c1b4">Fire Hydrant</text>
+        <text x="89" y="146" class="zh" font-size="14" letter-spacing="1.0">滅火筒</text>
+        <text x="89" y="158" class="en" font-size="7.2" fill="#2c2925">Fire Extinguisher</text>
       </g>
     </g>
 
     <!-- 2. Wide Dark Box with Green 出 EXIT Square on Left Half (atlas x=896..1024, y=576..640 -> flipY UV [0.4375, 0.6875, 0.5, 0.71875]) -->
     <g transform="translate(128,64) scale(0.62875,1)">
       <rect x="0" y="0" width="204" height="64" fill="url(#boxBg)"/>
+      <rect x="1.5" y="1.5" width="201" height="61" fill="none" stroke="#cfd6de" stroke-width="2.2"/>
       <!-- Vibrant green 出 EXIT 1:1 square on left cleanly matching hd_16 & hd_27 -->
       <rect x="5" y="4" width="56" height="56" rx="4" fill="#009e54"/>
       <text x="33" y="34" class="zh" font-size="28" fill="#ffffff" text-anchor="middle">出</text>
@@ -690,7 +696,7 @@
   <g transform="translate(1536,512)">
     <!-- Cell (0,0): 1-1 0000 (p_42) — UV [0.75, 0.6875, 0.875, 0.75] -->
     <g transform="translate(0,0)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="68" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">1-1</text>
       <line x1="126" y1="24" x2="126" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
@@ -698,7 +704,7 @@
     </g>
     <!-- Cell (1,0): 2-5 ♿ (p_23, hd_26) — UV [0.875, 0.6875, 1, 0.75] -->
     <g transform="translate(256,0)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="86" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">2-5</text>
       <line x1="154" y1="24" x2="154" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
@@ -707,20 +713,20 @@
 
     <!-- Cell (0,1): 3-5 (p_46) — UV [0.75, 0.625, 0.875, 0.6875] -->
     <g transform="translate(0,128)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="128" y="86" class="en" font-size="64" fill="#ffffff" text-anchor="middle" letter-spacing="2">3-5</text>
     </g>
     <!-- Cell (1,1): 4-2 (p_35) — UV [0.875, 0.625, 1, 0.6875] -->
     <g transform="translate(256,128)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="128" y="86" class="en" font-size="64" fill="#ffffff" text-anchor="middle" letter-spacing="2">4-2</text>
     </g>
 
     <!-- Cell (0,2): 5-3 0000 (p_01) — UV [0.75, 0.5625, 0.875, 0.625] -->
     <g transform="translate(0,256)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="68" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">5-3</text>
       <line x1="126" y1="24" x2="126" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
@@ -728,14 +734,14 @@
     </g>
     <!-- Cell (1,2): 6-1 (hd_04) — UV [0.875, 0.5625, 1, 0.625] -->
     <g transform="translate(256,256)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="128" y="86" class="en" font-size="64" fill="#ffffff" text-anchor="middle" letter-spacing="2">6-1</text>
     </g>
 
     <!-- Cell (0,3): 7-3 ♿ (hd_07) — UV [0.75, 0.5, 0.875, 0.5625] -->
     <g transform="translate(0,384)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="86" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">7-3</text>
       <line x1="154" y1="24" x2="154" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
@@ -743,7 +749,7 @@
     </g>
     <!-- Cell (1,3): 8-3 ♿ (hd_17) — UV [0.875, 0.5, 1, 0.5625] -->
     <g transform="translate(256,384)">
-      <rect x="4" y="8" width="248" height="112" rx="12" fill="url(#smokeBadge)" stroke="#c8d2dc" stroke-opacity="0.58" stroke-width="2.5"/>
+      <rect x="4" y="8" width="248" height="112" rx="6" fill="#20242a" fill-opacity="0.88" stroke="#484f58" stroke-opacity="0.45" stroke-width="1.5"/>
       <rect x="8" y="12" width="240" height="44" rx="8" fill="#ffffff" fill-opacity="0.06"/>
       <text x="86" y="84" class="en" font-size="56" fill="#ffffff" text-anchor="middle" letter-spacing="1">8-3</text>
       <line x1="154" y1="24" x2="154" y2="104" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
@@ -758,6 +764,7 @@
   <!-- Slot 4 (0,1024): Arrowless 升降機 Lift [yellow icon] (EXACT p_19 — directly at Lift Lobby!) -->
   <g transform="translate(0,1024) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="196" y="246" class="zh" font-size="182" fill="#ffffff" letter-spacing="12">升降機</text>
     <text x="208" y="392" class="en" font-size="116" fill="#eff4f8">Lift</text>
     <use href="#yellowLiftBadge" transform="translate(1248,256) scale(1.16)"/>
@@ -766,6 +773,7 @@
   <!-- Slot 5 (1024,1024): U-turn 升降機 Lift [yellow icon] ↷ (EXACT p_03, p_22, p_34!) -->
   <g transform="translate(1024,1024) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="98" y="246" class="zh" font-size="172" fill="#ffffff" letter-spacing="10">升降機</text>
     <text x="108" y="388" class="en" font-size="108" fill="#eff4f8">Lift</text>
     <use href="#yellowLiftBadge" transform="translate(1018,256) scale(1.12)"/>
@@ -783,6 +791,7 @@
   <!-- Slot 6 (0,1536): Mirrored [出 EXIT green] [esc] 直上大堂 To concourse only (EXACT p_46!) -->
   <g transform="translate(0,1536) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#exitBadge" transform="translate(248,256) scale(1.75)"/>
     <use href="#escIcon" transform="translate(612,264) scale(1.60)"/>
     <text x="820" y="236" class="zh" font-size="152" fill="#ffffff" letter-spacing="8">直上大堂</text>
@@ -792,6 +801,7 @@
   <!-- Slot 7 (1024,1536): Compact L2->L3 Descending Stair Header [train] ② 中環 Central | ④ 黃埔 Whampoa (EXACT hd_12 & p_09!) -->
   <g transform="translate(1024,1536) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#trainIcon" transform="translate(256,256) scale(1.42)"/>
     <circle cx="816" cy="148" r="88" fill="#e2231a"/>
     <text x="816" y="148" class="num" font-size="122">2</text>

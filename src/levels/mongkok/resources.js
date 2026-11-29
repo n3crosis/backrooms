@@ -46,12 +46,20 @@ export function applyStationEnvMap(envMap) {
         }
     }
     for (const material of pbrMaterials) {
-        material.envMap = envMap;
+        let changed = false;
+        if (material.envMap !== envMap) {
+            material.envMap = envMap;
+            changed = true;
+        }
         if (material.isMeshPhysicalMaterial) {
             material.userData.baseClearcoat ??= material.clearcoat;
-            material.clearcoat = envMap ? material.userData.baseClearcoat : 0;
+            const nextClearcoat = envMap ? material.userData.baseClearcoat : 0;
+            if (material.clearcoat !== nextClearcoat) {
+                material.clearcoat = nextClearcoat;
+                changed = true;
+            }
         }
-        material.needsUpdate = true;
+        if (changed) material.needsUpdate = true;
     }
 }
 
@@ -118,6 +126,51 @@ function createContactShadowTexture() {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.generateMipmaps = true;
     tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.needsUpdate = true;
+    return tex;
+}
+
+// Procedural 1x128 L1-cache-resident dual-slat linear ceiling texture:
+// - Bottom half (canvas y=64..128, WebGL v=0..0.5): splits each 0.20 m fin into TWO ~9 cm warm-beige linear slats + crisp dark groove
+// - Top half (canvas y=0..62, WebGL v=0.52..1.0): vertical slat reveal AO gradient (eliminates vertexColors & shares soffit shader!)
+function createLinearBaffleSlatTexture() {
+    if (typeof document === 'undefined') {
+        const tex = new THREE.DataTexture(new Uint8Array([220, 214, 200, 255]), 1, 1);
+        tex.needsUpdate = true;
+        return tex;
+    }
+    const h = 128;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const wallGrad = ctx.createLinearGradient(0, 0, 0, 62);
+    wallGrad.addColorStop(0, '#4b4842');
+    wallGrad.addColorStop(1, '#a29c90');
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, 0, 1, 64);
+    const drawHalfSlat = (y0, y1) => {
+        const g = ctx.createLinearGradient(0, y0, 0, y1);
+        g.addColorStop(0, '#cfc7b6');
+        g.addColorStop(0.2, '#e3dccd');
+        g.addColorStop(0.8, '#dfd8c8');
+        g.addColorStop(1, '#c6beae');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, y0, 1, y1 - y0);
+    };
+    drawHalfSlat(64, 91);
+    drawHalfSlat(101, 128);
+    ctx.fillStyle = '#1c1a18';
+    ctx.fillRect(0, 92, 1, 8);
+    ctx.fillStyle = '#5c574e';
+    ctx.fillRect(0, 91, 1, 1);
+    ctx.fillRect(0, 100, 1, 1);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapNearestFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.anisotropy = 1;
     tex.needsUpdate = true;
     return tex;
 }
@@ -202,9 +255,9 @@ function createMaterials() {
                 roughnessMap: loadPbrTex('terrazzo-rough.webp', { srgb: false }),
                 roughness: 0.92,
                 metalness: 0.04,
-                clearcoat: 0.68,
-                clearcoatRoughness: 0.16,
-                envMapIntensity: 0.72,
+                clearcoat: 0.42,
+                clearcoatRoughness: 0.28,
+                envMapIntensity: 0.56,
             }),
             { glossyFloor: true },
         ),
@@ -404,11 +457,11 @@ function createMaterials() {
     const baffleLit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xdcd7cc,
-                roughness: 0.32,
-                metalness: 0.22,
-                envMapIntensity: 0.5,
-                vertexColors: true,
+                color: 0xffffff,
+                map: createLinearBaffleSlatTexture(),
+                roughness: 0.36,
+                metalness: 0.16,
+                envMapIntensity: 0.38,
             }),
             { soffitLift: true },
         ),
@@ -416,23 +469,24 @@ function createMaterials() {
     const baffleDark = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x22201e,
-                roughness: 0.46,
-                metalness: 0.28,
-                envMapIntensity: 0.32,
+                color: 0x1a1816,
+                roughness: 0.68,
+                metalness: 0.12,
+                envMapIntensity: 0.1,
             }),
         ),
     );
-    // Authentic Mong Kok dark bronze-charcoal longitudinal column-line ceiling soffit beams (p_19, p_20b, p_26, p_31, hd_27)
+    // Authentic Mong Kok warm light beige/taupe-grey matte longitudinal column-line ceiling soffit beams (exact 1080p p_19, p_20b, p_26, p_27, p_31, p_38, hd_27!)
     const soffit = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x2c2926,
+                color: 0xa69d8e,
                 map: loadPbrTex('soffit-panel.webp'),
-                roughness: 0.34,
-                metalness: 0.42,
-                envMapIntensity: 0.72,
+                roughness: 0.44,
+                metalness: 0.18,
+                envMapIntensity: 0.4,
             }),
+            { soffitLift: true },
         ),
     );
     const soffitPlain = registerPbrMaterial(
@@ -524,32 +578,45 @@ function createMaterials() {
                 map: liftDoorsTex,
                 emissive: 0xffffff,
                 emissiveMap: liftDoorsTex,
-                emissiveIntensity: 0.05,
+                emissiveIntensity: 0.12,
                 roughness: 0.18,
-                metalness: 0.62,
-                envMapIntensity: 1.12,
+                metalness: 0.56,
+                envMapIntensity: 1.08,
             }),
         ),
     );
-    // Authentic dark charcoal speckled Hong Kong granite stair treads & risers (hd_14, hd_16)
+    // Medium-light salt-and-pepper speckled Hong Kong granite stair treads & landings (exact 1080p p_27 & hd_14 landing!)
+    const stairTreadTex = loadPbrTex('stair-tread.webp');
     const stairTread = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0xe8e6e0,
-                map: loadPbrTex('stair-tread.webp'),
-                roughness: 0.54,
+                color: 0xf0efeb,
+                map: stairTreadTex,
+                roughness: 0.52,
                 metalness: 0.04,
-                envMapIntensity: 0.28,
+                envMapIntensity: 0.3,
+            }),
+        ),
+    );
+    // Dark charcoal enclosed stairwell flight treads (exact 1080p hd_13 & hd_14!)
+    const stairTreadDark = registerPbrMaterial(
+        applyStationSurfaceShading(
+            new THREE.MeshStandardMaterial({
+                color: 0x52565c,
+                map: stairTreadTex,
+                roughness: 0.56,
+                metalness: 0.04,
+                envMapIntensity: 0.24,
             }),
         ),
     );
     const stairGranite = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x4e5156,
-                roughness: 0.56,
+                color: 0x969896,
+                roughness: 0.54,
                 metalness: 0.04,
-                envMapIntensity: 0.24,
+                envMapIntensity: 0.26,
             }),
         ),
     );
@@ -596,14 +663,14 @@ function createMaterials() {
             }),
         ),
     );
-    // Authentic dark gunmetal-charcoal ribbed OTIS/Schindler escalator steps (p_09, hd_03, hd_16)
+    // Authentic satin metallic silver-grey grooved OTIS/Schindler escalator steps (exact 1080p hd_03, hd_11, p_27, hd_27!)
     const escalatorStep = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x444950,
-                roughness: 0.32,
-                metalness: 0.78,
-                envMapIntensity: 0.72,
+                color: 0x6c7178,
+                roughness: 0.34,
+                metalness: 0.72,
+                envMapIntensity: 0.78,
             }),
         ),
     );
@@ -620,16 +687,16 @@ function createMaterials() {
     const escalatorGreenLed = new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false });
     const escalatorAmberLed = new THREE.MeshBasicMaterial({ color: 0xffa824, fog: false });
     const escalatorRedLed = new THREE.MeshBasicMaterial({ color: 0xff2824, fog: false });
-    // Authentic Mong Kok glossy translucent deep jade/sea-green architectural frosted glass (p_19, p_20b, p_31)
+    // Authentic Mong Kok pale milky frosted sea-glass / sage-mint architectural transom & bulkhead glass (exact 1080p p_18, p_19, p_20b, p_31!)
     const liftFrostedMint = registerPbrMaterial(
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
-                color: 0x476f63,
-                roughness: 0.1,
-                metalness: 0.16,
-                envMapIntensity: 1.25,
-                emissive: 0x0c1c16,
-                emissiveIntensity: 0.12,
+                color: 0x9cb2a6,
+                roughness: 0.18,
+                metalness: 0.12,
+                envMapIntensity: 0.92,
+                emissive: 0x223028,
+                emissiveIntensity: 0.22,
             }),
         ),
     );
@@ -653,9 +720,9 @@ function createMaterials() {
         }),
     );
 
-    // 6. Emissive luminaires, soft indirect cove diffuser, contact AO shadows & pure SVG-rasterized HK MTR signage decals
+    // 6. Emissive luminaires, luminous warm-white indirect PSD cove diffuser, contact AO shadows & pure SVG-rasterized HK MTR signage decals
     const lightPanel = new THREE.MeshBasicMaterial({ color: 0xfbf8f0, fog: false });
-    const coveDiffuser = new THREE.MeshBasicMaterial({ color: 0xded8cc, fog: false });
+    const coveDiffuser = new THREE.MeshBasicMaterial({ color: 0xfaf7ef, fog: false });
     const psdGlass = registerPbrMaterial(
         createPsdGlassMaterial({
             color: 0x121c24,
@@ -968,6 +1035,7 @@ function createMaterials() {
         liftPriorityPanel,
         concourseExitMural,
         stairTread,
+        stairTreadDark,
         stairGranite,
         stairNosingDark,
         whiteEnamel,
@@ -1031,6 +1099,7 @@ function createMaterials() {
         liftPriorityPanel,
         concourseExitMural,
         stairTread,
+        stairTreadDark,
         stairGranite,
         stairNosingDark,
         whiteEnamel,
@@ -1584,9 +1653,10 @@ function applyCoveLightGradient(mesh) {
     for (let i = 0; i < pos.count; i++) {
         const t = THREE.MathUtils.clamp((pos.getY(i) - 2.686) / 0.308, 0, 1);
         const falloff = Math.pow(t, 0.85);
-        colors[i * 3] = THREE.MathUtils.lerp(0.95, 0.56, falloff);
-        colors[i * 3 + 1] = THREE.MathUtils.lerp(0.92, 0.54, falloff);
-        colors[i * 3 + 2] = THREE.MathUtils.lerp(0.86, 0.5, falloff);
+        // Luminous crisp warm-white continuous indirect PSD cove glow (exact 1080p hd_07, p_10, p_17, p_31, p_35, p_43!)
+        colors[i * 3] = THREE.MathUtils.lerp(1, 0.88, falloff);
+        colors[i * 3 + 1] = THREE.MathUtils.lerp(0.985, 0.85, falloff);
+        colors[i * 3 + 2] = THREE.MathUtils.lerp(0.95, 0.8, falloff);
     }
     geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     mesh.geometry = geom;
@@ -1600,6 +1670,33 @@ function scaleRawTemplateGeometry(root, sx, sy, sz) {
         child.geometry.scale(sx, sy, sz);
         child.geometry.computeBoundingBox();
         child.geometry.computeBoundingSphere();
+    });
+}
+
+// Cleanly trims any triangle whose vertices lie above maxY (used to remove the protruding overhead TV sign box from L2/L3 platform lift portals matching 1080p p_18, p_19, p_31!)
+function stripGeometryAboveY(root, maxY) {
+    if (!root) return;
+    root.traverse((child) => {
+        if (!child.isMesh || !child.geometry?.attributes?.position) return;
+        const src = child.geometry;
+        const pos = src.attributes.position;
+        if (src.index) {
+            const idx = src.index.array;
+            const kept = [];
+            for (let i = 0; i < idx.length; i += 3) {
+                const a = idx[i];
+                const b = idx[i + 1];
+                const c = idx[i + 2];
+                if (Math.min(pos.getY(a), pos.getY(b), pos.getY(c)) <= maxY) {
+                    kept.push(a, b, c);
+                }
+            }
+            const next = src.clone();
+            next.setIndex(kept);
+            next.computeBoundingBox();
+            next.computeBoundingSphere();
+            child.geometry = next;
+        }
     });
 }
 
@@ -2435,6 +2532,11 @@ async function loadAllAssets() {
             },
             1.06,
         ),
+        liftPanelPlatform: (() => {
+            const panel = prepareAtlasProp(liftPanelRaw, { MTR_LiftLED: { material: liftLedMat } }, 1.06);
+            stripGeometryAboveY(panel, 2.42);
+            return panel;
+        })(),
         platformFan: prepareSimpleModel(platformFanRaw, 1.04),
     };
 

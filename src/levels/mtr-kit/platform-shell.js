@@ -270,20 +270,18 @@ function createBaffleFinGeometry(w, h, d, cx, yBottom, cz) {
         0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1,
         0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1,
     ]);
-    const colors = new Float32Array([
-        // Warm architectural champagne-aluminium bottom face
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        // Softly shadowed vertical slat walls tapering gently into recessed acoustic reveal
-        0.72, 0.71, 0.69, 0.72, 0.71, 0.69, 0.34, 0.33, 0.32,
-        0.72, 0.71, 0.69, 0.34, 0.33, 0.32, 0.34, 0.33, 0.32,
-        0.72, 0.71, 0.69, 0.72, 0.71, 0.69, 0.34, 0.33, 0.32,
-        0.72, 0.71, 0.69, 0.34, 0.33, 0.32, 0.34, 0.33, 0.32,
+    // Map bottom face v ∈ [0.02..0.48] (dual ~9 cm warm-beige slats + dark center groove) and vertical reveal walls v ∈ [0.54..0.98] (vertical AO gradient) — zero vertexColors attribute, shares soffit shader!
+    const uvs = new Float32Array([
+        0.5, 0.02, 0.5, 0.02, 0.5, 0.48,
+        0.5, 0.02, 0.5, 0.48, 0.5, 0.48,
+        0.5, 0.54, 0.5, 0.54, 0.5, 0.98,
+        0.5, 0.54, 0.5, 0.98, 0.5, 0.98,
+        0.5, 0.54, 0.5, 0.54, 0.5, 0.98,
+        0.5, 0.54, 0.5, 0.98, 0.5, 0.98,
     ]);
-    const uvs = new Float32Array(36);
     const geom = new THREE.BufferGeometry();
     geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geom.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
-    geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
     return geom;
 }
@@ -292,7 +290,7 @@ function createBaffleFinGeometry(w, h, d, cx, yBottom, cz) {
 function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenings, barZList) {
     const finDepth = 0.068;
     const pitch = 0.2;
-    const gapZ = 0.048;
+    const gapZ = 0.028;
     const barHalfZ = 0.14;
     const rects = splitRectAroundOpenings(xMin, xMax, zMin, zMax, ceilOpenings);
 
@@ -302,7 +300,7 @@ function addTransversePlankZone(parts, xMin, xMax, zMin, zMax, yFace, ceilOpenin
         if (sx < 0.12 || sz < 0.12) continue;
         const mx = (r.xMin + r.xMax) / 2;
         const mz = (r.zMin + r.zMax) / 2;
-        // Dark matte acoustic plenum backing softly visible through slim 48 mm slat reveals
+        // Dark matte acoustic plenum backing visible through fine linear slat reveals
         parts.plenum.push(createSubdividedPlane(mx, yFace + finDepth + 0.018, mz, sx, sz, false, 2));
 
         const barGaps = barZList.map((bz) => [bz - barHalfZ, bz + barHalfZ]);
@@ -325,14 +323,14 @@ function addTransverseLightCoffer(parts, barX, barW, barZ, yFace, barD = 0.24) {
     const rim = 0.022;
     const depth = 0.04;
     const wallY = yFace + depth / 2;
-    parts.pewterBeam.push(
+    parts.baffleDark.push(
         new THREE.BoxGeometry(barW + rim * 2, depth, rim).translate(barX, wallY, barZ - barD / 2 - rim / 2),
         new THREE.BoxGeometry(barW + rim * 2, depth, rim).translate(barX, wallY, barZ + barD / 2 + rim / 2),
         new THREE.BoxGeometry(rim, depth, barD).translate(barX - barW / 2 - rim / 2, wallY, barZ),
         new THREE.BoxGeometry(rim, depth, barD).translate(barX + barW / 2 + rim / 2, wallY, barZ),
-        // Slim architectural pewter dividers splitting the 3-bay central light troffers (p_20b, p_31, hd_27)
-        new THREE.BoxGeometry(0.032, 0.032, barD + 0.04).translate(barX - barW / 6, yFace + 0.012, barZ),
-        new THREE.BoxGeometry(0.032, 0.032, barD + 0.04).translate(barX + barW / 6, yFace + 0.012, barZ),
+        // Crisp dark architectural mullions splitting the 3-bay central light troffers (exact p_20b, p_31, p_41b, hd_27!)
+        new THREE.BoxGeometry(0.036, 0.036, barD + 0.04).translate(barX - barW / 6, yFace + 0.01, barZ),
+        new THREE.BoxGeometry(0.036, 0.036, barD + 0.04).translate(barX + barW / 6, yFace + 0.01, barZ),
     );
     parts.plenum.push(createSubdividedPlane(barX, yFace + depth, barZ, barW, barD, false, 1));
 }
@@ -374,8 +372,9 @@ function addAisleTrackAndBrackets(parts, trackX, sideY, zMin, zMax, ceilOpenings
     for (const r of trackRects) {
         const rl = r.zMax - r.zMin;
         if (rl < 0.2) continue;
-        parts.pewterBeam.push(
-            new THREE.BoxGeometry(0.032, 0.014, rl).translate(trackX, sideY + 0.008, (r.zMin + r.zMax) / 2),
+        // Signature single crisp dark charcoal longitudinal centerline mounting rail splitting outer aisle slats (exact hd_07, p_10, p_35, p_43!)
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.028, 0.022, rl).translate(trackX, sideY + 0.004, (r.zMin + r.zMax) / 2),
         );
     }
 }
@@ -407,31 +406,31 @@ export function addPlatformTransverseCeiling(ctx, floorY, zMin, zMax, ceilOpenin
             createBaffleFinGeometry(0.55, 0.105, 0.105, 2.185, centerY, bz),
         );
     }
-    // Slim recessed architectural pewter longitudinal channels splitting the 3-bay central ceiling (replaces stark black lines)
+    // Signature twin hairline dark charcoal longitudinal divider rails splitting the 3-bay central slatted ceiling (exact p_19, p_20b, p_26, p_31, p_41b, hd_27!)
     for (const railX of [-0.637, 0.637]) {
-        const railRects = splitRectAroundOpenings(railX - 0.012, railX + 0.012, zMin, zMax, centerOpenings);
+        const railRects = splitRectAroundOpenings(railX - 0.016, railX + 0.016, zMin, zMax, centerOpenings);
         for (const r of railRects) {
             const rl = r.zMax - r.zMin;
             if (rl < 0.25) continue;
-            parts.pewterBeam.push(
-                new THREE.BoxGeometry(0.022, 0.012, rl).translate(railX, centerY + 0.01, (r.zMin + r.zMax) / 2),
+            parts.plinth.push(
+                new THREE.BoxGeometry(0.024, 0.022, rl).translate(railX, centerY + 0.004, (r.zMin + r.zMax) / 2),
             );
         }
     }
 
-    // Both platform side aisles: 3D white transverse baffle fins, aisle track, and broad 0.38 m sloped luminous PSD cove valance
+    // Both platform side aisles: fine dual-slat linear baffles, dark centerline track, and bright luminous PSD cove with dark architectural shadow lip
     for (const side of [-1, 1]) {
         const sMin = side < 0 ? -6.4 : 4.14;
         const sMax = side < 0 ? -4.14 : 6.4;
         addTransversePlankZone(parts, sMin, sMax, zMin, zMax, sideY, ceilOpenings, []);
-        addAisleTrackAndBrackets(parts, side * 4.72, sideY, zMin, zMax, ceilOpenings);
+        addAisleTrackAndBrackets(parts, side * 5.22, sideY, zMin, zMax, ceilOpenings);
         const coveDiffuser = new THREE.BoxGeometry(0.38, 0.024, zLen)
             .rotateZ(-side * 0.52)
             .translate(side * 6.56, floorY + 2.9, zMid);
         parts[lit ? 'coveDiffuser' : 'soffitPlain'].push(coveDiffuser);
-        parts.pewterBeam.push(
-            new THREE.BoxGeometry(0.036, 0.032, zLen).translate(side * 6.4, floorY + SOFFIT_BOTTOM + 0.01, zMid),
-            new THREE.BoxGeometry(0.032, 0.028, zLen).translate(side * 6.72, floorY + 2.75, zMid),
+        parts.baffleDark.push(
+            new THREE.BoxGeometry(0.044, 0.038, zLen).translate(side * 6.4, floorY + SOFFIT_BOTTOM + 0.008, zMid),
+            new THREE.BoxGeometry(0.036, 0.028, zLen).translate(side * 6.72, floorY + 2.75, zMid),
         );
     }
 
@@ -568,21 +567,6 @@ export function addTrackTunnels(parts, floorY, cx, cz, _lit, levelIdx) {
     }
 }
 
-function addHeadwallFlushFireCabinet(parts, x, floorY, faceZ, endSign, inwardFacing) {
-    const zSign = -endSign;
-    parts.plinth.push(new THREE.BoxGeometry(0.94, 1.38, 0.055).translate(x, floorY + 0.84, faceZ + zSign * 0.01));
-    parts.baffleDark.push(
-        new THREE.BoxGeometry(1, 0.032, 0.068).translate(x, floorY + 1.545, faceZ + zSign * 0.012),
-        new THREE.BoxGeometry(1, 0.032, 0.068).translate(x, floorY + 0.135, faceZ + zSign * 0.012),
-        new THREE.BoxGeometry(0.032, 1.43, 0.068).translate(x - 0.48, floorY + 0.84, faceZ + zSign * 0.012),
-        new THREE.BoxGeometry(0.032, 1.43, 0.068).translate(x + 0.48, floorY + 0.84, faceZ + zSign * 0.012),
-    );
-    parts.platformHdSigns.push(
-        createVerticalQuad(x, floorY + 0.84, faceZ + zSign * 0.044, 0.9, 1.34, inwardFacing, [0.375, 0.625, 0.4375, 0.71875]),
-        createVerticalQuad(x, floorY + 2.34, faceZ + zSign * 0.025, 0.64, 0.2, inwardFacing, [0.5, 0.70996, 0.625, 0.74707]),
-    );
-}
-
 export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) {
     const { group, parts, resources, lit } = ctx;
     const wallZ = endSign * END_WALL_Z;
@@ -597,7 +581,7 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
     parts.plinth.push(
         new THREE.BoxGeometry(PLATFORM_HALF_WIDTH * 2, 0.15, 0.05).translate(0, floorY + 0.075, wallZ - endSign * 0.01),
     );
-    // Center recessed double brushed-stainless plant-room door + brushed-stainless transom + vertical D-handles + kickplates (hd_25)
+    // Center recessed double brushed-stainless plant-room door + brushed-stainless transom + vertical D-handles + kickplates (p_26, p_41b)
     parts.brushedStainless.push(
         new THREE.BoxGeometry(0.95, 2.22, 0.04).translate(-0.49, floorY + 1.11, faceZ - endSign * 0.01),
         new THREE.BoxGeometry(0.95, 2.22, 0.04).translate(0.49, floorY + 1.11, faceZ - endSign * 0.01),
@@ -617,7 +601,7 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
     parts.plinth.push(
         new THREE.BoxGeometry(0.022, 2.22, 0.048).translate(0, floorY + 1.11, faceZ - endSign * 0.012),
     );
-    // Yellow "小心強風 Beware Strong Wind" & "職員專用 STAFF ONLY" steel-door plaques (hd_25)
+    // Yellow "小心強風 Beware Strong Wind" & "職員專用 STAFF ONLY" steel-door plaques (p_26, p_41b)
     parts.platformExtraSigns.push(
         createVerticalQuad(endSign < 0 ? 0.48 : -0.48, floorY + 1.56, faceZ - endSign * 0.038, 0.5, 0.25, inwardFacing, [0.75, 0.875, 1, 1]),
         createVerticalQuad(endSign < 0 ? -0.48 : 0.48, floorY + 1.56, faceZ - endSign * 0.038, 0.4, 0.2, inwardFacing, [0.75, 0.75, 1, 0.875]),
@@ -632,34 +616,33 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
         addClonedModel(group, eastSign, 0.88, floorY + 2.58, -END_WALL_Z + 1.65, 0);
     }
 
-    // Symmetrical flanks: diagonal yellow/black hazard alarm boxes, North flush Fire Cabinets (p_26), South twin B.T.M. plant doors (p_41b), outer Fire Cabinets & Train Captain CCTV hoods
+    // Exact 1080p differentiation:
+    // - North Headwall (endSign < 0, p_26): CLEAN warm-grey 22mm mosaic between red pillars (ZERO fire cabinets or hazard boxes between pillars!) + tall stainless fire cabinets on outer flanks (x = ±5.05)
+    // - South Headwall (endSign > 0, p_41b): Paired yellow/black alarm & red break-glass boxes on narrow grey piers flanking center doors + flush brushed-stainless B.T.M. panels behind pillar benches + outer fire cabinets
     for (const side of [-1, 1]) {
-        const lx = side * 1.48;
-        parts.steel.push(new THREE.BoxGeometry(0.32, 0.26, 0.045).translate(lx, floorY + 2.08, faceZ - endSign * 0.015));
-        parts.platformHdSigns.push(
-            createVerticalQuad(lx, floorY + 2.08, faceZ - endSign * 0.042, 0.28, 0.24, inwardFacing, [0.46875, 0.65625, 0.5, 0.6875]),
-        );
-        parts.concourseEnamel.push(
-            new THREE.BoxGeometry(0.095, 0.095, 0.036).translate(lx, floorY + 1.38, faceZ - endSign * 0.018),
-        );
         if (endSign > 0) {
+            const boxX = side * 1.48;
+            parts.steel.push(new THREE.BoxGeometry(0.28, 0.22, 0.045).translate(boxX, floorY + 1.56, faceZ - endSign * 0.015));
+            parts.platformHdSigns.push(
+                createVerticalQuad(boxX, floorY + 1.56, faceZ - endSign * 0.042, 0.24, 0.2, inwardFacing, [0.46875, 0.65625, 0.5, 0.6875]),
+            );
+            parts.concourseEnamel.push(
+                new THREE.BoxGeometry(0.11, 0.11, 0.038).translate(side * 1.78, floorY + 1.68, faceZ - endSign * 0.018),
+            );
+            // Flush brushed-stainless B.T.M. side equipment panels tucked behind pillar benches (exact 1080p p_41b!)
             const dx = side * 2.85;
-            parts.plinth.push(new THREE.BoxGeometry(0.96, 2.2, 0.022).translate(dx, floorY + 1.1, faceZ - endSign * 0.004));
+            parts.plinth.push(new THREE.BoxGeometry(0.98, 2.26, 0.022).translate(dx, floorY + 1.13, faceZ - endSign * 0.004));
             parts.brushedStainless.push(
-                new THREE.BoxGeometry(0.9, 2.16, 0.038).translate(dx, floorY + 1.08, faceZ - endSign * 0.012),
+                new THREE.BoxGeometry(0.92, 2.22, 0.038).translate(dx, floorY + 1.11, faceZ - endSign * 0.012),
             );
             parts.steel.push(
-                new THREE.BoxGeometry(0.06, 2.22, 0.072).translate(dx - 0.48, floorY + 1.11, faceZ - endSign * 0.018),
-                new THREE.BoxGeometry(0.06, 2.22, 0.072).translate(dx + 0.48, floorY + 1.11, faceZ - endSign * 0.018),
-                new THREE.BoxGeometry(1.02, 0.06, 0.072).translate(dx, floorY + 2.22, faceZ - endSign * 0.018),
-                new THREE.BoxGeometry(0.86, 0.2, 0.014).translate(dx, floorY + 0.13, faceZ - endSign * 0.036),
-                new THREE.BoxGeometry(0.11, 0.024, 0.048).translate(dx - side * 0.32, floorY + 1.02, faceZ - endSign * 0.042),
+                new THREE.BoxGeometry(0.055, 2.26, 0.068).translate(dx - 0.48, floorY + 1.13, faceZ - endSign * 0.018),
+                new THREE.BoxGeometry(0.055, 2.26, 0.068).translate(dx + 0.48, floorY + 1.13, faceZ - endSign * 0.018),
+                new THREE.BoxGeometry(1.02, 0.055, 0.068).translate(dx, floorY + 2.26, faceZ - endSign * 0.018),
             );
             parts.platformHdSigns.push(
-                createVerticalQuad(dx, floorY + 1.54, faceZ - endSign * 0.038, 0.28, 0.28, inwardFacing, [0.25, 0.5625, 0.375, 0.625]),
+                createVerticalQuad(dx, floorY + 1.48, faceZ - endSign * 0.038, 0.30, 0.30, inwardFacing, [0.28125, 0.5625, 0.34375, 0.625]),
             );
-        } else {
-            addHeadwallFlushFireCabinet(parts, side * 2.55, floorY, faceZ, endSign, inwardFacing);
         }
         const fx = side * 5.05;
         addClonedModel(group, resources.models.fireCabinet, fx, floorY, faceZ - endSign * 0.01, doorRotY);

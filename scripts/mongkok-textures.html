@@ -1161,31 +1161,96 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
   ctx.fillStyle = 'rgba(85, 75, 62, 0.78)';
   ctx.fillRect(w - 0.9, yMatEnd, 0.9, terrazzoH);
 
-  // ---- ZONE 5 (1.30-1.58m, y=774..941): Dark Charcoal Slate BFA-2008 Tactile Corduroy Strip (#282B30) ----
+  // ---- ZONE 5 (1.30-1.58m, y=774..941): Medium Metallic Pewter-Silver BFA-2008 Tactile Corduroy Strip (#7c8086 — exact p_12, p_15, p_34b, p_35, p_43!) ----
   const tactileTopTrim = 4;
   const tactileBotTrim = 4;
   const tactileInnerY = yTerrazzoEnd + tactileTopTrim;
   const tactileInnerH = (yTactileEnd - yTerrazzoEnd) - tactileTopTrim - tactileBotTrim; // 159px
 
-  // Sleek dark slate perimeter trims separating terrazzo from tactile paving and tactile from navy border
-  ctx.fillStyle = '#1c1f24';
+  // Crisp narrow dark perimeter trims framing the metallic pewter-silver tactile paving
+  ctx.fillStyle = '#383d44';
   ctx.fillRect(0, yTerrazzoEnd, w, tactileTopTrim);
   ctx.fillRect(0, yTactileEnd - tactileBotTrim, w, tactileBotTrim);
-  ctx.fillStyle = 'rgba(128, 136, 148, 0.34)';
+  ctx.fillStyle = 'rgba(216, 222, 230, 0.36)';
   ctx.fillRect(0, yTerrazzoEnd + tactileTopTrim - 1.2, w, 1.2);
 
-  // Base dark charcoal-slate #282B30 + matte mineral micro-grain
-  ctx.fillStyle = '#282b30';
+  // Base medium metallic pewter-silver #7c8086 + fine brushed mineral grain
+  ctx.fillStyle = '#7c8086';
   ctx.fillRect(0, tactileInnerY, w, tactileInnerH);
   for (let i = 0; i < 6400; i++) {
-    const v = 32 + Math.floor(rand() * 24);
+    const v = 108 + Math.floor(rand() * 34);
     ctx.fillStyle = `rgba(${v},${v + 2},${v + 5},0.22)`;
     ctx.fillRect(rand() * w, tactileInnerY + rand() * tactileInnerH, 1.8, 1.5);
   }
-  // 16 exact HK BFA 2008 Fig. 6C dark charcoal-slate tactile tiles (tiles 7 & 8 = blister decision tiles, rest = 4-bar directional corduroy)
+  // 16 exact HK BFA 2008 Fig. 6C metallic pewter-silver tactile tiles (tiles 7 & 8 = blister decision tiles, rest = 4-bar directional corduroy)
   const tileW = w / 16;
+  const drawPewterBfaTile = (x0, y0, tw, th, isHazard) => {
+    ctx.save();
+    ctx.translate(x0, y0);
+    ctx.scale(tw / 300, th / 300);
+    ctx.strokeStyle = '#50555d';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, 296, 296);
+    ctx.strokeStyle = 'rgba(220, 226, 234, 0.38)';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(5, 5, 290, 290);
+    if (isHazard) {
+      for (let row = 0; row < 6; row++) {
+        const cy = 25 + row * 50;
+        for (let col = 0; col < 6; col++) {
+          const cx = 25 + col * 50;
+          ctx.fillStyle = 'rgba(34, 38, 44, 0.52)';
+          ctx.beginPath();
+          ctx.arc(cx + 2.2, cy + 2.6, 17.4, 0, Math.PI * 2);
+          ctx.fill();
+          const dg = ctx.createRadialGradient(cx - 4.4, cy - 4.6, 2.0, cx, cy, 17.5);
+          dg.addColorStop(0, '#a6acb4');
+          dg.addColorStop(0.56, '#848990');
+          dg.addColorStop(1, '#585d64');
+          ctx.fillStyle = dg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 17.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#8b9098';
+          ctx.beginPath();
+          ctx.arc(cx - 0.5, cy - 0.5, 12.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(236, 240, 246, 0.44)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx - 0.5, cy - 0.5, 11.2, Math.PI * 1.05, Math.PI * 1.9);
+          ctx.stroke();
+        }
+      }
+    } else {
+      for (const cy of [37.5, 112.5, 187.5, 262.5]) {
+        ctx.fillStyle = 'rgba(34, 38, 44, 0.54)';
+        ctx.beginPath();
+        ctx.roundRect(9.2, cy - 15.2, 285, 34.8, 17);
+        ctx.fill();
+        const barGrad = ctx.createLinearGradient(0, cy - 17, 0, cy + 17);
+        barGrad.addColorStop(0, '#a8aeb6');
+        barGrad.addColorStop(0.24, '#8c9199');
+        barGrad.addColorStop(0.76, '#6e737b');
+        barGrad.addColorStop(1, '#52575e');
+        ctx.fillStyle = barGrad;
+        ctx.beginPath();
+        ctx.roundRect(7.5, cy - 17, 285, 34, 17);
+        ctx.fill();
+        ctx.fillStyle = '#868c94';
+        ctx.beginPath();
+        ctx.roundRect(13.5, cy - 11, 273, 22, 11);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(238, 242, 248, 0.42)';
+        ctx.beginPath();
+        ctx.roundRect(16.0, cy - 10.2, 268, 4.0, 2.0);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  };
   for (let t = 0; t < 16; t++) {
-    drawDarkCharcoalBfaTile(ctx, t * tileW, tactileInnerY, tileW, tactileInnerH, t === 7 || t === 8);
+    drawPewterBfaTile(t * tileW, tactileInnerY, tileW, tactileInnerH, t === 7 || t === 8);
   }
 
   // ---- ZONE 6 (1.58-1.72m, y=941..1024): Glossy Dark Navy/Charcoal Stone Border Band (#1c2330) ----
@@ -1564,7 +1629,7 @@ function buildSoffitPanelTexture() {
   return c;
 }
 
-// 8. Authentic Dark Charcoal Speckled HK Granite Stair Tread (#4d5056) + High-Contrast Safety-Yellow Carborundum Anti-Slip Nosing (hd_14, hd_16)
+// 8. Authentic Medium-Light Salt-and-Pepper Speckled HK Granite Stair Tread (#a2a4a2) + Subtle Dark Anti-Slip Nosing (exact 1080p p_27 & hd_14 landing!)
 function buildStairTreadTexture() {
   const w = 512;
   const h = 512;
@@ -1572,63 +1637,61 @@ function buildStairTreadTexture() {
   const ctx = c.getContext('2d');
   const rand = seededRandom(9193);
 
-  // Authentic dark speckled charcoal Hong Kong granite step tread (#4d5056) covering 89% of tread depth
-  drawHongKongGranite(ctx, 0, 56, w, h - 56, 9192, '#4d5056');
+  // Authentic medium-light speckled salt-and-pepper Hong Kong granite covering 90% of tread depth (exact p_27 & hd_14!)
+  drawHongKongGranite(ctx, 0, 48, w, h - 48, 9192, '#a4a6a2');
 
-  // Crisp fine crystalline quartz & deep biotite salt-and-pepper grain for dark HK granite
-  for (let i = 0; i < 2800; i++) {
-    const q = 148 + Math.floor(rand() * 54);
-    ctx.fillStyle = `rgba(${q},${q - 1},${q - 4},${0.22 + rand() * 0.26})`;
-    const sw = 0.9 + rand() * 1.4;
-    const sh = 0.8 + rand() * 1.2;
-    ctx.fillRect(rand() * w, 56 + rand() * (h - 56), sw, sh);
+  // Crisp fine crystalline white quartz & dark biotite salt-and-pepper flecks
+  for (let i = 0; i < 3200; i++) {
+    const q = 200 + Math.floor(rand() * 44);
+    ctx.fillStyle = `rgba(${q},${q},${q - 3},${0.24 + rand() * 0.28})`;
+    const sw = 0.9 + rand() * 1.6;
+    const sh = 0.8 + rand() * 1.4;
+    ctx.fillRect(rand() * w, 48 + rand() * (h - 48), sw, sh);
   }
-  for (let i = 0; i < 2200; i++) {
-    const b = 26 + Math.floor(rand() * 34);
-    ctx.fillStyle = `rgba(${b},${b},${b + 2},${0.32 + rand() * 0.30})`;
-    const s = 0.75 + rand() * 1.25;
-    ctx.fillRect(rand() * w, 56 + rand() * (h - 56), s, s * (0.75 + rand() * 0.45));
+  for (let i = 0; i < 2400; i++) {
+    const b = 46 + Math.floor(rand() * 42);
+    ctx.fillStyle = `rgba(${b},${b},${b + 2},${0.28 + rand() * 0.30})`;
+    const s = 0.75 + rand() * 1.3;
+    ctx.fillRect(rand() * w, 48 + rand() * (h - 48), s, s * (0.75 + rand() * 0.45));
   }
 
   // Subtle step-edge foot-traffic polish sheen near front of granite tread
-  const wear = ctx.createLinearGradient(0, 56, 0, 195);
-  wear.addColorStop(0, 'rgba(216, 218, 224, 0.14)');
-  wear.addColorStop(1, 'rgba(216, 218, 224, 0)');
+  const wear = ctx.createLinearGradient(0, 48, 0, 195);
+  wear.addColorStop(0, 'rgba(240, 242, 245, 0.16)');
+  wear.addColorStop(1, 'rgba(240, 242, 245, 0)');
   ctx.fillStyle = wear;
-  ctx.fillRect(0, 56, w, 140);
+  ctx.fillRect(0, 48, w, 148);
 
   // Rear riser contact shadow
   const backShadow = ctx.createLinearGradient(0, h - 32, 0, h);
-  backShadow.addColorStop(0, 'rgba(18, 20, 24, 0)');
-  backShadow.addColorStop(1, 'rgba(18, 20, 24, 0.32)');
+  backShadow.addColorStop(0, 'rgba(28, 30, 34, 0)');
+  backShadow.addColorStop(1, 'rgba(28, 30, 34, 0.24)');
   ctx.fillStyle = backShadow;
   ctx.fillRect(0, h - 32, w, 32);
 
-  // High-contrast safety-yellow HK MTR anti-slip nosing strip (y = 0..56 = ~11% of tread, exact hd_14 & hd_16!)
-  const carrierGrad = ctx.createLinearGradient(0, 0, 0, 56);
-  carrierGrad.addColorStop(0, '#f3cd2c');
-  carrierGrad.addColorStop(0.55, '#e2b718');
-  carrierGrad.addColorStop(1, '#c89e10');
+  // Subtle dark charcoal metallic anti-slip carborundum nosing strip (y = 0..48 = ~9.4% of tread, exact p_27!)
+  const carrierGrad = ctx.createLinearGradient(0, 0, 0, 48);
+  carrierGrad.addColorStop(0, '#5a5f66');
+  carrierGrad.addColorStop(0.5, '#42464c');
+  carrierGrad.addColorStop(1, '#32363c');
   ctx.fillStyle = carrierGrad;
-  ctx.fillRect(0, 0, w, 56);
+  ctx.fillRect(0, 0, w, 48);
 
-  // Front chamfered nosing edge catchlight
-  ctx.fillStyle = '#fff08c';
-  ctx.fillRect(0, 0, w, 3.5);
+  // Subtle metallic bevel highlight on front lip
+  ctx.fillStyle = 'rgba(216, 222, 230, 0.44)';
+  ctx.fillRect(0, 0, w, 3);
 
-  // 2 subtle dark-charcoal carborundum anti-slip grip grooves recessed inside the yellow nosing
-  for (const ry of [13, 32]) {
-    ctx.fillStyle = 'rgba(255, 244, 168, 0.36)';
-    ctx.fillRect(0, ry - 2, w, 1.5);
-    ctx.fillStyle = '#363228';
-    ctx.fillRect(0, ry, w, 6.5);
-    ctx.fillStyle = 'rgba(24, 22, 18, 0.45)';
-    ctx.fillRect(0, ry + 6.5, w, 1.5);
+  // 2 subtle carborundum anti-slip grip grooves recessed inside dark metallic nosing
+  for (const ry of [12, 28]) {
+    ctx.fillStyle = 'rgba(180, 186, 194, 0.24)';
+    ctx.fillRect(0, ry - 1.5, w, 1.5);
+    ctx.fillStyle = '#24272c';
+    ctx.fillRect(0, ry, w, 5.5);
   }
 
-  // Crisp dark metallic rear retaining lip separating yellow nosing from dark granite
+  // Clean rear retaining edge separating nosing from speckled light HK granite
   ctx.fillStyle = '#2d3138';
-  ctx.fillRect(0, 52, w, 4);
+  ctx.fillRect(0, 45, w, 3);
 
   return c;
 }
@@ -1878,17 +1941,17 @@ function buildLiftDoorsTexture() {
       ctx.fillRect(ix, iy, 12 + rand() * 38, 1);
     }
 
-    // 5. Authentic smoked architectural safety-glass tint + crisp diagonal platform reflection sweep (p_19, p_31!)
-    ctx.fillStyle = 'rgba(12, 22, 26, 0.56)';
+    // 5. Light clear architectural safety-glass tint showing bright brushed-stainless cabin interior clearly (exact p_18, p_19, p_31!)
+    ctx.fillStyle = 'rgba(18, 28, 30, 0.22)';
     ctx.fillRect(gx, gyTop, gw, gh);
 
-    // Subtle deeper smoke vignette near lower floor & cabin corners for authentic KONE through-car glass depth
-    const mistGrad = ctx.createLinearGradient(0, 820, 0, gyBot);
-    mistGrad.addColorStop(0, 'rgba(10, 18, 22, 0.12)');
-    mistGrad.addColorStop(0.55, 'rgba(12, 22, 26, 0.28)');
-    mistGrad.addColorStop(1, 'rgba(8, 14, 18, 0.44)');
+    // Subtle soft lower glass depth vignette
+    const mistGrad = ctx.createLinearGradient(0, 880, 0, gyBot);
+    mistGrad.addColorStop(0, 'rgba(12, 20, 22, 0.04)');
+    mistGrad.addColorStop(0.6, 'rgba(14, 22, 26, 0.14)');
+    mistGrad.addColorStop(1, 'rgba(10, 16, 20, 0.24)');
     ctx.fillStyle = mistGrad;
-    ctx.fillRect(gx, 820, gw, gyBot - 820);
+    ctx.fillRect(gx, 880, gw, gyBot - 880);
 
     // Crisp diagonal glass specular reflection streak catching overhead platform tubes
     const specGrad = ctx.createLinearGradient(gx, gyTop, gx + gw, gyTop + gh * 0.78);
@@ -2075,32 +2138,32 @@ function buildBrushedStainlessSet() {
 globalThis.renderMongKokPbrSurfaces = async function renderMongKokPbrSurfaces(boardingMatSvg) {
   const redMosaic = buildMosaicSet({
     seed: 1014,
-    baseRgb: [176, 20, 28], // Deep lustrous cherry-crimson vitreous glass tiles (p_19, p_32c, p_44)
-    varRgb: [12, 3.2, 3.5],
-    accentRange: 7.0,
-    warmShiftAmp: 2.4,
-    groutRgb: [54, 10, 14], // Deep crimson-burgundy recessed grout (#360a0e)
-    recessShadowRgba: 'rgba(32, 6, 9, 0.58)',
-    roughTileMin: 0.11,
-    roughTileMax: 0.17,
+    baseRgb: [196, 28, 30], // Vibrant glossy warm cherry-vermilion 22mm vitreous mosaic (exact p_19, p_26, p_31, p_38, p_43!)
+    varRgb: [12, 3.6, 3.8],
+    accentRange: 7.5,
+    warmShiftAmp: 2.6,
+    groutRgb: [62, 11, 15], // Deep warm crimson recessed grout
+    recessShadowRgba: 'rgba(36, 7, 10, 0.54)',
+    roughTileMin: 0.10,
+    roughTileMax: 0.16,
     roughGrout: 0.80,
-    shimmer: 0.12,
+    shimmer: 0.14,
     domeDepth: 0.28,
     normalStrength: 2.45,
     isGlass: true,
   });
   const greyMosaic = buildMosaicSet({
     seed: 2026,
-    baseRgb: [130, 128, 118], // Authentic Mong Kok warm olive-pewter / stone-khaki 22mm mosaic (p_05, p_17, p_24b, p_35, p_41b)
-    varRgb: [7.5, 7.2, 6.5],
-    accentRange: 6.5,
-    warmShiftAmp: 2.2,
-    groutRgb: [70, 68, 60], // Crisp warm dark recessed mortar grout (#46443c)
-    recessShadowRgba: 'rgba(38, 36, 30, 0.42)',
+    baseRgb: [138, 134, 120], // Authentic Mong Kok warm olive-pewter / stone-khaki 22mm mosaic (exact p_05, p_17, p_35, hd_06!)
+    varRgb: [7.8, 7.4, 6.6],
+    accentRange: 6.8,
+    warmShiftAmp: 2.4,
+    groutRgb: [74, 72, 62], // Crisp warm dark recessed mortar grout
+    recessShadowRgba: 'rgba(38, 36, 30, 0.40)',
     roughTileMin: 0.14,
     roughTileMax: 0.20,
     roughGrout: 0.80,
-    shimmer: 0.09,
+    shimmer: 0.10,
     domeDepth: 0.24,
     normalStrength: 2.35,
     isGlass: false,

@@ -25,6 +25,7 @@
   <!-- Slot (0,0): Upper Platform RIGHT (Tsuen Wan 荃灣 ① / Tiu Keng Leng 調景嶺 ③ [train] ↗) -->
   <g transform="translate(0,0) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="530" y="184" class="en" font-size="60" text-anchor="end">Tsuen Wan</text>
     <text x="822" y="192" class="zh" font-size="108" text-anchor="end">荃灣</text>
     <circle cx="928" cy="164" r="64" fill="#e2231a"/>
@@ -40,6 +41,7 @@
   <!-- Slot (1,0): Upper Platform LEFT (↖ [train] ① 荃灣 Tsuen Wan / ③ 調景嶺 Tiu Keng Leng) -->
   <g transform="translate(1024,0) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-arrow" transform="translate(174,256) rotate(-135)"/>
     <use href="#mtr-train" transform="translate(454,256) scale(1.18)"/>
     <circle cx="702" cy="164" r="64" fill="#e2231a"/>
@@ -55,6 +57,7 @@
   <!-- Slot (0,1): Lower Platform RIGHT (Central 中環 ② / Whampoa 黃埔 ④ [train] ↘ — p_07, p_10!) -->
   <g transform="translate(0,512) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <text x="530" y="184" class="en" font-size="64" text-anchor="end">Central</text>
     <text x="822" y="192" class="zh" font-size="108" text-anchor="end">中環</text>
     <circle cx="928" cy="164" r="64" fill="#e2231a"/>
@@ -70,6 +73,7 @@
   <!-- Slot (1,1): Lower Platform LEFT (↙ [train] ② 中環 Central / ④ 黃埔 Whampoa) -->
   <g transform="translate(1024,512) scale(0.62875,1)">
     <rect width="1630" height="512" fill="url(#boxBg)"/>
+    <rect x="5" y="5" width="1620" height="502" fill="none" stroke="#cfd6de" stroke-width="7"/>
     <use href="#mtr-arrow" transform="translate(174,256) rotate(135)"/>
     <use href="#mtr-train" transform="translate(454,256) scale(1.18)"/>
     <circle cx="702" cy="164" r="64" fill="#e2231a"/>

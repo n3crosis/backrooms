@@ -91,6 +91,7 @@ export function createMtrParts() {
         concourseSignsL1: [],
         concourseFloorDecals: [],
         stairTread: [],
+        stairTreadDark: [],
         stairGranite: [],
         stairNosingDark: [],
         whiteEnamel: [],
@@ -928,7 +929,8 @@ function addOptionalMesh(group, geoms, material, opts = undefined) {
 function flushDetailMeshes(group, parts, materials, lit) {
     addStampedPart(group, parts.liftDoors, materials.liftDoors, lit ? 0.96 : 0.14, { receiveShadow: true });
     addStampedPart(group, parts.liftFrostedMint, materials.liftFrostedMint, lit ? 0.96 : 0.14, { receiveShadow: true });
-    addStampedPart(group, parts.stairTread, materials.stairTread, lit ? 0.78 : 0.14, { receiveShadow: true });
+    addStampedPart(group, parts.stairTread, materials.stairTread, lit ? 0.84 : 0.14, { receiveShadow: true });
+    addStampedPart(group, parts.stairTreadDark, materials.stairTreadDark, lit ? 0.78 : 0.14, { receiveShadow: true });
     addStampedPart(group, parts.stairGranite, materials.stairGranite, lit ? 0.72 : 0.14, { receiveShadow: true });
     addStampedPart(group, parts.stairNosingDark, materials.stairNosingDark, lit ? 0.66 : 0.14, { receiveShadow: true });
     addStampedPart(group, parts.whiteEnamel, materials.whiteEnamel, lit ? 0.98 : 0.16, { receiveShadow: true });

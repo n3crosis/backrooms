@@ -108,9 +108,8 @@ function addMidLandingHandrails(parts, xMin, xMax, zStart, zEnd, fromY, toY, dir
     for (const side of [-1, 1]) {
         const wallX = side < 0 ? xMin + 0.01 : xMax - 0.01;
         const railX = wallX - side * 0.09;
-        for (const [height, radius] of [[0.85, 0.021], [0.65, 0.018]]) {
-            addMidLandingHandrailRun(parts, railX, wallX, height, radius, geomSpec);
-        }
+        // Authentic single continuous brushed-stainless wall-mounted tubular handrail per side (exact hd_13, hd_14!)
+        addMidLandingHandrailRun(parts, railX, wallX, 0.85, 0.022, geomSpec);
     }
 }
 
@@ -141,40 +140,46 @@ function addStairwellLinkHandrails(
     for (const side of [-1, 1]) {
         const wallX = side < 0 ? xMin + 0.01 : xMax - 0.01;
         const railX = wallX - side * 0.09;
-        for (const [height, radius] of [[0.85, 0.021], [0.65, 0.018]]) {
+        // Authentic single continuous brushed-stainless tubular side handrail (exact p_27!)
+        const height = 0.85;
+        const radius = 0.022;
+        parts.steel.push(
+            new THREE.CylinderGeometry(radius, radius, slopeLen, 10).rotateX(rotX).translate(railX, midY + height, midZ),
+            new THREE.CylinderGeometry(radius, radius, 0.36, 8).rotateX(Math.PI / 2).translate(railX, toY + height, zEnd + dir * 0.18),
+        );
+        if (bottomStubLen > 0.02) {
             parts.steel.push(
-                new THREE.CylinderGeometry(radius, radius, slopeLen, 10).rotateX(rotX).translate(railX, midY + height, midZ),
-                new THREE.CylinderGeometry(radius, radius, 0.36, 8).rotateX(Math.PI / 2).translate(railX, toY + height, zEnd + dir * 0.18),
+                new THREE.CylinderGeometry(radius, radius, bottomStubLen, 8)
+                    .rotateX(Math.PI / 2)
+                    .translate(railX, fromY + height, zStart - dir * (bottomStubLen / 2)),
+                new THREE.SphereGeometry(radius * 1.05, 8, 6).translate(railX, fromY + height, zStart - dir * bottomStubLen),
             );
-            if (bottomStubLen > 0.02) {
-                parts.steel.push(
-                    new THREE.CylinderGeometry(radius, radius, bottomStubLen, 8)
-                        .rotateX(Math.PI / 2)
-                        .translate(railX, fromY + height, zStart - dir * (bottomStubLen / 2)),
-                    new THREE.SphereGeometry(radius * 1.05, 8, 6).translate(railX, fromY + height, zStart - dir * bottomStubLen),
-                );
-            }
-            for (let b = 0; b <= 6; b++) {
-                const t = b / 6;
-                addHandrailBracket(parts, wallX, railX, fromY + height + t * rise, zStart + dir * t * run);
-            }
+        }
+        for (let b = 0; b <= 6; b++) {
+            const t = b / 6;
+            addHandrailBracket(parts, wallX, railX, fromY + height + t * rise, zStart + dir * t * run);
         }
     }
 }
 
-export function addStairFlightSteps(parts, { xMin, xMax, zStart, fromY, run, rise, dir, steps, centerYellowLine = false, yellowNosingIndices = [] }) {
+export function addStairFlightSteps(
+    parts,
+    { xMin, xMax, zStart, fromY, run, rise, dir, steps, centerYellowLine = false, yellowNosingIndices = [], darkTreads = false },
+) {
     const width = xMax - xMin;
     const midX = (xMin + xMax) / 2;
     const stepD = run / steps;
     const stepH = rise / steps;
     const yellowSet = new Set(yellowNosingIndices);
+    const treadBucket = darkTreads ? parts.stairTreadDark : parts.stairTread;
+    const bodyBucket = darkTreads ? parts.stairNosingDark : parts.stairGranite;
 
     for (let s = 0; s < steps; s++) {
         const yTop = fromY + (s + 1) * stepH;
         const zFront = zStart + dir * s * stepD;
         const zCenter = zFront + dir * (stepD / 2);
         const riserH = Math.min(stepH * 2.2, yTop - fromY);
-        parts.stairGranite.push(
+        bodyBucket.push(
             new THREE.BoxGeometry(width, riserH, stepD + 0.015).translate(midX, yTop - riserH / 2 - 0.004, zCenter),
         );
         const tread = new THREE.PlaneGeometry(width, stepD + 0.01).rotateX(-Math.PI / 2);
@@ -183,10 +188,18 @@ export function addStairFlightSteps(parts, { xMin, xMax, zStart, fromY, run, ris
             for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
         }
         tread.translate(midX, yTop + 0.002, zCenter);
-        parts.stairTread.push(tread);
-        parts.stairYellow.push(
-            new THREE.BoxGeometry(width - 0.04, 0.009, yellowSet.has(s) ? 0.046 : 0.032).translate(midX, yTop + 0.005, zFront + dir * 0.018),
-        );
+        treadBucket.push(tread);
+        if (yellowSet.has(s)) {
+            // Bold safety-yellow ribbed nosing ONLY at top/bottom boundary steps of enclosed flights (exact hd_13 & hd_14!)
+            parts.stairYellow.push(
+                new THREE.BoxGeometry(width - 0.04, 0.01, 0.056).translate(midX, yTop + 0.005, zFront + dir * 0.028),
+            );
+        } else {
+            // Subtle dark anti-slip nosing strip matching 1080p p_27 open granite steps & hd_14 intermediate steps
+            parts.stairNosingDark.push(
+                new THREE.BoxGeometry(width - 0.04, 0.007, 0.026).translate(midX, yTop + 0.004, zFront + dir * 0.015),
+            );
+        }
         if (centerYellowLine) {
             parts.stairYellow.push(
                 new THREE.BoxGeometry(0.06, 0.006, stepD + 0.012).translate(midX, yTop + 0.006, zCenter),
@@ -199,7 +212,7 @@ export function addStairFlightSteps(parts, { xMin, xMax, zStart, fromY, run, ris
     const slopeLen = Math.hypot(rise, run);
     const midZ = zStart + dir * (run / 2);
     const midY = fromY + rise / 2;
-    parts.stairGranite.push(
+    bodyBucket.push(
         new THREE.BoxGeometry(width, 0.28, slopeLen + 0.2).rotateX(-dir * slopeAngle).translate(midX, midY - 0.2, midZ),
     );
 }
@@ -208,7 +221,7 @@ export function addGraniteStairSteps(parts, link, dir, run, rise) {
     const { fromY, toY, xMin, xMax, zStart, zEnd } = link;
     const width = xMax - xMin;
     const midX = (xMin + xMax) / 2;
-    // 26 bright speckled light-grey HK granite steps + bold yellow center traffic divider & top/bottom nosings (hd_16)
+    // 26 medium-light speckled salt-and-pepper HK granite steps + subtle dark nosings + bold center vertical yellow divider ONLY (exact 1080p p_27!)
     addStairFlightSteps(parts, {
         xMin,
         xMax,
@@ -219,17 +232,17 @@ export function addGraniteStairSteps(parts, link, dir, run, rise) {
         dir,
         steps: 26,
         centerYellowLine: true,
-        yellowNosingIndices: [0, 25],
+        yellowNosingIndices: [],
+        darkTreads: false,
     });
-    // Dark charcoal tactile blister pads at bottom & top landings + clean charcoal lead-in clear of cross-tactile (hd_12, hd_16)
+    // Dark charcoal tactile blister pads at bottom & top landings (p_27, hd_12)
     parts.tactileCharcoal.push(
         new THREE.PlaneGeometry(width - 0.12, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.42),
         new THREE.PlaneGeometry(width - 0.12, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.42),
     );
 }
 
-// 1:1 Enclosed stairwell with two 12-step flights, 1.4 m flat bright-granite mid-landing,
-// dark charcoal blister tactile pads, crisp 0.06 m center yellow divider & straight N/S yellow circular floor arrows (hd_14)
+// 1:1 Enclosed stairwell: bright speckled light-granite mid-landing + dark charcoal flight treads with bright yellow nosings at top/bottom steps (exact hd_13 & hd_14!)
 export function addEnclosedStairwellSteps(parts, link, dir, run, rise) {
     const { fromY, toY, xMin, xMax, zStart, zEnd } = link;
     const width = xMax - xMin;
@@ -242,7 +255,7 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise) {
     const midY = fromY + midRise;
     const landingMidZ = zStart + dir * ((lowerRun + landingEnd) / 2);
 
-    // Lower flight: s ∈ [0..3.3 m], 12 steps rising fromY -> fromY + 2.3 m
+    // Lower flight: s ∈ [0..3.3 m], 12 dark charcoal steps with bright yellow nosing at top & bottom (hd_14)
     addStairFlightSteps(parts, {
         xMin,
         xMax,
@@ -254,27 +267,31 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise) {
         steps: 12,
         centerYellowLine: true,
         yellowNosingIndices: [0, 11],
+        darkTreads: true,
     });
 
-    // Flat bright-granite mid-landing: s ∈ [3.3..4.7 m], y = fromY + 2.3 m
+    // Flat bright speckled light-granite mid-landing: s ∈ [3.3..4.7 m], y = fromY + 2.3 m (exact hd_13 & hd_14!)
     parts.stairGranite.push(
         new THREE.BoxGeometry(width, 0.32, landingLen + 0.08).translate(midX, midY - 0.16, landingMidZ),
     );
     const landingTop = new THREE.PlaneGeometry(width, landingLen + 0.04).rotateX(-Math.PI / 2);
     const uv = landingTop.attributes.uv;
     for (let i = 0; i < uv.count; i++) {
-        uv.setXY(i, uv.getX(i) * 1.4, 0.04 + uv.getY(i) * 0.78);
+        // Sample purely inside the light speckled granite area (v ∈ [0.15..0.92]) so NO dark nosing bar appears across the landing
+        uv.setXY(i, uv.getX(i) * 1.4, 0.15 + uv.getY(i) * 0.77);
     }
     landingTop.translate(midX, midY + 0.002, landingMidZ);
     parts.stairTread.push(landingTop);
 
-    // 1080p-exact dark charcoal rubber blister tactile pads at BOTH mid-landing ends + center 0.06 m yellow divider (hd_14)
+    // 1080p-exact dark charcoal rubber blister tactile pads at BOTH mid-landing ends + bright yellow front lip + center yellow divider (hd_13, hd_14)
     parts.tactileCharcoal.push(
-        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (lowerRun + 0.17)),
-        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (landingEnd - 0.17)),
+        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (lowerRun + 0.22)),
+        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (landingEnd - 0.22)),
     );
     parts.stairYellow.push(
-        new THREE.BoxGeometry(0.06, 0.008, Math.max(0.08, landingLen - 0.68)).translate(midX, midY + 0.004, landingMidZ),
+        new THREE.BoxGeometry(0.06, 0.008, Math.max(0.08, landingLen - 0.78)).translate(midX, midY + 0.004, landingMidZ),
+        // Prominent bright yellow edge warning strip right at the top landing step lip looking down (exact hd_13 & hd_14!)
+        new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, midY + 0.005, zStart + dir * (lowerRun + 0.03)),
     );
     // Yellow circular directional floor arrows rotated +PI/4 to cancel baked 45-degree icon tilt (circular geometry = zero diamond corners, hd_14)
     const upFloorRot = dir > 0 ? (-3 * Math.PI) / 4 : Math.PI / 4;
@@ -286,7 +303,7 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise) {
         createRotatedFloorCircleDecal(downX, midY + 0.006, landingMidZ, 0.155, [0.5, 0.5, 0.625, 0.625], downFloorRot),
     );
 
-    // Upper flight: s ∈ [4.7..8.0 m], 12 steps rising fromY + 2.3 m -> toY
+    // Upper flight: s ∈ [4.7..8.0 m], 12 dark charcoal steps rising fromY + 2.3 m -> toY (hd_13, hd_14)
     addStairFlightSteps(parts, {
         xMin,
         xMax,
@@ -298,12 +315,16 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise) {
         steps: 12,
         centerYellowLine: true,
         yellowNosingIndices: [0, 11],
+        darkTreads: true,
     });
 
-    // Bottom & top landing dark charcoal rubber blister tactile pads (hd_12, hd_14)
+    // Bottom & top landing dark charcoal rubber blister tactile pads + top yellow step warning edge (hd_12, hd_13, hd_14)
     parts.tactileCharcoal.push(
-        new THREE.PlaneGeometry(width - 0.08, 0.58).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.44),
-        new THREE.PlaneGeometry(width - 0.08, 0.58).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.44),
+        new THREE.PlaneGeometry(width - 0.08, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.44),
+        new THREE.PlaneGeometry(width - 0.08, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.44),
+    );
+    parts.stairYellow.push(
+        new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, toY + 0.006, zEnd + dir * 0.04),
     );
 }
 
@@ -347,9 +368,12 @@ export function addOpenStairEntrancePier(parts, fromY, _xMin, _xMax, _zStart, di
     const pierZ = -0.35;
     const pierFrontEdgeZ = pierZ - dir * (pierD / 2);
     addGreyMosaicPierWithPlinth(parts, pierX, pierZ, fromY, pierW, pierD);
-    // Continuous 22 mm grey-mosaic overhead structural lintel flush between East grey pier and widened West crimson pillar (hd_16)
+    // Continuous 22 mm grey-mosaic overhead structural lintel with smooth warm-beige soffit underside (exact 1080p hd_16 — eliminates mosaic underside moiré!)
     parts.greyMosaic.push(
         createMosaicBox(-0.04, fromY + 2.84, pierZ, 4.16, 0.32, 0.96, MOSAIC_TILE),
+    );
+    parts.soffit.push(
+        new THREE.BoxGeometry(4.14, 0.012, 0.94).translate(-0.04, fromY + 2.676, pierZ),
     );
     addFramedPanel(
         parts,
@@ -434,26 +458,8 @@ export function buildOpenStairwellLink(ctx, link) {
     if (!stackedBelow) {
         addUpperOpeningBalustrade(parts, xMin, xMax, zStart, zEnd, toY, pairedSide);
     }
+    // Authentic L3 Car 1 open granite stair has ONLY left & right side wall-mounted handrails — ZERO center dividing handrail (exact 1080p p_27!)
     addStairwellLinkHandrails(parts, xMin, xMax, zStart, zEnd, fromY, toY, dir, slopeAngle, slopeLen, false, 0.08);
-    // Authentic center tubular brushed-stainless dividing handrail with stanchions on L3 Car 1 open granite stair (p_27, hd_16)
-    const centerRotX = Math.PI / 2 - dir * slopeAngle;
-    const midY = (fromY + toY) / 2;
-    const midZ = (zStart + zEnd) / 2;
-    parts.steel.push(
-        new THREE.CylinderGeometry(0.022, 0.022, slopeLen + 0.12, 10).rotateX(centerRotX).translate(midX, midY + 0.88, midZ),
-        new THREE.CylinderGeometry(0.016, 0.016, slopeLen + 0.04, 8).rotateX(centerRotX).translate(midX, midY + 0.46, midZ),
-        new THREE.SphereGeometry(0.024, 8, 6).translate(midX, fromY + 0.88, zStart),
-        new THREE.SphereGeometry(0.024, 8, 6).translate(midX, toY + 0.88, zEnd),
-    );
-    for (let p = 0; p <= 4; p++) {
-        const t = p / 4;
-        const sy = fromY + t * rise;
-        const sz = zStart + dir * t * run;
-        parts.steel.push(
-            new THREE.CylinderGeometry(0.019, 0.019, 0.88, 8).translate(midX, sy + 0.44, sz),
-            new THREE.CylinderGeometry(0.042, 0.042, 0.014, 8).translate(midX, sy + 0.007, sz),
-        );
-    }
     addOpenStairSignsAndRailings(group, parts, resources, link, midX, dir);
     addContactShadow(parts, midX, zStart - dir * 0.4, width, 1, 0.24, fromY);
     addContactShadow(parts, midX, zEnd + dir * 0.4, width, 1, 0.24, toY);

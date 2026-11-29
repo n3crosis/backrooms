@@ -13,7 +13,6 @@ import {
     addEscalatorSilverLightbox,
     addFramedPanel,
     addGreyMosaicPierWithPlinth,
-    addHvacLouvreGrille,
     addPillarWithPlinth,
     addSolidParapetSegment,
     addTwoBarTubularGuardrail,
@@ -114,8 +113,8 @@ function addZone4StructuralPiers(parts, floorY, isUpperL2) {
             addGreyMosaicPierWithPlinth(parts, 2.48, sz, floorY, 1.15, 1.15);
             // Continuous 22 mm grey-mosaic overhead structural lintel tying both piers across BOTH escalator lanes (p_09)
             parts.greyMosaic.push(createMosaicBox(0, floorY + 2.83, sz, 3.84, 0.34, 0.96, MOSAIC_TILE));
-            // Tall white vertical TWL transfer route board (↙ ② 往中環 / ④ 往黃埔) mounted so ↙ ALWAYS points inward to central escalators (p_09)
-            addFramedPanel(parts, outSign * 2.48, floorY + 1.56, sz + outSign * 0.58, 0.56, 1.12, faceDir, [0.875, 0.75, 1, 1], 0.022, 0.02, 'platformHdSigns');
+            // Tall vertical Platform 2 Route Diagram (↙ ② 往中環 to Central) mounted on right grey mosaic pier (exact 1080p p_09!)
+            addFramedPanel(parts, outSign * 2.48, floorY + 1.56, sz + outSign * 0.58, 0.58, 1.32, faceDir, [0, 0, 0.25, 1], 0.022, 0.02, 'pillarPanels');
             addEscalatorSilverLightbox(parts, 1.9, floorY + 1.56, sz, 0.56, 0.82, '-x', ESCALATOR_POSTER_UVS[outSign > 0 ? 1 : 3]);
         }
         return;
@@ -289,15 +288,8 @@ export function addCentralExpressLandmarks(ctx, link, dir) {
         new THREE.BoxGeometry(0.24, 0.045, 0.05).translate(doorX + 0.2, Y_L3 + 2.06, utilFrontZ + 0.048),
         new THREE.BoxGeometry(0.88, 0.22, 0.014).translate(doorX, Y_L3 + 0.14, utilFrontZ + 0.04),
     );
-    parts.platformExtraSigns.push(
-        createVerticalQuad(doorX, Y_L3 + 1.48, utilFrontZ + 0.044, 0.34, 0.17, '+z', [0.75, 0.75, 1, 0.875]),
-    );
-    // Paired 請勿飲食 / 請勿吸煙 decals + overhead white aluminium HVAC grille + red fire call point (p_34b, hd_27)
-    parts.platformHdSigns.push(
-        createVerticalQuad(-1.82, Y_L3 + 1.56, utilFrontZ + 0.018, 0.36, 0.36, '+z', [0.625, 0.625, 0.75, 0.75]),
-    );
-    addHvacLouvreGrille(parts, doorX, Y_L3 + 2.58, utilFrontZ + 0.008, 0.56, 0.24, '+z');
-    parts.concourseEnamel.push(new THREE.BoxGeometry(0.1, 0.1, 0.036).translate(-2.82, Y_L3 + 1.38, utilFrontZ + 0.018));
+    // Clean plain brushed-stainless utility door & smooth painted light-grey concrete wall with subtle upper sensor box (exact 1080p hd_27!)
+    parts.whiteEnamel.push(new THREE.BoxGeometry(0.11, 0.09, 0.04).translate(doorX, Y_L3 + 2.86, utilFrontZ + 0.014));
     addClonedModel(group, resources.models.airCooler, -2.35, Y_L3, utilFrontZ + 0.34, 0);
     addContactShadow(parts, -2.35, utilFrontZ + 0.34, 0.82, 0.54, 0.26, Y_L3);
     addTwoBarTubularGuardrail(parts, 0.06, zStart - dir * 0.15, zStart - dir * 1.15, Y_L3);
