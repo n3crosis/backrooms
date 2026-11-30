@@ -298,19 +298,21 @@ export function addL2HalfWallBenchAlcove(parts, floorY, benchPlacements) {
 // Zone 1 Car 1 North (cz = -4): solid L3 East rear core & matte-dark steel under-belly seal (p_28/p_30) + solid L2 flush outer cheeks & piers (p_25/hd_12)
 function addZone1StructuralPiers(parts, floorY, isUpperL2) {
     if (isUpperL2) {
-        // Solid flush 1.10 m outer cheeks (X[±2.05, ±3.15], z ∈ [0.0, +6.40]) merging seamlessly into South mouth piers (zero thin 0.24 m walls!)
+        // Solid flush 1.08 m outer cheeks + South mouth piers (X[±2.07, ±3.15], z ∈ [0.0, +7.50]): flush with ±2.07 throat & plinth on outer/end faces ONLY!
         for (const side of [-1, 1]) {
-            const cx = side * 2.6;
+            const cx = side * 2.61;
             const faceX = side * 3.15;
             const facing = side > 0 ? '+x' : '-x';
-            parts.greyMosaic.push(createMosaicBox(cx, floorY + SOFFIT_BOTTOM / 2, 3.2, 1.1, SOFFIT_BOTTOM, 6.4, MOSAIC_TILE));
-            parts.plinth.push(new THREE.BoxGeometry(1.14, 0.14, 6.42).translate(cx, floorY + 0.07, 3.2));
-            addWallExpansionSeams(parts, faceX, floorY, [1.5, 4.5], facing);
+            parts.greyMosaic.push(createMosaicBox(cx, floorY + SOFFIT_BOTTOM / 2, 3.75, 1.08, SOFFIT_BOTTOM, 7.5, MOSAIC_TILE));
+            parts.plinth.push(
+                new THREE.BoxGeometry(0.026, 0.14, 7.54).translate(faceX + side * 0.013, floorY + 0.07, 3.75),
+                new THREE.BoxGeometry(1.08, 0.14, 0.026).translate(cx, floorY + 0.07, -0.013),
+                new THREE.BoxGeometry(1.08, 0.14, 0.026).translate(cx, floorY + 0.07, 7.513),
+            );
+            addWallExpansionSeams(parts, faceX, floorY, [1.5, 4.5, 6.4], facing);
             parts.signMongKok.push(createVerticalQuad(faceX + side * 0.015, floorY + 2.04, 3.2, 1.12, 0.56, facing));
-            addContactShadow(parts, cx, 3.2, 1.1, 6.4, 0.24, floorY);
+            addContactShadow(parts, cx + side * 0.12, 3.75, 0.84, 7.5, 0.24, floorY);
         }
-        addGreyMosaicPierWithPlinth(parts, -2.6, 6.95, floorY, 1.1, 1.1);
-        addGreyMosaicPierWithPlinth(parts, 2.6, 6.95, floorY, 1.1, 1.1);
         // 2 tiny flush switch cover plates on West pier South (+Z, z = +7.50) face (p_25)
         for (const sx of [-2.72, -2.48]) {
             parts.steel.push(new THREE.BoxGeometry(0.085, 0.085, 0.01).translate(sx, floorY + 1.38, 7.505));
@@ -404,7 +406,10 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
         const frontZ = 11.2; // world z = -60.8 (exact hd_11)
         const bx = 1.685; // X[+0.12, +3.25] directly East of West-lane Express #3 (X[-1.80, -0.10])!
         parts.greyMosaic.push(createMosaicBox(bx, Y_L2 + SOFFIT_BOTTOM / 2, 11.6, 3.13, SOFFIT_BOTTOM, 0.8, MOSAIC_TILE));
-        parts.plinth.push(new THREE.BoxGeometry(3.17, 0.14, 0.82).translate(bx, Y_L2 + 0.07, 11.6));
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.026, 0.14, 0.82).translate(3.263, Y_L2 + 0.07, 11.6),
+            new THREE.BoxGeometry(3.15, 0.14, 0.026).translate(bx, Y_L2 + 0.07, frontZ - 0.013),
+        );
         parts.steel.push(new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(3.25, Y_L2 + SOFFIT_BOTTOM / 2, frontZ));
         // Elevated recessed stainless double-panel B.C.F. access hatch directly left (+X) of Express #3 mouth (p_24b / hd_11)
         addBcfElevatedHatchZ(parts, 1.35, Y_L2, frontZ, '-z');
@@ -433,15 +438,16 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
             createMosaicBox(1.685, Y_L2 + SOFFIT_BOTTOM / 2, -9, 3.13, SOFFIT_BOTTOM, 6, MOSAIC_TILE),
             createMosaicBox(2.385, Y_L2 + SOFFIT_BOTTOM / 2, -2, 0.93, SOFFIT_BOTTOM, 8, MOSAIC_TILE),
             createMosaicBox(-2.385, Y_L2 + SOFFIT_BOTTOM / 2, -3.25, 0.93, SOFFIT_BOTTOM, 10.5, MOSAIC_TILE),
-            // Shared center divider wall (X[-0.12, +0.12], lz[-8.0, +2.0]) + flush solid West South core block (lz[-0.32, +2.0])
-            createMosaicBox(0, Y_L2 + SOFFIT_BOTTOM / 2, -3, 0.24, SOFFIT_BOTTOM, 10, MOSAIC_TILE),
+            // Shared center divider wall (X[-0.08, +0.12], lz[-8.0, +2.0] tucked 4 cm behind Express #3 -0.12 concrete liner) + flush solid West South core block (lz[-0.32, +2.0])
+            createMosaicBox(0.02, Y_L2 + SOFFIT_BOTTOM / 2, -3, 0.2, SOFFIT_BOTTOM, 10, MOSAIC_TILE),
             createMosaicBox(-1.02, Y_L2 + SOFFIT_BOTTOM / 2, 0.84, 1.8, SOFFIT_BOTTOM, 2.32, MOSAIC_TILE),
         );
         parts.plinth.push(
-            new THREE.BoxGeometry(3.17, 0.14, 6.02).translate(1.685, Y_L2 + 0.07, -9),
+            new THREE.BoxGeometry(0.026, 0.14, 6.02).translate(3.263, Y_L2 + 0.07, -9),
             new THREE.BoxGeometry(0.97, 0.14, 8.04).translate(2.385, Y_L2 + 0.07, -2),
-            new THREE.BoxGeometry(0.97, 0.14, 10.54).translate(-2.385, Y_L2 + 0.07, -3.25),
-            new THREE.BoxGeometry(0.26, 0.14, 10.02).translate(0, Y_L2 + 0.07, -3),
+            new THREE.BoxGeometry(0.026, 0.14, 10.54).translate(-2.863, Y_L2 + 0.07, -3.25),
+            new THREE.BoxGeometry(0.95, 0.14, 0.026).translate(-2.385, Y_L2 + 0.07, -8.513),
+            new THREE.BoxGeometry(0.026, 0.14, 10.02).translate(0.133, Y_L2 + 0.07, -3),
             new THREE.BoxGeometry(2.98, 0.14, 0.028).translate(-1.365, Y_L2 + 0.07, 2.012),
         );
         parts.steel.push(
@@ -467,7 +473,7 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
         addRecessedDoubleDoorZ(parts, -1.42, Y_L2, 2, '+z', { width: 1.24, height: 2.12 });
         addHvacLouvreGrille(parts, -1.42, Y_L2 + 2.52, 2.012, 0.58, 0.34, '+z');
         addContactShadow(parts, 2.385, -2, 0.93, 8, 0.24, Y_L2);
-        addContactShadow(parts, -2.385, -3.25, 0.93, 10.5, 0.24, Y_L2);
+        addContactShadow(parts, -2.505, -3.25, 0.69, 10.5, 0.24, Y_L2);
         addContactShadow(parts, -1.02, 0.84, 1.8, 2.32, 0.24, Y_L2);
 
         // West front pier continuation (lz[-12.0, -11.2]) with compact 旺角 framing the open l2_05 / hd_11 cross-view bay
@@ -505,7 +511,7 @@ function addCentralExpressL2Landmarks(parts, floorY) {
         new THREE.BoxGeometry(0.18, 0.14, 0.31).translate(-2.675, floorY + 0.07, -6.355),
         new THREE.BoxGeometry(0.18, 0.14, 1.3).translate(-2.675, floorY + 0.07, -4.45),
         new THREE.BoxGeometry(0.18, 0.14, 2.41).translate(-2.675, floorY + 0.07, -1.695),
-        new THREE.BoxGeometry(1.08, 0.14, 7.42).translate(2.49, floorY + 0.07, -2.8),
+        new THREE.BoxGeometry(0.026, 0.14, 7.42).translate(3.023, floorY + 0.07, -2.8),
     );
     parts.steel.push(
         new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.75, floorY + SOFFIT_BOTTOM / 2, -6.5),
@@ -516,7 +522,7 @@ function addCentralExpressL2Landmarks(parts, floorY) {
     addWallExpansionSeams(parts, 3.01, floorY, [-4.8, -2.2, 0.2], '+x');
     parts.signMongKok.push(createVerticalQuad(3.025, floorY + 2.04, -3.5, 1.12, 0.56, '+x'));
     addContactShadow(parts, -2.36, -3.5, 0.78, 6, 0.24, floorY);
-    addContactShadow(parts, 2.49, -2.8, 1.04, 7.4, 0.24, floorY);
+    addContactShadow(parts, 2.61, -2.8, 0.8, 7.4, 0.24, floorY);
 
     // Authentic p_17 West core wall hardware facing Platform 1 (-x, x = -2.75 / recessed doors at x = -2.60)
     addFlushFireCabinet(parts, -2.75, floorY, -1.45, '-x', { height: 1.1, signY: 2.26 });
@@ -528,7 +534,7 @@ function addCentralExpressL2Landmarks(parts, floorY) {
 
     // 2. Recessed West bench + green AED wall alcove (lz ∈ [-0.5, +1.05], p_16; bench placed by addCentralExpressLandmarks!)
     parts.greyMosaic.push(createMosaicBox(-2.215, floorY + SOFFIT_BOTTOM / 2, 0.275, 0.49, SOFFIT_BOTTOM, 1.55, MOSAIC_TILE));
-    parts.plinth.push(new THREE.BoxGeometry(0.51, 0.14, 1.56).translate(-2.215, floorY + 0.07, 0.275));
+    parts.plinth.push(new THREE.BoxGeometry(0.026, 0.14, 1.56).translate(-2.473, floorY + 0.07, 0.275));
     addWallAedCabinet(parts, -2.46, floorY + 1.56, 0.35, '-x');
     parts.steel.push(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 10).translate(-2.68, floorY + SOFFIT_BOTTOM - 0.004, 0.35));
     parts.lightPanel.push(new THREE.CircleGeometry(0.064, 10).rotateX(Math.PI / 2).translate(-2.68, floorY + SOFFIT_BOTTOM - 0.012, 0.35));
@@ -594,13 +600,17 @@ function addZone4L2StructuralPiers(parts, floorY) {
         createMosaicBox(0, floorY + 0.52, 7.75, 0.24, 1.04, 3.3, MOSAIC_TILE),
     );
     parts.plinth.push(
-        new THREE.BoxGeometry(1.35, 0.14, 11.54).translate(2.525, floorY + 0.07, 0.35),
-        new THREE.BoxGeometry(1.35, 0.14, 11.54).translate(-2.525, floorY + 0.07, -0.35),
-        new THREE.BoxGeometry(0.26, 0.14, 3.32).translate(0, floorY + 0.07, -7.75),
-        new THREE.BoxGeometry(0.26, 0.14, 3.32).translate(0, floorY + 0.07, 7.75),
+        new THREE.BoxGeometry(0.026, 0.14, 11.54).translate(3.193, floorY + 0.07, 0.35),
+        new THREE.BoxGeometry(1.31, 0.14, 0.026).translate(2.525, floorY + 0.07, -5.413),
+        new THREE.BoxGeometry(1.31, 0.14, 0.026).translate(2.525, floorY + 0.07, 6.113),
+        new THREE.BoxGeometry(0.026, 0.14, 11.54).translate(-3.193, floorY + 0.07, -0.35),
+        new THREE.BoxGeometry(1.31, 0.14, 0.026).translate(-2.525, floorY + 0.07, -6.113),
+        new THREE.BoxGeometry(1.31, 0.14, 0.026).translate(-2.525, floorY + 0.07, 5.413),
+        new THREE.BoxGeometry(0.26, 0.14, 3.3).translate(0, floorY + 0.07, -7.75),
+        new THREE.BoxGeometry(0.26, 0.14, 3.3).translate(0, floorY + 0.07, 7.75),
     );
-    addContactShadow(parts, 2.525, 0.35, 1.31, 11.5, 0.26, floorY);
-    addContactShadow(parts, -2.525, -0.35, 1.31, 11.5, 0.26, floorY);
+    addContactShadow(parts, 2.655, 0.35, 1.05, 11.5, 0.26, floorY);
+    addContactShadow(parts, -2.655, -0.35, 1.05, 11.5, 0.26, floorY);
 
     // Zone 4 North pier North (-z) faces: ↙ ②/④ on NE pier & ↘ ②/④ on NW pier (t_03)
     addFramedPanel(parts, 2.605, floorY + 1.56, -9.95, 0.48, 0.96, '-z', [0.875, 0.75, 1, 1], 0.022, 0.02, 'platformHdSigns');
@@ -745,11 +755,11 @@ export function addLikeWaterShaftLandmarks(ctx) {
     const upperShaftBotY = Y_L2 + SOFFIT_BOTTOM; // Start shaft side walls cleanly ABOVE L2 ceiling (zero Z-fighting with L2 escalator walls below!)
     const upperShaftH = fasciaTopY - upperShaftBotY;
 
-    // 1. Enclosed 22 mm grey-mosaic shaft back wall + upper flanking shaft side walls (inner face ±1.84, hd_01)
+    // 1. Enclosed 22 mm grey-mosaic shaft back wall + upper flanking shaft side walls (inner face ±1.89 flush with Express #5 / West twin chute, hd_01)
     parts.greyMosaic.push(
-        createMosaicBox(0, fasciaBottomY + fasciaH / 2, fasciaZ, 4.16, fasciaH, 0.24, MOSAIC_TILE),
-        createMosaicBox(-1.96, upperShaftBotY + upperShaftH / 2, -2.5, 0.24, upperShaftH, 8.2, MOSAIC_TILE),
-        createMosaicBox(1.96, upperShaftBotY + upperShaftH / 2, -2.5, 0.24, upperShaftH, 8.2, MOSAIC_TILE),
+        createMosaicBox(0, fasciaBottomY + fasciaH / 2, fasciaZ, 4.26, fasciaH, 0.24, MOSAIC_TILE),
+        createMosaicBox(-2.01, upperShaftBotY + upperShaftH / 2, -2.5, 0.24, upperShaftH, 8.2, MOSAIC_TILE),
+        createMosaicBox(2.01, upperShaftBotY + upperShaftH / 2, -2.5, 0.24, upperShaftH, 8.2, MOSAIC_TILE),
     );
     // Flanking crimson-mosaic L1 corner piers framing top-left & top-right of the enclosed Like Water shaft (clear of x = ±3.6 L1 paid spines!)
     for (const side of [-1, 1]) {
@@ -771,8 +781,8 @@ export function addLikeWaterShaftLandmarks(ctx) {
         new THREE.BoxGeometry(4.04, cheekH, 0.08).translate(0, cheekMidY, fasciaZ + 0.12 + soffitLen),
     );
     parts.greyMosaic.push(
-        createMosaicBox(-1.98, cheekMidY, soffitZ, 0.14, cheekH, soffitLen, MOSAIC_TILE),
-        createMosaicBox(1.98, cheekMidY, soffitZ, 0.14, cheekH, soffitLen, MOSAIC_TILE),
+        createMosaicBox(-1.96, cheekMidY, soffitZ, 0.14, cheekH, soffitLen, MOSAIC_TILE),
+        createMosaicBox(1.96, cheekMidY, soffitZ, 0.14, cheekH, soffitLen, MOSAIC_TILE),
     );
     parts.plinth.push(new THREE.BoxGeometry(0.032, 0.02, soffitLen).translate(0, fasciaBottomY - 0.002, soffitZ));
     for (let r = 0; r < 5; r++) {
@@ -785,25 +795,25 @@ export function addLikeWaterShaftLandmarks(ctx) {
         }
     }
 
-    // 3. Stepped eye-level silver-framed portrait lightboxes cleanly spaced down BOTH shaft walls + deep L2->L3 Express chute wall (hd_01 & hd_03!)
+    // 3. Stepped eye-level silver-framed portrait lightboxes cleanly spaced above handrails on BOTH shaft walls + deep L2->L3 Express chute wall (hd_01 & hd_03!)
     const upperWallStops = [
-        [-4.2, 8.45, 0],
-        [-2.7, 7.58, 1],
-        [-1.2, 6.72, 2],
-        [0.3, 5.95, 3],
+        [-4.2, 9.17, 0],
+        [-2.7, 8.3, 1],
+        [-1.2, 7.44, 2],
+        [0.3, 6.67, 3],
     ];
     for (const [pz, py, idx] of upperWallStops) {
-        addEscalatorSilverLightbox(parts, -1.835, py, pz, 0.64, 0.64, '+x', ESCALATOR_POSTER_UVS[idx]);
-        addEscalatorSilverLightbox(parts, 1.835, py, pz, 0.64, 0.64, '-x', ESCALATOR_POSTER_UVS[(idx + 2) % 4]);
+        addEscalatorSilverLightbox(parts, -1.885, py, pz, 0.64, 0.64, '+x', ESCALATOR_POSTER_UVS[idx]);
+        addEscalatorSilverLightbox(parts, 1.885, py, pz, 0.64, 0.64, '-x', ESCALATOR_POSTER_UVS[(idx + 2) % 4]);
     }
     const deepExpressStops = [
-        [3.2, 4.65, 2],
-        [4.7, 3.78, 0],
-        [6.2, 2.92, 1],
-        [7.7, 2.08, 3],
+        [3.2, 5.15, 2],
+        [4.7, 4.28, 0],
+        [6.2, 3.42, 1],
+        [7.7, 2.58, 3],
     ];
     for (const [pz, py, idx] of deepExpressStops) {
-        addEscalatorSilverLightbox(parts, 1.89, py, pz, 0.82, 0.82, '-x', ESCALATOR_POSTER_UVS[idx]);
+        addEscalatorSilverLightbox(parts, 1.885, py, pz, 0.82, 0.82, '-x', ESCALATOR_POSTER_UVS[idx]);
     }
 
     // 4. Swept brushed-stainless outer deck fairing bridging esc_central_west_l2_l1 left balustrade flush into Express parapet (hd_03!)

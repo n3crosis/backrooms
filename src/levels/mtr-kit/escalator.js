@@ -20,6 +20,7 @@ import {
     createFloorDecalQuad,
     createMosaicBox,
     createVerticalQuad,
+    stripBoxBottomFace,
 } from './geometry.js';
 
 /**
@@ -364,6 +365,7 @@ export function addEscalatorBalustradeLine(
     arrivesL1 = false,
     lowerIsAllow = true,
     withEmergencyStop = true,
+    innerSign = 0,
 ) {
     const run = Math.abs(zEnd - zStart);
     const rise = toY - fromY;
@@ -389,7 +391,7 @@ export function addEscalatorBalustradeLine(
         new THREE.BoxGeometry(0.194, 0.44, 0.56).translate(bx, toY + 0.3, zEnd + dir * 0.52),
     );
     parts.plinth.push(
-        new THREE.BoxGeometry(0.204, 0.18, slopeLen + 0.16).rotateX(rotX).translate(bx, midY + 0.08, midZ),
+        new THREE.BoxGeometry(0.204, 0.18, slopeLen + 0.16, 1, 1, 8).rotateX(rotX).translate(bx, midY + 0.08, midZ),
         new THREE.BoxGeometry(0.202, 0.08, 0.62).translate(bx, fromY + 0.04, zStart - dir * 0.5),
         new THREE.BoxGeometry(0.202, 0.08, 0.62).translate(bx, toY + 0.04, zEnd + dir * 0.5),
         // Black rubber handrail entry-guard collars where the curved loop tucks cleanly back inside the newel
@@ -397,7 +399,7 @@ export function addEscalatorBalustradeLine(
         new THREE.BoxGeometry(0.11, 0.09, 0.06).translate(bx, toY + 0.42, zEnd + dir * 0.68),
     );
 
-    // 3. Compact flush 0.064 m boarding LED indicators synced with overhead ↑/✕ status boxes + amber skirt strip
+    // 3. Compact flush 0.064 m boarding LED indicators synced with overhead ↑/✕ status boxes + recessed inner skirt amber strip
     parts[lowerIsAllow ? 'escalatorGreenLed' : 'escalatorRedLed'].push(
         new THREE.BoxGeometry(0.064, 0.064, 0.02).translate(bx, fromY + 0.34, zStart - dir * 0.805),
     );
@@ -408,8 +410,10 @@ export function addEscalatorBalustradeLine(
     parts[upperLedPart].push(
         new THREE.BoxGeometry(0.064, 0.064, 0.02).translate(bx, toY + 0.34, zEnd + dir * 0.805),
     );
+    const amberX = innerSign === 0 ? bx : bx + innerSign * 0.098;
+    const amberW = innerSign === 0 ? 0.196 : 0.014;
     parts.escalatorAmberLed.push(
-        new THREE.BoxGeometry(0.204, 0.016, slopeLen).rotateX(rotX).translate(bx, midY + 0.06, midZ),
+        new THREE.BoxGeometry(amberW, 0.014, slopeLen, 1, 1, 8).rotateX(rotX).translate(amberX, midY + 0.06, midZ),
     );
     // Authentic yellow top-deck caution stickers & compact red emergency stop housings on horizontal stainless deck (hd_03!)
     parts.stairYellow.push(
@@ -587,20 +591,20 @@ function addBrushedAluminumPitCover(parts, midX, floorY, centerZ, coverW = 1.45,
     }
 }
 
-// Sloped white/light-grey segmented belly soffit + 2 bright transverse fluorescent strips on underside of esc_north_2016_l2_l1 (p_25, hd_12)
-function addNorthUpperEscalatorBellyLights(parts, midX, midY, midZ, width, dir, slopeAngle, slopeLen) {
+// Sloped white/light-grey segmented belly soffit + bright transverse fluorescent strips on undersides of stacked upper L2->L1 escalators (p_25, hd_12, p_09)
+function addStackedUpperEscalatorBellyLights(parts, midX, midY, midZ, width, dir, slopeAngle, slopeLen) {
     const rotX = -dir * slopeAngle;
     const placeBelly = (geom) => geom.rotateX(rotX).translate(midX, midY - 0.36, midZ);
-    const bellyW = width - 0.04;
+    const bellyW = width + 0.16;
     const bellyLen = slopeLen + 0.32;
 
-    parts.soffitPlain.push(placeBelly(new THREE.BoxGeometry(bellyW, 0.032, bellyLen).translate(0, -0.256, 0)));
+    parts.soffitPlain.push(placeBelly(new THREE.BoxGeometry(bellyW, 0.032, bellyLen, 1, 1, 8).translate(0, -0.256, 0)));
     for (let i = -3; i <= 3; i++) {
         parts.plinth.push(placeBelly(new THREE.BoxGeometry(bellyW, 0.012, 0.024).translate(0, -0.274, i * 1.25)));
     }
     for (const lightS of [-0.2, 2]) {
-        parts.ceilingGroove.push(placeBelly(new THREE.BoxGeometry(bellyW - 0.3, 0.022, 0.14).translate(0, -0.278, lightS)));
-        parts.lightPanel.push(placeBelly(new THREE.BoxGeometry(bellyW - 0.38, 0.018, 0.09).translate(0, -0.288, lightS)));
+        parts.ceilingGroove.push(placeBelly(new THREE.BoxGeometry(width - 0.34, 0.022, 0.14).translate(0, -0.278, lightS)));
+        parts.lightPanel.push(placeBelly(new THREE.BoxGeometry(width - 0.42, 0.018, 0.09).translate(0, -0.288, lightS)));
     }
 }
 
@@ -619,7 +623,7 @@ function addC2EscalatorConcreteUnderside(parts, link, dir, slopeAngle, slopeLen)
 
     // Smooth-concrete underside cladding along the rising truss belly
     parts.smoothConcreteGrey.push(
-        new THREE.BoxGeometry(width - 0.04, 0.04, slopeLen + 0.32)
+        new THREE.BoxGeometry(width - 0.04, 0.04, slopeLen + 0.32, 1, 1, 8)
             .translate(0, -0.26, 0)
             .rotateX(-dir * slopeAngle)
             .translate(midX, midY - 0.36, midZ),
@@ -725,7 +729,7 @@ export function addEscalatorStepsAndDecks(parts, link, dir, run, rise, slopeAngl
     }
 
     parts.steel.push(
-        new THREE.BoxGeometry(width - 0.06, 0.48, slopeLen + 0.4).rotateX(-dir * slopeAngle).translate(midX, midY - 0.36, midZ),
+        new THREE.BoxGeometry(width - 0.06, 0.48, slopeLen + 0.4, 1, 1, 8).rotateX(-dir * slopeAngle).translate(midX, midY - 0.36, midZ),
         new THREE.BoxGeometry(width - 0.08, 0.018, 0.84).translate(midX, fromY + 0.009, zStart - dir * 0.42),
         new THREE.BoxGeometry(width - 0.08, 0.018, 0.84).translate(midX, toY + 0.009, zEnd + dir * 0.42),
     );
@@ -734,8 +738,8 @@ export function addEscalatorStepsAndDecks(parts, link, dir, run, rise, slopeAngl
         new THREE.BoxGeometry(width - 0.36, 0.02, 0.11).translate(midX, toY + 0.012, zEnd + dir * 0.05),
     );
 
-    if (link.id === 'esc_north_2016_l2_l1') {
-        addNorthUpperEscalatorBellyLights(parts, midX, midY, midZ, width, dir, slopeAngle, slopeLen);
+    if (link.id === 'esc_north_2016_l2_l1' || link.id === 'esc_south_s_l2_l1' || link.id === 'esc_south_n_l2_l1') {
+        addStackedUpperEscalatorBellyLights(parts, midX, midY, midZ, width, dir, slopeAngle, slopeLen);
     } else if (link.id === 'esc_c2_2017_l2_l1') {
         addC2EscalatorConcreteUnderside(parts, link, dir, slopeAngle, slopeLen);
     }
@@ -798,10 +802,9 @@ export function addEscalatorWallSegmentWithPosters(
     withAed = false,
     withLowerTransferBoard = false,
     innerConcrete = false,
-    { omitPosters = false, omitCalligraphy = false, withLayoutMap = false, backedByCore = false } = {},
+    { omitPosters = false, omitCalligraphy = false, withLayoutMap = false, backedByCore = false, wallInset = 0.55 } = {},
 ) {
-    const wallH = FLOOR_PITCH - 0.015;
-    const wallInset = 0.55;
+    const wallH = innerConcrete ? FLOOR_PITCH : FLOOR_PITCH - 0.015;
     const wallLen = Math.max(1, segRun - wallInset);
     const wallMidZ = zA + dir * (wallInset + (segRun - wallInset) / 2);
     const innerSign = facing === '+x' ? 1 : -1;
@@ -811,7 +814,7 @@ export function addEscalatorWallSegmentWithPosters(
             parts.greyMosaic.push(createMosaicBox(wx - innerSign * 0.06, baseY + wallH / 2, wallMidZ, 0.12, wallH, wallLen, MOSAIC_TILE));
         }
         parts.smoothConcreteGrey.push(
-            new THREE.BoxGeometry(0.12, wallH, wallLen).translate(wx + innerSign * 0.06, baseY + wallH / 2, wallMidZ),
+            stripBoxBottomFace(new THREE.BoxGeometry(0.12, wallH, wallLen, 1, 2, 8)).translate(wx + innerSign * 0.06, baseY + wallH / 2, wallMidZ),
         );
     } else if (backedByCore) {
         // Solid core already forms outer wall: emit flush 0.12 m inner chute liner tucked inside core (zero outer wafer protrusion!)
@@ -824,7 +827,7 @@ export function addEscalatorWallSegmentWithPosters(
             const dist = 1.25 + i * 1.5;
             if (dist > segRun - 0.85) break;
             const pz = zA + dir * dist;
-            const py = baseY + 1.48 + (dist / segRun) * segRise * 0.72;
+            const py = baseY + 1.54 + (dist / segRun) * segRise;
             if (py < baseY + wallH - 0.55) {
                 addEscalatorSilverLightbox(parts, innerX, py, pz, 0.78, 0.78, facing, ESCALATOR_POSTER_UVS[i]);
             }
@@ -861,16 +864,19 @@ export function addExpressPassThroughParapet(parts, link, dir, halfRun) {
         new THREE.SphereGeometry(0.09, 10, 8).translate(rightX, Y_L2 + 1.04, zNose),
     );
 
-    // Smooth painted architectural grey concrete lining the interior vertical drop walls of BOTH Express pass-through parapets & chutes (hd_03, hd_10, hd_11)
-    const dropBotY = Y_L3 + SOFFIT_BOTTOM + 0.03;
-    const dropTopY = Y_L2 + 1;
+    // Smooth painted architectural grey concrete lining the interior vertical drop walls FLUSH with the L3/L2 Express concrete chute faces (leftX+0.12 & rightX-0.12)
+    const dropBotY = Y_L3 + SOFFIT_BOTTOM + 0.02;
+    const dropTopY = Y_L2 + 1.02;
     const dropH = dropTopY - dropBotY;
     const dropMidY = (dropBotY + dropTopY) / 2;
-    const innerSpanX = rightX - leftX - 0.18;
+    const linerEndZ = zStart + dir * (halfRun + 1.15);
+    const linerLen = Math.abs(linerEndZ - zNose);
+    const linerMidZ = (zNose + linerEndZ) / 2;
+    const innerSpanX = rightX - leftX - 0.24;
     parts.smoothConcreteGrey.push(
-        new THREE.BoxGeometry(0.016, dropH, passLen - 0.08).translate(leftX + 0.096, dropMidY, passMidZ),
-        new THREE.BoxGeometry(0.016, dropH, passLen - 0.08).translate(rightX - 0.096, dropMidY, passMidZ),
-        new THREE.BoxGeometry(innerSpanX, dropH, 0.016).translate(capX, dropMidY, zNose + dir * 0.096),
+        new THREE.BoxGeometry(0.024, dropH, linerLen, 1, 2, 8).translate(leftX + 0.108, dropMidY, linerMidZ),
+        new THREE.BoxGeometry(0.024, dropH, linerLen, 1, 2, 8).translate(rightX - 0.108, dropMidY, linerMidZ),
+        new THREE.BoxGeometry(innerSpanX + 0.04, dropH, 0.024).translate(capX, dropMidY, zNose + dir * 0.1),
     );
 
     // Offset tan/bronze parapet access hatch on esc_nmid_express_l3_l1 (cz = -3) ONLY, w/ silver top edge trim & staggered 8-hole pattern (p_24b)
@@ -946,25 +952,29 @@ function addExpressEscalatorEnclosure(ctx, link, dir, run) {
     // 2. L2 pass-through bullnose U-shaped parapet wrapping the floor cutout (s ∈ [1.4 .. 8.8 m])
     addExpressPassThroughParapet(parts, link, dir, halfRun);
 
-    // 3. L2 upper rising half: smooth grey concrete interior chute (all outer flanks backed by solid monolithic L2 cores!)
+    // 3. L2 upper rising half: smooth grey concrete interior chute with wallInset = 0 so it meets L3 chute flush at zMid (ZERO vertical notch at L2 crossing!)
     if (pairedSide !== 'east') {
-        addEscalatorWallSegmentWithPosters(parts, leftX, leftX + 0.12, '+x', Y_L2, zMid, dir, halfRun, FLOOR_PITCH, false, false, true, {
+        const westStart = isNmidExpress ? zMid - dir * 0.5 : zMid;
+        const westRun = isNmidExpress ? halfRun + 0.5 : halfRun;
+        addEscalatorWallSegmentWithPosters(parts, leftX, leftX + 0.12, '+x', Y_L2, westStart, dir, westRun, FLOOR_PITCH, false, false, true, {
             backedByCore: isNmidExpress,
             omitCalligraphy: isNmidExpress,
+            wallInset: 0,
         });
     }
-    if (pairedSide !== 'west') {
+    if (pairedSide !== 'west' || isNmidExpress) {
         addEscalatorWallSegmentWithPosters(parts, rightX, rightX - 0.12, '-x', Y_L2, zMid, dir, halfRun, FLOOR_PITCH, false, false, true, {
             backedByCore: isNmidExpress || isCentralHero,
-            omitPosters: isCentralHero,
+            omitPosters: isCentralHero || isNmidExpress,
+            wallInset: 0,
         });
     }
     if (isNmidExpress) {
-        // 3 foreground stepped portrait backlit posters on East concrete chute wall (X = +0.115 facing -x, hd_10/hd_11)
+        // 3 foreground stepped portrait backlit posters on East concrete chute wall (X = +0.105 facing -x, lz ∈ [-12, -8], hd_10/hd_11)
         const foregroundStops = [
-            [-11.3, Y_L2 + 1.56, 0],
-            [-9.6, Y_L2 + 1.98, 1],
-            [-7.9, Y_L2 + 2.4, 2],
+            [-11.6, Y_L2 + 1.56, 0],
+            [-10.2, Y_L2 + 1.98, 1],
+            [-8.8, Y_L2 + 2.4, 2],
         ];
         for (const [pz, py, idx] of foregroundStops) {
             addEscalatorSilverLightbox(parts, 0.105, py, pz, 0.66, 0.92, '-x', ESCALATOR_POSTER_UVS[idx]);
@@ -1019,27 +1029,32 @@ function addZone4L2EscalatorWalls(parts, id, plenumMidY, plenumH) {
     }
 }
 
-function addZone4L3EscalatorWalls(ctx, link, dir, plenumMidY, plenumH) {
+function addZone4L3EscalatorWalls(ctx, link, dir) {
     const { group, parts, resources } = ctx;
     const isWest = link.id === 'esc_south_n_l3_l2';
-    const outerX = isWest ? -2.14 : 2.14; // Tucked cleanly behind addOpeningWellThroat (±1.87) to prevent coplanar chute wall Z-fighting!
     const innerX = isWest ? -1.855 : 1.855;
     const facing = isWest ? '+x' : '-x';
-    const plenumMidZ = isWest ? -0.5 : 0.5;
-    parts.greyMosaic.push(createMosaicBox(outerX, plenumMidY, plenumMidZ, 0.24, plenumH, 11, MOSAIC_TILE));
+    // Monolithic full-height 22 mm grey-mosaic shaft-end bulkhead sealing y ∈ [3.02..7.38] seamlessly from L3 ceiling lip up into stacked upper escalator belly soffit
+    const bulkX = isWest ? -0.935 : 0.935;
+    const bulkZ = isWest ? 3.82 : -3.82;
+    const bulkBotY = Y_L3 + SOFFIT_BOTTOM + 0.02;
+    const bulkTopY = Y_L2 + 2.78;
+    const bulkH = bulkTopY - bulkBotY;
+    parts.greyMosaic.push(createMosaicBox(bulkX, bulkBotY + bulkH / 2, bulkZ, 1.88, bulkH, 0.24, MOSAIC_TILE));
+
     for (let i = 0; i < 3; i++) {
         const dist = 2 + i * 1.8;
         const pz = link.zStart + dir * dist;
-        const py = Y_L3 + 1.55 + (dist / 11) * FLOOR_PITCH * 0.72;
+        const py = Y_L3 + 1.56 + (dist / 11) * FLOOR_PITCH;
         addEscalatorSilverLightbox(parts, innerX, py, pz, 0.74, 0.74, facing, ESCALATOR_POSTER_UVS[i]);
     }
-    // Emit ONE shared L3 center divider wall (X[-0.12, +0.12], z ∈ [-5.0, +5.0]) with stepped posters on BOTH scissor lanes
+    // Emit ONE shared L3 center divider wall (X[-0.12, +0.12], z ∈ [-6.1, +6.1], flush with L2 divider above!) with stepped posters on BOTH scissor lanes
     if (isWest) {
-        const wallH = FLOOR_PITCH - 0.015;
-        parts.greyMosaic.push(createMosaicBox(0, Y_L3 + wallH / 2, 0, 0.24, wallH, 10, MOSAIC_TILE));
+        const wallH = FLOOR_PITCH;
+        parts.greyMosaic.push(createMosaicBox(0, Y_L3 + wallH / 2, 0, 0.24, wallH, 12.2, MOSAIC_TILE));
         for (let i = 0; i < 3; i++) {
             const dist = 2 + i * 1.8;
-            const py = Y_L3 + 1.55 + (dist / 11) * FLOOR_PITCH * 0.72;
+            const py = Y_L3 + 1.56 + (dist / 11) * FLOOR_PITCH;
             addEscalatorSilverLightbox(parts, -0.12, py, 5 - dist, 0.74, 0.74, '-x', ESCALATOR_POSTER_UVS[(i + 1) % 4]);
             addEscalatorSilverLightbox(parts, 0.12, py, -5 + dist, 0.74, 0.74, '+x', ESCALATOR_POSTER_UVS[(i + 2) % 4]);
         }
@@ -1068,7 +1083,7 @@ function addZone4EscalatorWallsAndSoffits(ctx, link, dir) {
         addZone4L2EscalatorWalls(ctx.parts, link.id, plenumMidY, plenumH);
         return;
     }
-    addZone4L3EscalatorWalls(ctx, link, dir, plenumMidY, plenumH);
+    addZone4L3EscalatorWalls(ctx, link, dir);
 }
 
 const CORE_BACKED_SINGLE_WALL_IDS = new Set([
@@ -1080,6 +1095,13 @@ const CORE_BACKED_SINGLE_WALL_IDS = new Set([
 
 function addEscalatorSingleSideWall(parts, link, side, dir, effectiveRun, rise) {
     const { fromY, xMin, xMax, zStart, id } = link;
+    // Zone 1 L2 solid West cheek already spans X[-3.15, -2.07], y ∈ [4.6..7.6]: seal only upper plenum flush at x = -2.07 (ZERO vertical step!)
+    if (id === 'esc_north_2016_l2_l1' && side < 0) {
+        const plenumBot = fromY + SOFFIT_BOTTOM + 0.02;
+        const plenumH = FLOOR_PITCH - SOFFIT_BOTTOM - 0.035;
+        parts.greyMosaic.push(createMosaicBox(-2.13, plenumBot + plenumH / 2, 3.75, 0.12, plenumH, 7.5, MOSAIC_TILE));
+        return;
+    }
     const isC2East = id === 'esc_c2_2017_l2_l1' && side > 0;
     let wx = side < 0 ? xMin - 0.16 : xMax + 0.16;
     let innerX = side < 0 ? xMin - 0.04 : xMax + 0.04;
@@ -1202,22 +1224,22 @@ export function buildEscalatorLink(ctx, link) {
         const laneAllow = width < 2.2 ? lowerIsAllow : i !== balustradeXs.length - 1;
         // Central West L2 escalator (hd_03): emergency stop button on right (-X) balustrade ONLY
         const withEmergencyStop = !isCentralWest || i === 0;
-        addEscalatorBalustradeLine(parts, bx, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, arrivesL1, laneAllow, withEmergencyStop);
+        let innerSign = 0;
+        if (i === 0) innerSign = 1;
+        else if (i === balustradeXs.length - 1) innerSign = -1;
+        addEscalatorBalustradeLine(parts, bx, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, arrivesL1, laneAllow, withEmergencyStop, innerSign);
     }
 
     if (isExpressLink(link)) {
         addExpressEscalatorEnclosure(ctx, link, dir, run);
     } else {
         addEscalatorSideWallsAndPosters(ctx, link, dir, run, rise);
-        if (!stackedBelow) {
+        const isZone4L2Arrival = link.cz === 2 && Math.abs(toY - Y_L2) < 0.1;
+        if (!stackedBelow && !isZone4L2Arrival) {
             const upperPairedSide = link.cz === 2 && arrivesL1 ? null : pairedSide;
-            const isZone4L2Arrival = link.cz === 2 && Math.abs(toY - Y_L2) < 0.1;
-            const upperZStart = isZone4L2Arrival ? zStart + dir * 1.35 : zStart;
-            addUpperOpeningBalustrade(parts, xMin, xMax, upperZStart, zEnd, toY, upperPairedSide, {
+            addUpperOpeningBalustrade(parts, xMin, xMax, zStart, zEnd, toY, upperPairedSide, {
                 keepAllRails: isCentralWest,
                 withBlackPrivacyGlass: false,
-                skipEastSide: isZone4L2Arrival && pairedSide === 'east',
-                skipWestSide: isZone4L2Arrival && pairedSide === 'west',
             });
         }
     }

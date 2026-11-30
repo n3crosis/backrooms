@@ -409,57 +409,48 @@ function addTransverseLightCoffer(parts, barX, barW, barZ, yFace, barD = 0.24) {
     parts.plenum.push(createSubdividedPlane(barX, yFace + depth, barZ, barW, barD, false, 1));
 }
 
-// 1.57 m vertical 22 mm grey-mosaic throat lining sealing the structural slab cleanly ABOVE ceiling slats (zero chunk-border plugs & zero slat Z-fighting!)
-function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = {}) {
-    const lipBotY = lowerCeilY + 0.02;
-    const upperBotY = lowerCeilY + 0.14; // Cleanly above baffleLit slats (lowerCeilY + 0.088) and plenum (lowerCeilY + 0.106)
-    const topY = upperFloorY - 0.014;
-    const upperH = topY - upperBotY;
-    const lipH = upperBotY - lipBotY + 0.004;
-    if (upperH < 0.1 || !openings || openings.length === 0) return;
-    const upperMidY = upperBotY + upperH / 2;
-    const lipMidY = lipBotY + lipH / 2;
+function addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks) {
     const thick = 0.14;
-    const lipThick = 0.02;
     const halfChunk = CHUNK_SIZE / 2;
-    for (const o of openings) {
-        const w = o.xMax - o.xMin;
-        const l = o.zMax - o.zMin;
-        const mx = (o.xMin + o.xMax) / 2;
-        const mz = (o.zMin + o.zMax) / 2;
-        const hasWestMate = openings.some((other) => other !== o && Math.abs(other.xMax - o.xMin) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
-        const hasEastMate = openings.some((other) => other !== o && Math.abs(other.xMin - o.xMax) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
-        const atNorthChunkEdge = o.zMin <= -halfChunk + 0.02;
-        const atSouthChunkEdge = o.zMax >= halfChunk - 0.02;
+    const l = o.zMax - o.zMin;
+    const mz = (o.zMin + o.zMax) / 2;
+    const hasWestMate = openings.some((other) => other !== o && Math.abs(other.xMax - o.xMin) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
+    const hasEastMate = openings.some((other) => other !== o && Math.abs(other.xMin - o.xMax) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
+    // Express chutes supply their own continuous full-height smooth-concrete side walls across L3 -> L2 -> L1 (zero protruding mosaic/baffle rims!)
+    if (!o.express) {
         if (!hasWestMate) {
-            parts.greyMosaic.push(
-                createMosaicBox(o.xMin - thick / 2, upperMidY, mz, thick, upperH, l, MOSAIC_TILE),
-                createMosaicBox(o.xMin + lipThick / 2, lipMidY, mz, lipThick, lipH, l, MOSAIC_TILE),
-            );
-            parts.baffleDark.push(new THREE.BoxGeometry(0.024, 0.024, l + 0.02).translate(o.xMin + 0.012, lowerCeilY + 0.012, mz));
+            parts.greyMosaic.push(createMosaicBox(o.xMin - thick / 2, midY, mz, thick, throatH, l, MOSAIC_TILE));
         }
         if (!hasEastMate) {
-            parts.greyMosaic.push(
-                createMosaicBox(o.xMax + thick / 2, upperMidY, mz, thick, upperH, l, MOSAIC_TILE),
-                createMosaicBox(o.xMax - lipThick / 2, lipMidY, mz, lipThick, lipH, l, MOSAIC_TILE),
-            );
-            parts.baffleDark.push(new THREE.BoxGeometry(0.024, 0.024, l + 0.02).translate(o.xMax - 0.012, lowerCeilY + 0.012, mz));
+            parts.greyMosaic.push(createMosaicBox(o.xMax + thick / 2, midY, mz, thick, throatH, l, MOSAIC_TILE));
         }
-        const isLikeWaterWell = hooks.omitSouthWellThroat ? hooks.omitSouthWellThroat(o) : false;
-        if (!atNorthChunkEdge) {
-            parts.greyMosaic.push(
-                createMosaicBox(mx, upperMidY, o.zMin - thick / 2, w + thick * 2, upperH, thick, MOSAIC_TILE),
-                createMosaicBox(mx, lipMidY, o.zMin + lipThick / 2, w, lipH, lipThick, MOSAIC_TILE),
-            );
-            parts.baffleDark.push(new THREE.BoxGeometry(w, 0.024, 0.024).translate(mx, lowerCeilY + 0.012, o.zMin + 0.012));
-        }
-        if (!isLikeWaterWell && !atSouthChunkEdge) {
-            parts.greyMosaic.push(
-                createMosaicBox(mx, upperMidY, o.zMax + thick / 2, w + thick * 2, upperH, thick, MOSAIC_TILE),
-                createMosaicBox(mx, lipMidY, o.zMax - lipThick / 2, w, lipH, lipThick, MOSAIC_TILE),
-            );
-            parts.baffleDark.push(new THREE.BoxGeometry(w, 0.024, 0.024).translate(mx, lowerCeilY + 0.012, o.zMax - 0.012));
-        }
+    }
+    const isLikeWaterWell = hooks.omitSouthWellThroat ? hooks.omitSouthWellThroat(o) : false;
+    // Zone 1 descending stair tunnel & Zone 4 upper-escalator sealed bulkheads provide continuous monolithic end walls across the slab
+    const omitNorthEnd = o.zMin <= -halfChunk + 0.02 || o.id === 'stair_north_l3_l2' || o.id === 'esc_south_s_l3_l2';
+    const omitSouthEnd = isLikeWaterWell || o.zMax >= halfChunk - 0.02 || o.id === 'esc_south_n_l3_l2';
+    const endXMin = hasWestMate ? o.xMin : o.xMin - thick;
+    const endXMax = hasEastMate ? o.xMax : o.xMax + thick;
+    const endW = endXMax - endXMin;
+    const endMx = (endXMin + endXMax) / 2;
+    const endBucket = o.express ? parts.smoothConcreteGrey : parts.greyMosaic;
+    const makeEndBox = (ez) =>
+        o.express
+            ? new THREE.BoxGeometry(endW, throatH, thick).translate(endMx, midY, ez)
+            : createMosaicBox(endMx, midY, ez, endW, throatH, thick, MOSAIC_TILE);
+    if (!omitNorthEnd) endBucket.push(makeEndBox(o.zMin - thick / 2));
+    if (!omitSouthEnd) endBucket.push(makeEndBox(o.zMax + thick / 2));
+}
+
+// Flush vertical 22 mm grey-mosaic throat lining sealing the structural floor-to-ceiling slab cleanly without protruding inward lips
+function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = {}) {
+    const botY = lowerCeilY + 0.02;
+    const topY = upperFloorY + 0.002;
+    const throatH = topY - botY;
+    if (throatH < 0.1 || !openings || openings.length === 0) return;
+    const midY = botY + throatH / 2;
+    for (const o of openings) {
+        addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks);
     }
 }
 

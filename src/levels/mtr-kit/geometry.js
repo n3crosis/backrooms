@@ -201,6 +201,20 @@ export function createSubdividedPlane(x, y, z, sx, sz, facingUp, tileScale = TER
     return geom;
 }
 
+export function stripBoxBottomFace(geom) {
+    const idx = geom.getIndex();
+    if (!idx || !geom.groups || geom.groups.length < 6) return geom;
+    const kept = [];
+    for (const grp of geom.groups) {
+        if (grp.materialIndex === 3) continue; // omit occluded downward -Y face
+        const end = grp.start + grp.count;
+        for (let i = grp.start; i < end; i++) kept.push(idx.getX(i));
+    }
+    geom.setIndex(kept);
+    geom.clearGroups();
+    return geom;
+}
+
 export function createMosaicBox(x, y, z, sx, sy, sz, tileScale = MOSAIC_TILE) {
     const segX = Math.max(1, Math.ceil(sx / 2.6));
     const segY = 2;
@@ -216,6 +230,9 @@ export function createMosaicBox(x, y, z, sx, sy, sz, tileScale = MOSAIC_TILE) {
         const horizontal = Math.abs(norm.getX(i)) > 0.5 ? pz : px;
         uv.setXY(i, horizontal / tileScale, py / tileScale);
     }
+    const yBottom = y - sy / 2;
+    const restsOnFloor = Math.abs(yBottom) < 0.02 || Math.abs(yBottom - Y_L2) < 0.02 || Math.abs(yBottom - Y_L1) < 0.02;
+    if (restsOnFloor) stripBoxBottomFace(geom);
     return geom.translate(x, y, z);
 }
 

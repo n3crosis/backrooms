@@ -29,7 +29,7 @@ function updateFloorPropVisibility(scene, camera) {
     const visibility = {
         L1: camY >= Y_L2 + 1,
         L3: camY <= Y_L2 + 2.8,
-        L2_OUTER: camY >= 3 && camY <= 10,
+        L2_OUTER: camY >= 1 && camY <= 10.2,
     };
     for (const rootChild of scene.children) {
         if (!rootChild.isGroup || rootChild.children.length === 0) continue;
