@@ -809,32 +809,57 @@ const CAR_DOOR_DECAL_UVS = [
 const GLOBAL_PSD_MIN_K = -22; // wz = -99.0 (bay covers [-101.25, -96.75])
 const GLOBAL_PSD_MAX_K = 22; // wz = +99.0 (bay covers [+96.75, +101.25])
 
+function resolvePsdModels(models, isUpperL2) {
+    const westDoorA = isUpperL2 ? (models.psdP1 || models.psdRed) : models.psdRed;
+    const eastDoorA = isUpperL2 ? (models.psdP3 || models.psdGreen) : models.psdGreen;
+    return {
+        westDoorA,
+        westDoorB: (isUpperL2 ? models.psdP1Warn : models.psdRedWarn) || westDoorA,
+        westRoute: isUpperL2 ? models.psdP1Route : models.psdRedRoute,
+        eastDoorA,
+        eastDoorB: (isUpperL2 ? models.psdP3Warn : models.psdGreenWarn) || eastDoorA,
+        eastRoute: isUpperL2 ? models.psdP3Route : models.psdGreenRoute,
+    };
+}
+
 function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2) {
-    const westPsdModel = isUpperL2 ? (models.psdP1 || models.psdRed) : models.psdRed;
-    const eastPsdModel = isUpperL2 ? (models.psdP3 || models.psdGreen) : models.psdGreen;
+    const psd = resolvePsdModels(models, isUpperL2);
     const baseZ = cz * CHUNK_SIZE;
-    const westPlacements = [];
-    const eastPlacements = [];
+    const westPlacementsA = [];
+    const westPlacementsB = [];
+    const eastPlacementsA = [];
+    const eastPlacementsB = [];
+    const westRoutePlacements = [];
+    const eastRoutePlacements = [];
     // Seamless global 4.50 m Kaba Gilgen PSD lattice (45 contiguous bays covering [-101.25, +101.25] with ZERO 24 m chunk-seam gaps!)
+    // Alternating even/odd door headers (Direction Header <-> High Voltage triangle) + 44 undivided 2.52 m inter-door Route Line Diagrams!
     for (let k = GLOBAL_PSD_MIN_K; k <= GLOBAL_PSD_MAX_K; k++) {
-        const wz = k * PSD_BAY_WIDTH;
-        const bz = wz - baseZ;
-        if (bz < -HALF_CHUNK || bz >= HALF_CHUNK) continue;
-        westPlacements.push([-PLATFORM_HALF_WIDTH, floorY, bz, Math.PI / 2]);
-        eastPlacements.push([PLATFORM_HALF_WIDTH, floorY, bz, -Math.PI / 2]);
-        // Car 1 (North) -> Car 8 (South) on L2; Car 8 (North) -> Car 1 (South) on L3 (5 doors per 22.5 m car)
-        const carIdx = isUpperL2
-            ? Math.max(0, Math.min(7, Math.floor((k - GLOBAL_PSD_MIN_K) / 5)))
-            : Math.max(0, Math.min(7, Math.floor((GLOBAL_PSD_MAX_K - k) / 5)));
-        const uv = CAR_DOOR_DECAL_UVS[carIdx];
-        // Compact dark glass-corner car-door number tucked flush inside fixed glass beside door mullion (exact 1080p l2_08 / l2pre_20!)
-        parts.platformHdSigns.push(
-            createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.022, floorY + 2.09, bz + 1.13, 0.112, 0.056, '+x', uv),
-            createVerticalQuad(PLATFORM_HALF_WIDTH - 0.022, floorY + 2.09, bz - 1.13, 0.112, 0.056, '-x', uv),
-        );
+        const bz = k * PSD_BAY_WIDTH - baseZ;
+        if (bz >= -HALF_CHUNK && bz < HALF_CHUNK) {
+            const isDir = ((k % 2) + 2) % 2 === 0;
+            (isDir ? westPlacementsA : westPlacementsB).push([-PLATFORM_HALF_WIDTH, floorY, bz, Math.PI / 2]);
+            (isDir ? eastPlacementsA : eastPlacementsB).push([PLATFORM_HALF_WIDTH, floorY, bz, -Math.PI / 2]);
+            const carStep = isUpperL2 ? k - GLOBAL_PSD_MIN_K : GLOBAL_PSD_MAX_K - k;
+            const carIdx = Math.max(0, Math.min(7, Math.floor(carStep / 5)));
+            const uv = CAR_DOOR_DECAL_UVS[carIdx];
+            // Authentic car-door number badge tucked tight in top-left corner of fixed glass immediately RIGHT of each sliding door (p_17, p_33, p_42, ref_mok_platform_2022!)
+            parts.platformHdSigns.push(
+                createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.028, floorY + 2.04, bz - 1.15, 0.185, 0.0925, '+x', uv),
+                createVerticalQuad(PLATFORM_HALF_WIDTH - 0.028, floorY + 2.04, bz + 1.15, 0.185, 0.0925, '-x', uv),
+            );
+        }
+        const routeZ = (k + 0.5) * PSD_BAY_WIDTH - baseZ;
+        if (k < GLOBAL_PSD_MAX_K && routeZ >= -HALF_CHUNK && routeZ < HALF_CHUNK) {
+            westRoutePlacements.push([-PLATFORM_HALF_WIDTH, floorY, routeZ, Math.PI / 2]);
+            eastRoutePlacements.push([PLATFORM_HALF_WIDTH, floorY, routeZ, -Math.PI / 2]);
+        }
     }
-    addInstancedModelGroup(group, westPsdModel, westPlacements);
-    addInstancedModelGroup(group, eastPsdModel, eastPlacements);
+    addInstancedModelGroup(group, psd.westDoorA, westPlacementsA);
+    addInstancedModelGroup(group, psd.westDoorB, westPlacementsB);
+    addInstancedModelGroup(group, psd.eastDoorA, eastPlacementsA);
+    addInstancedModelGroup(group, psd.eastDoorB, eastPlacementsB);
+    addInstancedModelGroup(group, psd.westRoute, westRoutePlacements);
+    addInstancedModelGroup(group, psd.eastRoute, eastRoutePlacements);
 }
 
 function addL2HangingSigns(group, parts, extra, signs, cz, floorY) {

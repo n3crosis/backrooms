@@ -700,15 +700,15 @@ function createMaterials() {
             }),
         ),
     );
-    // Deep shadowy subterranean concrete track tunnel so glowing backlit ad lightboxes pop behind clear PSD glass (p_02, p_17, p_33)
+    // Subterranean concrete track tunnel with subtle ambient rib visibility so glowing backlit ad lightboxes pop behind reflective PSD glass (p_02, p_17, p_33, ref_mok_platform_2022)
     const tunnelConcrete = registerPbrMaterial(
         new THREE.MeshStandardMaterial({
-            color: 0x1e2228,
-            roughness: 0.88,
+            color: 0x2c323b,
+            roughness: 0.86,
             metalness: 0.06,
-            envMapIntensity: 0.14,
-            emissive: 0x0a0c0f,
-            emissiveIntensity: 0.2,
+            envMapIntensity: 0.2,
+            emissive: 0x10141a,
+            emissiveIntensity: 0.34,
         }),
     );
     const railSteel = registerPbrMaterial(
@@ -725,11 +725,11 @@ function createMaterials() {
     const coveDiffuser = new THREE.MeshBasicMaterial({ color: 0xfaf7ef, fog: false });
     const psdGlass = registerPbrMaterial(
         createPsdGlassMaterial({
-            color: 0x121c24,
-            opacity: 0.07,
+            color: 0x14202a,
+            opacity: 0.11,
             roughness: 0.02,
             clearcoat: 1,
-            envMapIntensity: 1.8,
+            envMapIntensity: 2.2,
         }),
     );
     psdGlass.userData.isPsdGlass = true;
@@ -868,10 +868,10 @@ function createMaterials() {
                 map: trackAdsTex,
                 emissive: 0xffffff,
                 emissiveMap: trackAdsTex,
-                emissiveIntensity: 0.65,
-                roughness: 0.16,
+                emissiveIntensity: 0.92,
+                roughness: 0.14,
                 metalness: 0.04,
-                envMapIntensity: 0.52,
+                envMapIntensity: 0.56,
             }),
         ),
     );
@@ -1219,14 +1219,14 @@ const GLB_MATERIAL_TUNING = {
     MTR_BrushedSteel: BRUSHED_STAINLESS_SPEC,
     MTR_Stainless: BRUSHED_STAINLESS_SPEC,
     MTR_PSDFrame: { color: 0xbcc2ca, metalness: 0.74, roughness: 0.24, envMapIntensity: 1.04 },
-    MTR_PSDAluminium: { color: 0xd0d5dc, metalness: 0.7, roughness: 0.22, envMapIntensity: 1.06 },
+    MTR_PSDAluminium: { color: 0xd8dde4, metalness: 0.78, roughness: 0.2, envMapIntensity: 1.15 },
     MTR_GateSteel: BRUSHED_STAINLESS_SPEC,
     MTR_Steel: BRUSHED_STAINLESS_SPEC,
     MTR_EscalatorStep: { color: 0x444950, metalness: 0.78, roughness: 0.32, envMapIntensity: 0.72 },
     MTR_DarkAlum: { color: 0x3b3f46, metalness: 0.72, roughness: 0.34, envMapIntensity: 0.68 },
     MTR_HandrailBlack: { color: 0x0b0c0e, metalness: 0.08, roughness: 0.14, envMapIntensity: 0.64 },
     MTR_SteelDark: { metalness: 0.88, roughness: 0.24, envMapIntensity: 0.78 },
-    MTR_AnodizedBlack: { color: 0x15171b, metalness: 0.48, roughness: 0.34, envMapIntensity: 0.45 },
+    MTR_AnodizedBlack: { color: 0x181b20, metalness: 0.52, roughness: 0.3, envMapIntensity: 0.48 },
     MTR_BenchWhite: {
         color: 0xe4e0d8,
         metalness: 0.02,
@@ -1643,7 +1643,7 @@ const SHARED_EMISSIVE_MATS = {
     MTR_BlueLED: new THREE.MeshBasicMaterial({ color: 0x2aa8ff, fog: false }),
     MTR_WhiteLED: new THREE.MeshBasicMaterial({ color: 0xf4f9ff, fog: false }),
     MTR_GateScreen: new THREE.MeshBasicMaterial({ color: 0xdff2ff, fog: false }),
-    MTR_DoorCloseLED: new THREE.MeshBasicMaterial({ color: 0xd84c14, fog: false }),
+    MTR_DoorCloseLED: new THREE.MeshBasicMaterial({ color: 0xc42214, fog: false }),
     MTR_ClockHand: new THREE.MeshBasicMaterial({ color: 0xf6f6f2 }),
 };
 
@@ -1653,12 +1653,12 @@ function applyCoveLightGradient(mesh) {
     if (!pos) return;
     const colors = new Float32Array(pos.count * 3);
     for (let i = 0; i < pos.count; i++) {
-        const t = THREE.MathUtils.clamp((pos.getY(i) - 2.686) / 0.308, 0, 1);
+        const t = THREE.MathUtils.clamp((pos.getY(i) - 2.647) / 0.318, 0, 1);
         const falloff = Math.pow(t, 0.85);
         // Luminous crisp warm-white continuous indirect PSD cove glow (exact 1080p hd_07, p_10, p_17, p_31, p_35, p_43!)
-        colors[i * 3] = THREE.MathUtils.lerp(1, 0.88, falloff);
-        colors[i * 3 + 1] = THREE.MathUtils.lerp(0.985, 0.85, falloff);
-        colors[i * 3 + 2] = THREE.MathUtils.lerp(0.95, 0.8, falloff);
+        colors[i * 3] = THREE.MathUtils.lerp(1, 0.9, falloff);
+        colors[i * 3 + 1] = THREE.MathUtils.lerp(0.99, 0.87, falloff);
+        colors[i * 3 + 2] = THREE.MathUtils.lerp(0.96, 0.82, falloff);
     }
     geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     mesh.geometry = geom;
@@ -1770,29 +1770,40 @@ function prepareAtlasProp(source, bindings, irradiance = 1.24) {
     return stampPropLighting(clone, irradiance);
 }
 
-function preparePsdVariant(source, headerTex, psdGlass, decalMat) {
-    if (!source) return null;
-    const variant = source.clone();
-    const headerMat = registerPbrMaterial(
+const PSD_DOOR_U_END = 1352 / 3072;
+
+function createPsdHeaderMat(headerTex) {
+    return registerPbrMaterial(
         new THREE.MeshStandardMaterial({
             map: headerTex,
-            roughness: 0.26,
+            roughness: 0.24,
             metalness: 0.04,
-            envMapIntensity: 0.4,
+            envMapIntensity: 0.42,
             emissive: 0xffffff,
             emissiveMap: headerTex,
-            emissiveIntensity: 0.28,
+            emissiveIntensity: 0.3,
         }),
     );
+}
+
+function preparePsdDoorVariant(source, headerMat, doorUvRect, psdGlass, decalMat) {
+    if (!source) return null;
+    const variant = source.clone();
+    const toRemove = [];
     variant.traverse((child) => {
         if (!child.isMesh) return;
         switch (child.material?.name) {
+            case 'MTR_RouteStrip': {
+                toRemove.push(child);
+                break;
+            }
             case 'MTR_PSDGlass': {
                 child.material = psdGlass;
                 child.renderOrder = 2;
                 break;
             }
             case 'MTR_HeaderStrip': {
+                remapUvRect(child, doorUvRect);
                 child.material = headerMat;
                 break;
             }
@@ -1816,7 +1827,30 @@ function preparePsdVariant(source, headerTex, psdGlass, decalMat) {
             }
         }
     });
-    return enhanceGlbMaterials(variant);
+    for (const node of toRemove) node.parent?.remove(node);
+    return stampPropLighting(enhanceGlbMaterials(variant), 1.12);
+}
+
+function preparePsdRoutePanel(source, headerMat) {
+    if (!source) return null;
+    const panel = new THREE.Group();
+    source.traverse((child) => {
+        if (!child.isMesh || child.material?.name !== 'MTR_RouteStrip') return;
+        const clone = child.clone();
+        remapUvRect(clone, [PSD_DOOR_U_END, 0, 1, 0.5]);
+        clone.material = headerMat;
+        panel.add(clone);
+    });
+    return panel.children.length > 0 ? stampPropLighting(panel, 1.12) : null;
+}
+
+function preparePsdSet(source, headerTex, psdGlass, decalMat) {
+    const headerMat = createPsdHeaderMat(headerTex);
+    return {
+        doorA: preparePsdDoorVariant(source, headerMat, [0, 0, PSD_DOOR_U_END, 0.5], psdGlass, decalMat),
+        doorB: preparePsdDoorVariant(source, headerMat, [0, 0.5, PSD_DOOR_U_END, 1], psdGlass, decalMat),
+        routePanel: preparePsdRoutePanel(source, headerMat),
+    };
 }
 
 const PLATFORM_SOUTH_BACK_UVS = [
@@ -2467,11 +2501,24 @@ async function loadAllAssets() {
     const lowerPlatformWest = createDualSidedSign(hangingSignRaw, [0, 0.5, 0.5, 1], [0.5, 0.5, 1, 1], transferMat, transferMat);
     const lowerPlatformEast = createDualSidedSign(hangingSignRaw, [0.5, 0.5, 1, 1], [0, 0.5, 0.5, 1], transferMat, transferMat);
 
+    const psdRedSet = preparePsdSet(psdRaw, psdHeaderRedTex, materials.psdGlass, psdDecalMat);
+    const psdGreenSet = preparePsdSet(psdRaw, psdHeaderGreenTex, materials.psdGlass, psdDecalMat);
+    const psdP1Set = preparePsdSet(psdRaw, psdHeaderP1Tex, materials.psdGlass, psdDecalMat);
+    const psdP3Set = preparePsdSet(psdRaw, psdHeaderP3Tex, materials.psdGlass, psdDecalMat);
+
     const models = {
-        psdRed: stampPropLighting(preparePsdVariant(psdRaw, psdHeaderRedTex, materials.psdGlass, psdDecalMat), 1.12),
-        psdGreen: stampPropLighting(preparePsdVariant(psdRaw, psdHeaderGreenTex, materials.psdGlass, psdDecalMat), 1.12),
-        psdP1: stampPropLighting(preparePsdVariant(psdRaw, psdHeaderP1Tex, materials.psdGlass, psdDecalMat), 1.12),
-        psdP3: stampPropLighting(preparePsdVariant(psdRaw, psdHeaderP3Tex, materials.psdGlass, psdDecalMat), 1.12),
+        psdRed: psdRedSet.doorA,
+        psdRedWarn: psdRedSet.doorB,
+        psdRedRoute: psdRedSet.routePanel,
+        psdGreen: psdGreenSet.doorA,
+        psdGreenWarn: psdGreenSet.doorB,
+        psdGreenRoute: psdGreenSet.routePanel,
+        psdP1: psdP1Set.doorA,
+        psdP1Warn: psdP1Set.doorB,
+        psdP1Route: psdP1Set.routePanel,
+        psdP3: psdP3Set.doorA,
+        psdP3Warn: psdP3Set.doorB,
+        psdP3Route: psdP3Set.routePanel,
         bench: prepareSimpleModel(benchRaw, 1.16),
         fareGate: prepareFareGate(fareGateRaw, exitSignsGltfTex),
         hangingSigns: prepareHangingSignVariants(hangingSignRaw, wayfindingTex, WAYFINDING_COLS, WAYFINDING_ROWS, wayfindingSouthTex).map((s) =>

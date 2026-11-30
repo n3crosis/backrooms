@@ -64,12 +64,12 @@ function addBayEdgeAndQueues(parts, stripW, bayCenterLocal, b0, b1, floorY, k, c
     const tSouth = (b1 - bayStart) / PSD_BAY_WIDTH;
     for (const side of [-1, 1]) {
         addPlatformEdgeSegment(parts, side, stripW, bz, len, floorY, tNorth, tSouth);
-        // 1080p-exact 6 orange queueing lines centered on EVERY global 4.50 m door opening (clipped cleanly to chunk!)
-        const qx = side * (PLATFORM_HALF_WIDTH - 0.99);
-        for (const dz of [-1.42, -1.08, -0.74, 0.74, 1.08, 1.42]) {
+        // 1080p-exact 4 terracotta-orange queueing lines per door spanning cleanly between granite coping & tactile strip (p_17, p_33, p_39, ref_mok_platform_2022)
+        const qx = side * (PLATFORM_HALF_WIDTH - 0.86);
+        for (const dz of [-0.94, -0.34, 0.34, 0.94]) {
             const qz = bayCenterLocal + dz;
             if (qz < zMin + 0.05 || qz > zMax - 0.05) continue;
-            parts.queueOrange.push(new THREE.BoxGeometry(0.58, 0.004, 0.032).translate(qx, floorY + 0.006, qz));
+            parts.queueOrange.push(new THREE.BoxGeometry(0.76, 0.004, 0.032).translate(qx, floorY + 0.006, qz));
         }
         // Slim 0.13 x 0.94 m Priority Boarding + Lift Direction decal printed flush inside the 1.58-1.72m dark navy border
         if (((k % 3) + 3) % 3 === 1 && bayCenterLocal >= zMin + 0.5 && bayCenterLocal <= zMax - 0.5) {
@@ -526,8 +526,6 @@ export function addPlatformTransverseCeiling(ctx, floorY, zMin, zMax, ceilOpenin
     const { parts, cz, lit, transverseBarInstances } = ctx;
     const sideY = floorY + SOFFIT_BOTTOM + 0.02;
     const centerY = floorY + SOFFIT_BOTTOM + 0.02;
-    const zLen = zMax - zMin;
-    const zMid = (zMin + zMax) / 2;
     const extraCenter = ctx.station?.hooks?.getCenterCeilingExtraOpenings?.(cz, floorY) || [];
     const centerOpenings = extraCenter.length > 0 ? [...ceilOpenings, ...extraCenter] : ceilOpenings;
     const slatOpenings = buildCleanCentralSlatOpenings(centerOpenings);
@@ -555,82 +553,125 @@ export function addPlatformTransverseCeiling(ctx, floorY, zMin, zMax, ceilOpenin
     }
     addCentralCeilingDividerRails(parts, centerY, zMin, zMax, slatOpenings);
 
-    // Both platform side aisles: fine dual-slat linear baffles, dark centerline track, and crisp outer ceiling shadow trim
-    // (continuous angled -28 deg luminous PSD cove is emitted cleanly by seamless psd-bay.glb & matched headwall end-screens!)
+    // Both platform side aisles: fine dual-slat linear baffles, dark centerline track, meeting PSD dark upper shadow cornice cleanly at +/-6.54
     for (const side of [-1, 1]) {
-        const sMin = side < 0 ? -6.4 : 4.14;
-        const sMax = side < 0 ? -4.14 : 6.4;
+        const sMin = side < 0 ? -6.54 : 4.14;
+        const sMax = side < 0 ? -4.14 : 6.54;
         addTransversePlankZone(parts, sMin, sMax, zMin, zMax, sideY, ceilOpenings, []);
         addAisleTrackAndBrackets(parts, side * 5.22, sideY, zMin, zMax, ceilOpenings);
-        parts.baffleDark.push(
-            new THREE.BoxGeometry(0.044, 0.038, zLen).translate(side * 6.4, floorY + SOFFIT_BOTTOM + 0.008, zMid),
-        );
     }
 
     addOpeningWellThroat(parts, ceilOpenings, floorY + SOFFIT_BOTTOM, floorY + FLOOR_PITCH, ctx.station?.hooks);
 }
 
-function addHeadwallFixedPsdSide(parts, side, floorY, e0, len, midZ, lit) {
-    const panes = 4;
-    const paneLen = len / panes;
+// Exact Kaba Gilgen curved bullnose fascia & luminous opal cove cross-section shared with build_psd_bay()
+const HEADWALL_FASCIA_SEGMENTS = [
+    [-0.026, 2.225, -0.062, 2.24],
+    [-0.062, 2.24, -0.084, 2.268],
+    [-0.084, 2.268, -0.09, 2.305],
+    [-0.09, 2.305, -0.084, 2.61],
+    [-0.084, 2.61, -0.072, 2.635],
+];
+const HEADWALL_COVE_SEGMENTS = [
+    [-0.064, 2.647, -0.106, 2.748],
+    [-0.106, 2.748, -0.154, 2.856],
+    [-0.154, 2.856, -0.205, 2.965],
+];
+
+function pushExtrudedTiltSegment(target, side, floorY, midZ, len, y0, z0, y1, z1, thickness) {
+    const dx = side * (y1 - y0);
+    const dy = z1 - z0;
+    const segH = Math.hypot(dx, dy);
+    const angle = Math.atan2(-dx, dy);
+    const cx = side * (PLATFORM_HALF_WIDTH + (y0 + y1) / 2);
+    const cy = floorY + (z0 + z1) / 2;
+    target.push(new THREE.BoxGeometry(thickness, segH + 0.004, len).rotateZ(angle).translate(cx, cy, midZ));
+}
+
+function addHeadwallFixedPsdSide(parts, side, floorY, e0, e1, isNorthEnd, lit) {
+    const len = e1 - e0;
+    const midZ = (e0 + e1) / 2;
     const facing = side > 0 ? '-x' : '+x';
     const lineMat = side < 0 ? 'concourseEnamel' : 'ktlLineGreen';
     const mx = side * PLATFORM_HALF_WIDTH;
-    const glassX = side * (PLATFORM_HALF_WIDTH - 0.016);
+    const glassX = side * (PLATFORM_HALF_WIDTH - 0.02);
 
+    // Overlap last door bay's blank outer 1.26m fixed fascia cleanly (+2.2mm proud) so line pinstripe & white bullnose run seamlessly to headwall!
+    const fasciaStart = isNorthEnd ? e0 : e0 - 1.26;
+    const fasciaEnd = isNorthEnd ? e1 + 1.26 : e1;
+    const fasciaLen = fasciaEnd - fasciaStart;
+    const fasciaMidZ = (fasciaStart + fasciaEnd) / 2;
+
+    // Floor sill + horizontally-ribbed 12.1cm brushed-aluminium bottom kickplate + 10cm dark charcoal top transom
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.16, 0.026, len).translate(mx, floorY + 0.013, midZ),
-        new THREE.BoxGeometry(0.046, 0.158, len).translate(glassX, floorY + 0.105, midZ),
-        new THREE.BoxGeometry(0.184, 0.032, len).translate(side * (PLATFORM_HALF_WIDTH + 0.014), floorY + 2.224, midZ),
-        new THREE.BoxGeometry(0.046, 0.028, len).translate(glassX, floorY + 2.2, midZ),
+        new THREE.BoxGeometry(0.14, 0.024, len).translate(mx, floorY + 0.012, midZ),
+        new THREE.BoxGeometry(0.046, 0.121, len).translate(glassX, floorY + 0.0845, midZ),
     );
+    parts.plinth.push(
+        new THREE.BoxGeometry(0.048, 0.012, len).translate(glassX, floorY + 0.151, midZ),
+        new THREE.BoxGeometry(0.172, 0.1, len).translate(side * (PLATFORM_HALF_WIDTH + 0.028), floorY + 2.175, midZ),
+        new THREE.BoxGeometry(0.22, 0.014, len).translate(side * (PLATFORM_HALF_WIDTH + 0.036), floorY + 2.641, midZ),
+        new THREE.BoxGeometry(0.26, 0.042, len).translate(side * (PLATFORM_HALF_WIDTH - 0.105), floorY + 2.986, midZ),
+    );
+
+    // Ultra-slim 3.6cm dark fixed-glass mullions + crimson end-of-train structural post + twin-leaf EED yellow push-bar (p_42, p_41b, p_26)
+    const panes = 4;
+    const paneLen = len / panes;
     for (let i = 0; i <= panes; i++) {
         const mz = e0 + i * paneLen;
-        const isEdge = i === 0 || i === panes;
-        const postW = isEdge ? 0.036 : 0.064;
+        const postW = i === 0 || i === panes ? 0.042 : 0.036;
         let shift = 0;
         if (i === 0) shift = postW / 2;
         else if (i === panes) shift = -postW / 2;
-        parts.brushedStainless.push(
-            new THREE.BoxGeometry(0.136, 2.188, postW).translate(mx, floorY + 1.12, mz + shift),
-        );
+        parts.plinth.push(new THREE.BoxGeometry(0.068, 2.1, postW).translate(glassX, floorY + 1.074, mz + shift));
     }
-    parts.psdGlass.push(createVerticalQuad(glassX, floorY + 1.188, midZ, len - 0.06, 1.988, facing));
-    parts.whiteEnamel.push(
-        new THREE.BoxGeometry(0.22, 0.436, len).translate(side * (PLATFORM_HALF_WIDTH + 0.028), floorY + 2.458, midZ),
+    const innerEdgeZ = isNorthEnd ? e1 : e0;
+    const inwardDir = isNorthEnd ? -1 : 1;
+    // Iconic slim crimson end-of-train column & waist-height yellow EED push-bars on the twin glass Emergency Escape Door leaves (p_42, p_41b)
+    parts.concourseEnamel.push(
+        new THREE.BoxGeometry(0.12, 2.2, 0.11).translate(side * (PLATFORM_HALF_WIDTH - 0.015), floorY + 1.124, innerEdgeZ + inwardDir * 0.055),
     );
-    parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.012, 0.017, len).translate(side * (PLATFORM_HALF_WIDTH - 0.082), floorY + 2.2485, midZ),
-        new THREE.BoxGeometry(0.026, 0.016, len).rotateZ(side * 0.4887).translate(side * (PLATFORM_HALF_WIDTH - 0.014), floorY + 2.686, midZ),
-        new THREE.BoxGeometry(0.028, 0.018, len).rotateZ(side * 0.4887).translate(side * (PLATFORM_HALF_WIDTH - 0.172), floorY + 2.994, midZ),
+    parts.stairYellow.push(
+        new THREE.BoxGeometry(0.022, 0.044, paneLen * 0.84).translate(side * (PLATFORM_HALF_WIDTH - 0.044), floorY + 1.04, innerEdgeZ + inwardDir * (paneLen * 0.52)),
+        new THREE.BoxGeometry(0.022, 0.044, paneLen * 0.84).translate(side * (PLATFORM_HALF_WIDTH - 0.044), floorY + 1.04, innerEdgeZ + inwardDir * (paneLen * 1.52)),
+    );
+    parts.psdGlass.push(createVerticalQuad(glassX, floorY + 1.136, midZ, len - 0.04, 1.958, facing));
+
+    // Curved pearl-white bullnose fascia + exact tangent line-color pinstripe (spanning seamlessly from headwall to last sliding door jamb ±99.99!)
+    for (const [y0, z0, y1, z1] of HEADWALL_FASCIA_SEGMENTS) {
+        pushExtrudedTiltSegment(parts.whiteEnamel, side, floorY, fasciaMidZ, fasciaLen, y0 + 0.001, z0, y1 + 0.001, z1, 0.007);
+    }
+    parts.whiteEnamel.push(
+        new THREE.BoxGeometry(0.22, 0.41, len).translate(side * (PLATFORM_HALF_WIDTH + 0.042), floorY + 2.43, midZ),
     );
     parts[lineMat].push(
-        new THREE.BoxGeometry(0.012, 0.016, len).translate(side * (PLATFORM_HALF_WIDTH - 0.082), floorY + 2.265, midZ),
+        new THREE.BoxGeometry(0.01, 0.016, fasciaLen).translate(side * (PLATFORM_HALF_WIDTH - 0.091), floorY + 2.273, fasciaMidZ),
     );
-    const cove = new THREE.BoxGeometry(0.024, 0.336, len)
-        .rotateZ(side * 0.4887)
-        .translate(side * (PLATFORM_HALF_WIDTH - 0.092), floorY + 2.84, midZ);
-    parts[lit ? 'coveDiffuser' : 'soffitPlain'].push(cove);
+
+    // Matched 4-segment curved luminous white opal cove diffuser running seamlessly into headwall
+    const coveTarget = parts[lit ? 'coveDiffuser' : 'soffitPlain'];
+    for (const [y0, z0, y1, z1] of HEADWALL_COVE_SEGMENTS) {
+        pushExtrudedTiltSegment(coveTarget, side, floorY, midZ, len, y0, z0, y1, z1, 0.026);
+    }
 }
 
-// Extreme North (cz = -4, wz ∈ [-106.5, -101.25]) & South (cz = +4, wz ∈ [+101.25, +106.5]) headwall fixed-glass PSD run-outs,
-// matching psd-bay.glb profile to the millimeter (ZERO 24 m chunk-seam end-pier glitches!)
+// Extreme North (cz = -4, wz ∈ [-106.5, -101.25]) & South (cz = +4, wz ∈ [+101.25, +106.5]) headwall fixed-glass + EED PSD run-outs,
+// matching psd-bay.glb curved bullnose/cove profile to the millimeter (ZERO 24 m chunk-seam end-pier glitches!)
 export function addPsdEndPiers(parts, cz, floorY, zMin, zMax, lit, station) {
     const { stationMinCz, stationMaxCz } = station;
     if (cz !== stationMinCz && cz !== stationMaxCz) return;
     const baseZ = cz * CHUNK_SIZE;
-    const [e0, e1] = cz === stationMinCz
+    const isNorthEnd = cz === stationMinCz;
+    const [e0, e1] = isNorthEnd
         ? [zMin, -GLOBAL_PSD_SPAN_HALF - baseZ]
         : [GLOBAL_PSD_SPAN_HALF - baseZ, zMax];
-    const len = e1 - e0;
-    if (len < 0.1) return;
-    const midZ = (e0 + e1) / 2;
+    if (e1 - e0 < 0.1) return;
     for (const side of [-1, 1]) {
-        addHeadwallFixedPsdSide(parts, side, floorY, e0, len, midZ, lit);
+        addHeadwallFixedPsdSide(parts, side, floorY, e0, e1, isNorthEnd, lit);
     }
 }
 
-export function addTrackTunnels(parts, floorY, cx, cz, _lit, levelIdx) {
+export function addTrackTunnels(parts, floorY, cx, cz, lit, levelIdx) {
     const adUvs = [
         [0, 0.5, 0.5, 1],
         [0.5, 0.5, 1, 1],
@@ -677,15 +718,19 @@ export function addTrackTunnels(parts, floorY, cx, cz, _lit, levelIdx) {
                 new THREE.BoxGeometry(0.24, wallH, 0.34, 1, 2, 1).translate(side * (TRACK_WALL_X - 0.12), wallMidY, pz),
                 new THREE.BoxGeometry(trackW, 0.22, 0.28).translate(trackCenterX, roofY - 0.11, pz),
             );
-            parts.plinth.push(new THREE.BoxGeometry(0.26, 0.05, 2.8).translate(trackCenterX, roofY - 0.04, pz));
-            parts.soffitPlain.push(new THREE.PlaneGeometry(0.2, 2.64).rotateX(Math.PI / 2).translate(trackCenterX, roofY - 0.07, pz));
+            parts.plinth.push(new THREE.BoxGeometry(0.22, 0.05, 2.4).translate(trackCenterX, roofY - 0.04, pz));
+            parts[lit ? 'lightPanel' : 'soffitPlain'].push(
+                new THREE.PlaneGeometry(0.12, 2.2).rotateX(Math.PI / 2).translate(trackCenterX, roofY - 0.07, pz),
+            );
         }
 
         const facing = side > 0 ? '-x' : '+x';
         [-8.7, -2.9, 2.9, 8.7].forEach((az, idx) => {
             const uvRect = adUvs[Math.abs(cx * 3 + cz * 5 + idx + levelIdx * 2 + (side > 0 ? 1 : 0)) % adUvs.length];
-            parts.plinth.push(new THREE.BoxGeometry(0.1, 1.92, 3.84).translate(side * (TRACK_WALL_X - 0.05), floorY + 1.32, az));
-            parts.trackAds.push(createVerticalQuad(side * (TRACK_WALL_X - 0.12), floorY + 1.32, az, 3.7, 1.78, facing, uvRect));
+            parts.brushedStainless.push(
+                new THREE.BoxGeometry(0.1, 1.94, 3.86).translate(side * (TRACK_WALL_X - 0.05), floorY + 1.32, az),
+            );
+            parts.trackAds.push(createVerticalQuad(side * (TRACK_WALL_X - 0.115), floorY + 1.32, az, 3.74, 1.8, facing, uvRect));
         });
     }
 }

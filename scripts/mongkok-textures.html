@@ -1001,16 +1001,16 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
   const ctx = albedo.getContext('2d');
   const rand = seededRandom(8844);
 
-  const yGraniteEnd = 167;   // 0.28 / 1.72 * 1024 = 166.7
-  const yYellowEnd = 214;    // 0.36 / 1.72 * 1024 = 214.3
-  const yMatEnd = 405;       // 0.68 / 1.72 * 1024 = 404.8
-  const yTerrazzoEnd = 774;  // 1.30 / 1.72 * 1024 = 774.0
-  const yTactileEnd = 941;   // 1.58 / 1.72 * 1024 = 940.7
-  const matX = 464;
-  const matW = 1120;
-  const matH = yMatEnd - yYellowEnd; // 191px
+  const yGraniteEnd = 84;    // 0.141 / 1.72 * 1024 -> crisp 7cm granite lip visible in front of 7cm PSD sill
+  const yYellowEnd = 122;    // 0.205 / 1.72 * 1024 -> 6.4cm yellow Mind-The-Gap strip ONLY in front of sliding doors
+  const yMatEnd = 276;       // 0.464 / 1.72 * 1024 -> 26cm dark boarding arrow mat flush with speckled granite coping
+  const yTerrazzoEnd = 748;  // 1.256 / 1.72 * 1024 -> 79cm warm terrazzo queueing zone
+  const yTactileEnd = 928;   // 1.559 / 1.72 * 1024 -> 30cm metallic pewter-silver BFA-2008 tactile strip
+  const matX = 582;          // 1.94m exact sliding-door clear width centered at x=1024
+  const matW = 884;
+  const matH = yMatEnd - yYellowEnd; // 154px
 
-  // ---- ZONE 1 & ZONE 3 WINGS (0.00-0.68m, y=0..405): Light grey speckled HK granite coping slab ----
+  // ---- ZONE 1 & ZONE 3 WINGS (0.00-0.464m, y=0..276): Clean speckled light-grey HK granite coping slab ----
   drawHongKongGranite(ctx, 0, 0, w, yMatEnd, 8845, '#b4b2ac');
   for (let sx = 0; sx < w; sx += 256) {
     ctx.fillStyle = ((sx / 256) % 2 === 0) ? 'rgba(255,254,250,0.03)' : 'rgba(58,56,52,0.035)';
@@ -1027,45 +1027,38 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
   ctx.fillStyle = topShadow;
   ctx.fillRect(0, 0, w, 16);
 
-  // ---- ZONE 2 (0.28-0.36m, y=167..214): Bold safety-yellow Mind-The-Gap bilingual warning strip ----
+  // ---- ZONE 2 (0.141-0.205m, y=84..122): Safety-yellow Mind-The-Gap tape STRICTLY across sliding-door width [matX..matX+matW] (ZERO yellow across fixed glass — exact p_33/p_39/p_17!) ----
   const yStripH = yYellowEnd - yGraniteEnd;
   const yellowGrad = ctx.createLinearGradient(0, yGraniteEnd, 0, yYellowEnd);
   yellowGrad.addColorStop(0, '#fbd624');
   yellowGrad.addColorStop(0.55, '#f2c40e');
   yellowGrad.addColorStop(1, '#e2b108');
   ctx.fillStyle = yellowGrad;
-  ctx.fillRect(0, yGraniteEnd, w, yStripH);
-  // Crisp outer black pinstripe borders framing the yellow warning tape
+  ctx.fillRect(matX, yGraniteEnd, matW, yStripH);
   ctx.fillStyle = '#15191f';
-  ctx.fillRect(0, yGraniteEnd, w, 2);
-  ctx.fillRect(0, yYellowEnd - 2, w, 2);
+  ctx.fillRect(matX, yGraniteEnd, matW, 2);
+  ctx.fillRect(matX, yYellowEnd - 2, matW, 2);
+  ctx.fillRect(matX, yGraniteEnd, 2, yStripH);
+  ctx.fillRect(matX + matW - 2, yGraniteEnd, 2, yStripH);
   ctx.fillStyle = 'rgba(255, 245, 178, 0.55)';
-  ctx.fillRect(0, yGraniteEnd + 2, w, 1.8);
+  ctx.fillRect(matX + 2, yGraniteEnd + 2, matW - 4, 1.5);
 
-  // Seamlessly repeating bilingual warning blocks (centered at doorway x=1024 + wrapped at x=0/2048, period=1024px=2.25m)
-  const drawMindTheGapBlock = (centerX) => {
-    const midY = yGraniteEnd + yStripH * 0.5;
-    // Aspect-ratio-compensated circular stepping-foot icons (world-space round on 4.50m x 1.72m)
-    drawGapFootIcon(ctx, centerX - 332, midY, 0.78, 1.02);
-    drawGapFootIcon(ctx, centerX + 332, midY, 0.78, 1.02);
+  const midY = yGraniteEnd + yStripH * 0.5;
+  drawGapFootIcon(ctx, 1024 - 365, midY, 0.62, 0.80);
+  drawGapFootIcon(ctx, 1024 + 365, midY, 0.62, 0.80);
+  ctx.fillStyle = '#12161c';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.font = '700 24px "Noto Sans CJK HK", "Noto Sans CJK TC", sans-serif';
+  ctx.fillText('請小心月台空隙', 1024 - 318, midY + 1.2);
+  ctx.font = '700 23px "Liberation Sans", "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText('Please mind the gap', 1024 + 36, midY + 1.2);
 
-    ctx.fillStyle = '#12161c';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.font = '700 28px "Noto Sans CJK HK", "Noto Sans CJK TC", sans-serif';
-    ctx.fillText('請 小 心 月 台 空 隙', centerX - 284, midY + 1.5);
-    ctx.font = '700 26px "Liberation Sans", "Helvetica Neue", Arial, sans-serif';
-    ctx.fillText('Please mind the gap', centerX + 46, midY + 1.5);
-  };
-  drawMindTheGapBlock(1024);
-  drawMindTheGapBlock(0);
-  drawMindTheGapBlock(2048);
-
-  // ---- ZONE 3 CENTER (0.36-0.68m, y=214..405): Pure-SVG Black Anti-Slip Boarding Mat ----
+  // ---- ZONE 3 CENTER (0.205-0.464m, y=122..276): Pure-SVG Dark Charcoal-Navy Anti-Slip Boarding Mat ----
   const matImg = await loadSvgImage(boardingMatSvg);
   ctx.drawImage(matImg, matX, yYellowEnd, matW, matH);
 
-  // Crisp transition joint separating granite/mat zone from golden-ochre terrazzo (y = 403..407)
+  // Crisp transition joint separating granite/mat zone from golden-ochre terrazzo (y = 274..278)
   ctx.fillStyle = 'rgba(78, 70, 58, 0.72)';
   ctx.fillRect(0, yMatEnd - 2, w, 3.5);
   ctx.fillStyle = 'rgba(244, 232, 210, 0.34)';
@@ -1303,10 +1296,17 @@ async function buildPlatformEdgeSet(boardingMatSvg) {
         heights[idx] = nearJoint ? 0.25 : (0.88 + grain * 0.015);
         roughField[idx] = nearJoint ? 0.68 : (0.44 + grain * 0.04);
       } else if (ay < yYellowEnd) {
-        // Zone 2: Safety-yellow thermoplastic mind-the-gap warning strip
-        const border = (ay <= yGraniteEnd + 2.5 || ay >= yYellowEnd - 2.5);
-        heights[idx] = border ? 0.68 : (0.91 + grain * 0.012);
-        roughField[idx] = border ? 0.58 : (0.38 + grain * 0.03);
+        const inMat = ax >= matX && ax < matX + matW;
+        if (inMat) {
+          const border = (ay <= yGraniteEnd + 2.5 || ay >= yYellowEnd - 2.5);
+          heights[idx] = border ? 0.68 : (0.91 + grain * 0.012);
+          roughField[idx] = border ? 0.58 : (0.38 + grain * 0.03);
+        } else {
+          const modX = ax % 256;
+          const nearJoint = modX < 2.2 || modX > 253.8;
+          heights[idx] = nearJoint ? 0.25 : (0.88 + grain * 0.015);
+          roughField[idx] = nearJoint ? 0.68 : (0.44 + grain * 0.04);
+        }
       } else if (ay < yMatEnd) {
         // Zone 3: Black anti-slip vinyl boarding mat (center) vs granite coping (wings)
         const inMat = ax >= matX && ax < matX + matW;

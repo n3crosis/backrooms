@@ -112,6 +112,7 @@ MAT_SPECS = {
     "MTR_TicketFace": ((0.88, 0.90, 0.92), 0.04, 0.24, 1.0, (0.86, 0.90, 0.94), 0.45),
     "MTR_SignFace": ((0.16, 0.20, 0.22), 0.0, 0.28, 1.0, (0.88, 0.91, 0.90), 0.95),
     "MTR_HeaderStrip": ((0.92, 0.92, 0.90), 0.04, 0.26, 1.0, (0.35, 0.35, 0.34), 0.35),
+    "MTR_RouteStrip": ((0.92, 0.92, 0.90), 0.04, 0.26, 1.0, (0.35, 0.35, 0.34), 0.35),
     "MTR_ClockFace": ((0.032, 0.036, 0.042), 0.0, 0.28, 1.0, None, 0.0),
     "MTR_ClockHeader": ((0.032, 0.036, 0.042), 0.0, 0.26, 1.0, None, 0.0),
     "MTR_ClockHand": ((0.96, 0.96, 0.94), 0.0, 0.22, 1.0, (0.96, 0.96, 0.94), 0.65),
@@ -558,13 +559,35 @@ class AssetBuilder:
 # - Full-height crystal-clear glass (Z = 0.20..2.18 m) down to a low 0.18 m bottom kickplate
 # - Twin slender horizontal brushed-stainless grab/safety bars at Z = 0.90 m and Z = 1.02 m (r = 0.014 m)
 # - Bright white overhead route header (MTR_HeaderStrip, Z = 2.24..2.66 m) + generous angled luminous cove (Z = 2.68..3.00 m)
+def _add_curved_uv_strip(bm, x0, x1, pts_yz):
+    """Build a smooth arc-length-parameterized curved UV strip from bottom pts_yz[0] to top pts_yz[-1] facing -Y."""
+    arc = [0.0]
+    for i in range(1, len(pts_yz)):
+        dy = pts_yz[i][0] - pts_yz[i - 1][0]
+        dz = pts_yz[i][1] - pts_yz[i - 1][1]
+        arc.append(arc[-1] + math.hypot(dy, dz))
+    total = max(arc[-1], 1e-6)
+    vs = [a / total for a in arc]
+    for i in range(len(pts_yz) - 1):
+        y0, z0 = pts_yz[i]
+        y1, z1 = pts_yz[i + 1]
+        v0, v1 = vs[i], vs[i + 1]
+        add_uv_quad(
+            bm,
+            (x0, y0, z0),
+            (x1, y0, z0),
+            (x1, y1, z1),
+            (x0, y1, z1),
+            uvs=[(0.0, v0), (1.0, v0), (1.0, v1), (0.0, v1)],
+        )
+
+
 def build_psd_bay():
-    ab = AssetBuilder("MTR_PSD_Bay", smooth_angle_deg=36.0)
+    ab = AssetBuilder("MTR_PSD_Bay", smooth_angle_deg=42.0)
     w = 4.50
-    door_h = 2.214
+    door_h = 2.125
     total_h = 3.000  # Exact ICE 1980 3.00 m headroom
 
-    frame = ab.bm("MTR_PSDFrame")
     alum = ab.bm("MTR_PSDAluminium")
     black = ab.bm("MTR_AnodizedBlack")
     dark_steel = ab.bm("MTR_SteelDark")
@@ -572,28 +595,31 @@ def build_psd_bay():
     fascia = ab.bm("MTR_FasciaWhite")
     glass = ab.bm("MTR_PSDGlass")
     decal = ab.bm("MTR_PSDDecal")
-    crimson = ab.bm("MTR_Crimson")
     cove = ab.bm("MTR_CoveLight")
     strip = ab.bm("MTR_HeaderStrip")
+    route_strip = ab.bm("MTR_RouteStrip")
     door_led = ab.bm("MTR_DoorCloseLED")
 
-    # Recessed brushed-aluminium floor sill with twin chamfered lips forming sliding track groove at Y = +0.042
-    add_box(alum, (0.0, -0.048, 0.013), (w, 0.114, 0.026))
-    add_box(alum, (0.0, 0.098, 0.013), (w, 0.064, 0.026))
-    add_box(dark_steel, (0.0, 0.038, 0.008), (w, 0.056, 0.016))      # recessed track trough bottom
-    add_box(rubber, (0.0, 0.042, 0.018), (w, 0.020, 0.006))          # dark brush/slide guide inside track
+    # Recessed brushed-aluminium floor threshold sill + recessed sliding track trough at Y = +0.042
+    add_box(alum, (0.0, -0.042, 0.012), (w, 0.096, 0.024))
+    add_box(alum, (0.0, 0.098, 0.012), (w, 0.064, 0.024))
+    add_box(dark_steel, (0.0, 0.038, 0.008), (w, 0.056, 0.016))
+    add_box(rubber, (0.0, 0.042, 0.017), (w, 0.020, 0.006))
 
-    # Inner door-opening mullions at +/-0.985m (7.0cm wide, exact 1.90m clear opening) + slim outer half-mullions at +/-2.234m (3.2cm each => seamless 6.4cm fixed mullion across bay joints!)
-    for mx in (-0.985, 0.985):
-        add_beveled_box(frame, (mx, 0.0, 0.026 + (door_h - 0.026) * 0.5), (0.070, 0.140, door_h - 0.026), bevel=0.006, segments=1)
-        add_box(dark_steel, (mx, -0.071, 0.056 + (door_h - 0.088) * 0.5), (0.008, 0.004, door_h - 0.088))
-        add_box(alum, (mx, 0.0, 0.042), (0.076, 0.148, 0.032))
-        add_box(alum, (mx, 0.0, door_h - 0.015), (0.076, 0.148, 0.028))
-        # Flush white/red circular "Do Not Lean" hand-warning sticker mounted on vertical door-opening mullion (exact 1080p l2_02/l2_08/l2pre_20, 0.062 x 0.0856 m = exact 1.00x!)
-        dec_hw = 0.031
-        dec_hh = 0.0428
-        dec_y = -0.074
-        dec_z = 1.350
+    # Prominent bright satin brushed-aluminium door-opening jamb posts at +/-0.990m (8.4cm wide, rising flush to Z=2.230m right into curved white bullnose underbelly, exact p_17/p_33/p_42/ref_mok_platform_2022!)
+    jamb_h = 2.230
+    for sign in (-1, 1):
+        mx = sign * 0.990
+        add_beveled_box(alum, (mx, 0.002, 0.024 + (jamb_h - 0.024) * 0.5), (0.084, 0.152, jamb_h - 0.024), bevel=0.008, segments=2)
+        # Crisp dark inner sliding-door brush/gasket channel along the door-facing side of each silver jamb post
+        add_box(black, (sign * 0.946, 0.012, 0.024 + (door_h - 0.024) * 0.5), (0.012, 0.120, door_h - 0.024))
+        # Subtle recessed silver base shoe collar
+        add_box(alum, (mx, 0.002, 0.038), (0.088, 0.156, 0.028))
+        # Flush white/red "Do Not Lean" hand-warning sticker centered on front face of BOTH bright silver jamb posts (0.070 x 0.0967 m = exact 0.724:1 = 1.000x!)
+        dec_hw = 0.0350
+        dec_hh = 0.04835
+        dec_y = -0.0765
+        dec_z = 1.240
         add_uv_quad(
             decal,
             (mx - dec_hw, dec_y, dec_z - dec_hh),
@@ -601,105 +627,127 @@ def build_psd_bay():
             (mx + dec_hw, dec_y, dec_z + dec_hh),
             (mx - dec_hw, dec_y, dec_z + dec_hh),
         )
-    for mx in (-2.234, 2.234):
-        add_box(frame, (mx, 0.0, 0.026 + (door_h - 0.026) * 0.5), (0.032, 0.136, door_h - 0.026))
-        add_box(alum, (mx, 0.0, 0.042), (0.034, 0.144, 0.032))
-        add_box(alum, (mx, 0.0, door_h - 0.015), (0.034, 0.144, 0.028))
 
-    # Full-height tempered glass vertical bounds: Z = 0.194 .. 2.182 m (1.988 m clear height, matching l2_08/l2pre_20)
-    glass_z0, glass_z1 = 0.194, 2.182
+    # Ultra-slim 3.4cm DARK anodized charcoal-black glazing bar between twin fixed-glass panes (+/-2.2415, 1.7cm half-bar per bay side — exact p_17/p_33/ref_mok_platform_2022!)
+    for mx in (-2.2415, 2.2415):
+        add_box(black, (mx, -0.018, 0.024 + (door_h - 0.024) * 0.5), (0.017, 0.064, door_h - 0.024))
+
+    # Full-height tempered glass vertical bounds: Z = 0.157 .. 2.115 m (1.958 m clear opening height)
+    glass_z0, glass_z1 = 0.157, 2.115
     glass_zc = (glass_z0 + glass_z1) * 0.5
     glass_h = glass_z1 - glass_z0
 
-    # Fixed outer glass panels (-2.218..-1.020 and +1.020..+2.218 => seamless 2.40m twin-pane fixed span between doors!)
+    # Fixed outer glass panels (-2.233..-1.032 and +1.032..+2.233 => sleek dark-framed fixed glass with horizontally-ribbed silver kickplates!)
     for sign in (-1, 1):
-        cx = sign * 1.619
-        pw = 1.198
-        fy = -0.016
-        # Low 0.18 m brushed-aluminium bottom kickplate (Z = 0.026..0.184) & slim top rail (Z = 2.186..2.214)
-        add_box(alum, (cx, fy, 0.105), (pw, 0.046, 0.158))
-        add_box(frame, (cx, fy, 2.200), (pw, 0.046, 0.028))
-        # Ultra-slim dark perimeter rubber glazing gaskets (7mm) cleanly framing transparent tempered glass
-        add_box(rubber, (cx, fy, 0.188), (pw - 0.010, 0.020, 0.008))
-        add_box(rubber, (cx, fy, 2.184), (pw - 0.010, 0.020, 0.006))
+        cx = sign * 1.6325
+        pw = 1.201
+        fy = -0.020
+        # Slim 12.1 cm horizontally-ribbed brushed-aluminium bottom kickplate (Z = 0.024..0.145, exact p_33/p_42!)
+        add_box(alum, (cx, fy, 0.0845), (pw, 0.046, 0.121))
+        for rz in (0.046, 0.070, 0.094, 0.118):
+            add_box(dark_steel, (cx, fy - 0.0235, rz), (pw, 0.004, 0.005))
+        # Dark anodized horizontal bottom glazing bead & dark top glazing rail
+        add_box(black, (cx, fy, 0.151), (pw, 0.048, 0.012))
+        add_box(black, (cx, fy, 2.120), (pw, 0.052, 0.014))
+        # Ultra-slim perimeter rubber gaskets framing transparent reflective glass
         for side_g in (-1, 1):
-            add_box(rubber, (cx + side_g * (pw * 0.5 - 0.004), fy, glass_zc), (0.007, 0.020, glass_h + 0.004))
-        # Full-height crystal-clear transparent tempered glass pane (ZERO opaque backing plane!)
-        add_box(glass, (cx, fy, glass_zc), (pw - 0.016, 0.010, glass_h))
+            add_box(rubber, (cx + side_g * (pw * 0.5 - 0.004), fy, glass_zc), (0.007, 0.022, glass_h))
+        add_box(glass, (cx, fy, glass_zc), (pw - 0.014, 0.010, glass_h))
 
-    # Twin bi-parting sliding door leaves (2 x 0.95m = 1.90m clear opening, recessed at Y = +0.042)
+    # Twin bi-parting sliding door leaves (recessed at Y = +0.042, sleek DARK ANODIZED CHARCOAL-BLACK perimeter stiles + ribbed silver bottom kickplate — exact p_17/p_33/p_42/ref_mok_platform_2022!)
     for sign in (-1, 1):
-        cx = sign * 0.480
-        dw = 0.940
+        cx = sign * 0.475
+        dw = 0.934
         dy = 0.042
-        # Low 0.18 m brushed-aluminium door bottom kickplate (Z = 0.026..0.184)
-        add_box(alum, (cx, dy, 0.105), (dw, 0.042, 0.158))
-        # Sleek satin silver-grey perimeter door stiles & slim top rail (MTR_PSDFrame)
-        add_box(frame, (cx, dy, 2.200), (dw, 0.042, 0.028))
-        add_box(frame, (sign * 0.933, dy, 0.184 + (door_h - 0.184) * 0.5), (0.034, 0.042, door_h - 0.184))
-        add_box(frame, (sign * 0.032, dy, 0.184 + (door_h - 0.184) * 0.5), (0.026, 0.042, door_h - 0.184))
-        # Slim profiled black rubber center door-meeting safety seal (14mm per leaf, authentic l2pre_20)
-        add_box(rubber, (sign * 0.010, dy, 0.026 + (door_h - 0.026) * 0.5), (0.014, 0.044, door_h - 0.026))
-        # Ultra-slim rubber glazing gaskets framing full-height sliding glass
-        add_box(rubber, (cx, dy, 0.188), (dw - 0.072, 0.018, 0.008))
-        add_box(rubber, (cx, dy, 2.184), (dw - 0.072, 0.018, 0.006))
-        # Full-height crystal-clear transparent sliding tempered glass pane (clean uninterrupted glass, ZERO mid-glass stickers!)
-        door_glass_w = dw - 0.078
-        add_box(glass, (cx, dy, glass_zc), (door_glass_w, 0.010, glass_h))
-        # Bottom guide shoes sitting cleanly in track trough
-        for sx in (sign * 0.20, sign * 0.78):
-            add_box(dark_steel, (sx, dy, 0.020), (0.07, 0.022, 0.020))
+        # Matching 12.1 cm horizontally-ribbed brushed-aluminium bottom kickplate (Z = 0.024..0.145)
+        add_box(alum, (cx, dy, 0.0845), (dw, 0.042, 0.121))
+        for rz in (0.046, 0.070, 0.094, 0.118):
+            add_box(dark_steel, (cx, dy - 0.0215, rz), (dw, 0.004, 0.005))
+        # Sleek dark charcoal-black perimeter door stiles & dark bottom/top glazing rails
+        add_box(black, (cx, dy, 0.151), (dw, 0.044, 0.012))
+        add_box(black, (cx, dy, 2.150), (dw, 0.046, 0.070))
+        add_box(black, (sign * 0.920, dy, 0.145 + (door_h - 0.145) * 0.5), (0.044, 0.044, door_h - 0.145))
+        add_box(black, (sign * 0.028, dy, 0.145 + (door_h - 0.145) * 0.5), (0.032, 0.044, door_h - 0.145))
+        # Slim profiled black rubber center meeting safety gasket
+        add_box(rubber, (sign * 0.007, dy, 0.024 + (door_h - 0.024) * 0.5), (0.014, 0.046, door_h - 0.024))
+        # Full-height crystal-clear transparent sliding tempered glass pane
+        add_box(glass, (cx, dy, glass_zc), (dw - 0.082, 0.010, glass_h))
+        # Bottom guide shoes sitting cleanly inside track trough
+        for sx in (sign * 0.20, sign * 0.76):
+            add_box(dark_steel, (sx, dy, 0.018), (0.068, 0.022, 0.018))
 
-    # Crisp satin silver-grey horizontal transom beam (Z = 2.208..2.240, front flush at Y = -0.078)
-    add_box(alum, (0.0, 0.014, 2.224), (w, 0.184, 0.032))
-    add_box(dark_steel, (0.0, -0.078, 2.238), (w, 0.008, 0.006))
+    # Continuous prominent 10cm DARK ANODIZED CHARCOAL-BLACK horizontal transom beam (Z = 2.125..2.225, exact p_17/p_33/ref_mok_platform_2022!)
+    add_box(black, (0.0, 0.028, 2.175), (w, 0.172, 0.100))
 
-    # Authentic protruding translucent dark-amber/red door-closing LED lamp (~7.0 x 4.0 x 3.5 cm) centered directly beneath white fascia (l2_08, l2pre_20)
-    add_box(black, (0.0, -0.078, 2.216), (0.078, 0.012, 0.044))
+    # Authentic Kaba Gilgen 6-point curved pearl-white vitreous-enamel overhead fascia (Z = 2.225..2.635 m) with convex lower bullnose curve!
+    fascia_curve_yz = [
+        (-0.026, 2.225),
+        (-0.062, 2.240),
+        (-0.084, 2.268),
+        (-0.090, 2.305),
+        (-0.084, 2.610),
+        (-0.072, 2.635),
+    ]
+    header_prof_yz = [
+        *fascia_curve_yz,
+        (0.155, 2.635),
+        (0.155, 2.225),
+    ]
+    add_extruded_profile(fascia, header_prof_yz, depth=w, axis="X", center=(0.0, 0.0, 0.0), bevel=0.0, bevel_segs=1)
+
+    # Offset graphic skin 2mm proud of fascia backing for zero z-fighting on BOTH MTR_HeaderStrip (1.98m door) and MTR_RouteStrip (2.52m inter-door route map)
+    skin_curve_yz = [(y - 0.0022, z) for (y, z) in fascia_curve_yz]
+    _add_curved_uv_strip(strip, -0.990, 0.990, skin_curve_yz)
+    _add_curved_uv_strip(route_strip, -1.260, 1.260, skin_curve_yz)
+
+    # Small dark charcoal access latch/hinge notch clips tucked on lower bullnose underbelly right at +/-0.990m panel joints (exact p_17/p_33/pillar_psd_ref_crops!)
+    for mx in (-0.990, 0.990):
+        add_box(black, (mx, -0.066, 2.238), (0.036, 0.026, 0.022))
+
+    # Authentic protruding translucent deep crimson-red door-closing LED lamp centered directly on curved lower bullnose lip below red/green pinstripe (p_17, p_33, p_42)
+    add_box(black, (0.0, -0.068, 2.242), (0.082, 0.018, 0.036))
     led_rings = []
     for ly, lw, lz0, lz1 in (
-        (-0.080, 0.070, 2.196, 2.236),  # rear housing base seated in dark transom collar (7.0 x 4.0 cm)
-        (-0.086, 0.069, 2.197, 2.235),  # crisp housing bezel shoulder
-        (-0.109, 0.058, 2.201, 2.232),  # tapered translucent amber-red lens body
-        (-0.115, 0.048, 2.205, 2.229),  # softly beveled front glowing nose (3.5 cm protrusion)
+        (-0.074, 0.074, 2.226, 2.258),
+        (-0.088, 0.070, 2.227, 2.257),
+        (-0.108, 0.058, 2.230, 2.254),
+        (-0.114, 0.048, 2.233, 2.251),
     ):
         hlw = lw * 0.5
         led_rings.append([(-hlw, ly, lz0), (hlw, ly, lz0), (hlw, ly, lz1), (-hlw, ly, lz1)])
     add_loft(door_led, led_rings, closed_u=True, cap_start=True, cap_end=True)
 
-    # Bright white overhead route-map header housing (Z = 2.238..2.678 m) with smooth curved shoulder profile
-    header_prof_yz = [
-        (-0.072, 2.238),
-        (0.155, 2.238),
-        (0.155, 2.676),
-        (-0.032, 2.676),
-        (-0.056, 2.668),
-        (-0.068, 2.652),
-        (-0.072, 2.630),
+    # Crisp 1.2cm dark horizontal reveal separating white fascia from luminous opal cove (Z = 2.635..2.647, exact ref_mok_platform_2022/p_33!)
+    add_box(black, (0.0, 0.036, 2.641), (w, 0.220, 0.014))
+
+    # Smooth 4-segment gently curved continuous luminous white opal cove diffuser (Z = 2.647..2.965 m, MTR_CoveLight)
+    cove_front_yz = [
+        (-0.064, 2.647),
+        (-0.106, 2.748),
+        (-0.154, 2.856),
+        (-0.205, 2.965),
     ]
-    add_extruded_profile(fascia, header_prof_yz, depth=w, axis="X", center=(0.0, 0.0, 0.0), bevel=0.0, bevel_segs=1)
-    # Slim brushed-aluminium bottom & top framing lips around the white route-map header strip
-    add_box(alum, (0.0, -0.078, 2.238), (w, 0.016, 0.012))
-    add_box(alum, (0.0, -0.068, 2.672), (w, 0.022, 0.014))
+    cove_poly_yz = [
+        *cove_front_yz,
+        (-0.175, 2.965),
+        (-0.034, 2.647),
+    ]
+    add_extruded_profile(cove, cove_poly_yz, depth=w, axis="X", center=(0.0, 0.0, 0.0), bevel=0.0, bevel_segs=1)
 
-    # Dedicated UV-mapped front route-map strip quad (MTR_HeaderStrip, full 4.50 m edge-to-edge seamless, Z = 2.24..2.66 m)
-    z0 = 2.240
-    z1 = 2.660
-    y_face = -0.082
-    add_uv_quad(strip, (-2.250, y_face, z0), (2.250, y_face, z0), (2.250, y_face, z1), (-2.250, y_face, z1))
+    # Slim 8mm dark vertical divider ribs continuing smoothly up through the luminous cove at +/-0.990m (exact ref_mok_platform_2022 / ref_mok_2024_1!)
+    rib_poly_yz = [
+        (-0.068, 2.646),
+        (-0.110, 2.748),
+        (-0.158, 2.856),
+        (-0.209, 2.966),
+        (-0.194, 2.966),
+        (-0.056, 2.646),
+    ]
+    for mx in (-0.990, 0.990):
+        add_extruded_profile(black, rib_poly_yz, depth=0.009, axis="X", center=(mx, 0.0, 0.0), bevel=0.0, bevel_segs=1)
 
-    # Generous angled continuous luminous white cove fascia (MTR_CoveLight, Z = 2.68..3.00 m)
-    add_box(alum, (0.0, 0.05, total_h + 0.016), (w, 0.36, 0.036))
-    rot_cove = Matrix.Rotation(math.radians(-28), 3, "X")
-    # Slim brushed-aluminium lower & upper cove channel lips framing the continuous luminous band
-    add_box(alum, (0.0, -0.014, 2.686), (w, 0.026, 0.016), rot=rot_cove)
-    add_box(alum, (0.0, -0.172, 2.994), (w, 0.028, 0.018), rot=rot_cove)
-    # Continuous uninterrupted glowing white cove diffuser spanning full 4.50 m bay width & Z = 2.68..3.00 m
-    add_box(cove, (0.0, -0.092, 2.840), (w, 0.024, 0.336), rot=rot_cove)
-
-    # Structural plenum hanger struts tucked cleanly above 3.00m ceiling line
-    for bx in (-1.90, 0.0, 1.90):
-        add_box(dark_steel, (bx, 0.14, total_h + 0.13), (0.08, 0.08, 0.24))
+    # Clean recessed dark anodized ceiling shadow cornice terminating luminous cove flush against transverse ceiling slats (Z = 2.965..3.008, ZERO exposed grey blocks!)
+    add_box(black, (0.0, -0.105, 2.986), (w, 0.260, 0.042))
 
     return ab
 
