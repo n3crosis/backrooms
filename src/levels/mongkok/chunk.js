@@ -96,8 +96,8 @@ export const MONGKOK_STATION = {
             cz === 0 && Math.abs(floorY - Y_L2) < 0.1
                 ? [{ xMin: -2.02, xMax: 2.02, zMin: 1.45, zMax: 3.24 }]
                 : [],
-        onPlatformZoneStructuralPiers: (parts, cz, floorY, isUpperL2) => {
-            addPlatformZoneStructuralPiers(parts, cz, floorY, isUpperL2);
+        onPlatformZoneStructuralPiers: (parts, cz, floorY, isUpperL2, ctx) => {
+            addPlatformZoneStructuralPiers(parts, cz, floorY, isUpperL2, ctx);
         },
         onPlatformAlcoves: (parts, cz, floorY, isUpperL2, benchPlacements) => {
             if (cz === 2 && isUpperL2) {

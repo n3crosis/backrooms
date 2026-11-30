@@ -583,35 +583,38 @@ def build_psd_bay():
     add_box(dark_steel, (0.0, 0.038, 0.008), (w, 0.056, 0.016))      # recessed track trough bottom
     add_box(rubber, (0.0, 0.042, 0.018), (w, 0.020, 0.006))          # dark brush/slide guide inside track
 
-    # 4 crisp satin silver-grey brushed aluminum perimeter mullions (MTR_PSDFrame) with ultra-slim reveal & base/top collars
-    # Outer edges at +/-2.250m (exact 4.50m pitch); inner opening faces at +/-0.950m (exact 1.90m clear opening)
-    mullion_xs = [-2.215, -0.985, 0.985, 2.215]
-    for mx in mullion_xs:
+    # Inner door-opening mullions at +/-0.985m (7.0cm wide, exact 1.90m clear opening) + slim outer half-mullions at +/-2.234m (3.2cm each => seamless 6.4cm fixed mullion across bay joints!)
+    for mx in (-0.985, 0.985):
         add_beveled_box(frame, (mx, 0.0, 0.026 + (door_h - 0.026) * 0.5), (0.070, 0.140, door_h - 0.026), bevel=0.006, segments=1)
-        # Ultra-slim recessed architectural shadow hairline (8mm, NOT a thick black bar!)
         add_box(dark_steel, (mx, -0.071, 0.056 + (door_h - 0.088) * 0.5), (0.008, 0.004, door_h - 0.088))
-        # Machined satin brushed-aluminium base & top anchor collars
         add_box(alum, (mx, 0.0, 0.042), (0.076, 0.148, 0.032))
         add_box(alum, (mx, 0.0, door_h - 0.015), (0.076, 0.148, 0.028))
+        # Flush white/red circular "Do Not Lean" hand-warning sticker mounted on vertical door-opening mullion (exact 1080p l2_02/l2_08/l2pre_20, 0.062 x 0.0856 m = exact 1.00x!)
+        dec_hw = 0.031
+        dec_hh = 0.0428
+        dec_y = -0.074
+        dec_z = 1.350
+        add_uv_quad(
+            decal,
+            (mx - dec_hw, dec_y, dec_z - dec_hh),
+            (mx + dec_hw, dec_y, dec_z - dec_hh),
+            (mx + dec_hw, dec_y, dec_z + dec_hh),
+            (mx - dec_hw, dec_y, dec_z + dec_hh),
+        )
+    for mx in (-2.234, 2.234):
+        add_box(frame, (mx, 0.0, 0.026 + (door_h - 0.026) * 0.5), (0.032, 0.136, door_h - 0.026))
+        add_box(alum, (mx, 0.0, 0.042), (0.034, 0.144, 0.032))
+        add_box(alum, (mx, 0.0, door_h - 0.015), (0.034, 0.144, 0.028))
 
-    # Recessed red Emergency Door Release box on right fixed mullion (Z = 1.35 m)
-    ex_box, ez_box = 0.985, 1.350
-    add_box(alum, (ex_box, -0.080, ez_box), (0.064, 0.012, 0.142))
-    add_box(crimson, (ex_box, -0.090, ez_box), (0.058, 0.020, 0.132))
-    add_box(black, (ex_box, -0.099, ez_box - 0.016), (0.038, 0.007, 0.056))
-    add_box(alum, (ex_box, -0.104, ez_box - 0.014), (0.030, 0.007, 0.011))
-    add_box(alum, (ex_box, -0.103, ez_box - 0.025), (0.009, 0.007, 0.022))
-    add_box(fascia, (ex_box, -0.103, ez_box + 0.038), (0.044, 0.005, 0.026))
-
-    # Full-height tempered glass vertical bounds: Z = 0.194 .. 2.182 m (1.988 m clear height, matching p_15/p_33/p_42)
+    # Full-height tempered glass vertical bounds: Z = 0.194 .. 2.182 m (1.988 m clear height, matching l2_08/l2pre_20)
     glass_z0, glass_z1 = 0.194, 2.182
     glass_zc = (glass_z0 + glass_z1) * 0.5
     glass_h = glass_z1 - glass_z0
 
-    # Fixed outer glass panels (-2.180..-1.020 and +1.020..+2.180 => 1.30m module each side)
+    # Fixed outer glass panels (-2.218..-1.020 and +1.020..+2.218 => seamless 2.40m twin-pane fixed span between doors!)
     for sign in (-1, 1):
-        cx = sign * 1.600
-        pw = 1.160
+        cx = sign * 1.619
+        pw = 1.198
         fy = -0.016
         # Low 0.18 m brushed-aluminium bottom kickplate (Z = 0.026..0.184) & slim top rail (Z = 2.186..2.214)
         add_box(alum, (cx, fy, 0.105), (pw, 0.046, 0.158))
@@ -635,27 +638,14 @@ def build_psd_bay():
         add_box(frame, (cx, dy, 2.200), (dw, 0.042, 0.028))
         add_box(frame, (sign * 0.933, dy, 0.184 + (door_h - 0.184) * 0.5), (0.034, 0.042, door_h - 0.184))
         add_box(frame, (sign * 0.032, dy, 0.184 + (door_h - 0.184) * 0.5), (0.026, 0.042, door_h - 0.184))
-        # Slim profiled black rubber center door-meeting safety seal (14mm per leaf, authentic p_33/p_42)
+        # Slim profiled black rubber center door-meeting safety seal (14mm per leaf, authentic l2pre_20)
         add_box(rubber, (sign * 0.010, dy, 0.026 + (door_h - 0.026) * 0.5), (0.014, 0.044, door_h - 0.026))
         # Ultra-slim rubber glazing gaskets framing full-height sliding glass
         add_box(rubber, (cx, dy, 0.188), (dw - 0.072, 0.018, 0.008))
         add_box(rubber, (cx, dy, 2.184), (dw - 0.072, 0.018, 0.006))
-        # Full-height crystal-clear transparent sliding tempered glass pane (ZERO opaque backing plane!)
+        # Full-height crystal-clear transparent sliding tempered glass pane (clean uninterrupted glass, ZERO mid-glass stickers!)
         door_glass_w = dw - 0.078
         add_box(glass, (cx, dy, glass_zc), (door_glass_w, 0.010, glass_h))
-        # Sleek mid-height white/red hand-warning sticker (0.105m W x 0.145m H at Z = 1.36m near outer stile, p_33/p_42)
-        dec_cx = sign * 0.785
-        dec_hw = 0.0525
-        dec_hh = 0.0725
-        dec_y = dy - 0.011
-        dec_z = 1.360
-        add_uv_quad(
-            decal,
-            (dec_cx - dec_hw, dec_y, dec_z - dec_hh),
-            (dec_cx + dec_hw, dec_y, dec_z - dec_hh),
-            (dec_cx + dec_hw, dec_y, dec_z + dec_hh),
-            (dec_cx - dec_hw, dec_y, dec_z + dec_hh),
-        )
         # Bottom guide shoes sitting cleanly in track trough
         for sx in (sign * 0.20, sign * 0.78):
             add_box(dark_steel, (sx, dy, 0.020), (0.07, 0.022, 0.020))
@@ -664,7 +654,7 @@ def build_psd_bay():
     add_box(alum, (0.0, 0.014, 2.224), (w, 0.184, 0.032))
     add_box(dark_steel, (0.0, -0.078, 2.238), (w, 0.008, 0.006))
 
-    # Authentic protruding translucent dark-amber/red door-closing LED lamp (~7.0 x 4.0 x 3.5 cm) centered directly beneath white fascia (p_02, p_15, p_33)
+    # Authentic protruding translucent dark-amber/red door-closing LED lamp (~7.0 x 4.0 x 3.5 cm) centered directly beneath white fascia (l2_08, l2pre_20)
     add_box(black, (0.0, -0.078, 2.216), (0.078, 0.012, 0.044))
     led_rings = []
     for ly, lw, lz0, lz1 in (
@@ -688,18 +678,15 @@ def build_psd_bay():
         (-0.072, 2.630),
     ]
     add_extruded_profile(fascia, header_prof_yz, depth=w, axis="X", center=(0.0, 0.0, 0.0), bevel=0.0, bevel_segs=1)
-    # Subtle vertical bay joint lines cleanly inset on white fascia
-    for jx in (-2.244, -0.985, 0.985, 2.244):
-        add_box(alum, (jx, -0.074, 2.454), (0.007, 0.006, 0.400))
     # Slim brushed-aluminium bottom & top framing lips around the white route-map header strip
     add_box(alum, (0.0, -0.078, 2.238), (w, 0.016, 0.012))
     add_box(alum, (0.0, -0.068, 2.672), (w, 0.022, 0.014))
 
-    # Dedicated UV-mapped front route-map strip quad (MTR_HeaderStrip, Z = 2.24..2.66 m), 10mm proud of fascia!
+    # Dedicated UV-mapped front route-map strip quad (MTR_HeaderStrip, full 4.50 m edge-to-edge seamless, Z = 2.24..2.66 m)
     z0 = 2.240
     z1 = 2.660
     y_face = -0.082
-    add_uv_quad(strip, (-2.244, y_face, z0), (2.244, y_face, z0), (2.244, y_face, z1), (-2.244, y_face, z1))
+    add_uv_quad(strip, (-2.250, y_face, z0), (2.250, y_face, z0), (2.250, y_face, z1), (-2.250, y_face, z1))
 
     # Generous angled continuous luminous white cove fascia (MTR_CoveLight, Z = 2.68..3.00 m)
     add_box(alum, (0.0, 0.05, total_h + 0.016), (w, 0.36, 0.036))

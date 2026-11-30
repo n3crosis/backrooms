@@ -1,6 +1,8 @@
 import * as THREE from 'three';
+import { CHUNK_SIZE } from '../../constants.js';
 import {
     CEILING_HEIGHT,
+    HALF_CHUNK,
     MOSAIC_TILE,
     PILLAR_SIZE_X,
     PILLAR_SIZE_Z,
@@ -8,7 +10,6 @@ import {
     PILLAR_Z_POSITIONS,
     PLATFORM_HALF_WIDTH,
     PSD_BAY_WIDTH,
-    PSD_BAYS_PER_CHUNK,
     SOFFIT_BOTTOM,
     TERRAZZO_TILE,
     TRACK_CENTER_OFFSET,
@@ -602,8 +603,8 @@ function getNorthPillarRouteUv(isUpperL2, side) {
 }
 
 function allowColumnBench(cz, pz, isUpperL2, stationMinCz) {
-    // L3 cz=+1 keeps benches ONLY at pz=0 (NO benches on pz=-8 or pz=+8 per hd_27/p_38/p_45)
-    if (!isUpperL2 && cz === 1 && pz !== 0) return false;
+    // L3 cz=+1 & cz=+2 omit pz=±8 benches (cz=+1 per hd_27/p_38/p_45; cz=+2 per n_04/s_16 & clears SW air cooler!)
+    if (!isUpperL2 && (cz === 1 || cz === 2) && pz !== 0) return false;
     // Keep North Headwall (cz=-4, pz=-8) benches on L3 ONLY (!isUpperL2, matching hd_15; L2 North Headwall stays clean per p_26)
     return pz === 0 || Math.abs(cz) <= 2 || (cz === stationMinCz && pz === -8 && !isUpperL2);
 }
@@ -626,8 +627,8 @@ function addEndColumnDetails(parts, cz, px, pz, side, floorY, isUpperL2, faceZ, 
     if (cz === 1 && isUpperL2 && side > 0) {
         addThreeBarPillarRail(parts, px - PILLAR_SIZE_X / 2, floorY, pz, '-x', 0.88);
     }
-    // Sync pz=+8 benches on South Headwall (L2/L3, p_41b) and L3 |cz|<=2 excluding cz=+1 (hd_21, p_38, p_45)
-    const allowEndBench = cz === stationMaxCz || (!isUpperL2 && Math.abs(cz) <= 2 && cz !== 1);
+    // Sync pz=+8 benches on South Headwall (L2/L3, p_41b) and L3 |cz|<=2 excluding cz=+1/+2 (hd_21, p_38, s_16)
+    const allowEndBench = cz === stationMaxCz || (!isUpperL2 && Math.abs(cz) <= 2 && cz !== 1 && cz !== 2);
     if (allowEndBench && !isPointNearAnyLinkOnFloor(cz, pz, floorY, 1.5)) {
         pushInwardColumnBench(parts, benchPlacements, side, pz, floorY);
     }
@@ -788,7 +789,7 @@ function addPlatformColumnsAndFurniture(ctx, floorY, isUpperL2, zMin, zMax, allO
         }
     }
 
-    station.hooks?.onPlatformZoneStructuralPiers?.(parts, cz, floorY, isUpperL2);
+    station.hooks?.onPlatformZoneStructuralPiers?.(parts, cz, floorY, isUpperL2, ctx);
     station.hooks?.onPlatformAlcoves?.(parts, cz, floorY, isUpperL2, benchPlacements);
     addInstancedModelGroup(group, resources.models.bench, benchPlacements, getPropCullFloor(0, floorY));
     addPlatformFurnitureExtras(ctx, floorY, isUpperL2);
@@ -805,26 +806,31 @@ const CAR_DOOR_DECAL_UVS = [
     [0.875, 0.5, 1, 0.5625], // 8-3 wheelchair
 ];
 
-function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2, zMin, zMax, station) {
+const GLOBAL_PSD_MIN_K = -22; // wz = -99.0 (bay covers [-101.25, -96.75])
+const GLOBAL_PSD_MAX_K = 22; // wz = +99.0 (bay covers [+96.75, +101.25])
+
+function addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2) {
     const westPsdModel = isUpperL2 ? (models.psdP1 || models.psdRed) : models.psdRed;
     const eastPsdModel = isUpperL2 ? (models.psdP3 || models.psdGreen) : models.psdGreen;
-    const bayOffset = (PSD_BAY_WIDTH * PSD_BAYS_PER_CHUNK) / 2;
+    const baseZ = cz * CHUNK_SIZE;
     const westPlacements = [];
     const eastPlacements = [];
-    // L2 runs Car 1 (North cz=-4) -> Car 8 (South cz=+3/+4); L3 runs Car 8 (North) -> Car 1 (South)
-    const carIdxBase = isUpperL2
-        ? Math.max(0, Math.min(7, cz - station.stationMinCz))
-        : Math.max(0, Math.min(7, station.stationMaxCz - cz));
-    for (let bay = 0; bay < PSD_BAYS_PER_CHUNK; bay++) {
-        const bz = -bayOffset + (bay + 0.5) * PSD_BAY_WIDTH;
-        if (bz + PSD_BAY_WIDTH / 2 <= zMin || bz - PSD_BAY_WIDTH / 2 >= zMax) continue;
+    // Seamless global 4.50 m Kaba Gilgen PSD lattice (45 contiguous bays covering [-101.25, +101.25] with ZERO 24 m chunk-seam gaps!)
+    for (let k = GLOBAL_PSD_MIN_K; k <= GLOBAL_PSD_MAX_K; k++) {
+        const wz = k * PSD_BAY_WIDTH;
+        const bz = wz - baseZ;
+        if (bz < -HALF_CHUNK || bz >= HALF_CHUNK) continue;
         westPlacements.push([-PLATFORM_HALF_WIDTH, floorY, bz, Math.PI / 2]);
         eastPlacements.push([PLATFORM_HALF_WIDTH, floorY, bz, -Math.PI / 2]);
-        // Compact subtle dark translucent glass-corner car-door codes (exact 1080p p_10, p_17, p_35, p_43!)
-        const uv = CAR_DOOR_DECAL_UVS[Math.min(CAR_DOOR_DECAL_UVS.length - 1, carIdxBase + (bay >= 3 ? 1 : 0))];
+        // Car 1 (North) -> Car 8 (South) on L2; Car 8 (North) -> Car 1 (South) on L3 (5 doors per 22.5 m car)
+        const carIdx = isUpperL2
+            ? Math.max(0, Math.min(7, Math.floor((k - GLOBAL_PSD_MIN_K) / 5)))
+            : Math.max(0, Math.min(7, Math.floor((GLOBAL_PSD_MAX_K - k) / 5)));
+        const uv = CAR_DOOR_DECAL_UVS[carIdx];
+        // Compact dark glass-corner car-door number tucked flush inside fixed glass beside door mullion (exact 1080p l2_08 / l2pre_20!)
         parts.platformHdSigns.push(
-            createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.028, floorY + 2.02, bz + 1.52, 0.112, 0.056, '+x', uv),
-            createVerticalQuad(PLATFORM_HALF_WIDTH - 0.028, floorY + 2.02, bz - 1.52, 0.112, 0.056, '-x', uv),
+            createVerticalQuad(-PLATFORM_HALF_WIDTH + 0.022, floorY + 2.09, bz + 1.13, 0.112, 0.056, '+x', uv),
+            createVerticalQuad(PLATFORM_HALF_WIDTH - 0.022, floorY + 2.09, bz - 1.13, 0.112, 0.056, '-x', uv),
         );
     }
     addInstancedModelGroup(group, westPsdModel, westPlacements);
@@ -933,9 +939,10 @@ function addL3HangingSigns(group, extra, signs, westSign, eastSign, cz, floorY, 
             break;
         }
         case 2: {
-            // L3 cz=+2 P2 South (p_39, hd_24): transfer & exit signs at lz=+10.5
-            addClonedModel(group, extra.exitEscOnly || extra.exitEscStair || signs[4], -4, floorY + 2.6, 10.5, Math.PI);
-            addClonedModel(group, levelTransferWest || westSign, -5.3, floorY + 2.6, 10.5, Math.PI);
+            // L3 cz=+2 South (s_16 / p_39 / hd_24): West P2 [①/③] + [出 EXIT] & East P4 [esc | 出 EXIT] framing restored pz = +8 crimson columns
+            addClonedModel(group, extra.exitEscOnly || extra.exitEscStair || signs[4], -4.05, floorY + 2.6, 9.2, Math.PI);
+            addClonedModel(group, levelTransferWest || westSign, -5.35, floorY + 2.6, 9.2, Math.PI);
+            addClonedModel(group, extra.exitEscOnly || extra.exitEscStair || signs[4], 4.25, floorY + 2.6, 9.2, Math.PI);
             break;
         }
         case 3: {
@@ -1043,7 +1050,7 @@ function addPlatformPropsAndSigns(ctx, floorY, isUpperL2, zMin, zMax, ceilOpenin
     const { stationMinCz, stationMaxCz } = station;
     const { models } = resources;
 
-    addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2, zMin, zMax, station);
+    addPlatformPsdBays(group, parts, models, cz, floorY, isUpperL2);
 
     // Only spawn parked M-Trains on far north/south station ends (|cz| === 4) so primary chunks stay station-focused
     if (models.trainCar && Math.abs(cz) === stationMaxCz) {

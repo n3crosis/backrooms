@@ -523,32 +523,6 @@ function addOpenStairSignsAndRailings(group, parts, resources, link, midX, dir) 
     }
 }
 
-// Full-height East 22 mm grey-mosaic rear enclosure wall behind Zone 1 open-stair pier carrying compact Mong Kok lettering (p_28, hd_20)
-function addOpenStairFullHeightOuterWall(parts, outerX, fromY, zStart, zEnd, dir, isEastStair) {
-    const wallZ0 = zStart + dir * 0.72;
-    const wallZ1 = zEnd + dir * 0.12;
-    const wallLen = Math.abs(wallZ1 - wallZ0);
-    const wallMidZ = (wallZ0 + wallZ1) / 2;
-    const outerSign = isEastStair ? 1 : -1;
-    const outerFacing = isEastStair ? '+x' : '-x';
-    const faceX = outerX + outerSign * 0.125;
-
-    parts.greyMosaic.push(createMosaicBox(outerX, fromY + SOFFIT_BOTTOM / 2, wallMidZ, 0.24, SOFFIT_BOTTOM, wallLen, MOSAIC_TILE));
-    parts.plinth.push(new THREE.BoxGeometry(0.026, 0.14, wallLen + 0.02).translate(faceX, fromY + 0.07, wallMidZ));
-    parts.steel.push(
-        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(faceX, fromY + SOFFIT_BOTTOM / 2, wallZ1),
-    );
-    for (const seamZ of [wallMidZ - 1.8, wallMidZ + 1.8]) {
-        parts.plinth.push(
-            new THREE.BoxGeometry(0.008, SOFFIT_BOTTOM - 0.14, 0.012).translate(faceX + outerSign * 0.002, fromY + 0.14 + (SOFFIT_BOTTOM - 0.14) / 2, seamZ),
-        );
-    }
-    parts.signMongKok.push(
-        createVerticalQuad(faceX + outerSign * 0.012, fromY + 2.04, wallMidZ + dir * 0.3, 1.12, 0.56, outerFacing),
-    );
-    addContactShadow(parts, outerX + outerSign * 0.26, wallMidZ, 0.24, wallLen, 0.06, fromY);
-}
-
 // Authentic Mong Kok side-by-side Open Granite Staircase beside an ascending escalator (hd_16 / hd_17 / hd_12)
 export function buildOpenStairwellLink(ctx, link) {
     const { group, parts, resources } = ctx;
@@ -565,9 +539,7 @@ export function buildOpenStairwellLink(ctx, link) {
     addGraniteStairSteps(parts, link, dir, run, rise);
 
     const outerX = isEastStair ? xMax + 0.16 : xMin - 0.16;
-    if (stackedBelow) {
-        addOpenStairFullHeightOuterWall(parts, outerX, fromY, zStart, zEnd, dir, isEastStair);
-    } else {
+    if (!stackedBelow) {
         addSlopedGreyMosaicParapet(parts, outerX, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, 0.22, true, stackedBelow);
     }
     addOpenStairEntrancePier(parts, fromY, xMin, xMax, zStart, dir, isEastStair);
@@ -842,11 +814,45 @@ function addC2StairSouthRearWall(parts, backCenterX, backSpanX, fromY, zEnd, dir
     );
 }
 
+function addStairwellEnclosureWalls(parts, link, leftWallX, rightWallX, dir, run, midZ, totalWallH, isC2Stair) {
+    const { fromY, toY, zStart, zEnd, cz = 0 } = link;
+    for (const [side, wx] of [[-1, leftWallX], [1, rightWallX]]) {
+        const isZone3bEastL2Wall = cz === 1 && Math.abs(fromY - Y_L2) < 0.1 && side > 0 && wx > 0.3;
+        if (isC2Stair && isZone3bEastL2Wall) {
+            addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH);
+            continue;
+        }
+        const backedByL2SolidCore = cz === -4 && Math.abs(fromY - Y_L2) < 0.1 && side > 0;
+        if (backedByL2SolidCore) {
+            // Solid 1.10 m Zone 1 L2 East cheek covers lz ∈ [0.0, +7.5]: emit flush inner liner inside cheek on L2 + full stairwell wall above L1 slab
+            parts.greyMosaic.push(
+                createMosaicBox(wx - 0.06, fromY + FLOOR_PITCH / 2, 3.75, 0.12, FLOOR_PITCH, 7.5, MOSAIC_TILE),
+                createMosaicBox(wx, toY + SOFFIT_BOTTOM / 2, midZ, 0.24, SOFFIT_BOTTOM, run + 0.4, MOSAIC_TILE),
+            );
+            parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(wx + 0.125, toY + 0.07, midZ));
+            continue;
+        }
+        const wallThick = isC2Stair && side < 0 ? 0.22 : 0.24;
+        parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, midZ, wallThick, totalWallH, run + 0.4, MOSAIC_TILE));
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(wx + side * (wallThick / 2 + 0.005), fromY + 0.07, midZ),
+            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(wx + side * (wallThick / 2 + 0.005), toY + 0.07, midZ),
+        );
+        if (Math.abs(wx) > 0.3) {
+            const outerFacing = side < 0 ? '-x' : '+x';
+            addEscalatorOuterWallDetails(parts, wx, outerFacing, fromY, midZ, run + 0.2, false, false);
+            if (toY < Y_L1 - 0.1) {
+                addEscalatorOuterWallDetails(parts, wx, outerFacing, toY, midZ, run + 0.2, false, false);
+            }
+        }
+    }
+}
+
 // 1:1 Enclosed 22 mm grey-mosaic stairwell box with continuous 8.0 m sloped dark-concrete ceiling tunnel,
 // 5 recessed horizontal fluorescent tube cages, upper-right conduit pipe, slope-aligned circular yellow arrows & outer aisle signage (hd_04 / hd_12 / hd_14)
 export function buildStairwellLink(ctx, link) {
     const { group, parts, resources } = ctx;
-    const { fromY, toY, xMin, xMax, zStart, zEnd, pairedSide = null, cz = 0 } = link;
+    const { fromY, toY, xMin, xMax, zStart, zEnd, pairedSide = null } = link;
     const dir = Math.sign(zEnd - zStart) || 1;
     const run = Math.abs(zEnd - zStart);
     const rise = toY - fromY;
@@ -861,27 +867,10 @@ export function buildStairwellLink(ctx, link) {
     addEnclosedStairwellSteps(parts, link, dir, run, rise, !isC2Stair);
 
     // Seamless full-height 22 mm grey-mosaic stairwell enclosure walls + outer platform signage & corner guards
-    const leftWallX = pairedSide === 'east' ? 0 : xMin - 0.16;
+    let leftWallX = isC2Stair ? 0.13 : xMin - 0.16;
+    if (pairedSide === 'east') leftWallX = 0;
     const rightWallX = pairedSide === 'west' ? 0 : xMax + 0.16;
-    for (const [side, wx] of [[-1, leftWallX], [1, rightWallX]]) {
-        const isZone3bEastL2Wall = cz === 1 && Math.abs(fromY - Y_L2) < 0.1 && side > 0 && wx > 0.3;
-        if (isC2Stair && isZone3bEastL2Wall) {
-            addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH);
-            continue;
-        }
-        parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, midZ, 0.24, totalWallH, run + 0.4, MOSAIC_TILE));
-        parts.plinth.push(
-            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(wx + side * 0.125, fromY + 0.07, midZ),
-            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(wx + side * 0.125, toY + 0.07, midZ),
-        );
-        if (Math.abs(wx) > 0.3) {
-            const outerFacing = side < 0 ? '-x' : '+x';
-            addEscalatorOuterWallDetails(parts, wx, outerFacing, fromY, midZ, run + 0.2, false, false);
-            if (toY < Y_L1 - 0.1) {
-                addEscalatorOuterWallDetails(parts, wx, outerFacing, toY, midZ, run + 0.2, false, false);
-            }
-        }
-    }
+    addStairwellEnclosureWalls(parts, link, leftWallX, rightWallX, dir, run, midZ, totalWallH, isC2Stair);
     // Slope-aligned circular yellow directional arrows on BOTH inner grey-mosaic stairwell walls at mid-landing height (hd_14)
     const landingMidZ = zStart + dir * ((STAIRWELL_LOWER_RUN + STAIRWELL_LANDING_END) / 2);
     const midY = fromY + rise / 2;
