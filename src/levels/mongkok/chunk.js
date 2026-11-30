@@ -92,10 +92,16 @@ export const MONGKOK_STATION = {
     hooks: {
         omitSouthWellThroat: (opening) =>
             opening.id === 'esc_central_west_l2_l1' || opening.id === 'esc_central_express_l3_l1',
-        getCenterCeilingExtraOpenings: (cz, floorY) =>
-            cz === 0 && Math.abs(floorY - Y_L2) < 0.1
-                ? [{ xMin: -2.02, xMax: 2.02, zMin: 1.45, zMax: 3.24 }]
-                : [],
+        getCenterCeilingExtraOpenings: (cz, floorY) => {
+            const isL2 = Math.abs(floorY - Y_L2) < 0.1;
+            const isL3 = Math.abs(floorY - Y_L3) < 0.1;
+            if (cz === 0 && isL2) return [{ xMin: -2.02, xMax: 2.02, zMin: 1.45, zMax: 3.24 }];
+            if (cz === -3 && isL2) return [{ xMin: -1.92, xMax: 0.12, zMin: 11.2, zMax: 12 }];
+            if (cz === -2 && isL2) return [{ xMin: -1.92, xMax: 0.12, zMin: -12, zMax: -8.15 }];
+            if (cz === 2 && isL2) return [{ xMin: 0, xMax: 1.92, zMin: 6.1, zMax: 9.05 }];
+            if (cz === 2 && isL3) return [{ xMin: 0, xMax: 1.92, zMin: -6.85, zMax: -4.95 }];
+            return [];
+        },
         onPlatformZoneStructuralPiers: (parts, cz, floorY, isUpperL2, ctx) => {
             addPlatformZoneStructuralPiers(parts, cz, floorY, isUpperL2, ctx);
         },

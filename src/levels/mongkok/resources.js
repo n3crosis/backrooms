@@ -2501,6 +2501,14 @@ async function loadAllAssets() {
     const lowerPlatformWest = createDualSidedSign(hangingSignRaw, [0, 0.5, 0.5, 1], [0.5, 0.5, 1, 1], transferMat, transferMat);
     const lowerPlatformEast = createDualSidedSign(hangingSignRaw, [0.5, 0.5, 1, 1], [0, 0.5, 0.5, 1], transferMat, transferMat);
 
+    const singleSidedBlankBack = createDualSidedSign(
+        hangingSignRaw,
+        [0.5, 0.75, 1, 1],
+        [0, 0, 0.5, 0.25],
+        v3SignMat,
+        v3SignMat,
+    );
+
     const psdRedSet = preparePsdSet(psdRaw, psdHeaderRedTex, materials.psdGlass, psdDecalMat);
     const psdGreenSet = preparePsdSet(psdRaw, psdHeaderGreenTex, materials.psdGlass, psdDecalMat);
     const psdP1Set = preparePsdSet(psdRaw, psdHeaderP1Tex, materials.psdGlass, psdDecalMat);
@@ -2550,7 +2558,7 @@ async function loadAllAssets() {
             exitStairDual: exitStairDual || extraHangingVariants[5] || null,
             lowerStairCompact: hdHangingVariants[7] || null,
             exitWideLeft: hdMappedSigns.exitWideLeft || null,
-            blankBackBox: v3HangingVariants[7] || null,
+            blankBackBox: singleSidedBlankBack || v3HangingVariants[7] || null,
         },
         exitSigns: prepareMappedSignVariants(hangingSignRaw, exitSignsGltfTex, EXIT_SIGN_UV_RECTS),
         concourseSignsL1: prepareMappedSignVariants(hangingSignRaw, concourseSignsL1GltfTex, CONCOURSE_SIGN_L1_UV_RECTS),

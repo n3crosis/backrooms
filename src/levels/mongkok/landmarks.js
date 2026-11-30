@@ -327,15 +327,18 @@ function addZone1StructuralPiers(parts, floorY, isUpperL2) {
     parts.signMongKok.push(createVerticalQuad(3.065, floorY + 2.04, 3.8, 1.12, 0.56, '+x'));
     addContactShadow(parts, 2.53, 3.86, 1.04, 7.28, 0.24, floorY);
 
-    // L3 rear under-belly cladding at lz ∈ [+6.9, +7.6] in matte dark brushed/painted steel panels (p_30 / hd_20)
-    parts.stairNosingDark.push(new THREE.BoxGeometry(4.22, 2.55, 0.7).translate(0, floorY + 1.275, 7.25));
+    // L3 rear under-belly cladding at lz ∈ [+6.9, +7.6] in authentic matte architectural pewter steel + upper fascia sealing cleanly to ceiling (p_30 / hd_20)
+    parts.pewterBeam.push(
+        new THREE.BoxGeometry(4.22, 2.55, 0.7).translate(0, floorY + 1.275, 7.25),
+        new THREE.BoxGeometry(4.22, SOFFIT_BOTTOM - 2.55 + 0.02, 0.28).translate(0, floorY + 2.55 + (SOFFIT_BOTTOM - 2.55 + 0.02) / 2, 7.46),
+    );
     parts.plinth.push(new THREE.BoxGeometry(4.24, 0.14, 0.026).translate(0, floorY + 0.07, 7.61));
     for (const seamX of [-1.05, 0, 1.05]) {
-        parts.plinth.push(new THREE.BoxGeometry(0.014, 2.41, 0.01).translate(seamX, floorY + 1.345, 7.604));
+        parts.plinth.push(new THREE.BoxGeometry(0.014, SOFFIT_BOTTOM - 0.14, 0.01).translate(seamX, floorY + 0.14 + (SOFFIT_BOTTOM - 0.14) / 2, 7.604));
     }
     parts.steel.push(
-        new THREE.BoxGeometry(0.036, 2.55, 0.036).translate(-2.11, floorY + 1.275, 7.6),
-        new THREE.BoxGeometry(0.036, 2.55, 0.036).translate(2.11, floorY + 1.275, 7.6),
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.11, floorY + SOFFIT_BOTTOM / 2, 7.6),
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(2.11, floorY + SOFFIT_BOTTOM / 2, 7.6),
     );
     addContactShadow(parts, 0, 7.72, 4.2, 0.34, 0.1, floorY);
     // Low brushed-stainless tubular headroom protection barrier across rear face (p_30 / hd_20)
@@ -374,8 +377,10 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
         parts.steel.push(
             new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(3.05, floorY + SOFFIT_BOTTOM / 2, -10.5),
             new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(3.05, floorY + SOFFIT_BOTTOM / 2, 0.5),
+            new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(0.12, floorY + SOFFIT_BOTTOM / 2, 0.5),
         );
         addWallExpansionSeams(parts, 3.05, floorY, [-8.8, -6.2, -1.8], '+x');
+        addWallExpansionSeams(parts, 0.12, floorY, [-6.4, -3.8, -1.2], '-x');
         addWallExpansionSeams(parts, -3.05, floorY, [-10], '-x');
         addContactShadow(parts, 1.585, -5, 2.93, 11, 0.28, floorY);
         addContactShadow(parts, -2.485, -10, 1.13, 4, 0.24, floorY);
@@ -387,6 +392,7 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
         parts.signMongKok.push(
             createVerticalQuad(3.065, floorY + 2.04, -7.6, 1.12, 0.56, '+x'),
             createVerticalQuad(3.065, floorY + 2.04, -1, 1.12, 0.56, '+x'),
+            createVerticalQuad(0.105, floorY + 2.04, -3.8, 1.12, 0.56, '-x'),
             createVerticalQuad(-3.065, floorY + 2.04, -10, 1.12, 0.56, '-x'),
         );
         addHelpPointCube(parts, 3.56, floorY + 2.66, -6);
@@ -409,12 +415,12 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
             new THREE.BoxGeometry(0.02, SOFFIT_BOTTOM, 0.8).translate(0.115, Y_L2 + SOFFIT_BOTTOM / 2, 11.6),
             new THREE.BoxGeometry(0.02, SOFFIT_BOTTOM, 0.72).translate(-1.915, Y_L2 + SOFFIT_BOTTOM / 2, 11.6),
         );
-        // Dark bronze chute soffit over West-lane Express #3 (cx = -0.95) + 1st transverse chute light bar + centered white smoke detector (hd_11)
-        parts.baffleDark.push(new THREE.BoxGeometry(1.88, 0.1, 0.8).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.03, 11.6));
-        parts.plinth.push(new THREE.BoxGeometry(1.84, 0.018, 0.03).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.082, 11.24));
-        parts.lightPanel.push(new THREE.BoxGeometry(1.48, 0.02, 0.12).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.088, 11.6));
+        // Recessed architectural charcoal-pewter chute soffit flush inside L2 ceiling cutout (p_24b / hd_11, ZERO dangling black slab!)
+        parts.pewterBeam.push(new THREE.BoxGeometry(2.04, 0.04, 0.8).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.04, 11.6));
+        parts.plinth.push(new THREE.BoxGeometry(2.02, 0.018, 0.03).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.014, 11.24));
+        parts.lightPanel.push(new THREE.BoxGeometry(1.48, 0.02, 0.12).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.01, 11.6));
         parts.whiteEnamel.push(
-            new THREE.CylinderGeometry(0.06, 0.068, 0.032, 12).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.095, 11.35),
+            new THREE.CylinderGeometry(0.06, 0.068, 0.032, 12).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.002, 11.35),
         );
         return;
     }
@@ -472,12 +478,12 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
             new THREE.BoxGeometry(0.02, SOFFIT_BOTTOM, 4.8).translate(0.115, Y_L2 + SOFFIT_BOTTOM / 2, -9.6),
             new THREE.BoxGeometry(0.02, SOFFIT_BOTTOM, 0.8).translate(-1.915, Y_L2 + SOFFIT_BOTTOM / 2, -11.6),
         );
-        // Dark bronze chute soffit over West-lane Express #3 (cx = -0.95) + 2nd transverse chute light bar (lz = -9.8)
-        parts.baffleDark.push(new THREE.BoxGeometry(1.88, 0.1, 4.6).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.03, -9.7));
-        for (const lz of [-11.3, -10.3, -9.2, -8.2]) {
-            parts.plinth.push(new THREE.BoxGeometry(1.84, 0.018, 0.03).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.082, lz));
+        // Recessed architectural charcoal-pewter chute soffit stopping FLUSH at L1 opening lip (lz ∈ [-12.0, -8.15], ZERO overhang into L1 well!)
+        parts.pewterBeam.push(new THREE.BoxGeometry(2.04, 0.04, 3.85).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.04, -10.075));
+        for (const lz of [-11.3, -10.3, -9.2, -8.3]) {
+            parts.plinth.push(new THREE.BoxGeometry(2.02, 0.018, 0.03).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.014, lz));
         }
-        parts.lightPanel.push(new THREE.BoxGeometry(1.48, 0.02, 0.12).translate(-0.95, Y_L2 + SOFFIT_BOTTOM - 0.088, -9.8));
+        parts.lightPanel.push(new THREE.BoxGeometry(1.48, 0.02, 0.12).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.01, -9.8));
     }
 }
 
@@ -599,10 +605,10 @@ function addZone4L2StructuralPiers(parts, floorY) {
     // Zone 4 North pier North (-z) faces: ↙ ②/④ on NE pier & ↘ ②/④ on NW pier (t_03)
     addFramedPanel(parts, 2.605, floorY + 1.56, -9.95, 0.48, 0.96, '-z', [0.875, 0.75, 1, 1], 0.022, 0.02, 'platformHdSigns');
     addFramedPanel(parts, -2.605, floorY + 1.56, -9.95, 0.48, 0.96, '-z', [0.5, 0, 0.75, 1], 0.022, 0.02, 'pillarPanelsL2');
-    // Vertical-picket chrome guardrails flanking East UP escalator mouth & spanning across West RED ✕ arrival landing (t_03)
+    // Vertical-picket chrome guardrails flanking East UP escalator mouth + short guide return keeping West esc_south_n_l3_l2 exit 1.30 m wide open (t_03)
     addVerticalPicketGuardrail(parts, 1.92, -10.75, 1.92, -9.55, floorY);
     addVerticalPicketGuardrail(parts, 0.02, -10.75, 0.02, -9.55, floorY);
-    addVerticalPicketGuardrail(parts, -1.92, -9.9, -0.05, -9.9, floorY);
+    addVerticalPicketGuardrail(parts, -0.62, -9.9, -0.05, -9.9, floorY);
 
     // Zone 4 South (lz = +9.375, w_05): SE pier ↙ ② route map, silver-framed inner West poster & West flank guardrail
     addFramedPanel(parts, 2.605, floorY + 1.56, 9.95, 0.6, 1.32, '+z', [0.75, 0, 1, 1], 0.022, 0.02, 'pillarPanelsL2');
@@ -648,9 +654,13 @@ function addZone4StructuralPiers(parts, floorY, isUpperL2, ctx = null) {
         // Solid monolithic NW & SE rear under-belly core volumes (2.20 m deep x 2.55 m tall, safely below riders at y >= 3.43 m!)
         createMosaicBox(-0.91, floorY + 1.275, -4.3, 1.92, 2.55, 2.2, MOSAIC_TILE),
         createMosaicBox(0.91, floorY + 1.275, 4.3, 1.92, 2.55, 2.2, MOSAIC_TILE),
-        // Upper mosaic closure fascia sealing y ∈ [2.55..3.00] on outer front faces (z = -5.4 & z = +5.4, clear of riders at y >= 4.25 m!)
-        createMosaicBox(-0.91, floorY + 2.775, -5.28, 1.92, 0.45, 0.24, MOSAIC_TILE),
-        createMosaicBox(0.91, floorY + 2.775, 5.28, 1.92, 0.45, 0.24, MOSAIC_TILE),
+        // Upper mosaic closure fascia + soffit cap sealing y ∈ [2.55..3.04] flush to ±6.15 ceiling opening lip (eliminates hollow cavity above CAUTION doors, 1.3m below riders!)
+        createMosaicBox(-0.91, floorY + 2.795, -5.28, 1.92, 0.49, 0.24, MOSAIC_TILE),
+        createMosaicBox(0.91, floorY + 2.795, 5.28, 1.92, 0.49, 0.24, MOSAIC_TILE),
+    );
+    parts.soffit.push(
+        new THREE.BoxGeometry(1.92, 0.08, 0.9).translate(-0.91, floorY + SOFFIT_BOTTOM + 0.04, -5.75),
+        new THREE.BoxGeometry(1.92, 0.08, 0.9).translate(0.91, floorY + SOFFIT_BOTTOM + 0.04, 5.75),
     );
     parts.plinth.push(
         new THREE.BoxGeometry(1.22, 0.14, 10.44).translate(-2.46, floorY + 0.07, -0.2),

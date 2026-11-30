@@ -364,8 +364,8 @@ function getLinkOpeningWorldSpan(link, floorY) {
         return [Math.min(a, wzEnd) - 0.12, Math.max(a, wzEnd) + 0.15];
     }
     if (link.cz === 2 && Math.abs(floorY - Y_L2) < 0.05) {
-        // Zone 4 lower scissor escalators (11.0 m run): lower 3.0 m stays safely under L2 slab (rider y <= 1.25 m) beneath upper L2->L1 deck
-        const a = wzStart + dir * 3;
+        // Zone 4 lower scissor escalators (11.0 m run): lower 1.45 m stays under L2 slab (rider y <= 0.54 m, >= 2.46 m clear headroom!)
+        const a = wzStart + dir * 1.45;
         return [Math.min(a, wzEnd) - 0.15, Math.max(a, wzEnd) + 0.15];
     }
     return [Math.min(wzStart, wzEnd) - 0.15, Math.max(wzStart, wzEnd) + 0.15];
@@ -580,9 +580,9 @@ function addZone4PierBlocks(blocks, floorY, floor, h) {
             // Solid monolithic East & West core flanks (X[±1.87, ±3.18], 1.31 m thick, flush with ±6.10 L3->L2 cutouts — clear of x = ±1.1!)
             makeBlock(2.525, floorY, 0.35, 1.31, h, 11.5, 'grey_core', floor),
             makeBlock(-2.525, floorY, -0.35, 1.31, h, 11.5, 'grey_core', floor),
-            // L2 Zone 4 vertical-picket crowd rails at North (t_03) & South West (w_05)
+            // L2 Zone 4 vertical-picket crowd rails at North (t_03 — leaving 1.30 m wide open North exit off esc_south_n_l3_l2!) & South West (w_05)
             makeBlock(1.92, floorY, -10.1, 0.08, 1, 1.2, 'railing', floor),
-            makeBlock(-0.985, floorY, -9.9, 1.87, 1, 0.08, 'railing', floor),
+            makeBlock(-0.335, floorY, -9.9, 0.57, 1, 0.08, 'railing', floor),
             makeBlock(-1.92, floorY, 10.1, 0.08, 1, 1.2, 'railing', floor),
             // Authentic hd_06 (t_09) East recessed twin-bench half-wall alcove directly South of NE pier (z ∈ [-8.8, -5.4])
             makeBlock(2.05, floorY, -7.1, 0.36, 1.08, 3.4, 'half_wall_alcove', floor),
@@ -699,11 +699,15 @@ function addL2ZoneStructuralPierBlocks(blocks, cz, floorY, floor, h) {
             break;
         }
         case 1: {
-            // Zone 3B Exit C2 L2: solid West escalator cheek (X[-2.85, -1.99], lz[-3.0, +4.4]), continuous shared center spine (X[-0.22, +0.22], lz[-3.0, +4.4]),
-            // & West P1 vertical-picket crowd railing (lz ∈ [+8.65, +11.4], p_14)
+            // Zone 3B Exit C2 L2: solid West escalator cheek (X[-2.85, -1.99]), solid East stair cheek (X[+1.99, +2.85]),
+            // continuous shared center spine (X[-0.22, +0.22]), sloped stair entrance parapet, BOTH rear bulkheads & West P1 crowd railing (p_14)
             blocks.push(
                 makeBlock(-2.42, floorY, 0.7, 0.86, h, 7.4, 'grey_core', floor),
+                makeBlock(2.42, floorY, -1.025, 0.86, h, 5.45, 'grey_core', floor),
+                makeBlock(2.11, floorY, -5.215, 0.24, 1.6, 2.93, 'stair_parapet', floor),
                 makeBlock(0, floorY, 0.7, 0.44, h, 7.4, 'grey_core', floor),
+                makeBlock(1.12, floorY, 1.68, 2.24, 2.4, 0.28, 'utility_bulkhead', floor),
+                makeBlock(-1.1, floorY, -3.1, 2.24, 2.4, 0.28, 'utility_bulkhead', floor),
                 makeBlock(-2.95, floorY, 10.025, 0.08, 1, 2.75, 'railing', floor),
             );
             break;
@@ -878,7 +882,7 @@ function addPairedCenterAndPierBlocks(blocks, link, cz, wzStart, wzEnd, lowerEnd
 function addStandardLinkBackBlock(blocks, link, cz, wzStart, dir, leftX, rightX, sideThick) {
     if (link.stackedBelow) return;
     const isZone4L2 = link.cz === 2 && Math.abs(link.toY - Y_L2) < 0.1;
-    const backZ = isZone4L2 ? wzStart + dir * 2.84 : wzStart - dir * 0.16;
+    const backZ = isZone4L2 ? wzStart + dir * 1.35 : wzStart - dir * 0.16;
     if (link.kind === 'stairwell') {
         const midX = (link.xMin + link.xMax) / 2;
         const width = link.xMax - link.xMin;
@@ -904,6 +908,7 @@ const SOLID_CORE_RIGHT_IDS = new Set([
     'stair_north_l2_l1',
     'esc_nmid_south_l2_l1',
     'esc_c2_2017_l2_l1',
+    'stair_c2_l2_l1',
 ]);
 
 function addStandardLinkUpperSides(blocks, link, cz, opts) {
@@ -937,7 +942,7 @@ function addStandardLinkBlocks(blocks, link, cz) {
     const lowerEnd = link.stackedAbove ? wzEnd - dir * 0.2 : wzEnd;
     const skipLowerLeft = link.cz === 2 || SOLID_CORE_LEFT_IDS.has(link.id);
     const skipLowerRight = link.cz === 2 || SOLID_CORE_RIGHT_IDS.has(link.id);
-    const upperZStart = isZone4L2Arrival ? wzStart + dir * 2.85 : wzStart;
+    const upperZStart = isZone4L2Arrival ? wzStart + dir * 1.35 : wzStart;
 
     if (link.pairedSide !== 'east' && !skipLowerLeft) {
         addClippedBlock(blocks, cz, leftX, link.fromY, wzStart, lowerEnd, sideThick, lowerHeight, lowerKind);

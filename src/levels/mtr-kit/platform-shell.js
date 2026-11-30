@@ -409,14 +409,19 @@ function addTransverseLightCoffer(parts, barX, barW, barZ, yFace, barD = 0.24) {
     parts.plenum.push(createSubdividedPlane(barX, yFace + depth, barZ, barW, barD, false, 1));
 }
 
-// 1.57 m vertical 22 mm grey-mosaic throat lining sealing the structural slab cleanly ABOVE lowerCeilY (zero dangling rims!)
+// 1.57 m vertical 22 mm grey-mosaic throat lining sealing the structural slab cleanly ABOVE ceiling slats (zero chunk-border plugs & zero slat Z-fighting!)
 function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = {}) {
-    const botY = lowerCeilY + 0.02;
+    const lipBotY = lowerCeilY + 0.02;
+    const upperBotY = lowerCeilY + 0.14; // Cleanly above baffleLit slats (lowerCeilY + 0.088) and plenum (lowerCeilY + 0.106)
     const topY = upperFloorY - 0.014;
-    const h = topY - botY;
-    if (h < 0.1 || !openings || openings.length === 0) return;
-    const midY = botY + h / 2;
+    const upperH = topY - upperBotY;
+    const lipH = upperBotY - lipBotY + 0.004;
+    if (upperH < 0.1 || !openings || openings.length === 0) return;
+    const upperMidY = upperBotY + upperH / 2;
+    const lipMidY = lipBotY + lipH / 2;
     const thick = 0.14;
+    const lipThick = 0.02;
+    const halfChunk = CHUNK_SIZE / 2;
     for (const o of openings) {
         const w = o.xMax - o.xMin;
         const l = o.zMax - o.zMin;
@@ -424,20 +429,36 @@ function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = 
         const mz = (o.zMin + o.zMax) / 2;
         const hasWestMate = openings.some((other) => other !== o && Math.abs(other.xMax - o.xMin) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
         const hasEastMate = openings.some((other) => other !== o && Math.abs(other.xMin - o.xMax) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
+        const atNorthChunkEdge = o.zMin <= -halfChunk + 0.02;
+        const atSouthChunkEdge = o.zMax >= halfChunk - 0.02;
         if (!hasWestMate) {
-            parts.greyMosaic.push(createMosaicBox(o.xMin - thick / 2, midY, mz, thick, h, l, MOSAIC_TILE));
-            parts.baffleDark.push(new THREE.BoxGeometry(0.024, 0.024, l + 0.02).translate(o.xMin, lowerCeilY + 0.012, mz));
+            parts.greyMosaic.push(
+                createMosaicBox(o.xMin - thick / 2, upperMidY, mz, thick, upperH, l, MOSAIC_TILE),
+                createMosaicBox(o.xMin + lipThick / 2, lipMidY, mz, lipThick, lipH, l, MOSAIC_TILE),
+            );
+            parts.baffleDark.push(new THREE.BoxGeometry(0.024, 0.024, l + 0.02).translate(o.xMin + 0.012, lowerCeilY + 0.012, mz));
         }
         if (!hasEastMate) {
-            parts.greyMosaic.push(createMosaicBox(o.xMax + thick / 2, midY, mz, thick, h, l, MOSAIC_TILE));
-            parts.baffleDark.push(new THREE.BoxGeometry(0.024, 0.024, l + 0.02).translate(o.xMax, lowerCeilY + 0.012, mz));
+            parts.greyMosaic.push(
+                createMosaicBox(o.xMax + thick / 2, upperMidY, mz, thick, upperH, l, MOSAIC_TILE),
+                createMosaicBox(o.xMax - lipThick / 2, lipMidY, mz, lipThick, lipH, l, MOSAIC_TILE),
+            );
+            parts.baffleDark.push(new THREE.BoxGeometry(0.024, 0.024, l + 0.02).translate(o.xMax - 0.012, lowerCeilY + 0.012, mz));
         }
         const isLikeWaterWell = hooks.omitSouthWellThroat ? hooks.omitSouthWellThroat(o) : false;
-        parts.greyMosaic.push(createMosaicBox(mx, midY, o.zMin - thick / 2, w + thick * 2, h, thick, MOSAIC_TILE));
-        parts.baffleDark.push(new THREE.BoxGeometry(w + 0.02, 0.024, 0.024).translate(mx, lowerCeilY + 0.012, o.zMin));
-        if (!isLikeWaterWell) {
-            parts.greyMosaic.push(createMosaicBox(mx, midY, o.zMax + thick / 2, w + thick * 2, h, thick, MOSAIC_TILE));
-            parts.baffleDark.push(new THREE.BoxGeometry(w + 0.02, 0.024, 0.024).translate(mx, lowerCeilY + 0.012, o.zMax));
+        if (!atNorthChunkEdge) {
+            parts.greyMosaic.push(
+                createMosaicBox(mx, upperMidY, o.zMin - thick / 2, w + thick * 2, upperH, thick, MOSAIC_TILE),
+                createMosaicBox(mx, lipMidY, o.zMin + lipThick / 2, w, lipH, lipThick, MOSAIC_TILE),
+            );
+            parts.baffleDark.push(new THREE.BoxGeometry(w, 0.024, 0.024).translate(mx, lowerCeilY + 0.012, o.zMin + 0.012));
+        }
+        if (!isLikeWaterWell && !atSouthChunkEdge) {
+            parts.greyMosaic.push(
+                createMosaicBox(mx, upperMidY, o.zMax + thick / 2, w + thick * 2, upperH, thick, MOSAIC_TILE),
+                createMosaicBox(mx, lipMidY, o.zMax - lipThick / 2, w, lipH, lipThick, MOSAIC_TILE),
+            );
+            parts.baffleDark.push(new THREE.BoxGeometry(w, 0.024, 0.024).translate(mx, lowerCeilY + 0.012, o.zMax - 0.012));
         }
     }
 }
@@ -743,7 +764,6 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
     const recessMidZ = wallZ + endSign * (recessDepth / 2);
     const doorFaceZ = recessBackZ - endSign * 0.015;
     const wingW = PLATFORM_HALF_WIDTH - recessHalfW;
-    const lintelH = SOFFIT_BOTTOM - recessH;
 
     // 1080p-exact warm-grey 22 mm mosaic headwall wings, top lintel & 0.68 m recessed double-door alcove (p_26, p_41b, hd_15, hd_18)
     for (const side of [-1, 1]) {
@@ -757,8 +777,10 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
             new THREE.BoxGeometry(0.04, 0.15, recessDepth).translate(side * (recessHalfW - 0.015), floorY + 0.075, recessMidZ),
         );
     }
+    const lintelBotY = floorY + recessH + 0.04;
+    const adjLintelH = Math.max(0.05, floorY + SOFFIT_BOTTOM - lintelBotY);
     parts.greyMosaic.push(
-        createMosaicBox(0, floorY + recessH + lintelH / 2, wallZ + endSign * 0.18, recessHalfW * 2, lintelH, 0.36, MOSAIC_TILE),
+        createMosaicBox(0, lintelBotY + adjLintelH / 2, wallZ + endSign * 0.18, recessHalfW * 2, adjLintelH, 0.36, MOSAIC_TILE),
         createMosaicBox(0, floorY + SOFFIT_BOTTOM / 2, recessBackZ + endSign * 0.12, recessHalfW * 2, SOFFIT_BOTTOM, 0.24, MOSAIC_TILE),
     );
     // Recessed terrazzo floor extension, alcove ceiling soffit & centered overhead recessed round downlight (hd_15, p_41b)

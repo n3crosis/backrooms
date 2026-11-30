@@ -734,12 +734,13 @@ function addRecessedHelpLineIntercom(parts, faceX, floorY, zPos) {
     );
 }
 
-// Zone 3B stair_c2_l2_l1 East entrance: continuous smooth sloped bullnose 22 mm grey-mosaic parapet + clean East mosaic wall w/ recessed Help Line intercom (hd_04, p_02)
+// Zone 3B stair_c2_l2_l1 East entrance: solid monolithic 0.86 m core cheek (X[+1.99, +2.85] matching West cheek symmetrically, ZERO thin exposed wafer wall!) + sloped entrance bullnose parapet + Help Line intercom (hd_04, p_02)
 function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, totalWallH) {
     const slopeStartZ = zStart - dir * 0.18;
     const slopeEndZ = zStart + dir * 2.75;
     const fullEnd = zEnd + dir * 0.2;
-    const upperBandH = totalWallH - SOFFIT_BOTTOM;
+    const upperBandBot = SOFFIT_BOTTOM + 0.14;
+    const upperBandH = totalWallH - upperBandBot;
     const startH = 0.96;
     const endH = SOFFIT_BOTTOM - 0.12;
     const slopeRun = Math.abs(slopeEndZ - slopeStartZ);
@@ -749,7 +750,7 @@ function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, tot
     const slopeMidZ = (slopeStartZ + slopeEndZ) / 2;
     const slopeMidY = fromY + (startH + endH) / 2;
 
-    // 1. Continuous smooth sloped bullnose 22 mm grey-mosaic entrance parapet rising parallel to the lower handrail (hd_04)
+    // 1. Smooth sloped bullnose 22 mm grey-mosaic entrance parapet rising into the solid 0.86 m East core cheek (hd_04)
     parts.greyMosaic.push(
         createSlopedMosaicWall(wx, slopeStartZ, slopeEndZ, fromY, fromY + startH, fromY + endH, 0.24, MOSAIC_TILE),
         new THREE.CylinderGeometry(0.12, 0.12, slopeLen, 10).rotateX(Math.PI / 2 - dir * slopeAngle).translate(wx, slopeMidY, slopeMidZ),
@@ -760,19 +761,25 @@ function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, tot
         new THREE.BoxGeometry(0.025, 0.14, slopeRun + 0.12).translate(wx + 0.125, fromY + 0.07, slopeMidZ),
         new THREE.BoxGeometry(0.025, 0.14, slopeRun + 0.12).translate(wx + 0.125, toY + 0.07, slopeMidZ),
     );
-    // Keep L1 upper enclosure wall continuous above the sloped L2 entrance
-    parts.greyMosaic.push(createMosaicBox(wx, fromY + SOFFIT_BOTTOM + upperBandH / 2, slopeMidZ, 0.24, upperBandH, slopeRun, MOSAIC_TILE));
+    // Keep L1 upper enclosure wall continuous above the sloped L2 entrance (cleanly above L2 soffit!)
+    parts.greyMosaic.push(createMosaicBox(wx, fromY + upperBandBot + upperBandH / 2, slopeMidZ, 0.24, upperBandH, slopeRun, MOSAIC_TILE));
 
-    // 2. Clean full-height 22 mm grey-mosaic main East wall (NO addEscalatorOuterWallDetails clutter spam!) + recessed Help Line intercom box at lz = -3.5 (p_02)
+    // 2. Solid monolithic 0.86 m East core cheek on L2 (X[+1.99, +2.85], matching West cheek X[-2.85, -1.99]!) + L1 stairwell continuation wall
     const mainLen = Math.abs(fullEnd - slopeEndZ);
     const mainMidZ = (slopeEndZ + fullEnd) / 2;
-    const faceX = wx + 0.125;
-    parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, mainMidZ, 0.24, totalWallH, mainLen, MOSAIC_TILE));
+    const cheekCenterX = 2.42;
+    const cheekW = 0.86;
+    const faceX = 2.85;
+    parts.greyMosaic.push(
+        createMosaicBox(cheekCenterX, fromY + SOFFIT_BOTTOM / 2, mainMidZ, cheekW, SOFFIT_BOTTOM, mainLen, MOSAIC_TILE),
+        createMosaicBox(wx, fromY + upperBandBot + upperBandH / 2, mainMidZ, 0.24, upperBandH, mainLen, MOSAIC_TILE),
+    );
     parts.plinth.push(
-        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(faceX, fromY + 0.07, mainMidZ),
-        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(faceX, toY + 0.07, mainMidZ),
+        new THREE.BoxGeometry(cheekW + 0.04, 0.14, mainLen + 0.02).translate(cheekCenterX, fromY + 0.07, mainMidZ),
+        new THREE.BoxGeometry(0.025, 0.14, mainLen).translate(wx + 0.125, toY + 0.07, mainMidZ),
     );
     parts.steel.push(
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(faceX, fromY + SOFFIT_BOTTOM / 2, slopeEndZ),
         new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(faceX, fromY + SOFFIT_BOTTOM / 2, fullEnd),
     );
     for (const seamZ of [-2.4, -0.2]) {
@@ -780,8 +787,9 @@ function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, tot
             new THREE.BoxGeometry(0.008, SOFFIT_BOTTOM - 0.14, 0.012).translate(faceX + 0.002, fromY + 0.14 + (SOFFIT_BOTTOM - 0.14) / 2, seamZ),
         );
     }
-    addRecessedHelpLineIntercom(parts, faceX, fromY, -3.5);
-    parts.signMongKok.push(createVerticalQuad(faceX + 0.012, fromY + 2.04, -1.1, 1.05, 0.55, '+x'));
+    addContactShadow(parts, cheekCenterX, mainMidZ, cheekW, mainLen, 0.24, fromY);
+    addRecessedHelpLineIntercom(parts, faceX, fromY, -2.8);
+    parts.signMongKok.push(createVerticalQuad(faceX + 0.012, fromY + 2.04, -0.8, 1.05, 0.55, '+x'));
 }
 
 // Zone 3B stair_c2_l2_l1 South rear underside (lz = +1.5, facing +Z):
