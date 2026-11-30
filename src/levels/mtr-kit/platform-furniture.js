@@ -52,20 +52,27 @@ function addRecessedCeilingDownlight(parts, x, y, z, lit) {
     parts[lit ? 'lightPanel' : 'soffitPlain'].push(disc);
 }
 
-// L2 (+Z) brushed-stainless lintel L2 plaque, tall right-jamb black-glass red-LED indicator panel & left-jamb silver cover (p_18, p_19)
-function addL2LiftJambAndLintelHardware(parts, floorY, faceZ) {
-    // Seamless brushed-stainless fascia cover over legacy LED recess + compact brushed-silver L2 plaque centered directly on lintel
-    parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.54, 0.18, 0.022).translate(0, floorY + 2.295, faceZ + 0.126),
-    );
-    parts.platformHdSigns.push(
-        createVerticalQuad(0, floorY + 2.33, faceZ + 0.14, 0.24, 0.12, '+z', [0.625, 0.5625, 0.75, 0.625]),
-    );
+// Brushed-stainless lintel plaque, tall right-jamb black-glass red-LED indicator panel & left-jamb silver cover on BOTH L2 (+Z, p_19) & L3 (-Z, p_31)
+function addLiftJambAndLintelHardware(parts, floorY, faceZ, isUpperL2) {
+    const liftSign = isUpperL2 ? 1 : -1;
+    const facing = isUpperL2 ? '+z' : '-z';
+    const rightJambX = liftSign * 0.83;
+    const leftJambX = -liftSign * 0.83;
 
-    // Tall vertical black-glass red-LED floor+call indicator panel mounted flush on RIGHT (+X) stainless jamb (x = +0.83, y = 1.42)
-    parts.steel.push(new THREE.BoxGeometry(0.126, 0.63, 0.022).translate(0.83, floorY + 1.42, faceZ + 0.121));
-    parts.plinth.push(new THREE.BoxGeometry(0.114, 0.61, 0.03).translate(0.83, floorY + 1.42, faceZ + 0.126));
-    parts.psdGlass.push(createVerticalQuad(0.83, floorY + 1.42, faceZ + 0.142, 0.11, 0.6, '+z'));
+    if (isUpperL2) {
+        // Seamless brushed-stainless fascia cover over legacy LED recess + compact brushed-silver L2 plaque centered directly on lintel
+        parts.brushedStainless.push(
+            new THREE.BoxGeometry(0.54, 0.18, 0.022).translate(0, floorY + 2.295, faceZ + 0.126),
+        );
+        parts.platformHdSigns.push(
+            createVerticalQuad(0, floorY + 2.33, faceZ + 0.14, 0.24, 0.12, '+z', [0.625, 0.5625, 0.75, 0.625]),
+        );
+    }
+
+    // Tall vertical black-glass red-LED floor+call indicator panel mounted flush on viewer's RIGHT stainless jamb (p_19, p_31)
+    parts.steel.push(new THREE.BoxGeometry(0.126, 0.63, 0.022).translate(rightJambX, floorY + 1.42, faceZ + liftSign * 0.121));
+    parts.plinth.push(new THREE.BoxGeometry(0.114, 0.61, 0.03).translate(rightJambX, floorY + 1.42, faceZ + liftSign * 0.126));
+    parts.psdGlass.push(createVerticalQuad(rightJambX, floorY + 1.42, faceZ + liftSign * 0.142, 0.11, 0.6, facing));
     for (const [dx, dy] of [
         [-0.018, 1.62],
         [0, 1.62],
@@ -75,19 +82,19 @@ function addL2LiftJambAndLintelHardware(parts, floorY, faceZ) {
         [0, 1.51],
     ]) {
         parts.escalatorRedLed.push(
-            new THREE.BoxGeometry(0.01, 0.01, 0.004).translate(0.83 + dx, floorY + dy, faceZ + 0.143),
+            new THREE.BoxGeometry(0.01, 0.01, 0.004).translate(rightJambX + dx, floorY + dy, faceZ + liftSign * 0.143),
         );
     }
     parts.escalatorRedLed.push(
-        new THREE.BoxGeometry(0.03, 0.03, 0.004).translate(0.83, floorY + 1.22, faceZ + 0.143),
+        new THREE.BoxGeometry(0.03, 0.03, 0.004).translate(rightJambX, floorY + 1.22, faceZ + liftSign * 0.143),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(0.018, 0.018, 0.006).translate(0.83, floorY + 1.22, faceZ + 0.145),
-        // Small square brushed-silver service cover trim on LEFT (-X) stainless jamb above hall-call plate (p_18, p_19)
-        new THREE.BoxGeometry(0.118, 0.118, 0.01).translate(-0.83, floorY + 1.54, faceZ + 0.115),
+        new THREE.BoxGeometry(0.018, 0.018, 0.006).translate(rightJambX, floorY + 1.22, faceZ + liftSign * 0.145),
+        // Small square brushed-silver service cover trim on viewer's LEFT stainless jamb above hall-call plate (p_18, p_19, p_31)
+        new THREE.BoxGeometry(0.118, 0.118, 0.01).translate(leftJambX, floorY + 1.54, faceZ + liftSign * 0.115),
     );
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.106, 0.106, 0.014).translate(-0.83, floorY + 1.54, faceZ + 0.118),
+        new THREE.BoxGeometry(0.106, 0.106, 0.014).translate(leftJambX, floorY + 1.54, faceZ + liftSign * 0.118),
     );
 }
 
@@ -105,9 +112,14 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
     parts.liftFrostedMint.push(
         createVerticalQuad(0, floorY + 2.74, faceZ + liftSign * 0.018, 4.02, 0.56, facing),
     );
-    // Left flank: CLEAR glass window showing recessed brushed-stainless lift shaft interior behind it + 3 slim horizontal crimson stripes
-    parts.brushedStainless.push(
+    // Left flank: CLEAR reflective glass window revealing dark recessed lift shaft interior + vertical shaft guide rails + 3 slim crimson stripes (p_19, p_31)
+    parts.tunnelConcrete.push(
         createVerticalQuad(leftX, floorY + 1.28, faceZ - liftSign * 0.008, 1.12, 2.36, facing),
+    );
+    parts.pewterBeam.push(
+        new THREE.BoxGeometry(0.06, 2.32, 0.014).translate(leftX - 0.34, floorY + 1.28, faceZ - liftSign * 0.002),
+        new THREE.BoxGeometry(0.06, 2.32, 0.014).translate(leftX + 0.34, floorY + 1.28, faceZ - liftSign * 0.002),
+        new THREE.BoxGeometry(1.06, 0.04, 0.014).translate(leftX, floorY + 0.92, faceZ - liftSign * 0.002),
     );
     parts.plinth.push(
         new THREE.BoxGeometry(1.06, 0.14, 0.018).translate(leftX, floorY + 0.07, faceZ - liftSign * 0.002),
@@ -138,16 +150,17 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
     );
     parts.plinth.push(new THREE.BoxGeometry(1.62, 0.005, 0.26).translate(0, floorY + 0.0025, liftSign * 6.01));
 
+    addLiftJambAndLintelHardware(parts, floorY, faceZ, isUpperL2);
+
     if (isUpperL2) {
-        addL2LiftJambAndLintelHardware(parts, floorY, faceZ);
-        // Crimson Priority floor mat shifted cleanly North to z = +6.55 (0.78 x 0.78 m, zero collision with +7.35 cross-tactile!)
+        // Crimson Priority floor mat aligned cleanly beside right-jamb tactile stem (X[-0.07..+0.71], ZERO overlap with x = +0.92 stem or +7.35 cross-tactile, p_19!)
         parts.platformExtraSigns.push(
-            createFloorDecalQuad(0.58, floorY + 0.007, 6.55, 0.78, 0.78, [0.5, 0.5, 0.75, 0.75], 0),
+            createFloorDecalQuad(0.32, floorY + 0.007, 6.55, 0.78, 0.78, [0.5, 0.5, 0.75, 0.75], 0),
         );
-        // Stepped-down flat warm-beige vestibule canopy soffit (lz = +5.85..+6.75, y = floorY + 2.94) housing ONE row of 2 warm round downlights
-        parts.soffit.push(new THREE.BoxGeometry(4.1, 0.08, 0.9).translate(0, floorY + 2.98, 6.3));
+        // Slim flush warm-beige vestibule ceiling surround (lz = +5.85..+6.43, y = floorY + 2.96) housing 2 warm round downlights directly over doorway (p_19)
+        parts.soffit.push(new THREE.BoxGeometry(4.1, 0.04, 0.58).translate(0, floorY + 2.98, 6.14));
         for (const dx of [-0.72, 0.72]) {
-            addRecessedCeilingDownlight(parts, dx, floorY + 2.94, 6.35, lit);
+            addRecessedCeilingDownlight(parts, dx, floorY + 2.96, 6.18, lit);
         }
         return;
     }
@@ -160,7 +173,7 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
     }
 }
 
-// 1080p-exact L2 North Core 3-tier pale frosted sage-mint glass + 4-panel brushed-stainless bulkhead & canopy soffit (p_20b, hd_09)
+// 1080p-exact L2 North Core 3-tier pale frosted sage-mint glass + 4-panel brushed-stainless bulkhead & flush canopy soffit (p_20b, hd_09)
 function addL2NorthMachineryBulkhead(group, parts, models, floorY, lit) {
     const faceZ = -5.84;
     const panelCenters = [-1.5225, -0.5075, 0.5075, 1.5225];
@@ -200,15 +213,15 @@ function addL2NorthMachineryBulkhead(group, parts, models, floorY, lit) {
         );
     }
 
-    // Stepped-down flat warm-beige canopy soffit (lz = -6.75..-5.85, y = floorY + 2.94) w/ 1 warm downlight (+X) + 1 round cream detector (-X)
-    parts.soffit.push(new THREE.BoxGeometry(4.1, 0.08, 0.9).translate(0, floorY + 2.98, -6.3));
-    addRecessedCeilingDownlight(parts, 0.72, floorY + 2.94, -6.35, lit);
+    // Slim flush warm-beige vestibule surround (lz = -6.43..-5.85, y = floorY + 2.96) w/ 1 warm downlight (+X) + 1 round cream detector (-X) (p_20b)
+    parts.soffit.push(new THREE.BoxGeometry(4.1, 0.04, 0.58).translate(0, floorY + 2.98, -6.14));
+    addRecessedCeilingDownlight(parts, 0.72, floorY + 2.96, -6.18, lit);
     parts.whiteEnamel.push(
-        new THREE.CylinderGeometry(0.072, 0.076, 0.018, 12).translate(-0.72, floorY + 2.931, -6.35),
-        new THREE.CylinderGeometry(0.052, 0.06, 0.022, 12).translate(-0.72, floorY + 2.914, -6.35),
+        new THREE.CylinderGeometry(0.072, 0.076, 0.018, 12).translate(-0.72, floorY + 2.951, -6.18),
+        new THREE.CylinderGeometry(0.052, 0.06, 0.022, 12).translate(-0.72, floorY + 2.934, -6.18),
     );
     parts.ceilingGroove.push(
-        new THREE.CylinderGeometry(0.056, 0.056, 0.008, 12).translate(-0.72, floorY + 2.921, -6.35),
+        new THREE.CylinderGeometry(0.056, 0.056, 0.008, 12).translate(-0.72, floorY + 2.941, -6.18),
     );
 
     // Centered portable evaporative air cooler inside widened 1.22 m yellow floor tape outline (p_20b)
@@ -222,7 +235,7 @@ function addL2NorthMachineryBulkhead(group, parts, models, floorY, lit) {
 }
 
 // 1080p-exact L3 Glazed Lift Rear Shaft Wall at lz = +0.20 (X[-2.05, +2.05], hd_23 / p_33):
-// Frosted mint lower band (0.14..0.72), clear architectural glass (0.72..2.46) w/ 3 crimson stripes & stainless mullions, frosted mint transom (2.46..3.00)
+// Frosted mint lower band (0.14..0.72), dark reflective architectural glass (0.72..2.46) w/ shaft guide rails, 3 crimson stripes & stainless mullions, frosted mint transom (2.46..3.00)
 function addL3GlazedLiftRearWall(parts, floorY, lit) {
     const rearZ = 0.2;
     parts.plinth.push(new THREE.BoxGeometry(4.1, 0.14, 0.044).translate(0, floorY + 0.07, rearZ));
@@ -230,10 +243,13 @@ function addL3GlazedLiftRearWall(parts, floorY, lit) {
         createVerticalQuad(0, floorY + 0.43, rearZ + 0.018, 4.02, 0.58, '+z'),
         createVerticalQuad(0, floorY + 2.73, rearZ + 0.018, 4.02, 0.54, '+z'),
     );
-    // Recessed brushed-stainless lift shaft interior visible behind the clear architectural glass bay
-    parts.brushedStainless.push(
+    // Dark recessed lift shaft interior + vertical steel guide rails visible behind clear reflective glass (zero milky white glare!)
+    parts.tunnelConcrete.push(
         createVerticalQuad(0, floorY + 1.59, rearZ - 0.008, 4.02, 1.74, '+z'),
     );
+    for (const rx of [-1.45, -0.42, 0.42, 1.45]) {
+        parts.pewterBeam.push(new THREE.BoxGeometry(0.06, 1.7, 0.014).translate(rx, floorY + 1.59, rearZ - 0.002));
+    }
     parts.psdGlass.push(
         createVerticalQuad(0, floorY + 1.59, rearZ + 0.022, 4.02, 1.74, '+z'),
     );
@@ -726,7 +742,7 @@ export function addMtrRectangularStainlessBin(parts, x, floorY, z, facing = '+x'
 
 // Shared 5 real, grounded, collided platform bins matching PLATFORM_BINS in layout.js (p_18/19, p_30/hd_20, p_32, p_44)
 const DEFAULT_PLATFORM_BINS = [
-    { cz: -1, floorY: Y_L2, x: -2.62, z: 7.55, kind: 'cylinder', rotY: 0 },
+    { cz: -1, floorY: Y_L2, x: -2.66, z: 7.82, kind: 'cylinder', rotY: 0 },
     { cz: 3, floorY: Y_L2, x: -2.6, z: -8, kind: 'rect', facing: '+x' },
     { cz: -3, floorY: Y_L3, x: 3.3, z: 8.82, kind: 'cylinder', rotY: 0 },
     { cz: -1, floorY: Y_L3, x: -2.62, z: -6.02, kind: 'rect', facing: '-z' },

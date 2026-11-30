@@ -698,6 +698,7 @@ export async function initGame(level = currentLevel, controller = null) {
     flashlight = createTorch(camera);
     flashlight.castShadow = qualitySettings.shadows !== false;
     flashlight.color.setHex(activeLevel.environment.torchColor ?? TORCH_COLOR);
+    flashlight.intensity = activeLevel.environment.torchIntensity ?? TORCH_INTENSITY;
 
     createHUD();
 
@@ -1115,6 +1116,7 @@ function applyLevelEnvironment(level) {
     renderer.toneMappingExposure = environment.exposure ?? 1.15;
     setFixtureLightColor(environment.fixtureLight?.color);
     flashlight?.color.setHex(environment.torchColor ?? TORCH_COLOR);
+    if (flashlight) flashlight.intensity = environment.torchIntensity ?? TORCH_INTENSITY;
 
     if (ambientLight) {
         ambientLight.color.setHex(environment.ambientColor);

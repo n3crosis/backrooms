@@ -91,7 +91,7 @@ export default {
         fogColor: 0x0e0c0c,
         fogDensity: 0.0046,
         torchColor: 0xfff4df,
-        torchIntensity: 18,
+        torchIntensity: 4,
     },
     ground: {
         heightAt: groundHeightAt,

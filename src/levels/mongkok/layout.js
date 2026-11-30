@@ -62,7 +62,7 @@ export const STATION_MAX_CZ = 4;
 
 // Single source of truth for all 5 grounded, collided MTR platform waste bins (L2 & L3).
 export const PLATFORM_BINS = [
-    { id: 'l2_lift_cyl', cz: -1, floor: 'L2', floorY: Y_L2, kind: 'cylinder', x: -2.52, z: 6.18, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
+    { id: 'l2_lift_cyl', cz: -1, floor: 'L2', floorY: Y_L2, kind: 'cylinder', x: -2.66, z: 7.82, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
     { id: 'l2_south_rect', cz: 3, floor: 'L2', floorY: Y_L2, kind: 'rect', x: -2.6, z: -8, sx: 0.36, sy: 0.82, sz: 0.58, facing: '+x' },
     { id: 'l3_nmid_cyl', cz: -3, floor: 'L3', floorY: Y_L3, kind: 'cylinder', x: 2.62, z: 8.55, sx: 0.36, sy: 0.86, sz: 0.36, rotY: 0 },
     { id: 'l3_lift_rect', cz: -1, floor: 'L3', floorY: Y_L3, kind: 'rect', x: -2.62, z: -6.02, sx: 0.56, sy: 0.82, sz: 0.36, facing: '-z' },

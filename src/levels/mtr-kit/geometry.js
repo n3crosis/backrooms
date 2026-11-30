@@ -544,7 +544,7 @@ export function addPillarMicroFixtures(parts, px, faceZ, sign, floorY = 0) {
     );
 }
 
-export function addPillarWithPlinth(parts, x, z, floorY = 0, sizeX = PILLAR_SIZE_X, sizeZ = PILLAR_SIZE_Z, height = SOFFIT_BOTTOM) {
+export function addPillarWithPlinth(parts, x, z, floorY = 0, sizeX = PILLAR_SIZE_X, sizeZ = PILLAR_SIZE_Z, height = SOFFIT_BOTTOM, omitShadow = false) {
     const plinthH = 0.14;
     const revealH = 0.036;
     const bullnoseR = 0.085;
@@ -555,11 +555,11 @@ export function addPillarWithPlinth(parts, x, z, floorY = 0, sizeX = PILLAR_SIZE
         createChamferedPillar(x, z, sizeX + 0.026, sizeZ + 0.026, plinthH, 1, floorY, bullnoseR + 0.006, 1, true),
         createChamferedPillar(x, z, sizeX - 0.032, sizeZ - 0.032, revealH + 0.01, 1, floorY + height - revealH, Math.max(0.03, bullnoseR - 0.012), 1),
     );
-    addContactShadow(parts, x, z, sizeX, sizeZ, 0.36, floorY);
+    if (!omitShadow) addContactShadow(parts, x, z, sizeX, sizeZ, 0.36, floorY);
 }
 
 // Massive 22 mm bullnose grey-mosaic structural pier (hd_03, hd_11, p_09, p_16, hd_16, hd_27, p_38)
-export function addGreyMosaicPierWithPlinth(parts, x, z, floorY = 0, sizeX = 1.05, sizeZ = 1.15, height = SOFFIT_BOTTOM, bullnoseR = 0.068) {
+export function addGreyMosaicPierWithPlinth(parts, x, z, floorY = 0, sizeX = 1.05, sizeZ = 1.15, height = SOFFIT_BOTTOM, bullnoseR = 0.068, omitShadow = false) {
     const plinthH = 0.14;
     const revealH = 0.036;
     parts.greyMosaic.push(
@@ -569,7 +569,7 @@ export function addGreyMosaicPierWithPlinth(parts, x, z, floorY = 0, sizeX = 1.0
         createChamferedPillar(x, z, sizeX + 0.024, sizeZ + 0.024, plinthH, 1, floorY, bullnoseR + 0.006, 1, true),
         createChamferedPillar(x, z, sizeX - 0.03, sizeZ - 0.03, revealH + 0.01, 1, floorY + height - revealH, Math.max(0.03, bullnoseR - 0.012), 1),
     );
-    addContactShadow(parts, x, z, sizeX, sizeZ, 0.32, floorY);
+    if (!omitShadow) addContactShadow(parts, x, z, sizeX, sizeZ, 0.32, floorY);
 }
 
 // Two-tone 1979 Mong Kok Concourse bullnose column: dark plinth + 0.92 m grey mosaic dado + brushed stainless waist + crimson upper (c41, c47, c50, c57)

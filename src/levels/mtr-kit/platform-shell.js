@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CHUNK_SIZE } from '../../constants.js';
 import {
+    CEILING_HEIGHT,
     END_WALL_Z,
     FLOOR_PITCH,
     MOSAIC_TILE,
@@ -17,7 +18,6 @@ import {
     addClonedModel,
     addFloorAccessHatch,
     addTactileRunClipped,
-    addTerrazzoBorderBand,
     createFloorDecalQuad,
     createMosaicBox,
     createRotatedCircleDecal,
@@ -130,22 +130,12 @@ const CROSS_TACTILE_Z_L3 = new Map([
     [-4, [-2.95]],
     [-2, [10]],
     [0, [-1.2]],
-    [2, [-6.8, 6.8]],
+    [2, [-8.05, 8.05]],
 ]);
 
 const CROSS_TACTILE_Z_L2 = new Map([
     [-4, [9.4]],
     [0, [5]],
-]);
-
-const ROSE_CROSS_BAND_Z_L2 = new Map([
-    [0, [5.9]],
-    [1, [-9.8, 6.8]],
-    [2, [-10.2, 10.2]],
-]);
-
-const ROSE_CROSS_BAND_Z_L3 = new Map([
-    [-4, [-3.8]],
 ]);
 
 function addNonCoreCrossTactiles(parts, cz, floorY, isUpperL2, spanHalf, blocked, floorOpenings, stationMinCz) {
@@ -174,10 +164,10 @@ function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, bloc
     const { stationMinCz, stationMaxCz } = station;
     const spanHalf = PLATFORM_HALF_WIDTH - 1.44;
     if (archetype === 'station_core') {
-        // Through-car 3-level lift: L2 opens SOUTH (+Z, right jamb x = +0.95, p_18/p_19), L3 opens NORTH (-Z, north of air coolers at z = -9.6, p_31/hd_21)
+        // Through-car 3-level lift: L2 opens SOUTH (+Z, right jamb x = +0.92, p_18/p_19), L3 opens NORTH (-Z, right jamb x = -0.83, p_31/hd_21)
         const crossZ = isUpperL2 ? 7.35 : -9.6;
         const doorZ = isUpperL2 ? 5.9 : -5.9;
-        const stemX = isUpperL2 ? 0.95 : 0.32;
+        const stemX = isUpperL2 ? 0.92 : -0.83;
         addTactileRunClipped(parts, crossZ, -spanHalf, spanHalf, floorY, false, blocked, 'tactileCharcoal');
         addTactileRunClipped(parts, stemX, Math.min(doorZ, crossZ), Math.max(doorZ, crossZ), floorY, true, blocked, 'tactileCharcoal');
         parts.tactileCharcoal.push(new THREE.BoxGeometry(0.36, 0.008, 0.36).translate(stemX, floorY + 0.006, crossZ));
@@ -196,20 +186,6 @@ function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, bloc
     }
 }
 
-function addPlatformRoseTerrazzoAccents(parts, cz, floorY, isUpperL2, zMin, zMax, blocked, floorOpenings, archetype) {
-    // Keep lift vestibules (station_core) pure cream terrazzo (p_20b)
-    if (archetype === 'station_core') return;
-    // Longitudinal slim 0.28 m rose/terracotta terrazzo border bands along central hall lines
-    addTerrazzoBorderBand(parts, -2.48, -2.2, zMin, zMax, floorY, blocked, 'terrazzoRoseBorder');
-    addTerrazzoBorderBand(parts, 2.2, 2.48, zMin, zMax, floorY, blocked, 'terrazzoRoseBorder');
-
-    const crossZs = (isUpperL2 ? ROSE_CROSS_BAND_Z_L2 : ROSE_CROSS_BAND_Z_L3).get(cz);
-    if (!crossZs) return;
-    for (const rz of crossZs) {
-        addTerrazzoBorderBand(parts, -2.2, 2.2, rz - 0.14, rz + 0.14, floorY, floorOpenings, 'terrazzoRoseBorder');
-    }
-}
-
 export function addPlatformFloorDetails(parts, cz, floorY, isUpperL2, zMin, zMax, floorOpenings, archetype, links, station) {
     addPlatformEdgeStrips(parts, cz, floorY, zMin, zMax);
 
@@ -217,7 +193,6 @@ export function addPlatformFloorDetails(parts, cz, floorY, isUpperL2, zMin, zMax
     if (archetype === 'station_core') {
         blocked.push({ xMin: -2.15, xMax: 2.15, zMin: -5.9, zMax: isUpperL2 ? 5.9 : 0.3 });
     }
-    addPlatformRoseTerrazzoAccents(parts, cz, floorY, isUpperL2, zMin, zMax, blocked, floorOpenings, archetype);
     addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, blocked, floorOpenings, station);
 
     const hatches = [
@@ -756,12 +731,13 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
     const doorFaceZ = recessBackZ - endSign * 0.015;
     const wingW = PLATFORM_HALF_WIDTH - recessHalfW;
 
-    // 1080p-exact warm-grey 22 mm mosaic headwall wings, top lintel & 0.68 m recessed double-door alcove (p_26, p_41b, hd_15, hd_18)
+    // 1080p-exact warm-grey 22 mm mosaic headwall wings, top lintel & 0.68 m recessed double-door alcove sealed up to CEILING_HEIGHT (zero top plenum gap, p_26, p_41b!)
+    const headwallH = CEILING_HEIGHT;
     for (const side of [-1, 1]) {
         const wingX = side * (recessHalfW + wingW / 2);
         parts.greyMosaic.push(
-            createMosaicBox(wingX, floorY + SOFFIT_BOTTOM / 2, wallZ + endSign * 0.18, wingW, SOFFIT_BOTTOM, 0.36, MOSAIC_TILE),
-            createMosaicBox(side * (recessHalfW + 0.12), floorY + SOFFIT_BOTTOM / 2, wallZ + endSign * 0.64, 0.24, SOFFIT_BOTTOM, 0.56, MOSAIC_TILE),
+            createMosaicBox(wingX, floorY + headwallH / 2, wallZ + endSign * 0.18, wingW, headwallH, 0.36, MOSAIC_TILE),
+            createMosaicBox(side * (recessHalfW + 0.12), floorY + headwallH / 2, wallZ + endSign * 0.64, 0.24, headwallH, 0.56, MOSAIC_TILE),
         );
         parts.plinth.push(
             new THREE.BoxGeometry(wingW, 0.15, 0.05).translate(wingX, floorY + 0.075, wallZ - endSign * 0.01),
@@ -769,10 +745,10 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
         );
     }
     const lintelBotY = floorY + recessH + 0.04;
-    const adjLintelH = Math.max(0.05, floorY + SOFFIT_BOTTOM - lintelBotY);
+    const adjLintelH = Math.max(0.05, floorY + headwallH - lintelBotY);
     parts.greyMosaic.push(
         createMosaicBox(0, lintelBotY + adjLintelH / 2, wallZ + endSign * 0.18, recessHalfW * 2, adjLintelH, 0.36, MOSAIC_TILE),
-        createMosaicBox(0, floorY + SOFFIT_BOTTOM / 2, recessBackZ + endSign * 0.12, recessHalfW * 2, SOFFIT_BOTTOM, 0.24, MOSAIC_TILE),
+        createMosaicBox(0, floorY + headwallH / 2, recessBackZ + endSign * 0.12, recessHalfW * 2, headwallH, 0.24, MOSAIC_TILE),
     );
     // Recessed terrazzo floor extension, alcove ceiling soffit & centered overhead recessed round downlight (hd_15, p_41b)
     parts.terrazzo.push(createSubdividedPlane(0, floorY, recessMidZ, recessHalfW * 2, recessDepth, true));
@@ -921,13 +897,18 @@ export function addPlatformEndHeadwall(ctx, floorY, endSign, isUpperL2 = false) 
 
     addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFacing, lit);
 
-    // Centered North Headwall directional sign pair neatly clear between the two red pillars (p_26, hd_15)
+    // Centered North Headwall directional sign pair neatly clear between the two red pillars + 3 ceiling dome CCTVs (p_26, hd_15)
     const signs = resources.models.hangingSigns || [];
     if (endSign < 0 && signs.length >= 4) {
         const westSign = isUpperL2 ? signs[2] : signs[0];
         const eastSign = isUpperL2 ? signs[3] : signs[1];
         addClonedModel(group, westSign, -0.88, floorY + 2.58, -END_WALL_Z + 1.65, 0);
         addClonedModel(group, eastSign, 0.88, floorY + 2.58, -END_WALL_Z + 1.65, 0);
+        if (resources.models.cctv) {
+            addClonedModel(group, resources.models.cctv, -2.55, floorY + SOFFIT_BOTTOM, -END_WALL_Z + 2.8, 0);
+            addClonedModel(group, resources.models.cctv, -1.42, floorY + SOFFIT_BOTTOM, -END_WALL_Z + 2.2, 0);
+            addClonedModel(group, resources.models.cctv, -1.12, floorY + SOFFIT_BOTTOM, -END_WALL_Z + 2.2, 0);
+        }
     }
 
     addHeadwallSideFixtures(ctx, floorY, endSign, wallZ, faceZ, inwardFacing, doorRotY, isUpperL2);

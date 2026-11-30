@@ -576,12 +576,13 @@ function createMaterials() {
         applyStationSurfaceShading(
             new THREE.MeshStandardMaterial({
                 map: liftDoorsTex,
+                color: 0xd0d5dc,
                 emissive: 0xffffff,
                 emissiveMap: liftDoorsTex,
-                emissiveIntensity: 0.12,
-                roughness: 0.18,
-                metalness: 0.56,
-                envMapIntensity: 1.08,
+                emissiveIntensity: 0.04,
+                roughness: 0.22,
+                metalness: 0.52,
+                envMapIntensity: 0.92,
             }),
         ),
     );
@@ -825,7 +826,7 @@ function createMaterials() {
                 map: liftPriorityTex,
                 emissive: 0xffffff,
                 emissiveMap: liftPriorityTex,
-                emissiveIntensity: 0.26,
+                emissiveIntensity: 0.08,
                 roughness: 0.24,
                 metalness: 0.04,
                 envMapIntensity: 0.44,

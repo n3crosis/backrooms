@@ -322,9 +322,10 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
     });
 
     // Bottom & top landing dark charcoal rubber blister tactile pads + top yellow step warning edge (dark-tread stairs only)
+    const padW = darkTreads ? width - 0.08 : width - 0.16;
     parts.tactileCharcoal.push(
-        new THREE.PlaneGeometry(width - 0.08, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.44),
-        new THREE.PlaneGeometry(width - 0.08, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.44),
+        new THREE.PlaneGeometry(padW, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.44),
+        new THREE.PlaneGeometry(padW, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.44),
     );
     if (darkTreads) {
         parts.stairYellow.push(
@@ -519,8 +520,8 @@ function addOpenStairSignsAndRailings(group, parts, resources, link, midX, dir) 
     const extra = resources.models.hangingSignsExtra || {};
     const lowerSign = extra.lowerStairCompact || extra.lowerPlatform;
     if (toY < Y_L1 - 0.1 && lowerSign) {
-        // Flush at lz = +7.55 aligned beside the Zone 1 L2 red ✕ status box (p_25, hd_12)
-        addClonedModel(group, lowerSign, midX, toY + 2.58, zEnd + dir * 0.05, dir > 0 ? Math.PI : 0);
+        // Anchored cleanly into solid L2 slatted ceiling outside stair_north_l2_l1 opening (p_25, hd_12)
+        addClonedModel(group, lowerSign, midX, toY + 2.58, zEnd + dir * 0.45, dir > 0 ? Math.PI : 0);
     }
 }
 
@@ -604,10 +605,10 @@ export function buildOpenStairwellLink(ctx, link) {
     addStairwellLinkHandrails(parts, xMin, xMax, zStart, zEnd, fromY, toY, dir, slopeAngle, slopeLen, false, 0.08);
     addOpenStairSignsAndRailings(group, parts, resources, link, midX, dir);
     addContactShadow(parts, midX, zStart - dir * 0.4, width, 1, 0.24, fromY);
-    addContactShadow(parts, midX, zEnd + dir * 0.4, width, 1, 0.24, toY);
+    addContactShadow(parts, midX, zEnd + dir * 0.72, width, 0.68, 0.12, toY);
 }
 
-function addStairwellCeilingTunnel(parts, midX, xMax, width, midZ, zStart, dir, run, fromY, toY) {
+function addStairwellCeilingTunnel(parts, midX, xMax, width, midZ, zStart, dir, run, fromY, toY, isC2Stair = false) {
     const soffitStartY = fromY + 3;
     const soffitEndY = toY + 3;
     const soffitRise = soffitEndY - soffitStartY;
@@ -620,10 +621,15 @@ function addStairwellCeilingTunnel(parts, midX, xMax, width, midZ, zStart, dir, 
     ceilSlab.translate(midX, soffitMidY, midZ);
     parts.stairCeiling.push(ceilSlab);
 
+    const condStartFrac = isC2Stair ? 0.36 : 0;
+    const condLen = soffitLen * (1 - condStartFrac) + (isC2Stair ? 0 : 0.1);
+    const condCenterFrac = (1 + condStartFrac) / 2;
+    const condZ = zStart + dir * (condCenterFrac * run);
+    const condY = soffitStartY + condCenterFrac * soffitRise - 0.06;
     parts.plinth.push(
-        new THREE.CylinderGeometry(0.032, 0.032, soffitLen + 0.1, 8)
+        new THREE.CylinderGeometry(0.032, 0.032, condLen, 8)
             .rotateX(Math.PI / 2 - dir * soffitAngle)
-            .translate(xMax - 0.11, soffitMidY - 0.06, midZ),
+            .translate(xMax - 0.11, condY, condZ),
     );
 
     const cageRot = -dir * soffitAngle;
@@ -855,14 +861,14 @@ function addStairwellEnclosureWallSide(parts, link, side, wx, dir, run, midZ, to
         return;
     }
     if (cz === -4 && Math.abs(fromY - Y_L2) < 0.1 && side > 0) {
-        // Solid 1.08 m Zone 1 L2 East cheek already spans X[+2.07, +3.15], y ∈ [4.6..7.6]: seal only upper plenum flush at x = +2.07 + L1 stairwell wall
+        // Solid 1.08 m Zone 1 L2 East cheek already spans X[+2.07, +3.15], y ∈ [4.6..7.6]: seal plenum & L1 stairwell wall flush at inner face +2.07!
         const plenumBot = fromY + SOFFIT_BOTTOM + 0.02;
         const plenumH = FLOOR_PITCH - SOFFIT_BOTTOM - 0.035;
         parts.greyMosaic.push(
             createMosaicBox(2.13, plenumBot + plenumH / 2, 3.75, 0.12, plenumH, 7.5, MOSAIC_TILE),
-            createMosaicBox(wx, toY + SOFFIT_BOTTOM / 2, midZ, 0.24, SOFFIT_BOTTOM, run + 0.4, MOSAIC_TILE),
+            createMosaicBox(2.19, toY + SOFFIT_BOTTOM / 2, midZ, 0.24, SOFFIT_BOTTOM, run + 0.4, MOSAIC_TILE),
         );
-        parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(wx + 0.125, toY + 0.07, midZ));
+        parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(2.315, toY + 0.07, midZ));
         return;
     }
     const isStackedCenterWall = Boolean(link.stackedAbove) && side < 0 && Math.abs(wx) < 0.1;
@@ -870,9 +876,11 @@ function addStairwellEnclosureWallSide(parts, link, side, wx, dir, run, midZ, to
     const plinthX = wx + side * (wallThick / 2 + 0.005);
     parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, midZ, wallThick, totalWallH, run + 0.4, MOSAIC_TILE));
     if (!isStackedCenterWall) {
-        parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, fromY + 0.07, midZ));
+        parts.plinth.push(
+            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, fromY + 0.07, midZ),
+            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, toY + 0.07, midZ),
+        );
     }
-    parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, toY + 0.07, midZ));
     if (Math.abs(wx) > 0.3) {
         const outerFacing = side < 0 ? '-x' : '+x';
         addEscalatorOuterWallDetails(parts, wx, outerFacing, fromY, midZ, run + 0.2, false, false);
@@ -931,13 +939,13 @@ export function buildStairwellLink(ctx, link) {
     parts.plinth.push(
         new THREE.BoxGeometry(backSpanX, 0.14, 0.025).translate(backCenterX, toY + 0.07, backZ - dir * 0.125),
     );
-    addContactShadow(parts, backCenterX, midZ, backSpanX + 0.08, run + 0.48, 0.24, toY);
+    addContactShadow(parts, backCenterX, backZ - dir * 0.24, backSpanX, 0.28, 0.08, toY);
 
     if (isC2Stair) {
         addC2StairSouthRearWall(parts, backCenterX, backSpanX, fromY, zEnd, dir);
     }
 
-    addStairwellCeilingTunnel(parts, midX, xMax, width, midZ, zStart, dir, run, fromY, toY);
+    addStairwellCeilingTunnel(parts, midX, xMax, width, midZ, zStart, dir, run, fromY, toY, isC2Stair);
     addStairwellLinkHandrails(parts, xMin, xMax, zStart, zEnd, fromY, toY, dir, slopeAngle, slopeLen, true);
     addStairwellHangingSigns(group, parts, resources, link, midX, dir);
 }
