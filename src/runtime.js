@@ -114,9 +114,18 @@ let wakeupTimer = null;
 let groundOffset = 0;
 let waterDepth = 0;
 let playerSpeed = 0;
+const DEFAULT_EYE_HEIGHT = 1.7;
+const DEFAULT_WALK_SPEED = 3.6;
+const DEFAULT_SPRINT_SPEED = 6.6;
+const DEFAULT_FOV = 80;
+const DEFAULT_SPRINT_FOV = 85;
 const levelFrame = { sanity: 100, elapsed: 0, camera: null, waterDepth: 0, speed: 0 };
 const activePhones = [];
 const phoneDirection = new THREE.Vector3();
+
+function getPlayerEyeHeight() {
+    return activeLevel?.player?.eyeHeight ?? DEFAULT_EYE_HEIGHT;
+}
 
 // Raycaster for mobile phone tap interaction
 const raycaster = new THREE.Raycaster();
@@ -400,8 +409,10 @@ function resetGameState() {
     resetAudioForStartScreen();
 
     if (camera) {
-        camera.position.set(0, 1.7, 0);
+        camera.position.set(0, DEFAULT_EYE_HEIGHT, 0);
         camera.rotation.set(0, 0, 0);
+        camera.fov = DEFAULT_FOV;
+        camera.updateProjectionMatrix();
     }
 
     resetMovementState();
@@ -610,7 +621,9 @@ export async function initGame(level = currentLevel, controller = null) {
         if (postPass) {
             postPass.enabled = qualitySettings.postEffects && settings.motion;
         }
-        camera.position.set(0, 1.7, 0);
+        camera.fov = activeLevel.player?.fov ?? DEFAULT_FOV;
+        camera.updateProjectionMatrix();
+        camera.position.set(0, getPlayerEyeHeight(), 0);
         camera.rotation.set(0, activeLevel.spawnYaw ?? 0, 0);
 
         wakeupPass.uniforms.eyeOpen.value = 0.0;
@@ -634,8 +647,8 @@ export async function initGame(level = currentLevel, controller = null) {
     // First time initialization
     scene = new THREE.Scene();
 
-    camera = new THREE.PerspectiveCamera(80, window.innerWidth / window.innerHeight, 0.1, 400);
-    camera.position.set(0, 1.7, 0);
+    camera = new THREE.PerspectiveCamera(activeLevel.player?.fov ?? DEFAULT_FOV, window.innerWidth / window.innerHeight, 0.1, 400);
+    camera.position.set(0, getPlayerEyeHeight(), 0);
     camera.rotation.set(0, activeLevel.spawnYaw ?? 0, 0);
 
     renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -854,8 +867,10 @@ function updatePlayerMovement(delta, isMobile) {
 
     if (movementInput.lengthSq() > 1) movementInput.normalize();
     const sprinting = advanceVitals(session, delta, movementInput.lengthSq() > 0.01, sprint || mobileSprint);
+    const walkSpeed = activeLevel.player?.walkSpeed ?? DEFAULT_WALK_SPEED;
+    const sprintSpeed = activeLevel.player?.sprintSpeed ?? DEFAULT_SPRINT_SPEED;
     // Water drags at the legs: up to half speed when chest-deep.
-    const speed = (sprinting ? 6.6 : 3.6) * (1 - Math.min(0.5, waterDepth * 0.5));
+    const speed = (sprinting ? sprintSpeed : walkSpeed) * (1 - Math.min(0.5, waterDepth * 0.5));
 
     forwardDirection.set(0, 0, -1).applyQuaternion(camera.quaternion);
     forwardDirection.y = 0;
@@ -873,7 +888,7 @@ function updatePlayerMovement(delta, isMobile) {
     velocity.lerp(movementVector.multiplyScalar(speed), 1 - Math.exp(-friction * delta));
 
     nextCameraPosition.copy(camera.position).addScaledVector(velocity, delta);
-    nextCameraPosition.y = 1.7;
+    nextCameraPosition.y = getPlayerEyeHeight();
     handleCollision(nextCameraPosition);
     const distance = Math.hypot(nextCameraPosition.x - camera.position.x, nextCameraPosition.z - camera.position.z);
     session.distance += distance;
@@ -888,7 +903,9 @@ function updatePlayerMovement(delta, isMobile) {
     playerSpeed = delta > 0 ? distance / delta : 0;
     followGround(delta);
     if (settings.motion && distance > 0.001) camera.position.y += Math.sin(session.distance * 3.6) * (sprinting ? 0.045 : 0.018);
-    const targetFov = settings.motion && sprinting ? 85 : 80;
+    const baseFov = activeLevel.player?.fov ?? DEFAULT_FOV;
+    const sprintFov = activeLevel.player?.sprintFov ?? DEFAULT_SPRINT_FOV;
+    const targetFov = settings.motion && sprinting ? sprintFov : baseFov;
     if (Math.abs(camera.fov - targetFov) > 0.01) {
         camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 1 - Math.exp(-delta * 6));
         camera.updateProjectionMatrix();
@@ -902,7 +919,7 @@ function followGround(delta) {
     const ground = activeLevel.ground;
     if (!ground) return;
     const height = ground.heightAt(camera.position.x, camera.position.z, groundOffset);
-    groundOffset = THREE.MathUtils.damp(groundOffset, height, 11, delta);
+    groundOffset = THREE.MathUtils.damp(groundOffset, height, ground.damp ?? 11, delta);
     waterDepth = Math.max(0, ground.waterLevel - height);
     camera.position.y += groundOffset;
 }

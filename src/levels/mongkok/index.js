@@ -74,6 +74,14 @@ export default {
     id: 'mongkok',
     // Wake facing north down the endless cross-platform spine between Platforms 2 & 4.
     spawnYaw: 0,
+    // True 1:1 HK MTR human scale: natural 1.54 m adult eye level, grounded commuter pace, and realistic 68° architectural FOV.
+    player: {
+        eyeHeight: 1.54,
+        walkSpeed: 2.0,
+        sprintSpeed: 3.8,
+        fov: 68,
+        sprintFov: 73,
+    },
     environment: {
         ambientColor: 0xffebd4,
         ambientIntensity: 0.145,
@@ -88,6 +96,7 @@ export default {
     ground: {
         heightAt: groundHeightAt,
         waterLevel: -10,
+        damp: 20,
     },
     audio: {
         ambientBell: true,
@@ -99,6 +108,7 @@ export default {
         music: { url: '/sounds/mongkok/station-ambience.mp3', gain: 0.32 },
         reverb: { seconds: 2.1, gain: 0.26 },
         stepLowpass: 0,
+        stride: { walk: 1.05, sprint: 1.45 },
     },
     copy: {
         archiveLabel: 'ARCHIVE 079 / LEVEL 79',
