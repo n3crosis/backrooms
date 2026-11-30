@@ -86,7 +86,8 @@ function addConcourseLuminaireRowSlats(parts, fz, ceilY) {
         [-CONCOURSE_HALF_WIDTH + 0.06, -8.72],
         [-6.88, -5.98],
         [-4.82, -3.52],
-        [-1.68, 1.68],
+        [-1.68, -0.032],
+        [0.032, 1.68],
         [3.52, 4.82],
         [5.98, 6.88],
         [8.72, CONCOURSE_HALF_WIDTH - 0.06],
@@ -119,11 +120,16 @@ function addConcourseCeilingL1(ctx, zMin, zMax) {
     const activeLuminaireZs = ceilingLightGrid.luminaireZRows.filter((fz) => fz > zMin + 0.35 && fz < zMax - 0.35);
     const luminaireGaps = activeLuminaireZs.map((fz) => [fz - 0.21, fz + 0.21]);
 
-    // Transverse East–West aluminum slats spanning each structural X bay cleanly between column beams
+    // Transverse East–West aluminum slats split cleanly around column beams and 64 mm N-S cassette channels (zero slat/rail overlap!)
     const xSlatBays = [
-        [-CONCOURSE_HALF_WIDTH + 0.06, -5.98],
-        [-4.82, 4.82],
-        [5.98, CONCOURSE_HALF_WIDTH - 0.06],
+        [-CONCOURSE_HALF_WIDTH + 0.06, -8.432],
+        [-8.368, -5.98],
+        [-4.82, -2.432],
+        [-2.368, -0.032],
+        [0.032, 2.368],
+        [2.432, 4.82],
+        [5.98, 8.368],
+        [8.432, CONCOURSE_HALF_WIDTH - 0.06],
     ];
     for (const [x0, x1] of xSlatBays) {
         addConcourseTransverseSlatBand(parts, x0, x1, zMin, zMax, ceilY, luminaireGaps);
@@ -138,18 +144,24 @@ function addConcourseCeilingL1(ctx, zMin, zMax) {
         );
     }
 
-    // Narrow 60 mm dark North–South modular cassette channels every ~2.4 m across X
+    // Narrow 60 mm dark North–South modular cassette channels nested cleanly inside the 64 mm slat gaps & clipped around luminaires
+    const railZSegs = splitInterval1D(zMin, zMax, luminaireGaps);
     for (const cxRail of [-8.4, -2.4, 0, 2.4, 8.4]) {
-        parts.ceilingGroove.push(new THREE.BoxGeometry(0.06, 0.022, zLen).translate(cxRail, ceilY + 0.011, zMid));
+        const segs = cxRail === 0 ? [[zMin, zMax]] : railZSegs;
+        for (const [s0, s1] of segs) {
+            const len = s1 - s0;
+            if (len < 0.05) continue;
+            parts.ceilingGroove.push(new THREE.BoxGeometry(0.056, 0.016, len).translate(cxRail, ceilY + 0.014, (s0 + s1) / 2));
+        }
     }
 
     // Flush transverse East–West rectangular fluorescent luminaire boxes + continuous filler slats between fixtures
     for (const fz of activeLuminaireZs) {
         addConcourseLuminaireRowSlats(parts, fz, ceilY);
         for (const fx of ceilingLightGrid.xBays) {
-            parts.steel.push(new THREE.BoxGeometry(1.82, 0.024, 0.38).translate(fx, ceilY + 0.012, fz));
-            parts.ceilingGroove.push(new THREE.BoxGeometry(1.76, 0.018, 0.34).translate(fx, ceilY + 0.006, fz));
-            concourseLuminaireInstances.push({ x: fx, y: ceilY - 0.004, z: fz, sx: 1, sz: 1, powered: lit });
+            parts.steel.push(new THREE.BoxGeometry(1.82, 0.014, 0.38).translate(fx, ceilY + 0.018, fz));
+            parts.ceilingGroove.push(new THREE.BoxGeometry(1.76, 0.01, 0.34).translate(fx, ceilY + 0.006, fz));
+            concourseLuminaireInstances.push({ x: fx, y: ceilY - 0.007, z: fz, sx: 1, sz: 1, powered: lit });
         }
     }
 }
@@ -161,6 +173,8 @@ function addConcourseExitStub(group, parts, side, ex, h, models) {
     const stubX = side * (CONCOURSE_HALF_WIDTH + stubSpan / 2);
     const stubXMin = side < 0 ? -HALF_CHUNK : CONCOURSE_HALF_WIDTH;
     const stubXMax = side < 0 ? -CONCOURSE_HALF_WIDTH : HALF_CHUNK;
+    const wallSpan = Math.max(0.1, stubSpan - 0.41);
+    const wallX = side * (CONCOURSE_HALF_WIDTH + 0.41 + wallSpan / 2);
     parts.terrazzo.push(createSubdividedPlane(stubX, Y_L1, emz, stubSpan, ew, true, TERRAZZO_TILE));
     // Seamless continuation of rose-terracotta floor border bands & red ceiling accent strips across cx=0 <-> cx=±1 portal seam (N33, N40)
     addTerrazzoBorderBand(parts, stubXMin, stubXMax, ex.zMin + 0.24, ex.zMin + 0.62, Y_L1, [], 'terrazzoRoseBorder');
@@ -171,22 +185,23 @@ function addConcourseExitStub(group, parts, side, ex, h, models) {
     }
     for (const endZ of [ex.zMin, ex.zMax]) {
         const zSign = endZ === ex.zMin ? -1 : 1;
-        // Authentic 22 mm ruby-crimson glass mosaic exit subway portal walls + rounded bullnose portal piers
+        // Authentic 22 mm ruby-crimson glass mosaic exit subway portal walls starting cleanly outside the 0.40 m concourse wall + bullnose corner piers
         parts.redMosaic.push(
-            createMosaicBox(stubX, Y_L1 + h / 2, endZ + zSign * 0.16, stubSpan, h, 0.32, MOSAIC_TILE),
+            createMosaicBox(wallX, Y_L1 + h / 2, endZ + zSign * 0.16, wallSpan, h, 0.32, MOSAIC_TILE),
             createChamferedPillar(side * CONCOURSE_HALF_WIDTH, endZ + zSign * 0.14, 0.34, 0.34, h - 0.14, MOSAIC_TILE, Y_L1 + 0.14, 0.065, 2),
         );
         parts.plinth.push(
-            new THREE.BoxGeometry(stubSpan, 0.14, 0.04).translate(stubX, Y_L1 + 0.07, endZ - zSign * 0.01),
+            new THREE.BoxGeometry(wallSpan, 0.14, 0.04).translate(wallX, Y_L1 + 0.07, endZ - zSign * 0.01),
             createChamferedPillar(side * CONCOURSE_HALF_WIDTH, endZ + zSign * 0.14, 0.36, 0.36, 0.14, 1, Y_L1, 0.07, 1, true),
         );
     }
-    parts.steel.push(new THREE.BoxGeometry(0.18, 0.22, ew + 0.2).translate(side * CONCOURSE_HALF_WIDTH, Y_L1 + h - 0.11, emz));
+    parts.steel.push(new THREE.BoxGeometry(0.18, 0.22, ew).translate(side * CONCOURSE_HALF_WIDTH, Y_L1 + h - 0.115, emz));
+    // Stop exit cross-tactile flush at ±8.25 m cleanly clear of the ±8.4 m N-S tactile runner
     addTactileRunClipped(
         parts,
         emz,
-        side < 0 ? -HALF_CHUNK : CONCOURSE_HALF_WIDTH - 2.4,
-        side < 0 ? -CONCOURSE_HALF_WIDTH + 2.4 : HALF_CHUNK,
+        side < 0 ? -HALF_CHUNK : CONCOURSE_HALF_WIDTH - 2.25,
+        side < 0 ? -CONCOURSE_HALF_WIDTH + 2.25 : HALF_CHUNK,
         Y_L1,
         false,
         [],
@@ -568,32 +583,32 @@ function addL1PaidToilets(ctx) {
 
     parts.greyMosaic.push(
         createMosaicBox(backX + 0.12, Y_L1 + h / 2, t.z, 0.24, h, t.sz, MOSAIC_TILE),
-        createMosaicBox(t.x, Y_L1 + h / 2, zMin + 0.1, t.sx, h, 0.2, MOSAIC_TILE),
-        createMosaicBox(t.x, Y_L1 + h / 2, zMax - 0.1, t.sx, h, 0.2, MOSAIC_TILE),
-        createMosaicBox(frontX - 0.12, Y_L1 + 2.16 + (h - 2.16) / 2, t.z, 0.24, h - 2.16, t.sz, MOSAIC_TILE),
+        createMosaicBox(t.x, Y_L1 + h / 2, zMin + 0.1, t.sx - 0.48, h, 0.2, MOSAIC_TILE),
+        createMosaicBox(t.x, Y_L1 + h / 2, zMax - 0.1, t.sx - 0.48, h, 0.2, MOSAIC_TILE),
+        createMosaicBox(frontX - 0.12, Y_L1 + 2.19 + (h - 2.19) / 2, t.z, 0.24, h - 2.19, t.sz, MOSAIC_TILE),
     );
     parts.soffitPlain.push(createSubdividedPlane(t.x + 0.1, Y_L1 + 2.52, t.z, t.sx - 0.4, t.sz - 0.4, false, 2));
     parts.lightPanel.push(
         new THREE.PlaneGeometry(0.28, t.sz - 0.56).rotateX(Math.PI / 2).translate(t.x + 0.18, Y_L1 + 2.5, t.z),
         new THREE.PlaneGeometry(0.18, t.sz - 0.56).rotateX(Math.PI / 2).translate(t.x - 0.55, Y_L1 + 2.5, t.z),
     );
-    // Internal privacy vestibule baffle screen & brushed-steel doorway headers so doorways feel inhabited, not empty concrete closets (N22)
+    // Internal privacy vestibule baffle screen resting cleanly atop its 0.14 m floor plinth (zero bottom Z-fighting, N22)
     parts.smoothConcreteGrey.push(
-        new THREE.BoxGeometry(0.08, 2.38, t.sz - 0.64).translate(t.x - 0.26, Y_L1 + 1.19, t.z),
+        new THREE.BoxGeometry(0.08, 2.24, t.sz - 0.64).translate(t.x - 0.26, Y_L1 + 1.26, t.z),
     );
     parts.plinth.push(
         new THREE.BoxGeometry(0.1, 0.14, t.sz - 0.62).translate(t.x - 0.26, Y_L1 + 0.07, t.z),
     );
 
     const piers = [
-        [zMin + 0.24, 0.48],
-        [t.z - 0.56, 0.28],
-        [t.z + 0.56, 0.28],
-        [zMax - 0.24, 0.48],
+        [zMin + 0.13, 0.26],
+        [t.z - 0.54, 0.26],
+        [t.z + 0.54, 0.26],
+        [zMax - 0.13, 0.26],
     ];
     for (const [pz, pw] of piers) {
         parts.greyMosaic.push(createMosaicBox(frontX - 0.12, Y_L1 + 1.08, pz, 0.24, 2.16, pw, MOSAIC_TILE));
-        parts.plinth.push(new THREE.BoxGeometry(0.28, 0.14, pw + 0.02).translate(frontX - 0.12, Y_L1 + 0.07, pz));
+        parts.plinth.push(new THREE.BoxGeometry(0.026, 0.14, pw - 0.004).translate(frontX + 0.013, Y_L1 + 0.07, pz));
     }
     const doorSpecs = [
         [t.z - 1.08, 'mtrNavy'],
@@ -636,17 +651,18 @@ function addL1StreetLiftAlcove(ctx) {
     const frontX = s.x + s.sx / 2; // -9.90
 
     parts.greyMosaic.push(createMosaicBox(s.x, Y_L1 + h / 2, s.z, s.sx, h, s.sz, MOSAIC_TILE));
-    parts.plinth.push(new THREE.BoxGeometry(s.sx + 0.04, 0.14, s.sz + 0.04).translate(s.x, Y_L1 + 0.07, s.z));
-    parts.liftDoors.push(createVerticalQuad(frontX + 0.02, Y_L1 + 1.08, s.z, 1.38, 2.16, '+x'));
+    parts.plinth.push(new THREE.BoxGeometry(s.sx - 0.016, 0.14, s.sz + 0.032).translate(s.x + 0.024, Y_L1 + 0.07, s.z));
+    parts.liftDoors.push(createVerticalQuad(frontX + 0.026, Y_L1 + 1.08, s.z, 1.38, 2.16, '+x'));
+    // Stop flank frosted-mint panels cleanly at y = 2.18 beneath the full-width top transom (zero double-pane Z-fighting!)
     parts.liftFrostedMint.push(
-        createVerticalQuad(frontX + 0.018, Y_L1 + 1.56, s.z - 1.12, 0.78, h - 0.16, '+x'),
-        createVerticalQuad(frontX + 0.018, Y_L1 + 1.56, s.z + 1.12, 0.78, h - 0.16, '+x'),
-        createVerticalQuad(frontX + 0.018, Y_L1 + 2.18 + (h - 2.18) / 2, s.z, 3.08, h - 2.18, '+x'),
+        createVerticalQuad(frontX + 0.02, Y_L1 + 1.16, s.z - 1.12, 0.78, 2.02, '+x'),
+        createVerticalQuad(frontX + 0.02, Y_L1 + 1.16, s.z + 1.12, 0.78, 2.02, '+x'),
+        createVerticalQuad(frontX + 0.02, Y_L1 + 2.18 + (h - 2.22) / 2, s.z, 3.08, h - 2.22, '+x'),
     );
     // 3 Horizontal crimson safety stripes & vertical brushed-stainless mullions matching L1 Lift glazing (N21)
     for (const flankZ of [s.z - 1.12, s.z + 1.12]) {
         for (const stripeY of [1.03, 1.09, 1.15]) {
-            parts.redMosaic.push(new THREE.BoxGeometry(0.014, 0.026, 0.74).translate(frontX + 0.026, Y_L1 + stripeY, flankZ));
+            parts.redMosaic.push(new THREE.BoxGeometry(0.014, 0.026, 0.74).translate(frontX + 0.03, Y_L1 + stripeY, flankZ));
         }
     }
     for (const mz of [s.z - s.sz / 2, s.z + s.sz / 2]) {
@@ -665,7 +681,7 @@ function addL1StreetLiftAlcove(ctx) {
             new THREE.CylinderGeometry(0.25, 0.23, 0.12, 12).translate(px, Y_L1 + 1.4, pz),
         );
         parts.whiteEnamel.push(new THREE.BoxGeometry(0.03, 0.22, 0.26).translate(px + 0.21, Y_L1 + 1.14, pz));
-        parts.plinth.push(new THREE.BoxGeometry(0.04, 0.055, 0.2).translate(px + 0.215, Y_L1 + 1.19, pz));
+        parts.plinth.push(new THREE.BoxGeometry(0.014, 0.055, 0.2).translate(px + 0.234, Y_L1 + 1.19, pz));
         addContactShadow(parts, px, pz, 0.56, 0.56, 0.2, Y_L1);
     }
 
@@ -682,9 +698,9 @@ function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
     const hx = l.sx / 2; // 2.05
     const hz = l.sz / 2; // 1.75
 
-    // Inner core structural frame recessed slightly behind translucent mint-glass curtain walls, flush to 3.05 m ceiling
-    parts.greyMosaic.push(createMosaicBox(0, Y_L1 + h / 2, 0, l.sx - 0.14, h, l.sz - 0.14, MOSAIC_TILE));
-    parts.plinth.push(new THREE.BoxGeometry(l.sx + 0.04, 0.14, l.sz + 0.04).translate(0, Y_L1 + 0.07, 0));
+    // Inner core structural frame cleanly tucked 0.06 m under the top steel cap (zero roof coplanar overlap!)
+    parts.greyMosaic.push(createMosaicBox(0, Y_L1 + (h - 0.06) / 2, 0, l.sx - 0.14, h - 0.06, l.sz - 0.14, MOSAIC_TILE));
+    parts.plinth.push(new THREE.BoxGeometry(l.sx + 0.032, 0.14, l.sz + 0.032).translate(0, Y_L1 + 0.07, 0));
     parts.steel.push(
         new THREE.BoxGeometry(l.sx + 0.04, 0.06, l.sz + 0.04).translate(0, Y_L1 + h - 0.03, 0),
         new THREE.BoxGeometry(l.sx + 0.02, 0.05, l.sz + 0.02).translate(0, Y_L1 + 2.72, 0),
@@ -715,24 +731,24 @@ function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
         const leftX = -sideZ * 1.42;
         const rightX = sideZ * 1.42;
 
-        parts.liftDoors.push(createVerticalQuad(0, Y_L1 + 1.08, fz + sideZ * 0.018, 1.44, 2.16, facingZ));
+        parts.liftDoors.push(createVerticalQuad(0, Y_L1 + 1.08, fz + sideZ * 0.026, 1.44, 2.16, facingZ));
         addClonedModel(group, models.liftPanel, 0, Y_L1, fz + sideZ * 0.005, rotY);
 
-        // Full frosted-mint transom from door top (2.16 m) cleanly to 3.05 m ceiling so zero grey mosaic core leaks behind liftPanel (N29)
+        // Non-overlapping frosted-mint glass panels split cleanly around the 2.72 m horizontal steel bar & 2.94 m top steel cap
         parts.liftFrostedMint.push(
-            createVerticalQuad(leftX, Y_L1 + 1.43, fz + sideZ * 0.014, 1.14, 2.58, facingZ),
-            createVerticalQuad(0, Y_L1 + 2.16 + (h - 2.16) / 2, fz + sideZ * 0.014, 1.72, h - 2.16, facingZ),
-            createVerticalQuad(0, Y_L1 + 2.88, fz + sideZ * 0.014, l.sx - 0.08, 0.34, facingZ),
+            createVerticalQuad(leftX, Y_L1 + 1.41, fz + sideZ * 0.014, 1.14, 2.54, facingZ),
+            createVerticalQuad(0, Y_L1 + 2.425, fz + sideZ * 0.014, 1.64, 0.53, facingZ),
+            createVerticalQuad(0, Y_L1 + 2.84, fz + sideZ * 0.014, l.sx - 0.08, 0.185, facingZ),
         );
         for (const stripeY of [1.03, 1.09, 1.15]) {
-            parts.redMosaic.push(new THREE.BoxGeometry(1.1, 0.028, 0.014).translate(leftX, Y_L1 + stripeY, fz + sideZ * 0.022));
+            parts.redMosaic.push(new THREE.BoxGeometry(1.1, 0.028, 0.014).translate(leftX, Y_L1 + stripeY, fz + sideZ * 0.024));
         }
         // Right flank: Crimson "優先使用 Priority" + L1 directory panel (Col 0 = L1)
-        parts.liftPriorityPanel.push(createVerticalQuad(rightX, Y_L1 + 1.43, fz + sideZ * 0.014, 1.14, 2.58, facingZ, [0, 0, 1 / 3, 1]));
+        parts.liftPriorityPanel.push(createVerticalQuad(rightX, Y_L1 + 1.41, fz + sideZ * 0.014, 1.14, 2.54, facingZ, [0, 0, 1 / 3, 1]));
 
         parts.steel.push(
-            new THREE.BoxGeometry(0.044, 2.72, 0.042).translate(-0.84, Y_L1 + 1.38, fz + sideZ * 0.018),
-            new THREE.BoxGeometry(0.044, 2.72, 0.042).translate(0.84, Y_L1 + 1.38, fz + sideZ * 0.018),
+            new THREE.BoxGeometry(0.044, 2.69, 0.042).translate(-0.84, Y_L1 + 1.35, fz + sideZ * 0.018),
+            new THREE.BoxGeometry(0.044, 2.69, 0.042).translate(0.84, Y_L1 + 1.35, fz + sideZ * 0.018),
             new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(leftX, Y_L1 + 0.14, fz + sideZ * 0.065),
             new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(rightX, Y_L1 + 0.14, fz + sideZ * 0.065),
         );
@@ -740,8 +756,8 @@ function addConcourseLiftEnclosure(parts, group, models, liftShaft) {
         // Charcoal threshold mat + crimson 優先使用 Priority (BL) & navy 其他乘客 Others (BR) queue tiles
         parts.plinth.push(new THREE.BoxGeometry(1.56, 0.008, 0.52).translate(0, Y_L1 + 0.004, fz + sideZ * 0.28));
         parts.concourseFloorDecals.push(
-            createFloorDecalQuad(rightX * 0.45, Y_L1 + 0.006, fz + sideZ * 1.02, 0.84, 0.84, [0, 0, 0.5, 0.5], rotY),
-            createFloorDecalQuad(leftX * 0.45, Y_L1 + 0.006, fz + sideZ * 1.02, 0.84, 0.84, [0.5, 0, 1, 0.5], rotY),
+            createFloorDecalQuad(rightX * 0.45, Y_L1 + 0.01, fz + sideZ * 1.02, 0.84, 0.84, [0, 0, 0.5, 0.5], rotY),
+            createFloorDecalQuad(leftX * 0.45, Y_L1 + 0.01, fz + sideZ * 1.02, 0.84, 0.84, [0.5, 0, 1, 0.5], rotY),
         );
     }
 
@@ -935,12 +951,12 @@ function addL1FloorMarkingsAndHatches(parts, cz, zMin, zMax, tactileBlocked, sta
     // Orange diagonal cross-hatched Keep-Clear floor zones (transparent alpha TR quad [0.5, 0.5, 1, 1], c48-c59)
     if (cz === -2 || cz === -1) {
         for (const hz of [-7.5, -2.5, 2.5, 7.5]) {
-            parts.concourseFloorDecals.push(createFloorDecalQuad(-6.8, Y_L1 + 0.006, hz, 1.3, 4.6, [0.5, 0.5, 1, 1], 0));
+            parts.concourseFloorDecals.push(createFloorDecalQuad(-6.8, Y_L1 + 0.01, hz, 1.3, 4.6, [0.5, 0.5, 1, 1], 0));
         }
     }
     if (cz === 0) {
         // Keep-clear orange cross-hatch directly outside Central Twin Escalators L1 mouth (c57-c59)
-        parts.concourseFloorDecals.push(createFloorDecalQuad(0, Y_L1 + 0.006, -8.98, 3.9, 1.6, [0.5, 0.5, 1, 1], 0));
+        parts.concourseFloorDecals.push(createFloorDecalQuad(0, Y_L1 + 0.01, -8.98, 3.9, 1.6, [0.5, 0.5, 1, 1], 0));
     }
 
     for (const [hx, hz] of [[1.4, -1.2], [-1.8, 3.8]]) {

@@ -276,6 +276,7 @@ function createMaterials() {
                 envMapIntensity: 0.62,
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
             }),
             { glossyFloor: true },
         ),
@@ -294,6 +295,7 @@ function createMaterials() {
                 envMapIntensity: 0.64,
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
             }),
             { glossyFloor: true },
         ),
@@ -359,6 +361,9 @@ function createMaterials() {
                 roughness: 1,
                 metalness: 0.12,
                 envMapIntensity: 0.44,
+                polygonOffset: true,
+                polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
             }),
             { glossyFloor: true },
         ),
@@ -378,6 +383,7 @@ function createMaterials() {
                 envMapIntensity: 0.48,
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
             }),
             { glossyFloor: true },
         ),
@@ -395,6 +401,7 @@ function createMaterials() {
                 envMapIntensity: 0.36,
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
             }),
             { glossyFloor: true },
         ),
@@ -408,6 +415,7 @@ function createMaterials() {
                 envMapIntensity: 0.25,
                 polygonOffset: true,
                 polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -583,6 +591,9 @@ function createMaterials() {
                 roughness: 0.22,
                 metalness: 0.52,
                 envMapIntensity: 0.92,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -685,9 +696,27 @@ function createMaterials() {
             }),
         ),
     );
-    const escalatorGreenLed = new THREE.MeshBasicMaterial({ color: 0x16e865, fog: false });
-    const escalatorAmberLed = new THREE.MeshBasicMaterial({ color: 0xffa824, fog: false });
-    const escalatorRedLed = new THREE.MeshBasicMaterial({ color: 0xff2824, fog: false });
+    const escalatorGreenLed = new THREE.MeshBasicMaterial({
+        color: 0x16e865,
+        fog: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+    });
+    const escalatorAmberLed = new THREE.MeshBasicMaterial({
+        color: 0xffa824,
+        fog: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+    });
+    const escalatorRedLed = new THREE.MeshBasicMaterial({
+        color: 0xff2824,
+        fog: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+    });
     // Authentic Mong Kok pale milky frosted sea-glass / sage-mint architectural transom & bulkhead glass (exact 1080p p_18, p_19, p_20b, p_31!)
     const liftFrostedMint = registerPbrMaterial(
         applyStationSurfaceShading(
@@ -698,6 +727,9 @@ function createMaterials() {
                 envMapIntensity: 0.92,
                 emissive: 0x223028,
                 emissiveIntensity: 0.22,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -722,8 +754,20 @@ function createMaterials() {
     );
 
     // 6. Emissive luminaires, luminous warm-white indirect PSD cove diffuser, contact AO shadows & pure SVG-rasterized HK MTR signage decals
-    const lightPanel = new THREE.MeshBasicMaterial({ color: 0xfbf8f0, fog: false });
-    const coveDiffuser = new THREE.MeshBasicMaterial({ color: 0xfaf7ef, fog: false });
+    const lightPanel = new THREE.MeshBasicMaterial({
+        color: 0xfbf8f0,
+        fog: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+    });
+    const coveDiffuser = new THREE.MeshBasicMaterial({
+        color: 0xfaf7ef,
+        fog: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+    });
     const psdGlass = registerPbrMaterial(
         createPsdGlassMaterial({
             color: 0x14202a,
@@ -758,6 +802,7 @@ function createMaterials() {
                 envMapIntensity: 0.52,
                 polygonOffset: true,
                 polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -768,6 +813,9 @@ function createMaterials() {
                 roughness: 0.3,
                 metalness: 0.06,
                 envMapIntensity: 0.4,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -778,6 +826,9 @@ function createMaterials() {
                 roughness: 0.3,
                 metalness: 0.06,
                 envMapIntensity: 0.4,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -788,6 +839,9 @@ function createMaterials() {
                 roughness: 0.3,
                 metalness: 0.06,
                 envMapIntensity: 0.4,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -802,6 +856,9 @@ function createMaterials() {
                 roughness: 0.22,
                 metalness: 0.04,
                 envMapIntensity: 0.44,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -816,6 +873,9 @@ function createMaterials() {
                 roughness: 0.22,
                 metalness: 0.04,
                 envMapIntensity: 0.44,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -830,6 +890,9 @@ function createMaterials() {
                 roughness: 0.24,
                 metalness: 0.04,
                 envMapIntensity: 0.44,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -844,6 +907,9 @@ function createMaterials() {
                 roughness: 0.22,
                 metalness: 0.04,
                 envMapIntensity: 0.46,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -858,6 +924,9 @@ function createMaterials() {
                 roughness: 0.18,
                 metalness: 0.04,
                 envMapIntensity: 0.46,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -873,6 +942,9 @@ function createMaterials() {
                 roughness: 0.14,
                 metalness: 0.04,
                 envMapIntensity: 0.56,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -880,6 +952,9 @@ function createMaterials() {
     const concourseFascia = new THREE.MeshBasicMaterial({
         map: concourseFasciaTex,
         color: 0xf6f8fc,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
     });
     const platformMicrosignsTex = loadPbrTex('platform-microsigns.webp', { repeat: false });
     const platformMicrosigns = registerPbrMaterial(
@@ -892,6 +967,9 @@ function createMaterials() {
                 emissive: 0xffffff,
                 emissiveMap: platformMicrosignsTex,
                 emissiveIntensity: 0.28,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -906,6 +984,9 @@ function createMaterials() {
                 emissive: 0xffffff,
                 emissiveMap: platformExtraSignsTex,
                 emissiveIntensity: 0.22,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -920,6 +1001,9 @@ function createMaterials() {
                 emissive: 0xffffff,
                 emissiveMap: platformHdSignsTex,
                 emissiveIntensity: 0.24,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -934,6 +1018,9 @@ function createMaterials() {
                 emissive: 0xffffff,
                 emissiveMap: platformMicrosignsTex,
                 emissiveIntensity: 0.45,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -948,6 +1035,9 @@ function createMaterials() {
                 roughness: 0.18,
                 metalness: 0.04,
                 envMapIntensity: 0.46,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -962,6 +1052,9 @@ function createMaterials() {
                 roughness: 0.22,
                 metalness: 0.04,
                 envMapIntensity: 0.45,
+                polygonOffset: true,
+                polygonOffsetFactor: -2,
+                polygonOffsetUnits: -2,
             }),
         ),
     );
@@ -976,7 +1069,8 @@ function createMaterials() {
                 metalness: 0.04,
                 envMapIntensity: 0.42,
                 polygonOffset: true,
-                polygonOffsetFactor: -2,
+                polygonOffsetFactor: -3,
+                polygonOffsetUnits: -3,
             }),
             { glossyFloor: true },
         ),

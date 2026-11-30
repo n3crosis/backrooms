@@ -482,9 +482,8 @@ export function addFramedPanel(
     const isX = facing === '+x' || facing === '-x';
     const sign = facing === '+x' || facing === '+z' ? 1 : -1;
     const frameOffset = sign * (depth / 2);
-    const quadOffset = sign * (depth * 0.62);
+    const quadOffset = sign * Math.max(depth * 0.82, 0.018);
     const outerW = width + frameW * 2;
-    const outerH = height + frameW * 2;
     const halfW = width / 2 + frameW / 2;
     const halfH = height / 2 + frameW / 2;
 
@@ -492,11 +491,8 @@ export function addFramedPanel(
         parts.steel.push(
             new THREE.BoxGeometry(depth, frameW, outerW).translate(x + frameOffset, y + halfH, z),
             new THREE.BoxGeometry(depth, frameW, outerW).translate(x + frameOffset, y - halfH, z),
-            new THREE.BoxGeometry(depth, outerH, frameW).translate(x + frameOffset, y, z - halfW),
-            new THREE.BoxGeometry(depth, outerH, frameW).translate(x + frameOffset, y, z + halfW),
-        );
-        parts.plinth.push(
-            new THREE.BoxGeometry(depth * 0.45, height, width).translate(x + sign * (depth * 0.22), y, z),
+            new THREE.BoxGeometry(depth, height, frameW).translate(x + frameOffset, y, z - halfW),
+            new THREE.BoxGeometry(depth, height, frameW).translate(x + frameOffset, y, z + halfW),
         );
         parts[targetPart].push(createVerticalQuad(x + quadOffset, y, z, width, height, facing, uvRect));
         return;
@@ -505,11 +501,8 @@ export function addFramedPanel(
     parts.steel.push(
         new THREE.BoxGeometry(outerW, frameW, depth).translate(x, y + halfH, z + frameOffset),
         new THREE.BoxGeometry(outerW, frameW, depth).translate(x, y - halfH, z + frameOffset),
-        new THREE.BoxGeometry(frameW, outerH, depth).translate(x - halfW, y, z + frameOffset),
-        new THREE.BoxGeometry(frameW, outerH, depth).translate(x + halfW, y, z + frameOffset),
-    );
-    parts.plinth.push(
-        new THREE.BoxGeometry(width, height, depth * 0.45).translate(x, y, z + sign * (depth * 0.22)),
+        new THREE.BoxGeometry(frameW, height, depth).translate(x - halfW, y, z + frameOffset),
+        new THREE.BoxGeometry(frameW, height, depth).translate(x + halfW, y, z + frameOffset),
     );
     parts[targetPart].push(createVerticalQuad(x, y, z + quadOffset, width, height, facing, uvRect));
 }
@@ -518,11 +511,12 @@ export function addFloorAccessHatch(parts, x, z, floorY = 0, size = 0.72) {
     const barW = 0.016;
     const barH = 0.003;
     const half = size / 2;
+    const innerSpan = size - barW * 2;
     parts.stairNosingDark.push(
         new THREE.BoxGeometry(size, barH, barW).translate(x, floorY + 0.0015, z - half),
         new THREE.BoxGeometry(size, barH, barW).translate(x, floorY + 0.0015, z + half),
-        new THREE.BoxGeometry(barW, barH, size).translate(x - half, floorY + 0.0015, z),
-        new THREE.BoxGeometry(barW, barH, size).translate(x + half, floorY + 0.0015, z),
+        new THREE.BoxGeometry(barW, barH, innerSpan).translate(x - half, floorY + 0.0015, z),
+        new THREE.BoxGeometry(barW, barH, innerSpan).translate(x + half, floorY + 0.0015, z),
     );
     parts.plinth.push(
         new THREE.BoxGeometry(0.03, 0.004, 0.012).translate(x - half + 0.08, floorY + 0.002, z - half + 0.08),
@@ -536,11 +530,11 @@ export function addPillarMicroFixtures(parts, px, faceZ, sign, floorY = 0) {
     const switchX = px + 0.14;
     const y = floorY + 2.38;
     parts.concourseEnamel.push(new THREE.BoxGeometry(0.068, 0.068, 0.024).translate(alarmX, y, faceZ + sign * 0.012));
-    parts.plinth.push(new THREE.BoxGeometry(0.034, 0.034, 0.008).translate(alarmX, y, faceZ + sign * 0.026));
+    parts.plinth.push(new THREE.BoxGeometry(0.034, 0.034, 0.008).translate(alarmX, y, faceZ + sign * 0.028));
     parts.steel.push(new THREE.BoxGeometry(0.092, 0.056, 0.01).translate(switchX, y, faceZ + sign * 0.005));
     parts.pewterBeam.push(
-        new THREE.BoxGeometry(0.022, 0.026, 0.012).translate(switchX - 0.02, y, faceZ + sign * 0.012),
-        new THREE.BoxGeometry(0.022, 0.026, 0.012).translate(switchX + 0.02, y, faceZ + sign * 0.012),
+        new THREE.BoxGeometry(0.022, 0.026, 0.012).translate(switchX - 0.02, y, faceZ + sign * 0.016),
+        new THREE.BoxGeometry(0.022, 0.026, 0.012).translate(switchX + 0.02, y, faceZ + sign * 0.016),
     );
 }
 
@@ -811,7 +805,7 @@ export function add3DHazardStrobeBox(parts, wallX, floorY, zPos, facing, yCenter
     const place = (geom) => (rotY === 0 ? geom : geom.rotateY(rotY)).translate(wallX, cy, zPos);
 
     parts.steel.push(place(new THREE.BoxGeometry(0.26, 0.26, 0.016).translate(0, 0, 0.008)));
-    parts.stairYellow.push(place(new THREE.BoxGeometry(0.24, 0.24, depth).translate(0, 0, depth / 2)));
+    parts.stairYellow.push(place(new THREE.BoxGeometry(0.24, 0.24, depth - 0.016).translate(0, 0, 0.016 + (depth - 0.016) / 2)));
     for (const sideX of [-0.122, 0.122]) {
         for (const sy of [-0.055, 0.005, 0.065]) {
             parts.plinth.push(place(new THREE.BoxGeometry(0.008, 0.12, 0.024).rotateX(Math.PI / 4).translate(sideX, sy, 0.07)));
@@ -828,8 +822,8 @@ export function add3DHazardStrobeBox(parts, wallX, floorY, zPos, facing, yCenter
 
     const outSign = facing === '+x' || facing === '+z' ? 1 : -1;
     const isX = facing === '+x' || facing === '-x';
-    const qx = isX ? wallX + outSign * (depth + 0.004) : wallX;
-    const qz = isX ? zPos : zPos + outSign * (depth + 0.004);
+    const qx = isX ? wallX + outSign * (depth + 0.008) : wallX;
+    const qz = isX ? zPos : zPos + outSign * (depth + 0.008);
     parts.platformHdSigns.push(createVerticalQuad(qx, cy, qz, 0.22, 0.22, facing, [0.46875, 0.65625, 0.5, 0.6875]));
 }
 

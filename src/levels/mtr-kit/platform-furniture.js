@@ -48,7 +48,7 @@ import {
 
 function addRecessedCeilingDownlight(parts, x, y, z, lit) {
     parts.steel.push(new THREE.CylinderGeometry(0.09, 0.09, 0.012, 10).translate(x, y - 0.004, z));
-    const disc = new THREE.CircleGeometry(0.068, 10).rotateX(Math.PI / 2).translate(x, y - 0.012, z);
+    const disc = new THREE.CircleGeometry(0.068, 10).rotateX(Math.PI / 2).translate(x, y - 0.019, z);
     parts[lit ? 'lightPanel' : 'soffitPlain'].push(disc);
 }
 
@@ -65,13 +65,13 @@ function addLiftJambAndLintelHardware(parts, floorY, faceZ, isUpperL2) {
             new THREE.BoxGeometry(0.54, 0.18, 0.022).translate(0, floorY + 2.295, faceZ + 0.126),
         );
         parts.platformHdSigns.push(
-            createVerticalQuad(0, floorY + 2.33, faceZ + 0.14, 0.24, 0.12, '+z', [0.625, 0.5625, 0.75, 0.625]),
+            createVerticalQuad(0, floorY + 2.33, faceZ + 0.146, 0.24, 0.12, '+z', [0.625, 0.5625, 0.75, 0.625]),
         );
     }
 
-    // Tall vertical black-glass red-LED floor+call indicator panel mounted flush on viewer's RIGHT stainless jamb (p_19, p_31)
-    parts.steel.push(new THREE.BoxGeometry(0.126, 0.63, 0.022).translate(rightJambX, floorY + 1.42, faceZ + liftSign * 0.121));
-    parts.plinth.push(new THREE.BoxGeometry(0.114, 0.61, 0.03).translate(rightJambX, floorY + 1.42, faceZ + liftSign * 0.126));
+    // Tall vertical black-glass red-LED floor+call indicator panel mounted flush on viewer's RIGHT stainless jamb (cleanly stepped layers, p_19, p_31)
+    parts.steel.push(new THREE.BoxGeometry(0.126, 0.63, 0.012).translate(rightJambX, floorY + 1.42, faceZ + liftSign * 0.116));
+    parts.plinth.push(new THREE.BoxGeometry(0.114, 0.61, 0.012).translate(rightJambX, floorY + 1.42, faceZ + liftSign * 0.128));
     parts.psdGlass.push(createVerticalQuad(rightJambX, floorY + 1.42, faceZ + liftSign * 0.142, 0.11, 0.6, facing));
     for (const [dx, dy] of [
         [-0.018, 1.62],
@@ -82,19 +82,19 @@ function addLiftJambAndLintelHardware(parts, floorY, faceZ, isUpperL2) {
         [0, 1.51],
     ]) {
         parts.escalatorRedLed.push(
-            new THREE.BoxGeometry(0.01, 0.01, 0.004).translate(rightJambX + dx, floorY + dy, faceZ + liftSign * 0.143),
+            new THREE.BoxGeometry(0.01, 0.01, 0.004).translate(rightJambX + dx, floorY + dy, faceZ + liftSign * 0.148),
         );
     }
     parts.escalatorRedLed.push(
-        new THREE.BoxGeometry(0.03, 0.03, 0.004).translate(rightJambX, floorY + 1.22, faceZ + liftSign * 0.143),
+        new THREE.BoxGeometry(0.03, 0.03, 0.004).translate(rightJambX, floorY + 1.22, faceZ + liftSign * 0.148),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(0.018, 0.018, 0.006).translate(rightJambX, floorY + 1.22, faceZ + liftSign * 0.145),
+        new THREE.BoxGeometry(0.018, 0.018, 0.006).translate(rightJambX, floorY + 1.22, faceZ + liftSign * 0.155),
         // Small square brushed-silver service cover trim on viewer's LEFT stainless jamb above hall-call plate (p_18, p_19, p_31)
-        new THREE.BoxGeometry(0.118, 0.118, 0.01).translate(leftJambX, floorY + 1.54, faceZ + liftSign * 0.115),
+        new THREE.BoxGeometry(0.118, 0.118, 0.008).translate(leftJambX, floorY + 1.54, faceZ + liftSign * 0.114),
     );
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.106, 0.106, 0.014).translate(leftJambX, floorY + 1.54, faceZ + liftSign * 0.118),
+        new THREE.BoxGeometry(0.106, 0.106, 0.01).translate(leftJambX, floorY + 1.54, faceZ + liftSign * 0.123),
     );
 }
 
@@ -148,7 +148,9 @@ function addPlatformLiftSurround(parts, floorY, isUpperL2, lit) {
         new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(leftX, floorY + 0.14, faceZ + liftSign * 0.068),
         new THREE.CylinderGeometry(0.02, 0.02, 1.04, 8).rotateZ(Math.PI / 2).translate(rightX, floorY + 0.14, faceZ + liftSign * 0.068),
     );
-    parts.plinth.push(new THREE.BoxGeometry(1.62, 0.005, 0.26).translate(0, floorY + 0.0025, liftSign * 6.01));
+    parts.plinth.push(
+        new THREE.PlaneGeometry(1.62, 0.26).rotateX(-Math.PI / 2).translate(0, floorY + 0.008, liftSign * 6.01),
+    );
 
     addLiftJambAndLintelHardware(parts, floorY, faceZ, isUpperL2);
 
@@ -217,11 +219,11 @@ function addL2NorthMachineryBulkhead(group, parts, models, floorY, lit) {
     parts.soffit.push(new THREE.BoxGeometry(4.1, 0.04, 0.58).translate(0, floorY + 2.98, -6.14));
     addRecessedCeilingDownlight(parts, 0.72, floorY + 2.96, -6.18, lit);
     parts.whiteEnamel.push(
-        new THREE.CylinderGeometry(0.072, 0.076, 0.018, 12).translate(-0.72, floorY + 2.951, -6.18),
-        new THREE.CylinderGeometry(0.052, 0.06, 0.022, 12).translate(-0.72, floorY + 2.934, -6.18),
+        new THREE.CylinderGeometry(0.072, 0.076, 0.014, 12).translate(-0.72, floorY + 2.953, -6.18),
+        new THREE.CylinderGeometry(0.052, 0.056, 0.016, 12).translate(-0.72, floorY + 2.928, -6.18),
     );
     parts.ceilingGroove.push(
-        new THREE.CylinderGeometry(0.056, 0.056, 0.008, 12).translate(-0.72, floorY + 2.941, -6.18),
+        new THREE.CylinderGeometry(0.058, 0.058, 0.01, 12).translate(-0.72, floorY + 2.941, -6.18),
     );
 
     // Centered portable evaporative air cooler inside widened 1.22 m yellow floor tape outline (p_20b)
@@ -354,7 +356,7 @@ function addPillarWifiBadgeOnly(parts, px, faceZ, sign, floorY, badgeY = 2.28) {
     const facing = sign > 0 ? '+z' : '-z';
     parts.steel.push(new THREE.BoxGeometry(0.22, 0.24, 0.008).translate(px, floorY + badgeY, faceZ + sign * 0.004));
     parts.pillarPanels.push(
-        createVerticalQuad(px, floorY + badgeY, faceZ + sign * 0.011, 0.2, 0.22, facing, [0.5, 0, 0.75, 0.5]),
+        createVerticalQuad(px, floorY + badgeY, faceZ + sign * 0.016, 0.2, 0.22, facing, [0.5, 0, 0.75, 0.5]),
     );
 }
 
@@ -422,8 +424,8 @@ function addHelpPointCubeAt(parts, fx, fy, fz, floorY) {
         new THREE.BoxGeometry(0.28, 0.28, 0.08).translate(fx, fy, fz),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(fx, fy, fz + 0.044, 0.25, 0.25, '+z', uv),
-        createVerticalQuad(fx, fy, fz - 0.044, 0.25, 0.25, '-z', uv),
+        createVerticalQuad(fx, fy, fz + 0.048, 0.25, 0.25, '+z', uv),
+        createVerticalQuad(fx, fy, fz - 0.048, 0.25, 0.25, '-z', uv),
     );
 }
 
@@ -588,7 +590,7 @@ function addStandaloneEmergencyStopButton(parts, px, pz, side, floorY, buttonY =
     const stopX = px + side * (PILLAR_SIZE_X / 2 + 0.018);
     parts.steel.push(new THREE.BoxGeometry(0.028, 0.31, 0.22).translate(stopX, floorY + buttonY, pz));
     parts.platformHdSigns.push(
-        createVerticalQuad(stopX + side * 0.018, floorY + buttonY, pz, 0.2, 0.29, side > 0 ? '+x' : '-x', [0.3975, 0.5039, 0.4775, 0.6201]),
+        createVerticalQuad(stopX + side * 0.022, floorY + buttonY, pz, 0.2, 0.29, side > 0 ? '+x' : '-x', [0.3975, 0.5039, 0.4775, 0.6201]),
     );
 }
 
@@ -710,32 +712,32 @@ export function addMtrRectangularStainlessBin(parts, x, floorY, z, facing = '+x'
     const place = (geom) => (rotY === 0 ? geom : geom.rotateY(rotY)).translate(x, floorY, z);
     const hoodTilt = 0.16;
 
-    // Recessed 0.10 m matte-black base plinth + crisp dark horizontal mid-seam + deep dark recessed top litter slot
+    // Recessed 0.086 m matte-black base plinth + crisp dark horizontal mid-seam + deep dark recessed top litter slot
     parts.plinth.push(
-        place(new THREE.BoxGeometry(0.52, 0.1, 0.3).translate(0, 0.05, 0)),
+        place(new THREE.BoxGeometry(0.52, 0.086, 0.3).translate(0, 0.043, 0)),
         place(new THREE.BoxGeometry(0.576, 0.012, 0.356).translate(0, 0.44, 0)),
         place(new THREE.BoxGeometry(0.45, 0.024, 0.17).rotateX(hoodTilt).translate(0, 0.772, 0.02)),
     );
-    // Two-tier bright brushed-stainless rectangular cabinet + slanted hood backing & cheeks
+    // Two-tier bright brushed-stainless rectangular cabinet + slanted hood backing & cheeks cleanly clear of cabinet & steel rim
     parts.brushedStainless.push(
         place(new THREE.BoxGeometry(0.58, 0.336, 0.36).translate(0, 0.268, 0)),
         place(new THREE.BoxGeometry(0.58, 0.296, 0.36).translate(0, 0.592, 0)),
-        place(new THREE.BoxGeometry(0.576, 0.08, 0.11).translate(0, 0.78, -0.125)),
-        place(new THREE.BoxGeometry(0.06, 0.072, 0.356).rotateX(hoodTilt).translate(-0.258, 0.768, 0)),
-        place(new THREE.BoxGeometry(0.06, 0.072, 0.356).rotateX(hoodTilt).translate(0.258, 0.768, 0)),
+        place(new THREE.BoxGeometry(0.56, 0.072, 0.11).translate(0, 0.784, -0.125)),
+        place(new THREE.BoxGeometry(0.056, 0.064, 0.336).rotateX(hoodTilt).translate(-0.252, 0.774, 0)),
+        place(new THREE.BoxGeometry(0.056, 0.064, 0.336).rotateX(hoodTilt).translate(0.252, 0.774, 0)),
     );
-    // Crisp chamfered slanted stainless hood rim & lower kick trim
+    // Crisp chamfered slanted stainless hood rim & lower kick trim stacked cleanly between plinth (0.086) & cabinet (0.100)
     parts.steel.push(
-        place(new THREE.BoxGeometry(0.582, 0.012, 0.362).translate(0, 0.106, 0)),
-        place(new THREE.BoxGeometry(0.582, 0.014, 0.018).translate(0, 0.742, 0.176)),
-        place(new THREE.BoxGeometry(0.576, 0.022, 0.12).rotateX(hoodTilt).translate(0, 0.808, -0.11)),
-        place(new THREE.BoxGeometry(0.576, 0.022, 0.065).rotateX(hoodTilt).translate(0, 0.758, 0.145)),
-        place(new THREE.BoxGeometry(0.065, 0.024, 0.22).rotateX(hoodTilt).translate(-0.255, 0.784, 0.02)),
-        place(new THREE.BoxGeometry(0.065, 0.024, 0.22).rotateX(hoodTilt).translate(0.255, 0.784, 0.02)),
+        place(new THREE.BoxGeometry(0.596, 0.014, 0.376).translate(0, 0.093, 0)),
+        place(new THREE.BoxGeometry(0.596, 0.014, 0.018).translate(0, 0.742, 0.184)),
+        place(new THREE.BoxGeometry(0.584, 0.022, 0.12).rotateX(hoodTilt).translate(0, 0.818, -0.11)),
+        place(new THREE.BoxGeometry(0.584, 0.022, 0.065).rotateX(hoodTilt).translate(0, 0.768, 0.145)),
+        place(new THREE.BoxGeometry(0.068, 0.024, 0.22).rotateX(hoodTilt).translate(-0.258, 0.8, 0.02)),
+        place(new THREE.BoxGeometry(0.068, 0.024, 0.22).rotateX(hoodTilt).translate(0.258, 0.8, 0.02)),
     );
-    // Twin white 請勿飲食 / 請勿吸煙 stickers centered 1:1 on upper front stainless cabinet panel
+    // Twin white 請勿飲食 / 請勿吸煙 stickers centered 1:1 on upper front stainless cabinet panel (8 mm proud!)
     parts.platformHdSigns.push(
-        place(createVerticalQuad(0, 0.592, 0.184, 0.24, 0.24, '+z', [0.625, 0.625, 0.75, 0.75])),
+        place(createVerticalQuad(0, 0.592, 0.188, 0.24, 0.24, '+z', [0.625, 0.625, 0.75, 0.75])),
     );
     addContactShadow(parts, x, z, isX ? 0.36 : 0.58, isX ? 0.58 : 0.36, 0.18, floorY);
 }

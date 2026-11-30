@@ -181,7 +181,7 @@ export function addStairFlightSteps(
         const zCenter = zFront + dir * (stepD / 2);
         const riserH = Math.min(stepH * 2.2, yTop - fromY);
         bodyBucket.push(
-            new THREE.BoxGeometry(width, riserH, stepD + 0.015).translate(midX, yTop - riserH / 2 - 0.004, zCenter),
+            new THREE.BoxGeometry(width, riserH, stepD + 0.015).translate(midX, yTop - riserH / 2 - 0.01, zCenter),
         );
         const tread = new THREE.PlaneGeometry(width, stepD + 0.01).rotateX(-Math.PI / 2);
         if (dir < 0) {
@@ -193,18 +193,18 @@ export function addStairFlightSteps(
         if (yellowSet.has(s)) {
             // Bold safety-yellow ribbed nosing ONLY at top/bottom boundary steps of enclosed flights (exact hd_13 & hd_14!)
             parts.stairYellow.push(
-                new THREE.BoxGeometry(width - 0.04, 0.01, 0.056).translate(midX, yTop + 0.005, zFront + dir * 0.028),
+                new THREE.BoxGeometry(width - 0.04, 0.01, 0.056).translate(midX, yTop + 0.007, zFront + dir * 0.028),
             );
         } else {
             // Subtle dark anti-slip nosing strip matching 1080p p_27 open granite steps & hd_14 intermediate steps
             parts.stairNosingDark.push(
-                new THREE.BoxGeometry(width - 0.04, 0.007, 0.026).translate(midX, yTop + 0.004, zFront + dir * 0.015),
+                new THREE.BoxGeometry(width - 0.04, 0.007, 0.026).translate(midX, yTop + 0.006, zFront + dir * 0.015),
             );
         }
         if (centerYellowLine) {
             parts.stairYellow.push(
-                new THREE.BoxGeometry(0.06, 0.006, stepD + 0.012).translate(midX, yTop + 0.006, zCenter),
-                new THREE.BoxGeometry(0.06, stepH + 0.004, 0.007).translate(midX, yTop - stepH / 2, zFront - dir * 0.01),
+                new THREE.BoxGeometry(0.06, 0.006, stepD + 0.012).translate(midX, yTop + 0.007, zCenter),
+                new THREE.BoxGeometry(0.06, stepH + 0.004, 0.007).translate(midX, yTop - stepH / 2, zFront - dir * 0.016),
             );
         }
     }
@@ -214,7 +214,7 @@ export function addStairFlightSteps(
     const midZ = zStart + dir * (run / 2);
     const midY = fromY + rise / 2;
     bodyBucket.push(
-        new THREE.BoxGeometry(width, 0.28, slopeLen + 0.2).rotateX(-dir * slopeAngle).translate(midX, midY - 0.2, midZ),
+        new THREE.BoxGeometry(width - 0.024, 0.28, slopeLen + 0.2).rotateX(-dir * slopeAngle).translate(midX, midY - 0.2, midZ),
     );
 }
 
@@ -238,8 +238,8 @@ export function addGraniteStairSteps(parts, link, dir, run, rise) {
     });
     // Dark charcoal tactile blister pads at bottom & top landings (p_27, hd_12)
     parts.tactileCharcoal.push(
-        new THREE.PlaneGeometry(width - 0.12, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.42),
-        new THREE.PlaneGeometry(width - 0.12, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.42),
+        new THREE.PlaneGeometry(width - 0.12, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.007, zStart - dir * 0.42),
+        new THREE.PlaneGeometry(width - 0.12, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.007, zEnd + dir * 0.42),
     );
 }
 
@@ -271,11 +271,11 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
         darkTreads,
     });
 
-    // Flat bright speckled light-granite mid-landing: s ∈ [3.3..4.7 m], y = fromY + 2.3 m (exact hd_13 & hd_14!)
+    // Flat bright speckled light-granite mid-landing: s ∈ [3.3..4.7 m], y = fromY + 2.3 m (cleanly trimmed clear of adjacent flight steps!)
     parts.stairGranite.push(
-        new THREE.BoxGeometry(width, 0.32, landingLen + 0.08).translate(midX, midY - 0.16, landingMidZ),
+        new THREE.BoxGeometry(width - 0.04, 0.32, landingLen - 0.02).translate(midX, midY - 0.172, landingMidZ),
     );
-    const landingTop = new THREE.PlaneGeometry(width, landingLen + 0.04).rotateX(-Math.PI / 2);
+    const landingTop = new THREE.PlaneGeometry(width, landingLen - 0.02).rotateX(-Math.PI / 2);
     const uv = landingTop.attributes.uv;
     for (let i = 0; i < uv.count; i++) {
         // Sample purely inside the light speckled granite area (v ∈ [0.15..0.92]) so NO dark nosing bar appears across the landing
@@ -286,14 +286,14 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
 
     // Dark charcoal rubber blister tactile pads at BOTH mid-landing ends
     parts.tactileCharcoal.push(
-        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (lowerRun + 0.22)),
-        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.004, zStart + dir * (landingEnd - 0.22)),
+        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.006, zStart + dir * (lowerRun + 0.22)),
+        new THREE.BoxGeometry(width - 0.08, 0.008, 0.34).translate(midX, midY + 0.006, zStart + dir * (landingEnd - 0.22)),
     );
     if (darkTreads) {
         parts.stairYellow.push(
-            new THREE.BoxGeometry(0.06, 0.008, Math.max(0.08, landingLen - 0.78)).translate(midX, midY + 0.004, landingMidZ),
+            new THREE.BoxGeometry(0.06, 0.008, Math.max(0.08, landingLen - 0.78)).translate(midX, midY + 0.006, landingMidZ),
             // Prominent bright yellow edge warning strip right at the top landing step lip looking down (exact hd_13 & hd_14!)
-            new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, midY + 0.005, zStart + dir * (lowerRun + 0.03)),
+            new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, midY + 0.007, zStart + dir * (lowerRun + 0.03)),
         );
     }
     // Yellow circular directional floor arrows rotated +PI/4 to cancel baked 45-degree icon tilt (circular geometry = zero diamond corners, hd_14)
@@ -302,8 +302,8 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
     const upX = midX + dir * width * 0.24;
     const downX = midX - dir * width * 0.24;
     parts.platformHdSigns.push(
-        createRotatedFloorCircleDecal(upX, midY + 0.006, landingMidZ, 0.155, [0.5, 0.5, 0.625, 0.625], upFloorRot),
-        createRotatedFloorCircleDecal(downX, midY + 0.006, landingMidZ, 0.155, [0.5, 0.5, 0.625, 0.625], downFloorRot),
+        createRotatedFloorCircleDecal(upX, midY + 0.009, landingMidZ, 0.155, [0.5, 0.5, 0.625, 0.625], upFloorRot),
+        createRotatedFloorCircleDecal(downX, midY + 0.009, landingMidZ, 0.155, [0.5, 0.5, 0.625, 0.625], downFloorRot),
     );
 
     // Upper flight: s ∈ [4.7..8.0 m], 12 steps rising fromY + 2.3 m -> toY (hd_04, hd_13, hd_14)
@@ -324,12 +324,12 @@ export function addEnclosedStairwellSteps(parts, link, dir, run, rise, darkTread
     // Bottom & top landing dark charcoal rubber blister tactile pads + top yellow step warning edge (dark-tread stairs only)
     const padW = darkTreads ? width - 0.08 : width - 0.16;
     parts.tactileCharcoal.push(
-        new THREE.PlaneGeometry(padW, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.006, zStart - dir * 0.44),
-        new THREE.PlaneGeometry(padW, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.006, zEnd + dir * 0.44),
+        new THREE.PlaneGeometry(padW, 0.54).rotateX(-Math.PI / 2).translate(midX, fromY + 0.007, zStart - dir * 0.44),
+        new THREE.PlaneGeometry(padW, 0.54).rotateX(-Math.PI / 2).translate(midX, toY + 0.007, zEnd + dir * 0.44),
     );
     if (darkTreads) {
         parts.stairYellow.push(
-            new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, toY + 0.006, zEnd + dir * 0.04),
+            new THREE.BoxGeometry(width - 0.04, 0.01, 0.065).translate(midX, toY + 0.007, zEnd + dir * 0.04),
         );
     }
 }
@@ -354,15 +354,15 @@ export function addSlopedGreyMosaicParapet(
     const midZ = (zStart + zEnd) / 2;
     const rotX = -dir * slopeAngle;
 
-    // Stepped 22 mm grey-mosaic under-wall sealing beneath the rising parapet cleanly down to fromY
+    // Stepped 22 mm grey-mosaic under-wall sealing beneath the rising parapet cleanly down to fromY (zero segment overlap!)
     const segs = 4;
     const segRun = run / segs;
     for (let i = 0; i < segs; i++) {
         const segMidZ = zStart + dir * (i + 0.5) * segRun;
         const topH = Math.min(SOFFIT_BOTTOM, ((i + 0.5) / segs) * rise + 0.72);
-        parts.greyMosaic.push(createMosaicBox(bx, fromY + topH / 2, segMidZ, widthX, topH, segRun + 0.04, MOSAIC_TILE));
+        parts.greyMosaic.push(createMosaicBox(bx, fromY + topH / 2, segMidZ, widthX, topH, segRun, MOSAIC_TILE));
     }
-    parts.plinth.push(new THREE.BoxGeometry(widthX + 0.03, 0.12, run + 0.3).translate(bx, fromY + 0.06, midZ));
+    parts.plinth.push(new THREE.BoxGeometry(widthX + 0.03, 0.12, stopAtToY ? run - 0.04 : run + 0.3).translate(bx, fromY + 0.06, midZ));
 
     // When stacked directly below an upper enclosed stairwell (stair_north_l3_l2), clamp sloped fascia & coping cleanly below toY (Y_L2) to prevent Z-fighting!
     const effFrac = stopAtToY ? Math.max(0.2, (rise - 0.96) / Math.max(0.1, rise)) : 1;
@@ -374,7 +374,7 @@ export function addSlopedGreyMosaicParapet(
     const copingLen = stopAtToY ? effSlopeLen : slopeLen + 0.24;
 
     parts.greyMosaic.push(
-        new THREE.BoxGeometry(widthX, 0.68, effSlopeLen).rotateX(rotX).translate(bx, effMidY + 0.56, effMidZ),
+        new THREE.BoxGeometry(widthX - 0.024, 0.68, effSlopeLen).rotateX(rotX).translate(bx, effMidY + 0.56, effMidZ),
     );
     parts.steel.push(
         new THREE.BoxGeometry(widthX + 0.04, 0.045, copingLen).rotateX(rotX).translate(bx, effMidY + 0.92, effMidZ),
@@ -394,8 +394,8 @@ function addDoubleLineBlackTerrazzoFrame(parts, midX, padZ, floorY, innerW, inne
         parts.plinth.push(
             new THREE.BoxGeometry(halfW * 2 + lineW, 0.004, lineW).translate(midX, y, padZ - halfD),
             new THREE.BoxGeometry(halfW * 2 + lineW, 0.004, lineW).translate(midX, y, padZ + halfD),
-            new THREE.BoxGeometry(lineW, 0.004, halfD * 2 + lineW).translate(midX - halfW, y, padZ),
-            new THREE.BoxGeometry(lineW, 0.004, halfD * 2 + lineW).translate(midX + halfW, y, padZ),
+            new THREE.BoxGeometry(lineW, 0.004, halfD * 2 - lineW).translate(midX - halfW, y, padZ),
+            new THREE.BoxGeometry(lineW, 0.004, halfD * 2 - lineW).translate(midX + halfW, y, padZ),
         );
     }
 }
@@ -439,13 +439,13 @@ function addNorthStairL2SouthMouth(parts, link, dir, slopeAngle) {
 
     // 2. Crisp double-line black terrazzo inlay frame around L2 stair tactile pad + yellow top-step warning edge
     addDoubleLineBlackTerrazzoFrame(parts, midX, zEnd + dir * 0.42, toY, width - 0.04, 0.6);
-    parts.stairYellow.push(new THREE.BoxGeometry(width - 0.04, 0.01, 0.06).translate(midX, toY + 0.006, zEnd + dir * 0.04));
+    parts.stairYellow.push(new THREE.BoxGeometry(width - 0.04, 0.01, 0.06).translate(midX, toY + 0.005, zEnd + dir * 0.04));
 
     // 3. Small yellow circular down-arrow decals: top stair lip (x = +1.4, lz = +7.6) & high on inner right (-x) stair wall (hd_12)
     const downFloorRot = dir > 0 ? Math.PI / 4 : (-3 * Math.PI) / 4;
     const downWallRoll = dir > 0 ? slopeAngle + (3 * Math.PI) / 4 : -slopeAngle - (5 * Math.PI) / 4;
     parts.platformHdSigns.push(
-        createRotatedFloorCircleDecal(1.4, toY + 0.008, zEnd + dir * 0.1, 0.115, [0.5, 0.5, 0.625, 0.625], downFloorRot),
+        createRotatedFloorCircleDecal(1.4, toY + 0.016, zEnd + dir * 0.1, 0.115, [0.5, 0.5, 0.625, 0.625], downFloorRot),
         createRotatedCircleDecal(xMax + 0.03, toY + 1.65, zEnd - dir * 0.75, 0.115, '-x', [0.5, 0.5, 0.625, 0.625], downWallRoll),
     );
 }
@@ -488,10 +488,10 @@ export function addCompactGreenExitCube(parts, x, y, z, approachDir = 0) {
         new THREE.CylinderGeometry(0.014, 0.014, 0.28, 6).translate(x + 0.14, y + 0.34, z),
     );
     if (approachDir <= 0) {
-        parts.platformHdSigns.push(createVerticalQuad(x, y, z + 0.078, 0.4, 0.4, '+z', uv));
+        parts.platformHdSigns.push(createVerticalQuad(x, y, z + 0.083, 0.4, 0.4, '+z', uv));
     }
     if (approachDir >= 0) {
-        parts.platformHdSigns.push(createVerticalQuad(x, y, z - 0.078, 0.4, 0.4, '-z', uv));
+        parts.platformHdSigns.push(createVerticalQuad(x, y, z - 0.083, 0.4, 0.4, '-z', uv));
     }
 }
 
@@ -566,11 +566,11 @@ export function buildOpenStairwellLink(ctx, link) {
             false,
             true,
         );
-        const wallZEnd = zEnd + dir * 0.15;
+        const wallZEnd = zEnd - dir * 0.05;
         const wallLen = Math.abs(wallZEnd - splitZ);
         const wallMidZ = (splitZ + wallZEnd) / 2;
         parts.greyMosaic.push(createMosaicBox(centerX, fromY + rise / 2, wallMidZ, 0.22, rise, wallLen, MOSAIC_TILE));
-        parts.plinth.push(new THREE.BoxGeometry(0.24, 0.12, wallLen).translate(centerX, fromY + 0.06, wallMidZ));
+        parts.plinth.push(new THREE.BoxGeometry(0.24, 0.12, wallLen - 0.04).translate(centerX, fromY + 0.06, wallMidZ));
     } else {
         addSlopedGreyMosaicParapet(parts, centerX, fromY, toY, zStart, zEnd, dir, slopeAngle, slopeLen, 0.22, false, stackedBelow);
     }
@@ -742,27 +742,27 @@ function createSlopedMosaicWall(wx, rawZ0, rawZ1, yBase, rawTop0, rawTop1, thick
     return geom;
 }
 
-// Recessed brushed-stainless vertical Help Line intercom box on Zone 3B C2 East mosaic wall (x = +2.11, lz = -3.5, p_02)
+// Recessed brushed-stainless vertical Help Line intercom box on Zone 3B C2 East mosaic wall (x = +2.85, lz = -2.8, p_02)
 function addRecessedHelpLineIntercom(parts, faceX, floorY, zPos) {
     const cy = floorY + 1.42;
-    parts.plinth.push(new THREE.BoxGeometry(0.02, 0.56, 0.22).translate(faceX + 0.004, cy, zPos));
-    parts.brushedStainless.push(new THREE.BoxGeometry(0.024, 0.52, 0.18).translate(faceX + 0.008, cy, zPos));
+    parts.plinth.push(new THREE.BoxGeometry(0.008, 0.52, 0.18).translate(faceX + 0.004, cy, zPos));
+    parts.brushedStainless.push(new THREE.BoxGeometry(0.016, 0.52, 0.18).translate(faceX + 0.016, cy, zPos));
     parts.steel.push(
-        new THREE.BoxGeometry(0.032, 0.022, 0.22).translate(faceX + 0.01, cy + 0.27, zPos),
-        new THREE.BoxGeometry(0.032, 0.022, 0.22).translate(faceX + 0.01, cy - 0.27, zPos),
-        new THREE.BoxGeometry(0.032, 0.56, 0.022).translate(faceX + 0.01, cy, zPos - 0.1),
-        new THREE.BoxGeometry(0.032, 0.56, 0.022).translate(faceX + 0.01, cy, zPos + 0.1),
+        new THREE.BoxGeometry(0.028, 0.022, 0.224).translate(faceX + 0.014, cy + 0.271, zPos),
+        new THREE.BoxGeometry(0.028, 0.022, 0.224).translate(faceX + 0.014, cy - 0.271, zPos),
+        new THREE.BoxGeometry(0.028, 0.52, 0.022).translate(faceX + 0.014, cy, zPos - 0.101),
+        new THREE.BoxGeometry(0.028, 0.52, 0.022).translate(faceX + 0.014, cy, zPos + 0.101),
     );
     for (let i = 0; i < 4; i++) {
         parts.ceilingGroove.push(
-            new THREE.BoxGeometry(0.01, 0.012, 0.11).translate(faceX + 0.02, cy + 0.04 - i * 0.026, zPos),
+            new THREE.BoxGeometry(0.008, 0.012, 0.11).translate(faceX + 0.028, cy + 0.04 - i * 0.026, zPos),
         );
     }
     parts.concourseEnamel.push(
-        new THREE.CylinderGeometry(0.018, 0.018, 0.016, 10).rotateZ(Math.PI / 2).translate(faceX + 0.022, cy - 0.13, zPos),
+        new THREE.CylinderGeometry(0.018, 0.018, 0.016, 10).rotateZ(Math.PI / 2).translate(faceX + 0.032, cy - 0.13, zPos),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(faceX + 0.022, cy + 0.16, zPos, 0.13, 0.13, '+x', [0.25, 0.625, 0.375, 0.75]),
+        createVerticalQuad(faceX + 0.032, cy + 0.16, zPos, 0.13, 0.13, '+x', [0.25, 0.625, 0.375, 0.75]),
     );
 }
 
@@ -785,13 +785,13 @@ function addC2StairSteppedEastWall(parts, wx, fromY, toY, zStart, zEnd, dir, tot
     // 1. Smooth sloped bullnose 22 mm grey-mosaic entrance parapet rising into the solid 0.86 m East core cheek (hd_04)
     parts.greyMosaic.push(
         createSlopedMosaicWall(wx, slopeStartZ, slopeEndZ, fromY, fromY + startH, fromY + endH, 0.24, MOSAIC_TILE),
-        new THREE.CylinderGeometry(0.12, 0.12, slopeLen, 10).rotateX(Math.PI / 2 - dir * slopeAngle).translate(wx, slopeMidY, slopeMidZ),
-        new THREE.CylinderGeometry(0.12, 0.12, startH, 10).translate(wx, fromY + startH / 2, slopeStartZ),
-        new THREE.SphereGeometry(0.12, 10, 8).translate(wx, fromY + startH, slopeStartZ),
+        new THREE.CylinderGeometry(0.112, 0.112, slopeLen, 10).rotateX(Math.PI / 2 - dir * slopeAngle).translate(wx, slopeMidY, slopeMidZ),
+        new THREE.CylinderGeometry(0.112, 0.112, startH, 10).translate(wx, fromY + startH / 2, slopeStartZ),
+        new THREE.SphereGeometry(0.112, 10, 8).translate(wx, fromY + startH, slopeStartZ),
     );
     parts.plinth.push(
         new THREE.BoxGeometry(0.025, 0.14, slopeRun + 0.12).translate(wx + 0.125, fromY + 0.07, slopeMidZ),
-        new THREE.BoxGeometry(0.025, 0.14, slopeRun + 0.12).translate(wx + 0.125, toY + 0.07, slopeMidZ),
+        new THREE.BoxGeometry(0.025, 0.14, slopeRun).translate(wx + 0.125, toY + 0.07, slopeMidZ),
     );
     // Keep L1 upper enclosure wall continuous above the sloped L2 entrance (cleanly above L2 soffit!)
     parts.greyMosaic.push(createMosaicBox(wx, fromY + upperBandBot + upperBandH / 2, slopeMidZ, 0.24, upperBandH, slopeRun, MOSAIC_TILE));
@@ -861,14 +861,13 @@ function addStairwellEnclosureWallSide(parts, link, side, wx, dir, run, midZ, to
         return;
     }
     if (cz === -4 && Math.abs(fromY - Y_L2) < 0.1 && side > 0) {
-        // Solid 1.08 m Zone 1 L2 East cheek already spans X[+2.07, +3.15], y ∈ [4.6..7.6]: seal plenum & L1 stairwell wall flush at inner face +2.07!
+        // Solid 1.08 m Zone 1 L2 East cheek spans X[+2.07, +3.15]; keep L1 East stairwell wall flush inside service_wall at X=+2.25 (zero overlap!)
         const plenumBot = fromY + SOFFIT_BOTTOM + 0.02;
         const plenumH = FLOOR_PITCH - SOFFIT_BOTTOM - 0.035;
         parts.greyMosaic.push(
             createMosaicBox(2.13, plenumBot + plenumH / 2, 3.75, 0.12, plenumH, 7.5, MOSAIC_TILE),
-            createMosaicBox(2.19, toY + SOFFIT_BOTTOM / 2, midZ, 0.24, SOFFIT_BOTTOM, run + 0.4, MOSAIC_TILE),
+            createMosaicBox(2.13, toY + SOFFIT_BOTTOM / 2, midZ, 0.24, SOFFIT_BOTTOM, run + 0.4, MOSAIC_TILE),
         );
-        parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(2.315, toY + 0.07, midZ));
         return;
     }
     const isStackedCenterWall = Boolean(link.stackedAbove) && side < 0 && Math.abs(wx) < 0.1;
@@ -876,10 +875,10 @@ function addStairwellEnclosureWallSide(parts, link, side, wx, dir, run, midZ, to
     const plinthX = wx + side * (wallThick / 2 + 0.005);
     parts.greyMosaic.push(createMosaicBox(wx, fromY + totalWallH / 2, midZ, wallThick, totalWallH, run + 0.4, MOSAIC_TILE));
     if (!isStackedCenterWall) {
-        parts.plinth.push(
-            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, fromY + 0.07, midZ),
-            new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, toY + 0.07, midZ),
-        );
+        if (!(isC2Stair && side < 0)) {
+            parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, fromY + 0.07, midZ));
+        }
+        parts.plinth.push(new THREE.BoxGeometry(0.025, 0.14, run + 0.4).translate(plinthX, toY + 0.07, midZ));
     }
     if (Math.abs(wx) > 0.3) {
         const outerFacing = side < 0 ? '-x' : '+x';
@@ -928,13 +927,13 @@ export function buildStairwellLink(ctx, link) {
         createRotatedCircleDecal(rightWallX - 0.132, midY + 1.48, landingMidZ, 0.125, '-x', [0.5, 0.5, 0.625, 0.625], rightRoll),
     );
 
-    // Solid upper-floor back enclosure wall sealing the rear of the stairwell shaft + upper entry portal lintel
+    // Solid upper-floor back enclosure wall cleanly fitted BETWEEN left & right enclosure walls + upper entry portal lintel clear of L1 ceiling trim
     const backZ = zStart - dir * 0.16;
-    const backSpanX = rightWallX - leftWallX + 0.24;
+    const backSpanX = Math.max(0.2, rightWallX - leftWallX - 0.24);
     const backCenterX = (leftWallX + rightWallX) / 2;
     parts.greyMosaic.push(
         createMosaicBox(backCenterX, toY + SOFFIT_BOTTOM / 2, backZ, backSpanX, SOFFIT_BOTTOM, 0.24, MOSAIC_TILE),
-        createMosaicBox(midX, toY + 2.95, zEnd + dir * 0.08, width + 0.08, 0.14, 0.24, MOSAIC_TILE),
+        createMosaicBox(midX, toY + 2.91, zEnd + dir * 0.08, width + 0.08, 0.14, 0.24, MOSAIC_TILE),
     );
     parts.plinth.push(
         new THREE.BoxGeometry(backSpanX, 0.14, 0.025).translate(backCenterX, toY + 0.07, backZ - dir * 0.125),
@@ -942,7 +941,7 @@ export function buildStairwellLink(ctx, link) {
     addContactShadow(parts, backCenterX, backZ - dir * 0.24, backSpanX, 0.28, 0.08, toY);
 
     if (isC2Stair) {
-        addC2StairSouthRearWall(parts, backCenterX, backSpanX, fromY, zEnd, dir);
+        addC2StairSouthRearWall(parts, backCenterX, rightWallX - leftWallX + 0.24, fromY, zEnd, dir);
     }
 
     addStairwellCeilingTunnel(parts, midX, xMax, width, midZ, zStart, dir, run, fromY, toY, isC2Stair);

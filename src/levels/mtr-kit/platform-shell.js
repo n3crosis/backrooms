@@ -13,6 +13,7 @@ import {
     TRACK_CENTER_OFFSET,
     TRACK_WALL_X,
     TRANSVERSE_BAR_Z,
+    Y_L2,
 } from './constants.js';
 import {
     addClonedModel,
@@ -69,7 +70,7 @@ function addBayEdgeAndQueues(parts, stripW, bayCenterLocal, b0, b1, floorY, k, c
         for (const dz of [-0.94, -0.34, 0.34, 0.94]) {
             const qz = bayCenterLocal + dz;
             if (qz < zMin + 0.05 || qz > zMax - 0.05) continue;
-            parts.queueOrange.push(new THREE.BoxGeometry(0.76, 0.004, 0.032).translate(qx, floorY + 0.006, qz));
+            parts.queueOrange.push(new THREE.PlaneGeometry(0.76, 0.032).rotateX(-Math.PI / 2).translate(qx, floorY + 0.011, qz));
         }
         // Slim 0.13 x 0.94 m Priority Boarding + Lift Direction decal printed flush inside the 1.58-1.72m dark navy border
         if (((k % 3) + 3) % 3 === 1 && bayCenterLocal >= zMin + 0.5 && bayCenterLocal <= zMax - 0.5) {
@@ -77,7 +78,7 @@ function addBayEdgeAndQueues(parts, stripW, bayCenterLocal, b0, b1, floorY, k, c
             const pointSouth = cz < -1 || (cz === -1 && bayCenterLocal < 0);
             const rotY = pointSouth ? Math.PI / 2 : -Math.PI / 2;
             parts.platformHdSigns.push(
-                createFloorDecalQuad(decalX, floorY + 0.007, bayCenterLocal, 0.94, 0.13, [0, 0.625, 0.25, 0.75], rotY),
+                createFloorDecalQuad(decalX, floorY + 0.011, bayCenterLocal, 0.94, 0.13, [0, 0.625, 0.25, 0.75], rotY),
             );
         }
     }
@@ -149,28 +150,30 @@ function addNonCoreCrossTactiles(parts, cz, floorY, isUpperL2, spanHalf, blocked
     // Zone 1 (cz = -4) charcoal tactile guidance stems leading cleanly into stair_north_l3_l2 mouths on L2 & L3 (hd_12, hd_16)
     if (cz === stationMinCz) {
         const stemX = isUpperL2 ? 0.75 : 1.05;
-        const [stemZ0, stemZ1, junctionZ] = isUpperL2 ? [7.5, 9.4, 9.4] : [-2.95, -0.5, -2.95];
+        const [stemZ0, stemZ1, junctionZ] = isUpperL2 ? [8.22, 9.22, 9.4] : [-2.77, -1.22, -2.95];
         addTactileRunClipped(parts, stemX, stemZ0, stemZ1, floorY, true, floorOpenings, 'tactileCharcoal');
-        parts.tactileCharcoal.push(new THREE.BoxGeometry(0.36, 0.008, 0.36).translate(stemX, floorY + 0.006, junctionZ));
+        parts.tactileCharcoal.push(new THREE.PlaneGeometry(0.36, 0.36).rotateX(-Math.PI / 2).translate(stemX, floorY + 0.012, junctionZ));
     }
     // Zone 3B (cz = +1) L2 charcoal tactile guidance path into stair_c2_l2_l1 North mouth (hd_04)
     if (isUpperL2 && cz === 1) {
-        addTactileRunClipped(parts, 1.05, -9.5, -6.5, floorY, true, floorOpenings, 'tactileCharcoal');
-        parts.tactileCharcoal.push(new THREE.BoxGeometry(0.36, 0.008, 0.36).translate(1.05, floorY + 0.006, -9.5));
+        addTactileRunClipped(parts, 1.05, -9.32, -7.22, floorY, true, floorOpenings, 'tactileCharcoal');
+        parts.tactileCharcoal.push(new THREE.PlaneGeometry(0.36, 0.36).rotateX(-Math.PI / 2).translate(1.05, floorY + 0.012, -9.5));
     }
 }
 
 function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, blocked, floorOpenings, station) {
     const { stationMinCz, stationMaxCz } = station;
-    const spanHalf = PLATFORM_HALF_WIDTH - 1.44;
+    const spanHalf = PLATFORM_HALF_WIDTH - 1.72;
     if (archetype === 'station_core') {
         // Through-car 3-level lift: L2 opens SOUTH (+Z, right jamb x = +0.92, p_18/p_19), L3 opens NORTH (-Z, right jamb x = -0.83, p_31/hd_21)
         const crossZ = isUpperL2 ? 7.35 : -9.6;
-        const doorZ = isUpperL2 ? 5.9 : -5.9;
+        const doorZ = isUpperL2 ? 6.18 : -6.18;
         const stemX = isUpperL2 ? 0.92 : -0.83;
         addTactileRunClipped(parts, crossZ, -spanHalf, spanHalf, floorY, false, blocked, 'tactileCharcoal');
-        addTactileRunClipped(parts, stemX, Math.min(doorZ, crossZ), Math.max(doorZ, crossZ), floorY, true, blocked, 'tactileCharcoal');
-        parts.tactileCharcoal.push(new THREE.BoxGeometry(0.36, 0.008, 0.36).translate(stemX, floorY + 0.006, crossZ));
+        const stemMin = isUpperL2 ? doorZ : crossZ + 0.18;
+        const stemMax = isUpperL2 ? crossZ - 0.18 : doorZ;
+        addTactileRunClipped(parts, stemX, stemMin, stemMax, floorY, true, blocked, 'tactileCharcoal');
+        parts.tactileCharcoal.push(new THREE.PlaneGeometry(0.36, 0.36).rotateX(-Math.PI / 2).translate(stemX, floorY + 0.012, crossZ));
     } else {
         addNonCoreCrossTactiles(parts, cz, floorY, isUpperL2, spanHalf, blocked, floorOpenings, stationMinCz);
     }
@@ -180,7 +183,7 @@ function addPlatformTactileNetwork(parts, cz, floorY, isUpperL2, archetype, bloc
         const endZ = (cz === stationMinCz ? -1 : 1) * (END_WALL_Z - 1.85);
         for (const side of [-1, 1]) {
             parts.tactileCharcoal.push(
-                new THREE.BoxGeometry(0.32, 0.008, 0.32).translate(side * (PLATFORM_HALF_WIDTH - 1.44), floorY + 0.006, endZ),
+                new THREE.PlaneGeometry(0.32, 0.32).rotateX(-Math.PI / 2).translate(side * (PLATFORM_HALF_WIDTH - 1.44), floorY + 0.011, endZ),
             );
         }
     }
@@ -219,17 +222,17 @@ function addSoffitBeamFixtures(parts, sx, beamY, zMin, zMax, ceilOpenings, lit) 
     for (const lz of [-10, -6, -2, 2, 6, 10]) {
         if (!insideRange(lz)) continue;
         parts.steel.push(
-            new THREE.CylinderGeometry(0.105, 0.105, 0.012, 12).translate(sx, beamY - 0.005, lz),
+            new THREE.CylinderGeometry(0.105, 0.105, 0.012, 12).translate(sx, beamY - 0.006, lz),
             // Tiny brushed-chrome recessed ceiling sprinkler rosette beside each downlight (p_02, p_17, p_26)
-            new THREE.CylinderGeometry(0.026, 0.026, 0.01, 8).translate(sx - outSign * 0.3, beamY - 0.005, lz),
+            new THREE.CylinderGeometry(0.026, 0.026, 0.01, 8).translate(sx - outSign * 0.3, beamY - 0.006, lz),
         );
-        const lens = new THREE.CircleGeometry(0.08, 12).rotateX(Math.PI / 2).translate(sx, beamY - 0.013, lz);
+        const lens = new THREE.CircleGeometry(0.08, 12).rotateX(Math.PI / 2).translate(sx, beamY - 0.019, lz);
         parts[lit ? 'lightPanel' : 'soffitPlain'].push(lens);
     }
     for (const sz of [-4, 4]) {
         if (!insideRange(sz)) continue;
-        parts.baffle.push(new THREE.CylinderGeometry(0.11, 0.11, 0.018, 10).translate(sx, beamY - 0.009, sz));
-        parts.ceilingGroove.push(new THREE.CylinderGeometry(0.082, 0.082, 0.022, 10).translate(sx, beamY - 0.011, sz));
+        parts.baffle.push(new THREE.CylinderGeometry(0.11, 0.11, 0.012, 10).translate(sx, beamY - 0.008, sz));
+        parts.ceilingGroove.push(new THREE.CylinderGeometry(0.082, 0.082, 0.008, 10).translate(sx, beamY - 0.018, sz));
         const podX = sx + outSign * 0.42;
         parts.plinth.push(
             new THREE.CylinderGeometry(0.056, 0.056, 0.15, 8).rotateX(Math.PI / 2).translate(podX, beamY - 0.085, sz - 0.12),
@@ -239,12 +242,12 @@ function addSoffitBeamFixtures(parts, sx, beamY, zMin, zMax, ceilOpenings, lit) 
     for (const dz of [-8, 0, 8]) {
         if (!insideRange(dz)) continue;
         parts.baffle.push(
-            new THREE.CylinderGeometry(0.052, 0.06, 0.03, 8).translate(sx + outSign * 0.24, beamY - 0.015, dz),
+            new THREE.CylinderGeometry(0.052, 0.06, 0.03, 8).translate(sx + outSign * 0.24, beamY - 0.017, dz),
             // Flush white circular ceiling PA speaker grille alternating between downlights (p_17, p_33)
-            new THREE.CylinderGeometry(0.095, 0.095, 0.012, 12).translate(sx - outSign * 0.22, beamY - 0.006, dz),
+            new THREE.CylinderGeometry(0.095, 0.095, 0.01, 12).translate(sx - outSign * 0.22, beamY - 0.007, dz),
         );
         parts.ceilingGroove.push(
-            new THREE.CylinderGeometry(0.072, 0.072, 0.015, 10).translate(sx - outSign * 0.22, beamY - 0.008, dz),
+            new THREE.CylinderGeometry(0.072, 0.072, 0.008, 10).translate(sx - outSign * 0.22, beamY - 0.016, dz),
         );
     }
 }
@@ -384,15 +387,15 @@ function addTransverseLightCoffer(parts, barX, barW, barZ, yFace, barD = 0.24) {
     parts.plenum.push(createSubdividedPlane(barX, yFace + depth, barZ, barW, barD, false, 1));
 }
 
-function addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks) {
+function addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks, skipSideWalls = false) {
     const thick = 0.14;
     const halfChunk = CHUNK_SIZE / 2;
     const l = o.zMax - o.zMin;
     const mz = (o.zMin + o.zMax) / 2;
     const hasWestMate = openings.some((other) => other !== o && Math.abs(other.xMax - o.xMin) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
     const hasEastMate = openings.some((other) => other !== o && Math.abs(other.xMin - o.xMax) < 0.3 && other.zMax > o.zMin && other.zMin < o.zMax);
-    // Express chutes supply their own continuous full-height smooth-concrete side walls across L3 -> L2 -> L1 (zero protruding mosaic/baffle rims!)
-    if (!o.express) {
+    // Express chutes & L2->L1 vertical links already emit full-height shaft side walls spanning up to Y_L1 (zero duplicate coplanar walls!)
+    if (!o.express && !skipSideWalls) {
         if (!hasWestMate) {
             parts.greyMosaic.push(createMosaicBox(o.xMin - thick / 2, midY, mz, thick, throatH, l, MOSAIC_TILE));
         }
@@ -404,8 +407,8 @@ function addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks) {
     // Zone 1 descending stair tunnel & Zone 4 upper-escalator sealed bulkheads provide continuous monolithic end walls across the slab
     const omitNorthEnd = o.zMin <= -halfChunk + 0.02 || o.id === 'stair_north_l3_l2' || o.id === 'esc_south_s_l3_l2';
     const omitSouthEnd = isLikeWaterWell || o.zMax >= halfChunk - 0.02 || o.id === 'esc_south_n_l3_l2';
-    const endXMin = hasWestMate ? o.xMin : o.xMin - thick;
-    const endXMax = hasEastMate ? o.xMax : o.xMax + thick;
+    const endXMin = hasWestMate || skipSideWalls ? o.xMin : o.xMin - thick;
+    const endXMax = hasEastMate || skipSideWalls ? o.xMax : o.xMax + thick;
     const endW = endXMax - endXMin;
     const endMx = (endXMin + endXMax) / 2;
     const endBucket = o.express ? parts.smoothConcreteGrey : parts.greyMosaic;
@@ -417,15 +420,16 @@ function addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks) {
     if (!omitSouthEnd) endBucket.push(makeEndBox(o.zMax + thick / 2));
 }
 
-// Flush vertical 22 mm grey-mosaic throat lining sealing the structural floor-to-ceiling slab cleanly without protruding inward lips
+// Flush vertical 22 mm grey-mosaic throat lining sealing the structural floor-to-ceiling slab cleanly without protruding into ceiling baffles or upper floors
 function addOpeningWellThroat(parts, openings, lowerCeilY, upperFloorY, hooks = {}) {
-    const botY = lowerCeilY + 0.02;
-    const topY = upperFloorY + 0.002;
+    const botY = lowerCeilY + 0.032;
+    const topY = upperFloorY - 0.008;
     const throatH = topY - botY;
     if (throatH < 0.1 || !openings || openings.length === 0) return;
     const midY = botY + throatH / 2;
+    const isL2ToL1 = upperFloorY > Y_L2 + 1;
     for (const o of openings) {
-        addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks);
+        addSingleOpeningWellThroat(parts, o, openings, midY, throatH, hooks, isL2ToL1);
     }
 }
 
@@ -453,8 +457,10 @@ function buildCleanCentralSlatOpenings(centerOpenings) {
 
 function addCleanCeilingSoffitCollars(parts, centerOpenings, slatOpenings, yFace) {
     if (slatOpenings.length === 0) return;
-    for (const s of slatOpenings) {
-        const collarRects = splitRectAroundOpenings(s.xMin, s.xMax, s.zMin, s.zMax, centerOpenings);
+    for (let idx = 0; idx < slatOpenings.length; idx++) {
+        const s = slatOpenings[idx];
+        const blockers = idx === 0 ? centerOpenings : [...centerOpenings, ...slatOpenings.slice(0, idx)];
+        const collarRects = splitRectAroundOpenings(s.xMin, s.xMax, s.zMin, s.zMax, blockers);
         for (const r of collarRects) {
             const rw = r.xMax - r.xMin;
             const rl = r.zMax - r.zMin;
@@ -604,7 +610,9 @@ function addHeadwallFixedPsdSide(parts, side, floorY, e0, e1, isNorthEnd, lit) {
     // Ultra-slim 3.6cm dark fixed-glass mullions + crimson end-of-train structural post + twin-leaf EED yellow push-bar (p_42, p_41b, p_26)
     const panes = 4;
     const paneLen = len / panes;
+    const crimsonIdx = isNorthEnd ? panes : 0;
     for (let i = 0; i <= panes; i++) {
+        if (i === crimsonIdx) continue;
         const mz = e0 + i * paneLen;
         const postW = i === 0 || i === panes ? 0.042 : 0.036;
         let shift = 0;
@@ -614,9 +622,9 @@ function addHeadwallFixedPsdSide(parts, side, floorY, e0, e1, isNorthEnd, lit) {
     }
     const innerEdgeZ = isNorthEnd ? e1 : e0;
     const inwardDir = isNorthEnd ? -1 : 1;
-    // Iconic slim crimson end-of-train column & waist-height yellow EED push-bars on the twin glass Emergency Escape Door leaves (p_42, p_41b)
+    // Iconic slim crimson end-of-train column (cleanly stopping 10 mm below top transom) & waist-height yellow EED push-bars (p_42, p_41b)
     parts.concourseEnamel.push(
-        new THREE.BoxGeometry(0.12, 2.2, 0.11).translate(side * (PLATFORM_HALF_WIDTH - 0.015), floorY + 1.124, innerEdgeZ + inwardDir * 0.055),
+        new THREE.BoxGeometry(0.12, 2.09, 0.11).translate(side * (PLATFORM_HALF_WIDTH - 0.015), floorY + 1.07, innerEdgeZ + inwardDir * 0.055),
     );
     parts.stairYellow.push(
         new THREE.BoxGeometry(0.022, 0.044, paneLen * 0.84).translate(side * (PLATFORM_HALF_WIDTH - 0.044), floorY + 1.04, innerEdgeZ + inwardDir * (paneLen * 0.52)),
@@ -700,24 +708,31 @@ export function addTrackTunnels(parts, floorY, cx, cz, lit, levelIdx) {
             new THREE.BoxGeometry(0.14, 0.08, CHUNK_SIZE, 1, 1, 5).translate(side * (PLATFORM_HALF_WIDTH + 0.56), floorY - 0.68, 0),
         );
 
+        const wallRibH = wallH - 0.25;
+        const wallRibMidY = pitBottom + 0.012 + wallRibH / 2;
         for (const pz of [-9, -4.5, 0, 4.5, 9]) {
+            // Stop wall ribs cleanly below ceiling ribs (zero concrete corner overlap!)
             parts.tunnelConcrete.push(
-                new THREE.BoxGeometry(0.24, wallH, 0.34, 1, 2, 1).translate(side * (TRACK_WALL_X - 0.12), wallMidY, pz),
-                new THREE.BoxGeometry(trackW, 0.22, 0.28).translate(trackCenterX, roofY - 0.11, pz),
+                new THREE.BoxGeometry(0.22, wallRibH, 0.34, 1, 2, 1).translate(side * (TRACK_WALL_X - 0.132), wallRibMidY, pz),
+                new THREE.BoxGeometry(trackW - 0.024, 0.22, 0.28).translate(trackCenterX, roofY - 0.122, pz),
             );
-            parts.plinth.push(new THREE.BoxGeometry(0.22, 0.05, 2.4).translate(trackCenterX, roofY - 0.04, pz));
+        }
+        // Hang tunnel ceiling light strips cleanly BETWEEN concrete ribs (zero rib intersection!)
+        for (const lz of [-6.75, -2.25, 2.25, 6.75]) {
+            parts.plinth.push(new THREE.BoxGeometry(0.22, 0.05, 2.4).translate(trackCenterX, roofY - 0.04, lz));
             parts[lit ? 'lightPanel' : 'soffitPlain'].push(
-                new THREE.PlaneGeometry(0.12, 2.2).rotateX(Math.PI / 2).translate(trackCenterX, roofY - 0.07, pz),
+                new THREE.PlaneGeometry(0.12, 2.2).rotateX(Math.PI / 2).translate(trackCenterX, roofY - 0.076, lz),
             );
         }
 
         const facing = side > 0 ? '-x' : '+x';
         [-8.7, -2.9, 2.9, 8.7].forEach((az, idx) => {
             const uvRect = adUvs[Math.abs(cx * 3 + cz * 5 + idx + levelIdx * 2 + (side > 0 ? 1 : 0)) % adUvs.length];
+            // Mount backlit billboards cleanly proud of the 0.22 m tunnel ribs (zero rib clipping or wall Z-fighting!)
             parts.brushedStainless.push(
-                new THREE.BoxGeometry(0.1, 1.94, 3.86).translate(side * (TRACK_WALL_X - 0.05), floorY + 1.32, az),
+                new THREE.BoxGeometry(0.08, 1.94, 3.86).translate(side * (TRACK_WALL_X - 0.28), floorY + 1.32, az),
             );
-            parts.trackAds.push(createVerticalQuad(side * (TRACK_WALL_X - 0.115), floorY + 1.32, az, 3.74, 1.8, facing, uvRect));
+            parts.trackAds.push(createVerticalQuad(side * (TRACK_WALL_X - 0.332), floorY + 1.32, az, 3.74, 1.8, facing, uvRect));
         });
     }
 }
@@ -758,9 +773,9 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
         new THREE.BoxGeometry(0.03, recessH, 0.03).translate(-recessHalfW, floorY + recessH / 2, wallZ - endSign * 0.008),
         new THREE.BoxGeometry(0.03, recessH, 0.03).translate(recessHalfW, floorY + recessH / 2, wallZ - endSign * 0.008),
         new THREE.BoxGeometry(recessHalfW * 2, 0.03, 0.03).translate(0, floorY + recessH, wallZ - endSign * 0.008),
-        new THREE.CylinderGeometry(0.105, 0.105, 0.012, 12).translate(0, floorY + recessH - 0.005, recessMidZ),
+        new THREE.CylinderGeometry(0.105, 0.105, 0.012, 12).translate(0, floorY + recessH - 0.006, recessMidZ),
     );
-    const downlightLens = new THREE.CircleGeometry(0.08, 12).rotateX(Math.PI / 2).translate(0, floorY + recessH - 0.013, recessMidZ);
+    const downlightLens = new THREE.CircleGeometry(0.08, 12).rotateX(Math.PI / 2).translate(0, floorY + recessH - 0.019, recessMidZ);
     parts[lit ? 'lightPanel' : 'soffitPlain'].push(downlightLens);
 
     // Recessed double brushed-stainless plant-room door + transom + vertical D-handles + kickplates (p_26, p_41b)
@@ -774,8 +789,8 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
         new THREE.BoxGeometry(0.075, 2.6, 0.08).translate(1.01, floorY + 1.3, doorFaceZ - endSign * 0.018),
         new THREE.BoxGeometry(2.1, 0.065, 0.08).translate(0, floorY + 2.27, doorFaceZ - endSign * 0.018),
         new THREE.BoxGeometry(2.1, 0.055, 0.08).translate(0, floorY + 2.61, doorFaceZ - endSign * 0.018),
-        new THREE.BoxGeometry(0.9, 0.22, 0.014).translate(-0.49, floorY + 0.14, doorFaceZ - endSign * 0.036),
-        new THREE.BoxGeometry(0.9, 0.22, 0.014).translate(0.49, floorY + 0.14, doorFaceZ - endSign * 0.036),
+        new THREE.BoxGeometry(0.9, 0.22, 0.014).translate(-0.49, floorY + 0.14, doorFaceZ - endSign * 0.039),
+        new THREE.BoxGeometry(0.9, 0.22, 0.014).translate(0.49, floorY + 0.14, doorFaceZ - endSign * 0.039),
         new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8).translate(-0.1, floorY + 1.04, doorFaceZ - endSign * 0.055),
         new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8).translate(0.1, floorY + 1.04, doorFaceZ - endSign * 0.055),
     );
@@ -784,31 +799,31 @@ function addHeadwallRecessedDoorAlcove(parts, floorY, endSign, wallZ, inwardFaci
     );
     // Yellow "小心強風 Beware Strong Wind" (right door) & compact white/red circular prohibition placard (left door, p_26, p_41b)
     parts.platformExtraSigns.push(
-        createVerticalQuad(endSign < 0 ? 0.48 : -0.48, floorY + 1.56, doorFaceZ - endSign * 0.038, 0.5, 0.25, inwardFacing, [0.75, 0.875, 1, 1]),
-        createVerticalQuad(endSign < 0 ? -0.48 : 0.48, floorY + 1.56, doorFaceZ - endSign * 0.038, 0.22, 0.22, inwardFacing, [0.75, 0.75, 0.875, 0.875]),
+        createVerticalQuad(endSign < 0 ? 0.48 : -0.48, floorY + 1.56, doorFaceZ - endSign * 0.04, 0.5, 0.25, inwardFacing, [0.75, 0.875, 1, 1]),
+        createVerticalQuad(endSign < 0 ? -0.48 : 0.48, floorY + 1.56, doorFaceZ - endSign * 0.04, 0.22, 0.22, inwardFacing, [0.75, 0.75, 0.875, 0.875]),
     );
 }
 
 function addHeadwallBtmSidePanel(parts, side, floorY, endSign, faceZ, inwardFacing) {
-    // Flush brushed-stainless B.T.M. side equipment panels tucked behind pillar benches (exact 1080p p_41b!)
+    // Flush brushed-stainless B.T.M. side equipment panels tucked behind pillar benches (cleanly clear of floor skirt & backing, p_41b!)
     const dx = side * 2.85;
     const latchX = dx - side * 0.34;
     parts.plinth.push(
-        new THREE.BoxGeometry(0.98, 2.26, 0.022).translate(dx, floorY + 1.13, faceZ - endSign * 0.004),
-        new THREE.BoxGeometry(0.064, 0.14, 0.012).translate(latchX, floorY + 1.04, faceZ - endSign * 0.033),
+        new THREE.BoxGeometry(0.92, 2.1, 0.008).translate(dx, floorY + 1.21, faceZ - endSign * 0.004),
+        new THREE.BoxGeometry(0.064, 0.14, 0.008).translate(latchX, floorY + 1.04, faceZ - endSign * 0.054),
     );
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.92, 2.22, 0.038).translate(dx, floorY + 1.11, faceZ - endSign * 0.012),
+        new THREE.BoxGeometry(0.92, 2.22, 0.022).translate(dx, floorY + 1.11, faceZ - endSign * 0.03),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(0.055, 2.26, 0.068).translate(dx - 0.48, floorY + 1.13, faceZ - endSign * 0.018),
-        new THREE.BoxGeometry(0.055, 2.26, 0.068).translate(dx + 0.48, floorY + 1.13, faceZ - endSign * 0.018),
-        new THREE.BoxGeometry(1.02, 0.055, 0.068).translate(dx, floorY + 2.26, faceZ - endSign * 0.018),
-        new THREE.BoxGeometry(0.076, 0.152, 0.008).translate(latchX, floorY + 1.04, faceZ - endSign * 0.03),
-        new THREE.BoxGeometry(0.014, 0.095, 0.016).translate(latchX, floorY + 1.04, faceZ - endSign * 0.036),
+        new THREE.BoxGeometry(0.055, 2.23, 0.068).translate(dx - 0.48, floorY + 1.115, faceZ - endSign * 0.024),
+        new THREE.BoxGeometry(0.055, 2.23, 0.068).translate(dx + 0.48, floorY + 1.115, faceZ - endSign * 0.024),
+        new THREE.BoxGeometry(1.02, 0.055, 0.068).translate(dx, floorY + 2.26, faceZ - endSign * 0.024),
+        new THREE.BoxGeometry(0.076, 0.152, 0.008).translate(latchX, floorY + 1.04, faceZ - endSign * 0.046),
+        new THREE.BoxGeometry(0.014, 0.095, 0.016).translate(latchX, floorY + 1.04, faceZ - endSign * 0.064),
     );
     parts.platformHdSigns.push(
-        createRotatedCircleDecal(dx, floorY + 1.48, faceZ - endSign * 0.038, 0.135, inwardFacing, [0.28125, 0.5625, 0.34375, 0.625], 0),
+        createRotatedCircleDecal(dx, floorY + 1.48, faceZ - endSign * 0.05, 0.135, inwardFacing, [0.28125, 0.5625, 0.34375, 0.625], 0),
     );
 }
 
@@ -824,7 +839,7 @@ function addHeadwallSideFixtures(ctx, floorY, endSign, wallZ, faceZ, inwardFacin
             const bgX = side * (endSign > 0 ? 1.78 : 2.58);
             parts.steel.push(new THREE.BoxGeometry(0.26, 0.26, 0.045).translate(boxX, floorY + 1.56, faceZ - endSign * 0.015));
             parts.platformHdSigns.push(
-                createVerticalQuad(boxX, floorY + 1.56, faceZ - endSign * 0.042, 0.22, 0.22, inwardFacing, [0.46875, 0.65625, 0.5, 0.6875]),
+                createVerticalQuad(boxX, floorY + 1.56, faceZ - endSign * 0.046, 0.22, 0.22, inwardFacing, [0.46875, 0.65625, 0.5, 0.6875]),
             );
             parts.concourseEnamel.push(
                 new THREE.BoxGeometry(0.11, 0.11, 0.038).translate(bgX, floorY + 1.68, faceZ - endSign * 0.018),
@@ -857,27 +872,30 @@ function addHeadwallSideFixtures(ctx, floorY, endSign, wallZ, faceZ, inwardFacin
         );
     }
 
-    // Low yellow/black hazard wall riser box on L3 North headwall East wing (p_26)
+    // Low yellow/black hazard wall riser box on L3 North headwall East wing cleanly clear of headwall floor plinth (p_26)
     if (endSign < 0 && !isUpperL2) {
-        const riserZ = wallZ + 0.11;
+        const riserZ = wallZ + 0.148;
         parts.stairYellow.push(new THREE.BoxGeometry(0.36, 0.62, 0.22).translate(3.9, floorY + 0.31, riserZ));
         parts.steel.push(new THREE.BoxGeometry(0.38, 0.024, 0.24).translate(3.9, floorY + 0.624, riserZ));
         for (const sy of [0.14, 0.31, 0.48]) {
-            parts.plinth.push(new THREE.BoxGeometry(0.368, 0.065, 0.228).translate(3.9, floorY + sy, riserZ));
+            parts.plinth.push(new THREE.BoxGeometry(0.376, 0.065, 0.236).translate(3.9, floorY + sy, riserZ));
         }
     }
 }
 
 function addHeadwallEndTunnels(parts, floorY, endSign, wallZ, inwardFacing, lit) {
     const trackW = TRACK_WALL_X - PLATFORM_HALF_WIDTH;
+    const headerH = 0.65;
+    const jambH = TRACK_CEILING_HEIGHT - headerH + 1.09;
+    const jambY = floorY + (TRACK_CEILING_HEIGHT - headerH - 1.09) / 2;
     const portalY = floorY + (TRACK_CEILING_HEIGHT - 1.09) / 2;
     const portalH = TRACK_CEILING_HEIGHT + 1.09;
     for (const side of [-1, 1]) {
         const tx = side * ((PLATFORM_HALF_WIDTH + TRACK_WALL_X) / 2);
         parts.tunnelConcrete.push(
-            new THREE.BoxGeometry(trackW, 0.65, 0.4).translate(tx, floorY + TRACK_CEILING_HEIGHT - 0.325, wallZ + endSign * 0.2),
-            new THREE.BoxGeometry(0.45, portalH, 0.4).translate(side * (PLATFORM_HALF_WIDTH + 0.22), portalY, wallZ + endSign * 0.2),
-            new THREE.BoxGeometry(0.45, portalH, 0.4).translate(side * (TRACK_WALL_X - 0.22), portalY, wallZ + endSign * 0.2),
+            new THREE.BoxGeometry(trackW - 0.024, headerH, 0.4).translate(tx, floorY + TRACK_CEILING_HEIGHT - headerH / 2 - 0.012, wallZ + endSign * 0.2),
+            new THREE.BoxGeometry(0.34, jambH - 0.012, 0.4).translate(side * (PLATFORM_HALF_WIDTH + 0.44), jambY - 0.006, wallZ + endSign * 0.2),
+            new THREE.BoxGeometry(0.3, jambH - 0.012, 0.4).translate(side * (TRACK_WALL_X - 0.3), jambY - 0.006, wallZ + endSign * 0.2),
         );
         parts.plenum.push(
             createVerticalQuad(tx, portalY - 0.2, wallZ + endSign * 0.42, trackW - 0.4, portalH - 0.4, inwardFacing),

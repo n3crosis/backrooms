@@ -647,7 +647,7 @@ export async function initGame(level = currentLevel, controller = null) {
     // First time initialization
     scene = new THREE.Scene();
 
-    camera = new THREE.PerspectiveCamera(activeLevel.player?.fov ?? DEFAULT_FOV, window.innerWidth / window.innerHeight, 0.1, 400);
+    camera = new THREE.PerspectiveCamera(activeLevel.player?.fov ?? DEFAULT_FOV, window.innerWidth / window.innerHeight, 0.18, 260);
     camera.position.set(0, getPlayerEyeHeight(), 0);
     camera.rotation.set(0, activeLevel.spawnYaw ?? 0, 0);
 

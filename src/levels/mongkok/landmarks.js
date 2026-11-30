@@ -90,23 +90,23 @@ function addCurvedTwoBarGuardrail(parts, rx, zA, zB, floorY) {
 
 function addFlushFireCabinet(parts, wallX, floorY, zFire, facing, { height = 1.38, signY = 2.34, withBreakGlass = false } = {}) {
     const sign = facing === '+x' ? 1 : -1;
-    const baseBottom = 0.14;
+    const baseBottom = 0.18;
     const midY = floorY + baseBottom + height / 2;
     const topY = floorY + baseBottom + height;
-    parts.brushedStainless.push(new THREE.BoxGeometry(0.044, height, 0.96).translate(wallX + sign * 0.008, midY, zFire));
+    parts.brushedStainless.push(new THREE.BoxGeometry(0.024, height, 0.96).translate(wallX + sign * 0.018, midY, zFire));
     parts.steel.push(
-        new THREE.BoxGeometry(0.056, 0.028, 1).translate(wallX + sign * 0.01, topY + 0.014, zFire),
-        new THREE.BoxGeometry(0.056, 0.028, 1).translate(wallX + sign * 0.01, floorY + baseBottom - 0.004, zFire),
-        new THREE.BoxGeometry(0.056, height + 0.04, 0.028).translate(wallX + sign * 0.01, midY, zFire - 0.488),
-        new THREE.BoxGeometry(0.056, height + 0.04, 0.028).translate(wallX + sign * 0.01, midY, zFire + 0.488),
+        new THREE.BoxGeometry(0.056, 0.028, 1.004).translate(wallX + sign * 0.01, topY + 0.014, zFire),
+        new THREE.BoxGeometry(0.056, 0.028, 1.004).translate(wallX + sign * 0.01, floorY + baseBottom - 0.014, zFire),
+        new THREE.BoxGeometry(0.056, height, 0.028).translate(wallX + sign * 0.01, midY, zFire - 0.488),
+        new THREE.BoxGeometry(0.056, height, 0.028).translate(wallX + sign * 0.01, midY, zFire + 0.488),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(wallX + sign * 0.036, midY, zFire, 0.92, height - 0.04, facing, [0.375, 0.625, 0.4375, 0.71875]),
+        createVerticalQuad(wallX + sign * 0.039, midY, zFire, 0.92, height - 0.04, facing, [0.375, 0.625, 0.4375, 0.71875]),
         createVerticalQuad(wallX + sign * 0.022, floorY + signY, zFire, 0.64, 0.2, facing, [0.5, 0.70996, 0.625, 0.74707]),
     );
     if (withBreakGlass) {
         parts.concourseEnamel.push(new THREE.BoxGeometry(0.04, 0.11, 0.11).translate(wallX + sign * 0.024, floorY + 1.32, zFire + 0.62));
-        parts.whiteEnamel.push(new THREE.BoxGeometry(0.008, 0.052, 0.052).translate(wallX + sign * 0.046, floorY + 1.32, zFire + 0.62));
+        parts.whiteEnamel.push(new THREE.BoxGeometry(0.008, 0.052, 0.052).translate(wallX + sign * 0.05, floorY + 1.32, zFire + 0.62));
     }
 }
 
@@ -114,37 +114,37 @@ function addFlushFireCabinet(parts, wallX, floorY, zFire, facing, { height = 1.3
 function addRecessedAlarmCompartment(parts, wallX, floorY, zPos, facing) {
     const sign = facing === '+x' ? 1 : -1;
     const cy = floorY + 1.38;
-    parts.plinth.push(new THREE.BoxGeometry(0.024, 0.66, 0.28).translate(wallX + sign * 0.004, cy, zPos));
-    parts.brushedStainless.push(new THREE.BoxGeometry(0.028, 0.62, 0.24).translate(wallX + sign * 0.01, cy, zPos));
+    parts.plinth.push(new THREE.BoxGeometry(0.008, 0.62, 0.24).translate(wallX + sign * 0.004, cy, zPos));
+    parts.brushedStainless.push(new THREE.BoxGeometry(0.016, 0.62, 0.24).translate(wallX + sign * 0.024, cy, zPos));
     parts.steel.push(
-        new THREE.BoxGeometry(0.036, 0.024, 0.28).translate(wallX + sign * 0.012, cy + 0.32, zPos),
-        new THREE.BoxGeometry(0.036, 0.024, 0.28).translate(wallX + sign * 0.012, cy - 0.32, zPos),
-        new THREE.BoxGeometry(0.036, 0.66, 0.024).translate(wallX + sign * 0.012, cy, zPos - 0.13),
-        new THREE.BoxGeometry(0.036, 0.66, 0.024).translate(wallX + sign * 0.012, cy, zPos + 0.13),
+        new THREE.BoxGeometry(0.036, 0.024, 0.288).translate(wallX + sign * 0.018, cy + 0.322, zPos),
+        new THREE.BoxGeometry(0.036, 0.024, 0.288).translate(wallX + sign * 0.018, cy - 0.322, zPos),
+        new THREE.BoxGeometry(0.036, 0.62, 0.024).translate(wallX + sign * 0.018, cy, zPos - 0.132),
+        new THREE.BoxGeometry(0.036, 0.62, 0.024).translate(wallX + sign * 0.018, cy, zPos + 0.132),
     );
     // 3D red break-glass alarm box (top) + 3D green release button (bottom)
-    parts.concourseEnamel.push(new THREE.BoxGeometry(0.042, 0.108, 0.108).translate(wallX + sign * 0.034, floorY + 1.54, zPos));
-    parts.whiteEnamel.push(new THREE.BoxGeometry(0.008, 0.054, 0.054).translate(wallX + sign * 0.057, floorY + 1.54, zPos));
-    parts.ktlLineGreen.push(new THREE.BoxGeometry(0.038, 0.09, 0.09).translate(wallX + sign * 0.032, floorY + 1.24, zPos));
-    parts.whiteEnamel.push(new THREE.BoxGeometry(0.008, 0.038, 0.038).translate(wallX + sign * 0.053, floorY + 1.24, zPos));
+    parts.concourseEnamel.push(new THREE.BoxGeometry(0.042, 0.108, 0.108).translate(wallX + sign * 0.054, floorY + 1.54, zPos));
+    parts.whiteEnamel.push(new THREE.BoxGeometry(0.008, 0.054, 0.054).translate(wallX + sign * 0.08, floorY + 1.54, zPos));
+    parts.ktlLineGreen.push(new THREE.BoxGeometry(0.038, 0.09, 0.09).translate(wallX + sign * 0.052, floorY + 1.24, zPos));
+    parts.whiteEnamel.push(new THREE.BoxGeometry(0.008, 0.038, 0.038).translate(wallX + sign * 0.076, floorY + 1.24, zPos));
 }
 
 function addRecessedSideBtmDoor(parts, wallX, floorY, zDoor, facing, zHazard = null) {
     const sign = facing === '+x' ? 1 : -1;
     const h = 2.14;
     const w = 0.92;
-    // Grounded flush recessed stainless B.T.M. plant door (p_06, p_11, p_17)
-    parts.plinth.push(new THREE.BoxGeometry(0.024, h + 0.04, w + 0.06).translate(wallX + sign * 0.004, floorY + h / 2 + 0.01, zDoor));
-    parts.brushedStainless.push(new THREE.BoxGeometry(0.032, h - 0.02, w - 0.02).translate(wallX + sign * 0.014, floorY + h / 2, zDoor));
+    // Grounded flush recessed stainless B.T.M. plant door cleanly clear of wall plinth (p_06, p_11, p_17)
+    parts.plinth.push(new THREE.BoxGeometry(0.008, h - 0.14, w).translate(wallX + sign * 0.004, floorY + 0.15 + (h - 0.14) / 2, zDoor));
+    parts.brushedStainless.push(new THREE.BoxGeometry(0.02, h - 0.02, w - 0.02).translate(wallX + sign * 0.026, floorY + h / 2, zDoor));
     parts.steel.push(
-        new THREE.BoxGeometry(0.046, 0.048, w + 0.08).translate(wallX + sign * 0.016, floorY + h + 0.014, zDoor),
-        new THREE.BoxGeometry(0.046, h + 0.03, 0.048).translate(wallX + sign * 0.016, floorY + h / 2 + 0.01, zDoor - w / 2 - 0.02),
-        new THREE.BoxGeometry(0.046, h + 0.03, 0.048).translate(wallX + sign * 0.016, floorY + h / 2 + 0.01, zDoor + w / 2 + 0.02),
-        new THREE.BoxGeometry(0.038, 0.16, 0.024).translate(wallX + sign * 0.038, floorY + 1.02, zDoor + 0.34),
-        new THREE.BoxGeometry(0.014, 0.2, w - 0.06).translate(wallX + sign * 0.034, floorY + 0.11, zDoor),
+        new THREE.BoxGeometry(0.048, 0.048, w + 0.096).translate(wallX + sign * 0.024, floorY + h + 0.024, zDoor),
+        new THREE.BoxGeometry(0.048, h, 0.048).translate(wallX + sign * 0.024, floorY + h / 2, zDoor - w / 2 - 0.024),
+        new THREE.BoxGeometry(0.048, h, 0.048).translate(wallX + sign * 0.024, floorY + h / 2, zDoor + w / 2 + 0.024),
+        new THREE.BoxGeometry(0.034, 0.16, 0.024).translate(wallX + sign * 0.055, floorY + 1.02, zDoor + 0.34),
+        new THREE.BoxGeometry(0.012, 0.2, w - 0.06).translate(wallX + sign * 0.044, floorY + 0.11, zDoor),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(wallX + sign * 0.036, floorY + 1.48, zDoor, 0.32, 0.32, facing, [0.25, 0.5, 0.375, 0.625]),
+        createVerticalQuad(wallX + sign * 0.045, floorY + 1.48, zDoor, 0.32, 0.32, facing, [0.25, 0.5, 0.375, 0.625]),
     );
     if (zHazard !== null) {
         add3DHazardStrobeBox(parts, wallX, floorY, zHazard, facing, 1.9);
@@ -156,18 +156,18 @@ function addRecessedSideBtmDoor(parts, wallX, floorY, zDoor, facing, zHazard = n
 function addRecessedSideDoubleDoor(parts, wallX, floorY, zDoor, facing, width = 1.12, height = 2.12) {
     const sign = facing === '+x' ? 1 : -1;
     const leafW = width / 2 - 0.014;
-    parts.plinth.push(new THREE.BoxGeometry(0.024, height + 0.04, width + 0.06).translate(wallX + sign * 0.004, floorY + height / 2 + 0.01, zDoor));
+    parts.plinth.push(new THREE.BoxGeometry(0.008, height - 0.14, width).translate(wallX + sign * 0.004, floorY + 0.15 + (height - 0.14) / 2, zDoor));
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(0.032, height - 0.02, leafW).translate(wallX + sign * 0.014, floorY + height / 2, zDoor - width / 4 - 0.003),
-        new THREE.BoxGeometry(0.032, height - 0.02, leafW).translate(wallX + sign * 0.014, floorY + height / 2, zDoor + width / 4 + 0.003),
+        new THREE.BoxGeometry(0.02, height - 0.02, leafW).translate(wallX + sign * 0.026, floorY + height / 2, zDoor - width / 4 - 0.003),
+        new THREE.BoxGeometry(0.02, height - 0.02, leafW).translate(wallX + sign * 0.026, floorY + height / 2, zDoor + width / 4 + 0.003),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(0.046, 0.048, width + 0.08).translate(wallX + sign * 0.016, floorY + height + 0.014, zDoor),
-        new THREE.BoxGeometry(0.046, height + 0.03, 0.048).translate(wallX + sign * 0.016, floorY + height / 2 + 0.01, zDoor - width / 2 - 0.02),
-        new THREE.BoxGeometry(0.046, height + 0.03, 0.048).translate(wallX + sign * 0.016, floorY + height / 2 + 0.01, zDoor + width / 2 + 0.02),
-        new THREE.BoxGeometry(0.038, 0.16, 0.022).translate(wallX + sign * 0.038, floorY + 1.04, zDoor - 0.08),
-        new THREE.BoxGeometry(0.038, 0.16, 0.022).translate(wallX + sign * 0.038, floorY + 1.04, zDoor + 0.08),
-        new THREE.BoxGeometry(0.014, 0.2, width - 0.06).translate(wallX + sign * 0.034, floorY + 0.11, zDoor),
+        new THREE.BoxGeometry(0.048, 0.048, width + 0.096).translate(wallX + sign * 0.024, floorY + height + 0.024, zDoor),
+        new THREE.BoxGeometry(0.048, height, 0.048).translate(wallX + sign * 0.024, floorY + height / 2, zDoor - width / 2 - 0.024),
+        new THREE.BoxGeometry(0.048, height, 0.048).translate(wallX + sign * 0.024, floorY + height / 2, zDoor + width / 2 + 0.024),
+        new THREE.BoxGeometry(0.034, 0.16, 0.022).translate(wallX + sign * 0.055, floorY + 1.04, zDoor - 0.08),
+        new THREE.BoxGeometry(0.034, 0.16, 0.022).translate(wallX + sign * 0.055, floorY + 1.04, zDoor + 0.08),
+        new THREE.BoxGeometry(0.012, 0.2, width - 0.06).translate(wallX + sign * 0.044, floorY + 0.11, zDoor),
     );
 }
 
@@ -182,62 +182,62 @@ function addBcfElevatedHatchZ(parts, centerX, floorY, faceZ, facing) {
     const leafW = width / 2 - 0.014;
 
     parts.plinth.push(
-        new THREE.BoxGeometry(width + 0.05, h + 0.05, 0.02).translate(centerX, midY, faceZ + sign * 0.004),
-        new THREE.BoxGeometry(0.016, h, 0.036).translate(centerX, midY, faceZ + sign * 0.016),
+        new THREE.BoxGeometry(width, h, 0.008).translate(centerX, midY, faceZ + sign * 0.004),
+        new THREE.BoxGeometry(0.016, h, 0.024).translate(centerX, midY, faceZ + sign * 0.028),
     );
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(leafW, h - 0.02, 0.028).translate(centerX - width / 4 - 0.003, midY, faceZ + sign * 0.014),
-        new THREE.BoxGeometry(leafW, h - 0.02, 0.028).translate(centerX + width / 4 + 0.003, midY, faceZ + sign * 0.014),
+        new THREE.BoxGeometry(leafW, h - 0.02, 0.02).translate(centerX - width / 4 - 0.003, midY, faceZ + sign * 0.026),
+        new THREE.BoxGeometry(leafW, h - 0.02, 0.02).translate(centerX + width / 4 + 0.003, midY, faceZ + sign * 0.026),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(width + 0.07, 0.036, 0.04).translate(centerX, floorY + yTop + 0.012, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(width + 0.07, 0.036, 0.04).translate(centerX, floorY + yBot - 0.012, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(0.036, h + 0.05, 0.04).translate(centerX - width / 2 - 0.018, midY, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(0.036, h + 0.05, 0.04).translate(centerX + width / 2 + 0.018, midY, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(0.02, 0.14, 0.036).translate(centerX - 0.07, floorY + 1.38, faceZ + sign * 0.034),
-        new THREE.BoxGeometry(0.02, 0.14, 0.036).translate(centerX + 0.07, floorY + 1.38, faceZ + sign * 0.034),
+        new THREE.BoxGeometry(width + 0.072, 0.036, 0.044).translate(centerX, floorY + yTop + 0.018, faceZ + sign * 0.022),
+        new THREE.BoxGeometry(width + 0.072, 0.036, 0.044).translate(centerX, floorY + yBot - 0.018, faceZ + sign * 0.022),
+        new THREE.BoxGeometry(0.036, h, 0.044).translate(centerX - width / 2 - 0.018, midY, faceZ + sign * 0.022),
+        new THREE.BoxGeometry(0.036, h, 0.044).translate(centerX + width / 2 + 0.018, midY, faceZ + sign * 0.022),
+        new THREE.BoxGeometry(0.02, 0.14, 0.03).translate(centerX - 0.07, floorY + 1.38, faceZ + sign * 0.052),
+        new THREE.BoxGeometry(0.02, 0.14, 0.03).translate(centerX + 0.07, floorY + 1.38, faceZ + sign * 0.052),
     );
 
     const leftLeafX = centerX - sign * (width * 0.25);
     const rightLeafX = centerX + sign * (width * 0.25);
     parts.platformExtraSigns.push(
-        // Wide 0.48 x 0.24 m 安全帽 & 小心碰頭 decals near top (y = 1.84) + circular B.C.F. at y = 1.48 clearly peeking over 1.05 m parapet
-        createVerticalQuad(leftLeafX, floorY + 1.84, faceZ + sign * 0.034, 0.48, 0.24, facing, [0.25, 0.875, 0.375, 1]),
-        createVerticalQuad(rightLeafX, floorY + 1.84, faceZ + sign * 0.034, 0.48, 0.24, facing, [0.375, 0.875, 0.5, 1]),
-        createRotatedCircleDecal(leftLeafX, floorY + 1.48, faceZ + sign * 0.034, 0.145, facing, [0.25, 0.75, 0.375, 0.875]),
+        // Wide 0.48 x 0.24 m 安全帽 & 小心碰頭 decals near top (y = 1.84) + circular B.C.F. at y = 1.48 cleanly 9 mm proud of leaves
+        createVerticalQuad(leftLeafX, floorY + 1.84, faceZ + sign * 0.045, 0.48, 0.24, facing, [0.25, 0.875, 0.375, 1]),
+        createVerticalQuad(rightLeafX, floorY + 1.84, faceZ + sign * 0.045, 0.48, 0.24, facing, [0.375, 0.875, 0.5, 1]),
+        createRotatedCircleDecal(leftLeafX, floorY + 1.48, faceZ + sign * 0.045, 0.145, facing, [0.25, 0.75, 0.375, 0.875]),
         // Compact 0.11 x 0.055 m 3014 plaque at y = 2.38 above lintel
         createVerticalQuad(centerX + 0.36, floorY + 2.38, faceZ + sign * 0.014, 0.11, 0.055, facing, [0.375, 0.8125, 0.5, 0.875]),
     );
     // White/red fire call point at y = 2.24 cleanly between hatch top (2.08) and 3014 plaque (2.38)
     parts.whiteEnamel.push(new THREE.BoxGeometry(0.095, 0.095, 0.022).translate(centerX + 0.36, floorY + 2.24, faceZ + sign * 0.012));
-    parts.concourseEnamel.push(new THREE.BoxGeometry(0.038, 0.038, 0.01).translate(centerX + 0.36, floorY + 2.24, faceZ + sign * 0.025));
+    parts.concourseEnamel.push(new THREE.BoxGeometry(0.038, 0.038, 0.01).translate(centerX + 0.36, floorY + 2.24, faceZ + sign * 0.028));
 }
 
 function addRecessedDoubleDoorZ(parts, centerX, floorY, faceZ, facing, { width = 1.44, height = 2.12, withCardReader = false } = {}) {
     const sign = facing === '+z' ? 1 : -1;
     const leafW = width / 2 - 0.014;
-    // Grounded flush recessed double-leaf brushed-stainless equipment door (hd_19, u_144)
-    parts.plinth.push(new THREE.BoxGeometry(width + 0.06, height + 0.04, 0.022).translate(centerX, floorY + height / 2 + 0.01, faceZ + sign * 0.004));
+    // Grounded flush recessed double-leaf brushed-stainless equipment door cleanly clear of floor skirt plinth (hd_19, u_144)
+    parts.plinth.push(new THREE.BoxGeometry(width, height - 0.14, 0.008).translate(centerX, floorY + 0.15 + (height - 0.14) / 2, faceZ + sign * 0.004));
     parts.brushedStainless.push(
-        new THREE.BoxGeometry(leafW, height - 0.02, 0.032).translate(centerX - width / 4 - 0.003, floorY + height / 2, faceZ + sign * 0.014),
-        new THREE.BoxGeometry(leafW, height - 0.02, 0.032).translate(centerX + width / 4 + 0.003, floorY + height / 2, faceZ + sign * 0.014),
+        new THREE.BoxGeometry(leafW, height - 0.02, 0.02).translate(centerX - width / 4 - 0.003, floorY + height / 2, faceZ + sign * 0.026),
+        new THREE.BoxGeometry(leafW, height - 0.02, 0.02).translate(centerX + width / 4 + 0.003, floorY + height / 2, faceZ + sign * 0.026),
     );
     parts.steel.push(
-        new THREE.BoxGeometry(width + 0.08, 0.048, 0.046).translate(centerX, floorY + height + 0.014, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(0.048, height + 0.03, 0.046).translate(centerX - width / 2 - 0.02, floorY + height / 2 + 0.01, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(0.048, height + 0.03, 0.046).translate(centerX + width / 2 + 0.02, floorY + height / 2 + 0.01, faceZ + sign * 0.016),
-        new THREE.BoxGeometry(0.024, 0.18, 0.042).translate(centerX - 0.08, floorY + 1.04, faceZ + sign * 0.038),
-        new THREE.BoxGeometry(0.024, 0.18, 0.042).translate(centerX + 0.08, floorY + 1.04, faceZ + sign * 0.038),
-        new THREE.BoxGeometry(width - 0.06, 0.2, 0.014).translate(centerX, floorY + 0.11, faceZ + sign * 0.034),
+        new THREE.BoxGeometry(width + 0.096, 0.048, 0.048).translate(centerX, floorY + height + 0.024, faceZ + sign * 0.024),
+        new THREE.BoxGeometry(0.048, height, 0.048).translate(centerX - width / 2 - 0.024, floorY + height / 2, faceZ + sign * 0.024),
+        new THREE.BoxGeometry(0.048, height, 0.048).translate(centerX + width / 2 + 0.024, floorY + height / 2, faceZ + sign * 0.024),
+        new THREE.BoxGeometry(0.024, 0.18, 0.036).translate(centerX - 0.08, floorY + 1.04, faceZ + sign * 0.055),
+        new THREE.BoxGeometry(0.024, 0.18, 0.036).translate(centerX + 0.08, floorY + 1.04, faceZ + sign * 0.055),
+        new THREE.BoxGeometry(width - 0.06, 0.2, 0.012).translate(centerX, floorY + 0.11, faceZ + sign * 0.044),
     );
     // Yellow CAUTION notice plaque (platformExtraSigns [0.375, 0.75, 0.5, 0.8125], 2:1)
     parts.platformExtraSigns.push(
-        createVerticalQuad(centerX - sign * (width * 0.24), floorY + 1.54, faceZ + sign * 0.036, 0.36, 0.18, facing, [0.375, 0.75, 0.5, 0.8125]),
+        createVerticalQuad(centerX - sign * (width * 0.24), floorY + 1.54, faceZ + sign * 0.045, 0.36, 0.18, facing, [0.375, 0.75, 0.5, 0.8125]),
     );
     if (withCardReader) {
         const readerX = centerX + width / 2 + 0.16;
         parts.steel.push(new THREE.BoxGeometry(0.1, 0.16, 0.016).translate(readerX, floorY + 1.24, faceZ + sign * 0.01));
-        parts.plinth.push(new THREE.BoxGeometry(0.068, 0.11, 0.024).translate(readerX, floorY + 1.24, faceZ + sign * 0.02));
+        parts.plinth.push(new THREE.BoxGeometry(0.068, 0.11, 0.018).translate(readerX, floorY + 1.24, faceZ + sign * 0.027));
     }
 }
 
@@ -245,15 +245,15 @@ function addSingleConcreteServiceDoorZ(parts, doorX, floorY, faceZ, facing) {
     const sign = facing === '+z' ? 1 : -1;
     const w = 0.9;
     const h = 2.15;
-    parts.plinth.push(new THREE.BoxGeometry(w + 0.08, h + 0.07, 0.024).translate(doorX, floorY + h / 2 + 0.015, faceZ + sign * 0.006));
-    parts.brushedStainless.push(new THREE.BoxGeometry(w, h, 0.04).translate(doorX, floorY + h / 2, faceZ + sign * 0.018));
+    parts.plinth.push(new THREE.BoxGeometry(w, h - 0.14, 0.008).translate(doorX, floorY + 0.15 + (h - 0.14) / 2, faceZ + sign * 0.004));
+    parts.brushedStainless.push(new THREE.BoxGeometry(w, h, 0.024).translate(doorX, floorY + h / 2, faceZ + sign * 0.028));
     parts.steel.push(
-        new THREE.BoxGeometry(w + 0.12, 0.06, 0.075).translate(doorX, floorY + h + 0.04, faceZ + sign * 0.025),
-        new THREE.BoxGeometry(0.06, h + 0.07, 0.075).translate(doorX - w / 2 - 0.03, floorY + h / 2 + 0.015, faceZ + sign * 0.025),
-        new THREE.BoxGeometry(0.06, h + 0.07, 0.075).translate(doorX + w / 2 + 0.03, floorY + h / 2 + 0.015, faceZ + sign * 0.025),
-        new THREE.BoxGeometry(0.11, 0.024, 0.05).translate(doorX + sign * 0.36, floorY + 1.02, faceZ + sign * 0.048),
-        new THREE.BoxGeometry(0.24, 0.045, 0.05).translate(doorX + sign * 0.2, floorY + 2.06, faceZ + sign * 0.048),
-        new THREE.BoxGeometry(w - 0.02, 0.22, 0.014).translate(doorX, floorY + 0.14, faceZ + sign * 0.04),
+        new THREE.BoxGeometry(w + 0.12, 0.06, 0.075).translate(doorX, floorY + h + 0.03, faceZ + sign * 0.0375),
+        new THREE.BoxGeometry(0.06, h - 0.14, 0.075).translate(doorX - w / 2 - 0.03, floorY + 0.14 + (h - 0.14) / 2, faceZ + sign * 0.0375),
+        new THREE.BoxGeometry(0.06, h - 0.14, 0.075).translate(doorX + w / 2 + 0.03, floorY + 0.14 + (h - 0.14) / 2, faceZ + sign * 0.0375),
+        new THREE.BoxGeometry(0.11, 0.024, 0.044).translate(doorX + sign * 0.36, floorY + 1.02, faceZ + sign * 0.062),
+        new THREE.BoxGeometry(0.24, 0.045, 0.044).translate(doorX + sign * 0.2, floorY + 2.06, faceZ + sign * 0.062),
+        new THREE.BoxGeometry(w - 0.02, 0.22, 0.012).translate(doorX, floorY + 0.14, faceZ + sign * 0.048),
     );
 }
 
@@ -264,8 +264,8 @@ function addHelpPointCube(parts, x, y, z) {
         new THREE.BoxGeometry(0.28, 0.28, 0.08).translate(x, y, z),
     );
     parts.platformHdSigns.push(
-        createVerticalQuad(x, y, z + 0.044, 0.25, 0.25, '+z', uv),
-        createVerticalQuad(x, y, z - 0.044, 0.25, 0.25, '-z', uv),
+        createVerticalQuad(x, y, z + 0.048, 0.25, 0.25, '+z', uv),
+        createVerticalQuad(x, y, z - 0.048, 0.25, 0.25, '-z', uv),
     );
 }
 
@@ -277,16 +277,16 @@ export function addL2HalfWallBenchAlcove(parts, floorY, benchPlacements) {
         { side: 1, wallX: 2.05, wallZ: -7.1, benchX: 2.45, rotY: Math.PI / 2 },
         { side: -1, wallX: -2.05, wallZ: 7.1, benchX: -2.45, rotY: -Math.PI / 2 },
     ];
-    const wallLen = 3.4;
+    const wallLen = 3.38;
     const wallThick = 0.36;
-    const halfWallH = 0.9; // + 0.18 m rounded bullnose radius = 1.08 m total height
+    const halfWallH = 0.9; // + 0.172 m rounded bullnose radius = 1.072 m total height
 
     for (const cfg of configs) {
         parts.greyMosaic.push(
             createMosaicBox(cfg.wallX, floorY + halfWallH / 2, cfg.wallZ, wallThick, halfWallH, wallLen, MOSAIC_TILE),
-            new THREE.CylinderGeometry(wallThick / 2, wallThick / 2, wallLen, 12).rotateX(Math.PI / 2).translate(cfg.wallX, floorY + halfWallH, cfg.wallZ),
+            new THREE.CylinderGeometry(0.172, 0.172, wallLen - 0.016, 12).rotateX(Math.PI / 2).translate(cfg.wallX, floorY + halfWallH, cfg.wallZ),
         );
-        parts.plinth.push(new THREE.BoxGeometry(wallThick + 0.024, 0.14, wallLen).translate(cfg.wallX, floorY + 0.07, cfg.wallZ));
+        parts.plinth.push(new THREE.BoxGeometry(wallThick + 0.024, 0.14, wallLen - 0.04).translate(cfg.wallX, floorY + 0.07, cfg.wallZ));
         benchPlacements.push(
             [cfg.benchX, floorY, cfg.wallZ - 0.65, cfg.rotY],
             [cfg.benchX, floorY, cfg.wallZ + 0.65, cfg.rotY],
@@ -322,25 +322,28 @@ function addZone1StructuralPiers(parts, floorY, isUpperL2) {
         addTwoBarTubularGuardrail(parts, -0.1, 7.55, 8.85, floorY);
         return;
     }
-    // L3 solid East rear enclosure behind massive open-stair pier (X[+2.01, +3.05], lz[+0.22, +7.50], p_28) — eliminates hollow 0.24 m notch!
+    // L3 solid East rear enclosure behind massive open-stair pier (X[+2.01, +3.05], lz[+0.22, +7.50], p_28) — plinth on exposed outer/South faces ONLY!
     parts.greyMosaic.push(createMosaicBox(2.53, floorY + SOFFIT_BOTTOM / 2, 3.86, 1.04, SOFFIT_BOTTOM, 7.28, MOSAIC_TILE));
-    parts.plinth.push(new THREE.BoxGeometry(1.08, 0.14, 7.3).translate(2.53, floorY + 0.07, 3.86));
+    parts.plinth.push(
+        new THREE.BoxGeometry(0.026, 0.14, 7.3).translate(3.063, floorY + 0.07, 3.86),
+        new THREE.BoxGeometry(1.04, 0.14, 0.026).translate(2.53, floorY + 0.07, 7.513),
+    );
     addWallExpansionSeams(parts, 3.05, floorY, [2.2, 5.2], '+x');
     parts.signMongKok.push(createVerticalQuad(3.065, floorY + 2.04, 3.8, 1.12, 0.56, '+x'));
     addContactShadow(parts, 2.53, 3.86, 1.04, 7.28, 0.24, floorY);
 
-    // L3 rear under-belly cladding at lz ∈ [+6.9, +7.6] in authentic matte architectural pewter steel + upper fascia sealing cleanly to ceiling (p_30 / hd_20)
+    // L3 rear under-belly cladding at lz ∈ [+6.9, +7.6] in authentic matte architectural pewter steel + upper fascia cleanly above plinth & clear of East core (p_30 / hd_20)
     parts.pewterBeam.push(
-        new THREE.BoxGeometry(4.22, 2.55, 0.7).translate(0, floorY + 1.275, 7.25),
-        new THREE.BoxGeometry(4.22, SOFFIT_BOTTOM - 2.55 + 0.02, 0.28).translate(0, floorY + 2.55 + (SOFFIT_BOTTOM - 2.55 + 0.02) / 2, 7.46),
+        new THREE.BoxGeometry(4, 2.41, 0.7).translate(0, floorY + 0.14 + 2.41 / 2, 7.25),
+        new THREE.BoxGeometry(4, SOFFIT_BOTTOM - 2.55 + 0.02, 0.28).translate(0, floorY + 2.55 + (SOFFIT_BOTTOM - 2.55 + 0.02) / 2, 7.46),
     );
-    parts.plinth.push(new THREE.BoxGeometry(4.24, 0.14, 0.026).translate(0, floorY + 0.07, 7.61));
+    parts.plinth.push(new THREE.BoxGeometry(4.02, 0.14, 0.026).translate(0, floorY + 0.07, 7.613));
     for (const seamX of [-1.05, 0, 1.05]) {
         parts.plinth.push(new THREE.BoxGeometry(0.014, SOFFIT_BOTTOM - 0.14, 0.01).translate(seamX, floorY + 0.14 + (SOFFIT_BOTTOM - 0.14) / 2, 7.604));
     }
     parts.steel.push(
-        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.11, floorY + SOFFIT_BOTTOM / 2, 7.6),
-        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(2.11, floorY + SOFFIT_BOTTOM / 2, 7.6),
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.01, floorY + SOFFIT_BOTTOM / 2, 7.6),
+        new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(2.01, floorY + SOFFIT_BOTTOM / 2, 7.6),
     );
     addContactShadow(parts, 0, 7.72, 4.2, 0.34, 0.1, floorY);
     // Low brushed-stainless tubular headroom protection barrier across rear face (p_30 / hd_20)
@@ -360,9 +363,9 @@ function addZone1StructuralPiers(parts, floorY, isUpperL2) {
 function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
     if (!isUpperL2) {
         if (cz === -3) {
-            // Solid L3 West Express flank (X[-3.05, -1.92], lz[+8.0, +12.0]) — flush with West crimson columns & Express #3 (p_30)
+            // Solid L3 West Express flank (X[-3.05, -1.92], lz[+8.0, +12.0]) — plinth cleanly South of (-3.3, +8.0) column plinth!
             parts.greyMosaic.push(createMosaicBox(-2.485, floorY + SOFFIT_BOTTOM / 2, 10, 1.13, SOFFIT_BOTTOM, 4, MOSAIC_TILE));
-            parts.plinth.push(new THREE.BoxGeometry(1.17, 0.14, 4.02).translate(-2.485, floorY + 0.07, 10));
+            parts.plinth.push(new THREE.BoxGeometry(0.026, 0.14, 3.38).translate(-3.063, floorY + 0.07, 10.31));
             addContactShadow(parts, -2.485, 10, 1.13, 4, 0.24, floorY);
             return;
         }
@@ -374,7 +377,7 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
         );
         parts.plinth.push(
             new THREE.BoxGeometry(2.97, 0.14, 11.04).translate(1.585, floorY + 0.07, -5),
-            new THREE.BoxGeometry(1.17, 0.14, 4.02).translate(-2.485, floorY + 0.07, -10),
+            new THREE.BoxGeometry(0.026, 0.14, 3.38).translate(-3.063, floorY + 0.07, -10.31),
         );
         parts.steel.push(
             new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(3.05, floorY + SOFFIT_BOTTOM / 2, -10.5),
@@ -448,7 +451,7 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
             new THREE.BoxGeometry(0.97, 0.14, 8.04).translate(2.385, Y_L2 + 0.07, -2),
             new THREE.BoxGeometry(0.026, 0.14, 10.54).translate(-2.863, Y_L2 + 0.07, -3.25),
             new THREE.BoxGeometry(0.95, 0.14, 0.026).translate(-2.385, Y_L2 + 0.07, -8.513),
-            new THREE.BoxGeometry(0.026, 0.14, 10.02).translate(0.133, Y_L2 + 0.07, -3),
+            new THREE.BoxGeometry(0.026, 0.14, 7.98).translate(0.133, Y_L2 + 0.07, -1.99),
             new THREE.BoxGeometry(2.98, 0.14, 0.028).translate(-1.365, Y_L2 + 0.07, 2.012),
         );
         parts.steel.push(
@@ -456,7 +459,7 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
             new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(2.85, Y_L2 + SOFFIT_BOTTOM / 2, 2),
             new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.85, Y_L2 + SOFFIT_BOTTOM / 2, -8.5),
             new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.85, Y_L2 + SOFFIT_BOTTOM / 2, 2),
-            new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(0.12, Y_L2 + SOFFIT_BOTTOM / 2, 2),
+            new THREE.BoxGeometry(0.024, SOFFIT_BOTTOM, 0.024).translate(0.12, Y_L2 + SOFFIT_BOTTOM / 2, 1.98),
         );
         addWallExpansionSeams(parts, 3.25, Y_L2, [-10.5, -7.8], '+x');
         addWallExpansionSeams(parts, 2.85, Y_L2, [-4.2, -1.6, 0.8], '+x');
@@ -486,8 +489,8 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
             new THREE.BoxGeometry(0.012, SOFFIT_BOTTOM, 4.8).translate(0.106, Y_L2 + SOFFIT_BOTTOM / 2, -9.6),
             new THREE.BoxGeometry(0.012, SOFFIT_BOTTOM, 0.8).translate(-1.906, Y_L2 + SOFFIT_BOTTOM / 2, -11.6),
         );
-        // Recessed architectural charcoal-pewter chute soffit stopping FLUSH at L1 opening lip (lz ∈ [-12.0, -8.15], ZERO overhang into L1 well!)
-        parts.pewterBeam.push(new THREE.BoxGeometry(2.04, 0.04, 3.85).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.04, -10.075));
+        // Recessed architectural charcoal-pewter chute soffit stopping FLUSH at L1 opening lip (lz ∈ [-12.0, -8.20], ZERO overhang or Z-fighting!)
+        parts.pewterBeam.push(new THREE.BoxGeometry(2.04, 0.04, 3.8).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.04, -10.1));
         for (const lz of [-11.3, -10.3, -9.2, -8.3]) {
             parts.plinth.push(new THREE.BoxGeometry(2.02, 0.018, 0.03).translate(-0.9, Y_L2 + SOFFIT_BOTTOM + 0.014, lz));
         }
@@ -497,22 +500,22 @@ function addNorthMidExpressFramingWalls(parts, cz, floorY, isUpperL2) {
 
 // Zone 3 Central L2 (cz = 0): West p_17 core + solid East core flank, recessed bench+AED alcove (p_16), shifted piers & curved West guardrail (hd_03)
 function addCentralExpressL2Landmarks(parts, floorY) {
-    // 1. Solid inner backing of West core (X[-2.60, -1.97], lz[-6.5, -0.5]) + outer 15 cm grey-mosaic skin (X[-2.75, -2.60]) split cleanly around two 15 cm recessed plant doors
+    // 1. Solid inner backing of West core (X[-2.60, -2.02], lz[-6.5, -0.5]) + outer 15 cm grey-mosaic skin (X[-2.75, -2.60]) split cleanly around recessed plant door jambs
     parts.greyMosaic.push(
-        createMosaicBox(-2.285, floorY + SOFFIT_BOTTOM / 2, -3.5, 0.63, SOFFIT_BOTTOM, 6, MOSAIC_TILE),
-        createMosaicBox(-2.675, floorY + SOFFIT_BOTTOM / 2, -6.355, 0.15, SOFFIT_BOTTOM, 0.29, MOSAIC_TILE),
-        createMosaicBox(-2.675, floorY + SOFFIT_BOTTOM / 2, -4.45, 0.15, SOFFIT_BOTTOM, 1.28, MOSAIC_TILE),
-        createMosaicBox(-2.675, floorY + SOFFIT_BOTTOM / 2, -1.695, 0.15, SOFFIT_BOTTOM, 2.39, MOSAIC_TILE),
+        createMosaicBox(-2.31, floorY + SOFFIT_BOTTOM / 2, -3.5, 0.58, SOFFIT_BOTTOM, 6, MOSAIC_TILE),
+        createMosaicBox(-2.675, floorY + SOFFIT_BOTTOM / 2, -6.385, 0.15, SOFFIT_BOTTOM, 0.23, MOSAIC_TILE),
+        createMosaicBox(-2.675, floorY + SOFFIT_BOTTOM / 2, -4.45, 0.15, SOFFIT_BOTTOM, 1.16, MOSAIC_TILE),
+        createMosaicBox(-2.675, floorY + SOFFIT_BOTTOM / 2, -1.665, 0.15, SOFFIT_BOTTOM, 2.33, MOSAIC_TILE),
         // Lintel headers over the two 15 cm recessed plant doors (z = -5.65 & z = -3.35)
-        createMosaicBox(-2.675, floorY + 2.58, -5.65, 0.15, 0.84, 1.12, MOSAIC_TILE),
-        createMosaicBox(-2.675, floorY + 2.58, -3.35, 0.15, 0.84, 0.92, MOSAIC_TILE),
-        // Solid flush East Express core flank (X[+1.97, +3.01], lz[-6.5, +0.9]) joining East landing pier (+2.59, +1.40) seamlessly!
-        createMosaicBox(2.49, floorY + SOFFIT_BOTTOM / 2, -2.8, 1.04, SOFFIT_BOTTOM, 7.4, MOSAIC_TILE),
+        createMosaicBox(-2.675, floorY + 2.59, -5.65, 0.15, 0.82, 1.24, MOSAIC_TILE),
+        createMosaicBox(-2.675, floorY + 2.59, -3.35, 0.15, 0.82, 1.04, MOSAIC_TILE),
+        // Solid flush East Express core flank (X[+2.02, +3.01], lz[-6.5, +0.9]) clear of Express #5 concrete liner!
+        createMosaicBox(2.515, floorY + SOFFIT_BOTTOM / 2, -2.8, 0.99, SOFFIT_BOTTOM, 7.4, MOSAIC_TILE),
     );
     parts.plinth.push(
-        new THREE.BoxGeometry(0.18, 0.14, 0.31).translate(-2.675, floorY + 0.07, -6.355),
-        new THREE.BoxGeometry(0.18, 0.14, 1.3).translate(-2.675, floorY + 0.07, -4.45),
-        new THREE.BoxGeometry(0.18, 0.14, 2.41).translate(-2.675, floorY + 0.07, -1.695),
+        new THREE.BoxGeometry(0.18, 0.14, 0.25).translate(-2.675, floorY + 0.07, -6.385),
+        new THREE.BoxGeometry(0.18, 0.14, 1.18).translate(-2.675, floorY + 0.07, -4.45),
+        new THREE.BoxGeometry(0.18, 0.14, 2.35).translate(-2.675, floorY + 0.07, -1.665),
         new THREE.BoxGeometry(0.026, 0.14, 7.42).translate(3.023, floorY + 0.07, -2.8),
     );
     parts.steel.push(
@@ -520,7 +523,7 @@ function addCentralExpressL2Landmarks(parts, floorY) {
         new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-2.75, floorY + SOFFIT_BOTTOM / 2, -0.5),
         new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(3.01, floorY + SOFFIT_BOTTOM / 2, -6.5),
     );
-    addWallExpansionSeams(parts, -2.75, floorY, [-3.85, -2.85, -0.85], '-x');
+    addWallExpansionSeams(parts, -2.75, floorY, [-3.95, -2.75, -0.85], '-x');
     addWallExpansionSeams(parts, 3.01, floorY, [-4.8, -2.2, 0.2], '+x');
     parts.signMongKok.push(createVerticalQuad(3.025, floorY + 2.04, -3.5, 1.12, 0.56, '+x'));
     addContactShadow(parts, -2.36, -3.5, 0.78, 6, 0.24, floorY);
@@ -535,17 +538,17 @@ function addCentralExpressL2Landmarks(parts, floorY) {
     addRecessedSideDoubleDoor(parts, -2.6, floorY, -5.65, '-x', 1.12, 2.12);
 
     // 2. Recessed West bench + green AED wall alcove (lz ∈ [-0.5, +1.05], p_16; bench placed by addCentralExpressLandmarks!)
-    parts.greyMosaic.push(createMosaicBox(-2.215, floorY + SOFFIT_BOTTOM / 2, 0.275, 0.49, SOFFIT_BOTTOM, 1.55, MOSAIC_TILE));
+    parts.greyMosaic.push(createMosaicBox(-2.24, floorY + SOFFIT_BOTTOM / 2, 0.275, 0.44, SOFFIT_BOTTOM, 1.55, MOSAIC_TILE));
     parts.plinth.push(new THREE.BoxGeometry(0.026, 0.14, 1.56).translate(-2.473, floorY + 0.07, 0.275));
     addWallAedCabinet(parts, -2.46, floorY + 1.56, 0.35, '-x');
-    parts.steel.push(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 10).translate(-2.68, floorY + SOFFIT_BOTTOM - 0.004, 0.35));
-    parts.lightPanel.push(new THREE.CircleGeometry(0.064, 10).rotateX(Math.PI / 2).translate(-2.68, floorY + SOFFIT_BOTTOM - 0.012, 0.35));
+    parts.steel.push(new THREE.CylinderGeometry(0.085, 0.085, 0.012, 10).translate(-2.68, floorY + SOFFIT_BOTTOM - 0.006, 0.35));
+    parts.lightPanel.push(new THREE.CircleGeometry(0.064, 10).rotateX(Math.PI / 2).translate(-2.68, floorY + SOFFIT_BOTTOM - 0.019, 0.35));
 
-    // 3. Solid North rear mosaic bulkhead closing BOTH shafts cleanly at z ∈ [-6.5, -5.9]
-    parts.greyMosaic.push(createMosaicBox(0, floorY + SOFFIT_BOTTOM / 2, -6.2, 4.02, SOFFIT_BOTTOM, 0.6, MOSAIC_TILE));
-    parts.plinth.push(new THREE.BoxGeometry(4.06, 0.14, 0.026).translate(0, floorY + 0.07, -6.51));
-    addHvacLouvreGrille(parts, -1, floorY + 2.48, -6.5, 0.58, 0.34, '-z');
-    addHvacLouvreGrille(parts, 1, floorY + 2.48, -6.5, 0.58, 0.34, '-z');
+    // 3. Solid North rear mosaic bulkhead closing BOTH shafts cleanly inside X[-1.88, +1.88], z ∈ [-6.48, -5.90] (zero flank/concrete overlap!)
+    parts.greyMosaic.push(createMosaicBox(0, floorY + SOFFIT_BOTTOM / 2, -6.19, 3.76, SOFFIT_BOTTOM, 0.58, MOSAIC_TILE));
+    parts.plinth.push(new THREE.BoxGeometry(3.78, 0.14, 0.026).translate(0, floorY + 0.07, -6.495));
+    addHvacLouvreGrille(parts, -1, floorY + 2.48, -6.485, 0.58, 0.34, '-z');
+    addHvacLouvreGrille(parts, 1, floorY + 2.48, -6.485, 0.58, 0.34, '-z');
 
     // 4. Shifted non-overlapping twin bullnose grey-mosaic landing piers (-2.50, +1.55) & (+2.59, +1.40) + West pier compact 旺角 (p_16)
     addGreyMosaicPierWithPlinth(parts, -2.5, 1.55, floorY, 0.9, 1);
@@ -609,8 +612,8 @@ function addZone4L2StructuralPiers(parts, floorY) {
         new THREE.BoxGeometry(0.026, 0.14, 11.54).translate(-3.193, floorY + 0.07, -0.35),
         new THREE.BoxGeometry(1.31, 0.14, 0.026).translate(-2.525, floorY + 0.07, -6.113),
         new THREE.BoxGeometry(1.31, 0.14, 0.026).translate(-2.525, floorY + 0.07, 5.413),
-        new THREE.BoxGeometry(0.26, 0.14, 3.22).translate(0, floorY + 0.07, -7.79),
-        new THREE.BoxGeometry(0.26, 0.14, 3.22).translate(0, floorY + 0.07, 7.79),
+        new THREE.BoxGeometry(0.26, 0.14, 3.18).translate(0, floorY + 0.07, -7.79),
+        new THREE.BoxGeometry(0.26, 0.14, 3.18).translate(0, floorY + 0.07, 7.79),
     );
     addContactShadow(parts, 2.655, 0.35, 1.05, 11.5, 0.26, floorY);
     addContactShadow(parts, -2.655, -0.35, 1.05, 11.5, 0.26, floorY);
@@ -678,8 +681,8 @@ function addZone4StructuralPiers(parts, floorY, isUpperL2, ctx = null) {
     parts.plinth.push(
         new THREE.BoxGeometry(1.22, 0.14, 10.44).translate(-2.46, floorY + 0.07, -0.2),
         new THREE.BoxGeometry(1.22, 0.14, 10.44).translate(2.46, floorY + 0.07, 0.2),
-        new THREE.BoxGeometry(1.94, 0.14, 2.22).translate(-0.91, floorY + 0.07, -4.3),
-        new THREE.BoxGeometry(1.94, 0.14, 2.22).translate(0.91, floorY + 0.07, 4.3),
+        new THREE.BoxGeometry(1.8, 0.14, 2.22).translate(-0.94, floorY + 0.07, -4.3),
+        new THREE.BoxGeometry(1.8, 0.14, 2.22).translate(0.94, floorY + 0.07, 4.3),
     );
     parts.steel.push(
         new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-3.05, floorY + SOFFIT_BOTTOM / 2, -5.4),
@@ -753,14 +756,14 @@ export function addLikeWaterShaftLandmarks(ctx) {
     const { group, parts, resources } = ctx;
     const fasciaZ = 1.48; // Front face z=1.36 cleanly conceals L1 slab lip at z=1.50
     const fasciaBottomY = Y_L2 + 3.45; // 8.05 m (3.45 m headroom + reveals recessed 2x3 dark-bronze fluorescent soffit directly below Like Water, hd_01!)
-    const fasciaTopY = Y_L1 + 1.04; // 10.24 m (flush beneath L1 stainless top handrail)
+    const fasciaTopY = Y_L1 + 1.02; // 10.22 m (20 mm clear beneath L1 stainless top handrail base!)
     const fasciaH = fasciaTopY - fasciaBottomY;
-    const upperShaftBotY = Y_L2 + SOFFIT_BOTTOM; // Start shaft side walls cleanly ABOVE L2 ceiling (zero Z-fighting with L2 escalator walls below!)
+    const upperShaftBotY = Y_L2 + SOFFIT_BOTTOM + 0.012; // Start shaft side walls cleanly ABOVE L2 ceiling/soffit collars (zero Z-fighting!)
     const upperShaftH = fasciaTopY - upperShaftBotY;
 
-    // 1. Enclosed 22 mm grey-mosaic shaft back wall + upper flanking shaft side walls (inner face ±1.89 flush with Express #5 / West twin chute, hd_01)
+    // 1. Enclosed 22 mm grey-mosaic shaft back wall (butting cleanly between ±1.89 side walls!) + upper flanking shaft side walls (hd_01)
     parts.greyMosaic.push(
-        createMosaicBox(0, fasciaBottomY + fasciaH / 2, fasciaZ, 4.26, fasciaH, 0.24, MOSAIC_TILE),
+        createMosaicBox(0, fasciaBottomY + fasciaH / 2, fasciaZ, 3.78, fasciaH, 0.24, MOSAIC_TILE),
         createMosaicBox(-2.01, upperShaftBotY + upperShaftH / 2, -2.5, 0.24, upperShaftH, 8.2, MOSAIC_TILE),
         createMosaicBox(2.01, upperShaftBotY + upperShaftH / 2, -2.5, 0.24, upperShaftH, 8.2, MOSAIC_TILE),
     );
@@ -793,7 +796,8 @@ export function addLikeWaterShaftLandmarks(ctx) {
         const ribZ = fasciaZ + 0.18 + r * 0.36;
         parts.plinth.push(new THREE.BoxGeometry(3.84, 0.018, 0.028).translate(0, fasciaBottomY - 0.002, ribZ));
     }
-    for (const rowZ of [fasciaZ + 0.44, fasciaZ + 1.24]) {
+    // Center the 2 rows of 3 light bars cleanly BETWEEN transverse ribs (+0.18, +0.54, +0.90, +1.26)
+    for (const rowZ of [fasciaZ + 0.36, fasciaZ + 1.08]) {
         for (const colX of [-1.2, 0, 1.2]) {
             parts.lightPanel.push(new THREE.BoxGeometry(1.04, 0.022, 0.095).translate(colX, fasciaBottomY - 0.006, rowZ));
         }
@@ -820,12 +824,12 @@ export function addLikeWaterShaftLandmarks(ctx) {
         addEscalatorSilverLightbox(parts, 1.885, py, pz, 0.82, 0.82, '-x', ESCALATOR_POSTER_UVS[idx]);
     }
 
-    // 4. Swept brushed-stainless outer deck fairing bridging esc_central_west_l2_l1 left balustrade flush into Express parapet (hd_03!)
+    // 4. Swept brushed-stainless outer deck fairing bridging esc_central_west_l2_l1 left balustrade flush into Express parapet (zero stainless overlap, hd_03!)
     const twinSlope = Math.atan2(FLOOR_PITCH, 8);
     const twinSlopeLen = Math.hypot(FLOOR_PITCH, 8);
     parts.brushedStainless.push(
         new THREE.BoxGeometry(0.22, 0.12, twinSlopeLen).rotateX(twinSlope).translate(-0.12, Y_L2 + FLOOR_PITCH / 2 + 0.56, -2.5),
-        new THREE.BoxGeometry(0.22, 0.52, 0.95).translate(-0.12, Y_L2 + 0.56, 1.82),
+        new THREE.BoxGeometry(0.196, 0.52, 0.84).translate(-0.12, Y_L2 + 0.56, 1.79),
     );
     for (let k = 0; k < 4; k++) {
         const t = 0.18 + k * 0.22;
@@ -837,17 +841,17 @@ export function addLikeWaterShaftLandmarks(ctx) {
 
 function addNorthDoorMeshGrille(parts, cx, floorY, faceZ) {
     const gy = floorY + 2.48;
-    parts.ceilingGroove.push(new THREE.BoxGeometry(0.3, 0.3, 0.012).translate(cx, gy, faceZ - 0.008));
-    parts.perforatedSteel.push(new THREE.BoxGeometry(0.32, 0.32, 0.018).translate(cx, gy, faceZ - 0.016));
+    parts.ceilingGroove.push(new THREE.BoxGeometry(0.3, 0.3, 0.008).translate(cx, gy, faceZ - 0.004));
+    parts.perforatedSteel.push(new THREE.BoxGeometry(0.32, 0.32, 0.01).translate(cx, gy, faceZ - 0.02));
     parts.steel.push(
         new THREE.BoxGeometry(0.36, 0.02, 0.024).translate(cx, gy + 0.17, faceZ - 0.014),
         new THREE.BoxGeometry(0.36, 0.02, 0.024).translate(cx, gy - 0.17, faceZ - 0.014),
-        new THREE.BoxGeometry(0.02, 0.36, 0.024).translate(cx - 0.17, gy, faceZ - 0.014),
-        new THREE.BoxGeometry(0.02, 0.36, 0.024).translate(cx + 0.17, gy, faceZ - 0.014),
+        new THREE.BoxGeometry(0.02, 0.32, 0.024).translate(cx - 0.17, gy, faceZ - 0.014),
+        new THREE.BoxGeometry(0.02, 0.32, 0.024).translate(cx + 0.17, gy, faceZ - 0.014),
     );
     // Centered red status indicator directly above mesh grille (p_34b)
     parts.plinth.push(new THREE.BoxGeometry(0.056, 0.056, 0.018).translate(cx, floorY + 2.74, faceZ - 0.012));
-    parts.escalatorRedLed.push(new THREE.BoxGeometry(0.032, 0.032, 0.012).translate(cx, floorY + 2.74, faceZ - 0.024));
+    parts.escalatorRedLed.push(new THREE.BoxGeometry(0.032, 0.032, 0.012).translate(cx, floorY + 2.74, faceZ - 0.028));
 }
 
 // 1080p-exact L3 Express #5 full-depth smooth-concrete + grey-mosaic core (p_34b, p_35, p_46, hd_27) & L2 recessed West bench (p_16)
@@ -877,19 +881,20 @@ export function addCentralExpressLandmarks(ctx, link, dir) {
         createVerticalQuad(-2.25, Y_L3 + 1.48, 1.368, 0.28, 0.28, '-z', [0.875, 0.75, 1, 0.875]),
     );
 
-    // 2. Full-depth West core body (X[-3.05, 0], lz[+1.63, +9.08] 10 mm clear of North/South mosaic faces) + solid East Express flank (lz[+1.63, +7.63])
+    // 2. Full-depth West core body (inset 10 mm from floor/soffit & outer mosaic skins) + solid East Express flank (lz[+1.63, +7.63])
     const utilMidX = -1.525;
     const utilW = 3.05;
     const utilFrontZ = 9.15;
-    parts.smoothConcreteGrey.push(new THREE.BoxGeometry(utilW, SOFFIT_BOTTOM, 7.45).translate(utilMidX, Y_L3 + SOFFIT_BOTTOM / 2, 5.355));
+    parts.smoothConcreteGrey.push(new THREE.BoxGeometry(utilW - 0.048, SOFFIT_BOTTOM - 0.024, 7.45).translate(utilMidX + 0.024, Y_L3 + SOFFIT_BOTTOM / 2, 5.355));
     parts.greyMosaic.push(
-        createMosaicBox(-3.04, Y_L3 + SOFFIT_BOTTOM / 2, 5.265, 0.06, SOFFIT_BOTTOM, 7.77, MOSAIC_TILE),
+        createMosaicBox(-3.04, Y_L3 + SOFFIT_BOTTOM / 2, 5.36, 0.06, SOFFIT_BOTTOM, 7.46, MOSAIC_TILE),
         createMosaicBox(utilMidX, Y_L3 + SOFFIT_BOTTOM / 2, utilFrontZ - 0.03, utilW + 0.02, SOFFIT_BOTTOM, 0.06, MOSAIC_TILE),
         createMosaicBox(2.53, Y_L3 + SOFFIT_BOTTOM / 2, 4.63, 1.04, SOFFIT_BOTTOM, 6, MOSAIC_TILE),
     );
     parts.plinth.push(
-        new THREE.BoxGeometry(utilW + 0.04, 0.14, 7.57).translate(utilMidX, Y_L3 + 0.07, 5.385),
-        new THREE.BoxGeometry(1.08, 0.14, 6.03).translate(2.53, Y_L3 + 0.07, 4.625),
+        new THREE.BoxGeometry(0.026, 0.14, 7.52).translate(-3.083, Y_L3 + 0.07, 5.39),
+        new THREE.BoxGeometry(utilW + 0.04, 0.14, 0.026).translate(utilMidX, Y_L3 + 0.07, utilFrontZ + 0.013),
+        new THREE.BoxGeometry(1.08, 0.14, 5.96).translate(2.53, Y_L3 + 0.07, 4.6),
     );
     parts.steel.push(
         new THREE.BoxGeometry(0.036, SOFFIT_BOTTOM, 0.036).translate(-3.05, Y_L3 + SOFFIT_BOTTOM / 2, utilFrontZ),
